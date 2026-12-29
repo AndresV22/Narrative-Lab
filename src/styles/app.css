@@ -378,17 +378,15 @@ span.nl-highlight-mark::before {
 
 /* Print export preview */
 @media print {
-  body * {
-    visibility: hidden;
+  body:has(#nl-print-root:not(:empty)) > :not(#nl-print-root) {
+    display: none;
   }
   #nl-print-root,
   #nl-print-root * {
     visibility: visible;
   }
   #nl-print-root {
-    position: absolute;
-    left: 0;
-    top: 0;
+    position: static;
     width: 100%;
     background: white;
     color: black;
@@ -426,6 +424,9 @@ span.nl-highlight-mark::before {
     font-weight: 700;
     line-height: 1.35;
     margin: 0.75rem 0 0.3rem;
+  }
+  #nl-print-root :is(h1, h2, h3, h4) {
+    break-after: avoid;
   }
   #nl-print-root .nl-print-export p {
     margin: 0 0 0.65rem;

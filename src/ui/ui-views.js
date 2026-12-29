@@ -5,7 +5,8 @@
 export { wrapEditorSection, renderBookSettings } from './views/core.js';
 export {
   renderChaptersList,
-  renderChapterEditor,
+  renderChapterOverview,
+  renderChapterText,
   renderSceneEditor,
   renderActsList,
   renderActEditor,

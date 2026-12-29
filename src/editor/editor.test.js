@@ -121,7 +121,7 @@ describe('RichEditor', () => {
 });
 
 describe('salto de línea', () => {
-  it('Enter deja el cursor en un texto de la línea nueva y no lo guarda', () => {
+  it('Enter conserva la posición nativa en el párrafo nuevo sin insertar caracteres', () => {
     const host = document.createElement('div');
     document.body.appendChild(host);
     const editor = new RichEditor(host);
@@ -137,8 +137,8 @@ describe('salto de línea', () => {
     host.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertParagraph' }));
 
     const caret = sel?.getRangeAt(0);
-    expect(caret?.startContainer.nodeType).toBe(Node.TEXT_NODE);
-    expect(blank.textContent).toContain('\u200b');
+    expect(caret?.startContainer).toBe(blank);
+    expect(blank.innerHTML).toBe('<br>');
     expect(editor.getHtml()).not.toContain('\u200b');
     expect(editor.getHtml()).toContain('Hola mundo');
 
@@ -204,4 +204,18 @@ describe('tamaño de fuente', () => {
     editor.destroy();
     wrap.remove();
   });
+});
+
+it('Enter separa el párrafo aunque el navegador clone el atributo de continuación', () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const editor = new RichEditor(host);
+  editor.mount();
+  host.innerHTML = '<div class="nl-page"><p>Pri</p></div><div class="nl-page"><p data-nl-page-cont="1">mero</p><p data-nl-page-cont="1"><br></p></div>';
+  const blank = host.querySelector('.nl-page:last-child p:last-child');
+  window.getSelection().collapse(blank,0);
+  host.dispatchEvent(new InputEvent('input',{inputType:'insertParagraph'}));
+  expect(editor.getHtml()).toBe('<p>Primero</p><p><br></p>');
+  editor.destroy();
+  host.remove();
 });

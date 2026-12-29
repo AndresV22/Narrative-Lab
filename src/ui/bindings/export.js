@@ -25,13 +25,21 @@ const reference = new Map([
   ['epub', exportReferenceBundleEpub],
 ]);
 
-export function bindExportView({ book, main }) {
+export function bindExportView({ book, main, chapter }) {
   function bindButtons(attribute, formats) {
     main.querySelectorAll(`[${attribute}]`).forEach((button) => {
       button.addEventListener('click', async () => {
         const run = formats.get(button.getAttribute(attribute));
         try {
-          await run?.(book);
+          if (formats === reference) {
+            await run?.(book);
+          } else {
+            await run?.(book, {
+              chapterId: chapter?.id,
+              showSceneTitles: !!main.querySelector('[data-scene-titles]')?.checked,
+              showChapterGoals: !!main.querySelector('[data-chapter-goals]')?.checked,
+            });
+          }
         } catch (error) {
           alert(error instanceof Error ? error.message : 'Error al exportar');
         }

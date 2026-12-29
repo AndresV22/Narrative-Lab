@@ -33,3 +33,6 @@ Desktop.ini
 .cache/
 *.tmp
 *.temp
+# Playwright
+test-results/
+playwright-report/

@@ -107,7 +107,7 @@ export function renderSearchModal(app) {
           app.setView('place');
         } else if (kind === 'chapter') {
           app.state.chapterId = id;
-          app.setView('chapter');
+          app.setView('chapterText');
         } else if (kind === 'scene') {
           app.state.chapterId = chId;
           app.state.sceneId = id;

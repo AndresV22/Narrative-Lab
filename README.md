@@ -30,6 +30,7 @@ El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting es
 - `npm run lint` — ESLint
 - `npm test` — Vitest (una pasada)
 - `npm run test:watch` — Vitest en modo observación
+- `npm run test:e2e` — Playwright con Chrome instalado. Usa un perfil temporal y el puerto local 5178. Escribe mediante el teclado y verifica las descargas sin tocar la biblioteca del usuario.
 
 Las pruebas se guardan junto al módulo que verifican con el patrón `src/**/*.test.js`. Para ejecutar solo una parte, usa por ejemplo `npm test -- src/application` o `npm test -- src/app.test.js`.
 
@@ -54,7 +55,7 @@ Los modales usan foco atrapado, `aria-modal`, cierre con Escape y retorno de foc
 
 - **Inicio / biblioteca**: panel de **resumen del workspace** con totales (libros, palabras, páginas estimadas, capítulos, escenas, personajes, eventos), gráfico **donut** del reparto de palabras entre libros, barras por **estado** y por **categoría**, comparativa de **palabras por libro** y rejilla de **tarjetas** con carátula.
 - **Perfil de autor**: datos del workspace (accesible desde la cabecera), independientes de cada libro.
-- **Nuevo libro** abre primero los metadatos y, al guardar, pasa a la sinopsis (flujo existente).
+- **Nuevo libro** abre los metadatos. Al guardarlos o abrir un libro existente se muestra **Capítulos y escenas**.
 
 ## Navegación por libro (barra lateral)
 
@@ -70,6 +71,10 @@ Agrupada en secciones:
 ## Funciones destacadas por área
 
 ### Escritura y estructura
+
+Al entrar en un capítulo puedes abrir una escena, crearla o elegir **Escribir el capítulo completo**. Si el capítulo ya tiene texto, el botón se llama **Editar texto del capítulo**. La barra de herramientas se mantiene visible mientras se desplaza el documento.
+
+Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la última línea vacía para volver al texto normal.
 
 - Metadatos del libro (nombre, autor, fecha, categoría, narrador, estado, meta de palabras, carátula).
 - Sinopsis, prólogo, epílogo, **extras** como bloques listables; **notas**; capítulos con **objetivo del capítulo**; escenas con **arrastrar y soltar**; **actos** que agrupan capítulos.
@@ -102,6 +107,8 @@ Agrupada en secciones:
 - Vista **Análisis del libro**: puntuación de **salud narrativa**, resumen estadístico, lista de **problemas narrativos** (avisos e informativos), **conflictos en la línea de tiempo**. El icono de avisos en la barra lateral refleja solo incidencias de severidad alta.
 
 ### Versiones y exportación
+
+En **Exportar capítulo completo** se incluye el texto del capítulo seguido de sus escenas en orden. Tanto ahí como en **Exportar libro** puedes activar los títulos de escenas y los objetivos del capítulo. Ambos se ocultan por defecto. Estas opciones no cambian el JSON de respaldo.
 
 - **Snapshots** del libro (historial); creación manual desde la cabecera y **snapshots automáticos** configurables en **Ajustes** (intervalo en minutos o desactivado).
 - Exportación del libro: Markdown, TXT, PDF (vía impresión del navegador), DOCX, EPUB mínimo (JSZip). La **impresión / PDF** y la exportación **DOCX / EPUB** tienen en cuenta el **tamaño de página** y los **márgenes en centímetros** guardados en preferencias (modo página del editor), además de la tipografía por defecto del editor donde aplica la conversión.

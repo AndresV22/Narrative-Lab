@@ -16,7 +16,8 @@ import {
   wrapEditorSection,
   renderBookSettings,
   renderChaptersList,
-  renderChapterEditor,
+  renderChapterOverview,
+  renderChapterText,
   renderSceneEditor,
   renderCharacterList,
   renderCharacterForm,
@@ -108,11 +109,11 @@ function bindBookSettings(main, app) {
     book.status = gv(main, 'status');
     book.wordGoal = parseInt(gv(main, 'wordGoal'), 10) || 0;
     app.persist();
-    const goSynopsis = app.state.afterNewBookMeta;
+    const goChapters = app.state.afterNewBookMeta;
     app.state.afterNewBookMeta = false;
     renderSidebar(app);
     rerenderRightPanelChrome(app);
-    if (goSynopsis) app.setView('synopsis');
+    if (goChapters) app.setView('chapters');
   });
 }
 
@@ -422,14 +423,21 @@ export function renderMain(app) {
     bindChaptersDnD(main, book, app);
     return;
   }
-  if (v === 'chapter' && app.state.chapterId) {
+  if ((v === 'chapter' || v === 'chapterText') && app.state.chapterId) {
     const ch = book.chapters.find((c) => c.id === app.state.chapterId);
     if (!ch) {
       app.setView('chapters');
       return;
     }
-    main.innerHTML = renderChapterEditor(ch);
-    app.attachEditor(main.querySelector('[data-ed-chapter]'), 'chapter', ch.id);
+    if (v === 'chapterText') {
+      main.innerHTML = renderChapterText(ch);
+      main.querySelector('[data-back-chapter]').addEventListener('click', () => app.setView('chapter'));
+      app.attachEditor(main.querySelector('[data-ed-chapter]'), 'chapter', ch.id);
+      return;
+    }
+    main.innerHTML = renderChapterOverview(ch);
+    main.querySelector('[data-ch-text]').addEventListener('click', () => app.setView('chapterText'));
+    bindExportView({ book, main, chapter: ch });
     bindChapterSceneDnD(main, book, ch, app);
     return;
   }

@@ -2,9 +2,9 @@
  * Editor enriquecido (contenteditable) — Narrative Lab
  */
 
+import { handleQuoteBreak } from './quote-break.js';
 import { debounce, stripHtml } from '../core/utils.js';
 import {
-  anchorCaretAfterBreak,
   clampZoom,
   getBlockLineHeightPreset,
   getCurrentBlock,
@@ -26,8 +26,8 @@ import {
 import {
   editorContentHtml,
   layoutEditorPages,
+  revealEditorCaret,
   normalizeEditorHostContent,
-  wrapContentInFirstPage,
 } from './editor-paginate.js';
 import { attachListKeyboard, execInsertList } from './editor-list-behavior.js';
 import {
@@ -267,7 +267,6 @@ export class RichEditor {
     this._toolbarHandler = null;
     /** @type {(() => void) | null} */
     this._listKeyboardCleanup = null;
-    this._debounced = debounce((html) => this._onChange(html), 500);
     this._debouncedProgress = debounce(() => {
       if (this.options.progressMode === 'debounce' && this.options.onProgressRefresh) {
         this.options.onProgressRefresh();
@@ -321,18 +320,22 @@ export class RichEditor {
     if (this.options.placeholder) {
       this.host.dataset.placeholder = this.options.placeholder;
     }
-    this.host.innerHTML = initialHtml || '';
+    this.host.innerHTML = initialHtml || '<p><br></p>';
     normalizeEditorHostContent(this.host);
     this._undoStack = [];
     this._redoStack = [];
     this._lastKnownHtml = this.getHtml();
-    this._onInput = () => {
+    this._onInput = (event) => {
+      // Enter puede clonar el indicador de corte visual del párrafo anterior.
+      if (event.inputType === 'insertParagraph') {
+        getCurrentBlock(this.host)?.removeAttribute('data-nl-page-cont');
+      }
       this._syncEmptyState();
       const html = this.getHtml();
       if (!this._ignoreHistoryForUndoRedo) {
         this._recordHtmlHistoryIfChanged(html);
       }
-      this._debounced(html);
+      this._onChange(html);
       if (this.options.progressMode === 'debounce') {
         this._debouncedProgress();
       }
@@ -341,12 +344,9 @@ export class RichEditor {
       }
     };
     this._onPasteBound = (e) => this._onPaste(e);
-    this._onBreakBound = (/** @type {InputEvent} */ e) => {
-      if (e.inputType !== 'insertParagraph' && e.inputType !== 'insertLineBreak') return;
-      anchorCaretAfterBreak(this.host);
-    };
+    this._onBreakBound = (event) => handleQuoteBreak(event, this.host);
     this.host.addEventListener('input', this._onInput);
-    this.host.addEventListener('input', this._onBreakBound);
+    this.host.addEventListener('beforeinput', this._onBreakBound);
     this.host.addEventListener('paste', this._onPasteBound);
     this._syncEmptyState();
     try {
@@ -359,13 +359,12 @@ export class RichEditor {
   }
 
   destroy() {
-    this._debounced.cancel();
     this._debouncedProgress.cancel();
     this._debouncedRealtime.cancel();
     this._listKeyboardCleanup?.();
     this._listKeyboardCleanup = null;
     if (this._onInput) this.host.removeEventListener('input', this._onInput);
-    if (this._onBreakBound) this.host.removeEventListener('input', this._onBreakBound);
+    if (this._onBreakBound) this.host.removeEventListener('beforeinput', this._onBreakBound);
     if (this._onPasteBound) this.host.removeEventListener('paste', this._onPasteBound);
     this._onInput = null;
     this._onBreakBound = null;
@@ -857,7 +856,6 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       sheet?.classList.add('nl-editor-sheet--page');
       applyPageSizeToSheet();
       editor.host.classList.add('nl-editor-page-layout');
-      wrapContentInFirstPage(editor.host);
       queueMicrotask(() => layoutEditorPages(editor.host));
     }
   }
@@ -902,7 +900,6 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       if (next) {
         applyPageSizeToSheet();
         editor.host.classList.add('nl-editor-page-layout');
-        wrapContentInFirstPage(editor.host);
         queueMicrotask(() => layoutEditorPages(editor.host));
       } else {
         editor.host.classList.remove('nl-editor-page-layout');
@@ -923,7 +920,27 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       layoutEditorPages(editor.host);
     }
   }, 450);
-  editor.host.addEventListener('input', debouncedPageLayout);
+  let layoutFrame;
+  const onEditorInput = (event) => {
+    if (event.isComposing) return;
+    const host = editor.host;
+    if (!host.classList.contains('nl-editor-page-layout')) {
+      if (event.inputType === 'insertLineBreak') revealEditorCaret(host);
+      return;
+    }
+    debouncedPageLayout();
+    if (layoutFrame) return;
+    // Al escribir sin pausas, no esperar al debounce si ya se sale de la hoja.
+    layoutFrame = requestAnimationFrame(() => {
+      layoutFrame = null;
+      const page = getCurrentBlock(host)?.closest('.nl-page');
+      if (page && page.scrollHeight > page.clientHeight) {
+        debouncedPageLayout.cancel();
+        layoutEditorPages(host);
+      }
+    });
+  };
+  editor.host.addEventListener('input', onEditorInput);
 
   toolbarEl.querySelector('[data-zoom-out]')?.addEventListener('click', () => onZoomOut());
   toolbarEl.querySelector('[data-zoom-in]')?.addEventListener('click', () => onZoomIn());
@@ -1290,7 +1307,8 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
     debouncedPageLayout.cancel();
     toolbarEl.removeEventListener('mousedown', onToolbarMouseDownCapture, true);
     editor.host.removeEventListener('mousedown', clearSavedToolbarRange, true);
-    editor.host.removeEventListener('input', debouncedPageLayout);
+    if (layoutFrame) cancelAnimationFrame(layoutFrame);
+    editor.host.removeEventListener('input', onEditorInput);
     document.removeEventListener('selectionchange', onSel);
     editor.host.removeEventListener('mouseup', onSel);
     editor.host.removeEventListener('keyup', onSel);
@@ -1451,7 +1469,7 @@ export function toolbarHtml() {
         </div>
         ${sep}
         <button type="button" data-highlight-btn class="px-2 py-1.5 rounded text-xs border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10 shrink-0" title="Añadir a frases destacadas">Destacar</button>
-        <button type="button" data-export-fragment class="px-2 py-1.5 rounded text-xs border border-emerald-500/35 text-emerald-300/95 hover:bg-emerald-500/10 shrink-0" title="Exportar solo este fragmento a PDF (impresión del navegador)" aria-label="Exportar fragmento">Exportar</button>
+        <button type="button" data-export-fragment class="px-2 py-1.5 rounded text-xs border border-emerald-500/35 text-emerald-300/95 hover:bg-emerald-500/10 shrink-0" title="Opciones de exportación" aria-label="Exportar" aria-haspopup="dialog">Exportar</button>
         <button type="button" data-editor-fullscreen class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised border border-nl-border shrink-0" title="Pantalla completa del editor" aria-label="Pantalla completa del editor">${iconMaximize}</button>
         <button type="button" data-editor-fullscreen-exit class="hidden nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised border border-nl-border shrink-0" title="Salir de pantalla completa" aria-label="Salir de pantalla completa">${iconMinimize}</button>
       </div>

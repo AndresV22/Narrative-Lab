@@ -293,7 +293,7 @@ function rangeCoveringFirstCharCount(root, charCount) {
   while ((n = walker.nextNode())) {
     const len = n.textContent.length;
     if (!started) {
-      range.setStart(n, 0);
+      range.setStart(root, 0);
       started = true;
     }
     if (remaining <= len) {
@@ -532,6 +532,29 @@ function focusHostIfEditing(host) {
   }
 }
 
+/** Tras mover los bloques, desplaza únicamente el escritorio, nunca la barra. */
+export function revealEditorCaret(host) {
+  const desk = host.closest('[data-nl-editor-desk]');
+  const selection = window.getSelection();
+  if (!desk || document.activeElement !== host || !selection?.isCollapsed ||
+      !selection.rangeCount || !host.contains(selection.anchorNode)) return;
+  const range = selection.getRangeAt(0);
+  let rect = range.getBoundingClientRect?.();
+  if (!rect?.height) {
+    const node = range.startContainer;
+    const next = node.childNodes[range.startOffset];
+    const element = next?.nodeName === 'BR' ? next :
+      node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
+    rect = element?.getBoundingClientRect();
+  }
+  if (!rect?.height) return;
+  const viewport = desk.getBoundingClientRect();
+  const bottom = viewport.bottom - 16;
+  const top = viewport.top + 16;
+  if (rect.bottom > bottom) desk.scrollTop += rect.bottom - bottom;
+  else if (rect.top < top) desk.scrollTop -= top - rect.top;
+}
+
 /**
  * Redistribuye bloques en páginas de altura fija (overflow oculto).
  * Los párrafos largos se parten entre páginas en lugar de mover el bloque entero.
@@ -612,5 +635,6 @@ export function layoutEditorPages(host) {
       restoreCaretTextOffset(host, savedOffset);
     }
     focusHostIfEditing(host);
+    if (markerPlaced) revealEditorCaret(host);
   });
 }

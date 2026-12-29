@@ -311,7 +311,7 @@ export function renderSidebar(app) {
 
   const nav = (id, label, iconClass) =>
     `<button type="button" data-nav="${id}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
-      app.state.view === id ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
+      app.state.view === id || (id === 'chapters' && ['chapter', 'chapterText', 'scene'].includes(app.state.view)) ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
     }"><i class="fa-solid ${iconClass} w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">${escapeHtml(
       label
     )}</span></button>`;
@@ -414,7 +414,7 @@ function isBookEditorSurface(app) {
   if (v === 'synopsis' || v === 'prologue' || v === 'epilogue') return true;
   if (v === 'extras' && app.state.extraId) return true;
   if (v === 'worldRules' && app.state.worldRuleId) return true;
-  if (v === 'chapter' || v === 'scene' || v === 'note') return true;
+  if (v === 'chapterText' || v === 'scene' || v === 'note') return true;
   if (v === 'plot' && app.state.plotId) return true;
   if (v === 'place' && app.state.placeId) return true;
   return false;

@@ -1,3 +1,4 @@
+import { renderManuscriptOptions } from './manuscript-options.js';
 /**
  * Grafo, snapshots, relaciones y exportación — Narrative Lab
  */
@@ -455,13 +456,7 @@ export function renderExportPanel(_book, _app) {
         <h2 class="text-lg font-semibold text-white mb-2">Exportar libro</h2>
         <p class="text-sm text-nl-muted">Solo la obra: prólogo, capítulos, escenas y epílogo (sin sinopsis ni notas del autor).</p>
       </div>
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <button type="button" data-exp="md" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">Markdown (.md)</button>
-        <button type="button" data-exp="txt" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">Texto (.txt)</button>
-        <button type="button" data-exp="pdf" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">PDF (imprimir)</button>
-        <button type="button" data-exp="docx" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">Word (.docx)</button>
-        <button type="button" data-exp="epub" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">EPUB</button>
-      </div>
+      ${renderManuscriptOptions()}
       <div>
         <h3 class="text-sm font-medium text-slate-200 mb-2">Material de planificación</h3>
         <p class="text-sm text-nl-muted mb-3">Sinopsis, contexto, reglas, personajes, extras y notas en un solo archivo.</p>

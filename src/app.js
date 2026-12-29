@@ -62,7 +62,7 @@ import { inferChapterIdForSceneHighlight } from './editor/highlight-source.js';
 import { clearKanbanTaskModal } from './ui/views/kanban.js';
 import { formatCharacterDisplayName } from './domain/character-display.js';
 import { applySearchHighlightToEditorHost } from './narrative/search-highlight.js';
-import { exportEditorFragmentPdfPrint } from './narrative/export.js';
+import { openEditorExport } from './ui/editor-export.js';
 
 /**
  * @typedef {Object} NavState
@@ -265,8 +265,7 @@ export class App {
         onExportFragment: () => {
           const b = this.getCurrentBook();
           if (!b || !this.editor) return;
-          const title = resolveFragment(b, kind, id, chapterId).title;
-          exportEditorFragmentPdfPrint(b, title, this.editor.getHtml());
+          openEditorExport({ book: b, kind, id, chapterId, html: this.editor.getHtml() });
         },
       });
     }
@@ -561,7 +560,7 @@ export class App {
     }
     if (kind === 'chapter' && h.sourceId) {
       this.state.chapterId = h.sourceId;
-      this.setView('chapter');
+      this.setView('chapterText');
       return;
     }
     if (kind === 'scene' && h.sourceId) {
@@ -647,7 +646,7 @@ export class App {
     if (view === 'chapters') {
       this.state.chapterId = null;
       this.state.sceneId = null;
-    } else if (view === 'chapter') {
+    } else if (view === 'chapter' || view === 'chapterText') {
       this.state.sceneId = null;
     } else if (view !== 'scene') {
       this.state.chapterId = null;
@@ -774,7 +773,7 @@ export class App {
    */
   openBook(id) {
     this.state.bookId = id;
-    this.state.view = 'synopsis';
+    this.state.view = 'chapters';
     this.state.chapterId = null;
     this.state.sceneId = null;
     this.state.characterId = null;

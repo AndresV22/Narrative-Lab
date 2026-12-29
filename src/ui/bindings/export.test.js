@@ -35,7 +35,7 @@ it.each([
   const book = { name: 'Mar' };
   bindExportView({ main, book });
   main.querySelector('button').click();
-  expect(exporters[handler].mock.calls).toEqual([[book]]);
+  expect(exporters[handler].mock.calls[0][0]).toBe(book);
   expect(Object.values(exporters).filter((fn) => fn.mock.calls.length)).toHaveLength(1);
 });
 

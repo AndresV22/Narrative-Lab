@@ -3,6 +3,7 @@
  */
 
 import { escapeHtml, sortByOrder } from '../../core/utils.js';
+import { renderManuscriptOptions } from './manuscript-options.js';
 import { editorCardWithHost } from '../../editor/editor.js';
 
 /**
@@ -35,10 +36,10 @@ export function renderChaptersList(book, _app) {
 /**
  * @param {import('../../core/types.js').Chapter} ch
  */
-export function renderChapterEditor(ch) {
+export function renderChapterOverview(ch) {
   const scenes = sortByOrder(ch.scenes, 'order');
   return `
-    <div class="nl-view-editor flex flex-col gap-4">
+    <div class="nl-view flex flex-col gap-4">
       <div class="flex items-start gap-3">
         <button type="button" data-back-ch class="text-sm text-indigo-400 hover:text-indigo-300 shrink-0">← Capítulos</button>
       </div>
@@ -47,7 +48,6 @@ export function renderChapterEditor(ch) {
         <label class="text-xs text-nl-muted">Objetivo del capítulo</label>
         <textarea data-ch-goal rows="2" class="mt-1 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">${escapeHtml(ch.chapterGoal)}</textarea>
       </div>
-      ${editorCardWithHost('data-ed-chapter class="nl-editor min-h-[240px]"')}
       <div>
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-3">
           <h3 class="text-sm font-medium text-white">Escenas</h3>
@@ -63,6 +63,24 @@ export function renderChapterEditor(ch) {
           `).join('') || '<li class="text-sm text-nl-muted">Sin escenas.</li>'}
         </ul>
       </div>
+      <div class="border-t border-nl-border pt-4">
+        <button type="button" data-ch-text class="text-sm text-indigo-300 hover:text-indigo-200">${ch.content ? 'Editar texto del capítulo' : 'Escribir el capítulo completo'}</button>
+        <p class="text-xs text-nl-muted mt-1">Puedes escribir sin crear escenas. Si usas ambos, el texto del capítulo se exporta antes de las escenas.</p>
+      </div>
+      <details class="border-t border-nl-border pt-4">
+        <summary class="cursor-pointer text-sm font-medium text-indigo-300">Exportar capítulo completo</summary>
+        ${renderManuscriptOptions()}
+      </details>
+    </div>
+  `;
+}
+
+export function renderChapterText(ch) {
+  return `
+    <div class="nl-view-editor nl-view-grow gap-3">
+      <button type="button" data-back-chapter class="text-sm text-indigo-400 w-fit">← Escenas</button>
+      <h2 class="text-xl font-semibold text-white truncate">${escapeHtml(ch.title)}</h2>
+      ${editorCardWithHost('data-ed-chapter class="nl-editor"')}
     </div>
   `;
 }
@@ -73,7 +91,7 @@ export function renderChapterEditor(ch) {
  */
 export function renderSceneEditor(ch, sc) {
   return `
-    <div class="nl-view-editor flex flex-col gap-4">
+    <div class="nl-view-editor nl-view-grow gap-3">
       <button type="button" data-back-sc class="text-sm text-indigo-400 w-fit">← ${escapeHtml(ch.title)}</button>
       <input data-sc-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white focus:outline-none focus:border-indigo-500 pb-2" value="${escapeHtml(sc.title)}" />
       ${editorCardWithHost('data-ed-scene class="nl-editor min-h-[280px]"')}

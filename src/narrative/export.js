@@ -7,7 +7,6 @@ import { formatCharacterDisplayName } from '../domain/character-display.js';
 import {
   EDITOR_DEFAULT_FONT_SIZE_PX,
   EDITOR_DEFAULT_FONT_STACK,
-  EDITOR_DEFAULT_FORE_COLOR,
 } from '../editor/editor-font.js';
 import { EDITOR_PAGE_SIZE_PRESETS } from '../editor/editor-page-sizes.js';
 import {
@@ -35,7 +34,6 @@ function buildExportPrintStylesheet() {
   const pageSize = `${preset.width} ${preset.minHeight}`;
   const baseFont = cssFontStackForExport(EDITOR_DEFAULT_FONT_STACK);
   const baseSizePt = (EDITOR_DEFAULT_FONT_SIZE_PX * 72) / 96;
-  const bodyColor = EDITOR_DEFAULT_FORE_COLOR;
 
   return `
 @page {
@@ -45,7 +43,7 @@ function buildExportPrintStylesheet() {
 .nl-print-export {
   box-sizing: border-box;
   background: #fff;
-  color: ${bodyColor};
+  color: #000;
   font-family: ${baseFont};
   font-size: ${baseSizePt}pt;
   line-height: 1.65;
@@ -108,11 +106,9 @@ function buildExportPrintStylesheet() {
  * @returns {Record<string, unknown>}
  */
 function docxDefaultRunStyleProps() {
-  const c = parseColorForDocx(EDITOR_DEFAULT_FORE_COLOR);
   return {
     font: firstFontFromStack(EDITOR_DEFAULT_FONT_STACK),
     size: Math.round(((EDITOR_DEFAULT_FONT_SIZE_PX * 72) / 96) * 2),
-    ...(c ? { color: c } : {}),
   };
 }
 
@@ -157,28 +153,55 @@ function mergeInlineStylesFromElement(el, styles) {
  * @param {string} [html]
  */
 function cleanExportHtml(html) {
-  return stripNlHighlightMarks(stripNlCommentMarks(html || ''));
+  const root = document.createElement('div');
+  root.innerHTML = stripNlHighlightMarks(stripNlCommentMarks(html || '')).replace(/\u200b/g, '');
+  // El editor antiguo podía dejar texto directo antes del primer párrafo.
+  let paragraph;
+  for (const child of [...root.childNodes]) {
+    if (child.nodeType === Node.ELEMENT_NODE && child.matches('p,div,h1,h2,h3,h4,h5,h6,ul,ol,blockquote,pre')) {
+      paragraph = null;
+      continue;
+    }
+    if (!paragraph && !child.textContent.trim() && child.nodeType === Node.TEXT_NODE) continue;
+    if (!paragraph) {
+      paragraph = document.createElement('p');
+      child.before(paragraph);
+    }
+    paragraph.append(child);
+  }
+  return root.innerHTML;
 }
+
+/**
+ * @typedef {Object} ManuscriptOptions
+ * @property {string} [chapterId]
+ * @property {boolean} [showSceneTitles]
+ * @property {boolean} [showChapterGoals]
+ */
 
 /**
  * Ensambla HTML del libro para «Exportar libro»: solo obra narrativa
  * (prólogo, capítulos y escenas, epílogo). Sin sinopsis, extras, notas ni frases destacadas.
  * @param {import('../core/types.js').Book} book
+ * @param {ManuscriptOptions} [options]
  * @returns {string}
  */
-export function assembleBookHtml(book) {
+export function assembleBookHtml(book, options = {}) {
+  const { chapterId, showSceneTitles = false, showChapterGoals = false } = options;
   const parts = [];
-  parts.push(`<h1>${escape(book.name)}</h1>`);
-  if (book.author) parts.push(`<p class="meta"><em>${escape(book.author)}</em></p>`);
+  if (!chapterId) parts.push(`<h1>${escape(book.name)}</h1>`);
+  if (!chapterId && book.author) parts.push(`<p class="meta"><em>${escape(book.author)}</em></p>`);
 
-  if (book.prologue && stripHtml(book.prologue)) {
-    parts.push('<h2>Prólogo</h2>', book.prologue);
+  if (!chapterId && book.prologue && stripHtml(book.prologue)) {
+    parts.push('<h2>Prólogo</h2>', cleanExportHtml(book.prologue));
   }
 
   const chapters = sortByOrder(book.chapters || [], 'order');
   for (const ch of chapters) {
-    parts.push(`<h2>${escape(ch.title)}</h2>`);
-    if (ch.chapterGoal) {
+    if (chapterId && chapterId !== ch.id) continue;
+    const heading = chapterId ? 'h1' : 'h2';
+    parts.push(`<${heading}>${escape(ch.title)}</${heading}>`);
+    if (showChapterGoals && ch.chapterGoal) {
       parts.push(`<p><strong>Objetivo del capítulo:</strong> ${escape(ch.chapterGoal)}</p>`);
     }
     if (ch.content && stripHtml(ch.content)) {
@@ -186,16 +209,16 @@ export function assembleBookHtml(book) {
     }
     const scenes = sortByOrder(ch.scenes || [], 'order');
     for (const sc of scenes) {
-      parts.push(`<h3>${escape(sc.title)}</h3>`);
+      if (showSceneTitles) parts.push(`<h3>${escape(sc.title)}</h3>`);
       if (sc.content) parts.push(cleanExportHtml(sc.content));
     }
   }
 
-  if (book.epilogue && stripHtml(book.epilogue)) {
+  if (!chapterId && book.epilogue && stripHtml(book.epilogue)) {
     parts.push('<h2>Epílogo</h2>', cleanExportHtml(book.epilogue));
   }
 
-  return `<article class="nl-book-export">${parts.join('\n')}</article>`;
+  return `<article class="nl-book-export">${parts.join('')}</article>`;
 }
 
 /**
@@ -363,7 +386,7 @@ export function exportReferenceBundlePdf(book) {
  */
 export function exportReferenceBundleTxt(book) {
   const html = assembleReferenceBundleHtml(book);
-  const text = stripHtml(html).replace(/\s+\n/g, '\n').trim();
+  const text = htmlToPlainText(html);
   downloadText(`${sanitizeFilename(book.name)}-planificacion.txt`, text, 'text/plain;charset=utf-8');
 }
 
@@ -414,11 +437,11 @@ export function htmlToMarkdown(html) {
     if (tag === 'em' || tag === 'i') return `*${inner}*`;
     if (tag === 'u') return inner;
     if (tag === 'br') return '\n';
-    if (tag === 'p') return inner + '\n\n';
+    if (tag === 'p' || tag === 'div') return inner + '\n\n';
     if (tag === 'h1') return `# ${inner}\n\n`;
     if (tag === 'h2') return `## ${inner}\n\n`;
     if (tag === 'h3') return `### ${inner}\n\n`;
-    if (tag === 'blockquote') return `> ${inner.replace(/\n/g, '\n> ')}\n\n`;
+    if (tag === 'blockquote') return `> ${inner.trimEnd().replace(/\n/g, '\n> ')}\n\n`;
     if (tag === 'li') return `- ${inner}\n`;
     if (tag === 'ul' || tag === 'ol') return inner + '\n';
     return inner;
@@ -426,30 +449,48 @@ export function htmlToMarkdown(html) {
   return walk(d).replace(/\n{3,}/g, '\n\n').trim();
 }
 
-/**
- * @param {import('../core/types.js').Book} book
- */
-export function exportMarkdown(book) {
-  const html = assembleBookHtml(book);
-  const md = htmlToMarkdown(html);
-  downloadText(`${sanitizeFilename(book.name)}.md`, md, 'text/markdown;charset=utf-8');
+function manuscriptTitle(book, options) {
+  if (!options?.chapterId) return book.name;
+  return book.chapters.find((chapter) => chapter.id === options.chapterId)?.title || book.name;
+}
+
+export function htmlToPlainText(html) {
+  const root = document.createElement('div');
+  root.innerHTML = html;
+  for (const br of root.querySelectorAll('br')) br.replaceWith('\n');
+  for (const block of root.querySelectorAll('p, div, h1, h2, h3, h4, h5, h6, li, blockquote, pre')) {
+    block.after('\n');
+  }
+  return root.textContent.replace(/\u00a0/g, ' ').replace(/[ \t]*\n[ \t]*/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
 }
 
 /**
  * @param {import('../core/types.js').Book} book
+ * @param {ManuscriptOptions} [options]
  */
-export function exportTxt(book) {
-  const html = assembleBookHtml(book);
-  const text = stripHtml(html).replace(/\s+\n/g, '\n').trim();
-  downloadText(`${sanitizeFilename(book.name)}.txt`, text, 'text/plain;charset=utf-8');
+export function exportMarkdown(book, options) {
+  const html = assembleBookHtml(book, options);
+  const md = htmlToMarkdown(html);
+  downloadText(`${sanitizeFilename(manuscriptTitle(book, options))}.md`, md, 'text/markdown;charset=utf-8');
+}
+
+/**
+ * @param {import('../core/types.js').Book} book
+ * @param {ManuscriptOptions} [options]
+ */
+export function exportTxt(book, options) {
+  const html = assembleBookHtml(book, options);
+  const text = htmlToPlainText(html);
+  downloadText(`${sanitizeFilename(manuscriptTitle(book, options))}.txt`, text, 'text/plain;charset=utf-8');
 }
 
 /**
  * Abre diálogo de impresión (PDF vía “Guardar como PDF”).
  * @param {import('../core/types.js').Book} book
+ * @param {ManuscriptOptions} [options]
  */
-export function exportPdfPrint(book) {
-  injectPrintRoot(assembleBookHtml(book));
+export function exportPdfPrint(book, options) {
+  injectPrintRoot(assembleBookHtml(book, options));
 }
 
 /**
@@ -661,9 +702,10 @@ async function exportDocxFromHtml(html, filenameStem) {
 /**
  * Exporta DOCX con OOXML real (docx vía esm.sh). Evita html-docx-js (altChunk), que Word suele abrir vacío.
  * @param {import('../core/types.js').Book} book
+ * @param {ManuscriptOptions} [options]
  */
-export async function exportDocx(book) {
-  await exportDocxFromHtml(assembleBookHtml(book), book.name);
+export async function exportDocx(book, options) {
+  await exportDocxFromHtml(assembleBookHtml(book, options), manuscriptTitle(book, options));
 }
 
 /**
@@ -715,11 +757,13 @@ async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename) 
   const baseSizePt = (EDITOR_DEFAULT_FONT_SIZE_PX * 72) / 96;
   const epubCss = `body{font-family:${cssFontStackForExport(
     EDITOR_DEFAULT_FONT_STACK
-  )};font-size:${baseSizePt}pt;color:${EDITOR_DEFAULT_FORE_COLOR};line-height:1.65;margin:${my}cm ${mx}cm;}`;
+  )};font-size:${baseSizePt}pt;line-height:1.65;margin:${my}cm ${mx}cm;}`;
+  const xhtml = new DOMParser().parseFromString(htmlContent, 'text/html');
+  const articleXml = new XMLSerializer().serializeToString(xhtml.body.firstElementChild);
   const chapterXhtml = `<?xml version="1.0" encoding="UTF-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
 <head><title>${escapedTitle}</title><style type="text/css">${epubCss}</style></head>
-<body>${htmlContent}</body>
+<body>${articleXml}</body>
 </html>`;
 
   const navXhtml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -742,10 +786,11 @@ async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename) 
 /**
  * EPUB mínimo con JSZip.
  * @param {import('../core/types.js').Book} book
+ * @param {ManuscriptOptions} [options]
  */
-export async function exportEpub(book) {
-  const title = book.name || 'Libro';
-  const htmlContent = assembleBookHtml(book);
+export async function exportEpub(book, options) {
+  const title = manuscriptTitle(book, options) || 'Libro';
+  const htmlContent = assembleBookHtml(book, options);
   await exportEpubFromHtml(htmlContent, title, book.id, `${sanitizeFilename(book.name)}.epub`);
 }
 

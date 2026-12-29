@@ -13,6 +13,7 @@ import {
   computeProgressWordStats,
   computeWordStats,
   htmlToMarkdown,
+  htmlToPlainText,
 } from './export.js';
 
 describe('export-helpers', () => {
@@ -189,5 +190,39 @@ describe('computeProgressWordStats', () => {
     expect(prog.total).toBe(full.chapters[0].words + 2);
     expect(prog.total).toBeLessThan(full.total);
     expect(prog.chapters[0].words).toBe(full.chapters[0].words);
+  });
+});
+
+describe('exportación de capítulos', () => {
+  const book = {
+    name: 'Libro',
+    prologue: '<p>Introducción</p>',
+    epilogue: '<p>Despedida</p>',
+    chapters: [
+      {
+        id: 'c1', order: 0, title: 'Viaje', chapterGoal: 'Escapar',
+        content: 'Inicio<p>Texto<br>continuación</p>',
+        scenes: [
+          { order: 1, title: 'Noche', content: '<p>Fin</p>' },
+          { order: 0, title: 'Día', content: '<p>Salida</p><p>Camino</p>' },
+        ],
+      },
+      {id:'c2',order:1,title:'Otro capítulo',content:'<p>Otro texto</p>',scenes:[]},
+    ],
+  };
+
+  it('omite los metadatos por defecto sin unir párrafos ni perder texto antiguo', () => {
+    const html = assembleBookHtml(book, {chapterId:'c1'});
+    expect(htmlToPlainText(html)).toBe('Viaje\nInicio\nTexto\ncontinuación\nSalida\nCamino\nFin');
+    expect(htmlToMarkdown(html)).toBe('# Viaje\n\nInicio\n\nTexto\ncontinuación\n\nSalida\n\nCamino\n\nFin');
+  });
+
+  it.each([true,false])('permite elegir títulos y objetivos de forma independiente, títulos %s',showSceneTitles=>{
+    const html = assembleBookHtml(book,{showSceneTitles,showChapterGoals:!showSceneTitles});
+    expect(html.includes('Escapar')).toBe(!showSceneTitles);
+    expect(html.includes('Noche')).toBe(showSceneTitles);
+    expect(html).toContain('Otro texto');
+    expect(html).toContain('Despedida');
+    expect(html).toContain('Introducción');
   });
 });
