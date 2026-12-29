@@ -2,7 +2,7 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## Sin publicar
+## [1.1.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.1.0) — 2026-12-29
 
 ### Protección y recuperación
 
