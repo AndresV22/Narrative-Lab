@@ -46,7 +46,7 @@ import {
   setEditorPageMode,
   setEditorPageSize,
   setEditorZoomPercent,
-} from '../domain/prefs.js';
+} from '../infrastructure/prefs.js';
 import { showToast } from '../ui/toast.js';
 
 /**

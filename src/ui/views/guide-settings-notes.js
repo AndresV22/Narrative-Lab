@@ -11,7 +11,7 @@ import {
   getProgressMode,
   getSpellcheckEnabled,
   getSnapshotIntervalMinutes,
-} from '../../domain/prefs.js';
+} from '../../infrastructure/prefs.js';
 import { WRITING_GUIDE_ARTICLES, getWritingGuideArticle } from '../../domain/writing-guide-content.js';
 
 /**

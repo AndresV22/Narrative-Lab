@@ -2,7 +2,7 @@
  * Shell, barra lateral y panel derecho — Narrative Lab
  */
 
-import { shellMarkup } from '../../../components/shell.js';
+import { shellMarkup } from './components/shell.js';
 import { escapeHtml } from '../core/utils.js';
 import {
   EXPORT_REMINDER_DAYS,
@@ -13,7 +13,7 @@ import {
   shouldShowExportReminder,
   setLastExportNow,
   setEditorCommentsPanelOpen,
-} from '../domain/prefs.js';
+} from '../infrastructure/prefs.js';
 import { createSnapshot } from '../domain/models.js';
 import { computeProgressWordStats } from '../narrative/export.js';
 import { listRelationships } from '../narrative/relations.js';
@@ -35,7 +35,7 @@ const RIGHT_PANEL_BASE_CLASS =
 
 /**
  * Ancho del panel derecho (progreso / comentarios): animación tipo sidebar.
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function applyRightPanelLayout(app) {
   const right = app.els?.right;
@@ -55,7 +55,7 @@ export function applyRightPanelLayout(app) {
 
 /**
  * Snapshot y panel de progreso solo con libro abierto y fuera de Ajustes globales.
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function updateHeaderBookToolsVisibility(app) {
   const wrap = document.querySelector('[data-header-book-only]');
@@ -67,7 +67,7 @@ export function updateHeaderBookToolsVisibility(app) {
 
 /**
  * @param {HTMLElement} right
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 function bindRightPanelCollapse(right, app) {
   right.querySelector('[data-right-panel-collapse]')?.addEventListener('click', () => {
@@ -78,7 +78,7 @@ function bindRightPanelCollapse(right, app) {
 
 /**
  * @param {HTMLElement} sidebar
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 function bindSidebarCollapseToggle(sidebar, app) {
   sidebar.querySelector('[data-sidebar-collapse]')?.addEventListener('click', () => {
@@ -135,7 +135,7 @@ export function mountShell(root, app) {
 
 /**
  * Crea un snapshot con etiqueta automática (barra superior o flujos sin campo de texto).
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function saveSnapshotFromHeader(app) {
   const book = app.getCurrentBook();
@@ -149,7 +149,7 @@ export function saveSnapshotFromHeader(app) {
 
 /**
  * Habilita o deshabilita el botón de snapshot en el header según haya libro abierto.
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function updateHeaderSnapshotButton(app) {
   const btn = app.els?.saveSnapshotBtn;
@@ -174,7 +174,7 @@ export function setSaveBadge(el, status) {
 }
 
 /**
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function renderSidebar(app) {
   const { sidebar } = app.els;
@@ -406,7 +406,7 @@ export function renderSidebar(app) {
 }
 
 /**
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 function isBookEditorSurface(app) {
   const v = app.state.view;
@@ -421,7 +421,7 @@ function isBookEditorSurface(app) {
 }
 
 /**
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function renderRightPanel(app) {
   const { right } = app.els;

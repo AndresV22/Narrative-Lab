@@ -3,7 +3,7 @@
  */
 
 import { escapeHtml } from '../../core/utils.js';
-import { getDashboardBookFilter } from '../../domain/prefs.js';
+import { getDashboardBookFilter } from '../../infrastructure/prefs.js';
 import { aggregateWorkspaceStats } from '../../narrative/workspace-stats.js';
 
 /** @param {number} cx @param {number} cy @param {number} r @param {number} angleRad */

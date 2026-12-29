@@ -48,6 +48,6 @@ export default defineConfig({
   },
   test: {
     environment: 'jsdom',
-    include: ['assets/js/**/*.test.js'],
+    include: ['src/**/*.test.js'],
   },
 });

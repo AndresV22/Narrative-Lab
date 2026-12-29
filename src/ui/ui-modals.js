@@ -128,7 +128,7 @@ export function renderSearchModal(app) {
 
 /**
  * Plantilla modal: elegir novela / cuento / guion
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function renderTemplateModal(app, templates) {
   const host = app.els.modalHost;
@@ -221,7 +221,7 @@ export function renderImportModal(app) {
 
 /**
  * Confirma el borrado del workspace y preferencias locales (IndexedDB + localStorage de la app).
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  */
 export function renderClearWorkspaceModal(app) {
   const host = app.els.modalHost;
@@ -301,7 +301,7 @@ export function renderClearWorkspaceModal(app) {
 
 /**
  * Vista ampliada de una imagen (carátula, personaje, etc.).
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  * @param {string} src
  * @param {string} [title]
  */
@@ -336,7 +336,7 @@ export function renderImageLightbox(app, src, title = '') {
 
 /**
  * Modal de texto multilínea (nuevo comentario o editar).
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  * @param {{ title: string, initialValue?: string, hint?: string, okLabel?: string }} opts
  * @returns {Promise<string|null>}
  */
@@ -384,7 +384,7 @@ export function showEditorCommentBodyModal(app, opts) {
 
 /**
  * Confirmación genérica (sustituye a confirm()).
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  * @param {{ title: string, message: string, confirmLabel?: string, cancelLabel?: string, danger?: boolean }} opts
  * @returns {Promise<boolean>}
  */
@@ -431,7 +431,7 @@ export function showConfirmModal(app, opts) {
 
 /**
  * Reemplazo global opcional al cambiar nombre/apellidos/apodos del personaje.
- * @param {import('./app.js').App} app
+ * @param {import('../app.js').App} app
  * @param {import('../domain/character-rename-pairs.js').RenamePair[]} pairs
  * @returns {Promise<'cancel' | { applyPairs: { old: string, new: string }[] }>}
  */

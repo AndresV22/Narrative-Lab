@@ -2,24 +2,21 @@
  * Orquestación principal — Narrative Lab
  */
 
-import '../css/app.css';
+import { createAutosave } from './application/autosave.js';
+import { resolveFragment } from './domain/fragments.js';
 import {
-  loadWorkspace,
-  scheduleSave,
-  flushSave,
-  setSaveStatusCallback,
-  configureAutosaveDelay,
-  deleteWorkspaceDatabase,
-} from './domain/storage.js';
-import {
+  getEditorCommentsPanelOpen,
+  setEditorCommentsPanelOpen,
   getAutosaveMs,
   getProgressMode,
   getSpellcheckEnabled,
   setLastExportNow,
   getSnapshotIntervalMinutes,
   clearAllAppLocalPreferences,
-} from './domain/prefs.js';
+} from './infrastructure/prefs.js';
 import {
+  createChapter,
+  createScene,
   createEmptyBook,
   createHighlight,
   createEditorComment,
@@ -54,7 +51,6 @@ import {
   surroundSelectionWithHighlightMark,
   unwrapCommentMarkInHost,
 } from './editor/editor-helpers.js';
-import { getEditorCommentsPanelOpen, setEditorCommentsPanelOpen } from './domain/prefs.js';
 import {
   downloadWorkspaceJson,
   readJsonFile,
@@ -67,56 +63,6 @@ import { clearKanbanTaskModal } from './ui/views/kanban.js';
 import { formatCharacterDisplayName } from './domain/character-display.js';
 import { applySearchHighlightToEditorHost } from './narrative/search-highlight.js';
 import { exportEditorFragmentPdfPrint } from './narrative/export.js';
-
-/**
- * Título legible para exportar PDF del fragmento abierto en el editor.
- * @param {import('./core/types.js').Book} book
- * @param {string} kind
- * @param {string|null} [id]
- * @param {string|null} [chapterId]
- */
-function editorFragmentTitleForExport(book, kind, id = null, chapterId = null) {
-  if (kind === 'synopsis') return 'Sinopsis';
-  if (kind === 'historicalContext') return 'Contexto';
-  if (kind === 'worldRules') return 'Reglas del mundo';
-  if (kind === 'worldRule' && id) {
-    const r = book.rules?.find((x) => x.id === id);
-    return (r?.title && String(r.title).trim()) || 'Regla';
-  }
-  if (kind === 'prologue') return 'Prólogo';
-  if (kind === 'epilogue') return 'Epílogo';
-  if (kind === 'extras') return 'Extras';
-  if (kind === 'chapter' && id) {
-    const ch = book.chapters.find((c) => c.id === id);
-    return (ch?.title && String(ch.title).trim()) || 'Capítulo';
-  }
-  if (kind === 'scene' && id && chapterId) {
-    const ch = book.chapters.find((c) => c.id === chapterId);
-    const sc = ch?.scenes.find((s) => s.id === id);
-    const st = sc?.title ? String(sc.title).trim() : '';
-    const ct = ch?.title ? String(ch.title).trim() : '';
-    if (st && ct) return `${st} — ${ct}`;
-    if (st) return st;
-    return 'Escena';
-  }
-  if (kind === 'note' && id) {
-    const n = book.notes.find((x) => x.id === id);
-    return (n?.title && String(n.title).trim()) || 'Nota';
-  }
-  if (kind === 'extra' && id) {
-    const ex = book.extraBlocks?.find((x) => x.id === id);
-    return (ex?.title && String(ex.title).trim()) || 'Extra';
-  }
-  if (kind === 'plot' && id) {
-    const p = book.plots?.find((x) => x.id === id);
-    return (p?.title && String(p.title).trim()) || 'Trama';
-  }
-  if (kind === 'place' && id) {
-    const pl = book.places?.find((x) => x.id === id);
-    return (pl?.name && String(pl.name).trim()) || 'Lugar';
-  }
-  return 'Fragmento';
-}
 
 /**
  * @typedef {Object} NavState
@@ -146,7 +92,10 @@ function editorFragmentTitleForExport(book, kind, id = null, chapterId = null) {
  */
 
 export class App {
-  constructor() {
+  /** @param {ReturnType<typeof import('./infrastructure/workspace-repository.js').createWorkspaceRepository>} repository */
+  constructor(repository) {
+    this.repository = repository;
+    this.autosave = createAutosave(repository, getAutosaveMs());
     /** @type {import('./core/types.js').Workspace|null} */
     this.workspace = null;
     /** @type {NavState} */
@@ -241,13 +190,13 @@ export class App {
 
   persist() {
     if (!this.workspace) return;
-    scheduleSave(this.workspace);
+    this.autosave.schedule(this.workspace);
     this.debouncedRight();
   }
 
   async persistImmediate() {
     if (!this.workspace) return;
-    await flushSave(this.workspace);
+    await this.autosave.flush(this.workspace);
   }
 
   disposeEditor() {
@@ -273,37 +222,7 @@ export class App {
     const book = this.getCurrentBook();
     if (!book) return;
 
-    let initial = '';
-    if (kind === 'synopsis') initial = book.synopsis || '';
-    else if (kind === 'historicalContext') initial = book.historicalContext || '';
-    else if (kind === 'worldRules') initial = book.worldRules || '';
-    else if (kind === 'worldRule' && id) {
-      const r = book.rules?.find((x) => x.id === id);
-      initial = r?.content || '';
-    }
-    else if (kind === 'prologue') initial = book.prologue || '';
-    else if (kind === 'epilogue') initial = book.epilogue || '';
-    else if (kind === 'extras') initial = book.extras || '';
-    else if (kind === 'chapter' && id) {
-      const ch = book.chapters.find((c) => c.id === id);
-      initial = ch?.content || '';
-    } else if (kind === 'scene' && id && chapterId) {
-      const ch = book.chapters.find((c) => c.id === chapterId);
-      const sc = ch?.scenes.find((s) => s.id === id);
-      initial = sc?.content || '';
-    } else if (kind === 'note' && id) {
-      const n = book.notes.find((x) => x.id === id);
-      initial = n?.content || '';
-    } else if (kind === 'extra' && id) {
-      const ex = book.extraBlocks?.find((x) => x.id === id);
-      initial = ex?.content || '';
-    } else if (kind === 'plot' && id) {
-      const p = book.plots?.find((x) => x.id === id);
-      initial = p?.description || '';
-    } else if (kind === 'place' && id) {
-      const pl = book.places?.find((x) => x.id === id);
-      initial = pl?.description || '';
-    }
+    const initial = resolveFragment(book, kind, id, chapterId).read();
 
     this.editor = new RichEditor(el, {
       placeholder: 'Escribe aquí…',
@@ -346,7 +265,7 @@ export class App {
         onExportFragment: () => {
           const b = this.getCurrentBook();
           if (!b || !this.editor) return;
-          const title = editorFragmentTitleForExport(b, kind, id, chapterId);
+          const title = resolveFragment(b, kind, id, chapterId).title;
           exportEditorFragmentPdfPrint(b, title, this.editor.getHtml());
         },
       });
@@ -561,36 +480,7 @@ export class App {
   applyEditorHtml(kind, id, chapterId, html) {
     const book = this.getCurrentBook();
     if (!book) return;
-    if (kind === 'synopsis') book.synopsis = html;
-    else if (kind === 'historicalContext') book.historicalContext = html;
-    else if (kind === 'worldRules') book.worldRules = html;
-    else if (kind === 'worldRule' && id) {
-      const r = book.rules?.find((x) => x.id === id);
-      if (r) r.content = html;
-    }
-    else if (kind === 'prologue') book.prologue = html;
-    else if (kind === 'epilogue') book.epilogue = html;
-    else if (kind === 'extras') book.extras = html;
-    else if (kind === 'extra' && id) {
-      const ex = book.extraBlocks?.find((x) => x.id === id);
-      if (ex) ex.content = html;
-    } else if (kind === 'chapter' && id) {
-      const ch = book.chapters.find((c) => c.id === id);
-      if (ch) ch.content = html;
-    } else if (kind === 'scene' && id && chapterId) {
-      const ch = book.chapters.find((c) => c.id === chapterId);
-      const sc = ch?.scenes.find((s) => s.id === id);
-      if (sc) sc.content = html;
-    } else if (kind === 'note' && id) {
-      const n = book.notes.find((x) => x.id === id);
-      if (n) n.content = html;
-    } else if (kind === 'plot' && id) {
-      const p = book.plots?.find((x) => x.id === id);
-      if (p) p.description = html;
-    } else if (kind === 'place' && id) {
-      const pl = book.places?.find((x) => x.id === id);
-      if (pl) pl.description = html;
-    }
+    resolveFragment(book, kind, id, chapterId).write(html);
     this.persist();
   }
 
@@ -1180,14 +1070,15 @@ export class App {
     }
     this.graphHandle?.destroy();
     this.graphHandle = null;
-    await deleteWorkspaceDatabase();
+    this.autosave.cancel();
+    await this.repository.clear();
     clearAllAppLocalPreferences();
-    configureAutosaveDelay(getAutosaveMs());
+    this.autosave.setDelay(getAutosaveMs());
     this.workspace = migrateWorkspace(createEmptyWorkspace());
     if (!this.workspace.authorProfile) {
       this.workspace.authorProfile = createEmptyAuthorProfile();
     }
-    await flushSave(this.workspace);
+    await this.autosave.flush(this.workspace);
     this.pendingImport = null;
     this.state = {
       bookId: null,
@@ -1290,7 +1181,6 @@ export class App {
    */
   async createFromTemplateId(templateId) {
     if (!this.workspace) return;
-    const { createChapter, createScene } = await import('./domain/models.js');
     const data = await this.loadTemplateData();
     const tpl = data.templates.find((/** @type {any} */ t) => t.id === templateId);
     if (!tpl) return;
@@ -1327,13 +1217,13 @@ export class App {
     const root = document.getElementById('app-root');
     if (!root) return;
 
-    this.workspace = await loadWorkspace();
+    this.workspace = await this.repository.load();
     if (!this.workspace.authorProfile) {
       this.workspace.authorProfile = createEmptyAuthorProfile();
     }
-    configureAutosaveDelay(getAutosaveMs());
+    this.autosave.setDelay(getAutosaveMs());
     this.els = mountShell(root, this);
-    setSaveStatusCallback((status) => {
+    this.autosave.onStatus((status) => {
       if (this.els) setSaveBadge(this.els.saveStatus, status);
       if (status === 'error') showToast('Error al guardar los datos', 'error');
     });
@@ -1341,6 +1231,3 @@ export class App {
     this.refresh();
   }
 }
-
-const app = new App();
-app.init();

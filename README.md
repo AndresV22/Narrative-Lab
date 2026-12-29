@@ -4,7 +4,7 @@ Aplicación web **offline-first** para planificar, estructurar y escribir libros
 
 ## Requisitos
 
-- [Node.js](https://nodejs.org/) 18+ (solo para desarrollo y build).
+- [Node.js](https://nodejs.org/) 24 recomendado para desarrollo, pruebas y compilación.
 - Navegador moderno (Chrome, Firefox, Safari, Edge).
 
 ## Cómo ejecutarla (desarrollo)
@@ -31,9 +31,9 @@ El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting es
 - `npm test` — Vitest (una pasada)
 - `npm run test:watch` — Vitest en modo observación
 
-Los archivos de prueba siguen el patrón `assets/js/**/*.test.js` (entorno **jsdom** en `vite.config.js`).
+Las pruebas se guardan junto al módulo que verifican con el patrón `src/**/*.test.js`. Para ejecutar solo una parte, usa por ejemplo `npm test -- src/application` o `npm test -- src/app.test.js`.
 
-**Alcance actual (unit tests):** utilidades en `assets/js/core/`, modelos y workspace en `assets/js/domain/` (incluye preferencias locales, categorías de novela y roles de personaje), narrativa parcial (`export`, `export-helpers`, búsqueda, relaciones, análisis, grafo, estadísticas), y piezas del editor (`editor-helpers`, paginación visual). La **interfaz completa** (shell, vistas, IndexedDB en uso real) no está cubierta por tests unitarios; un **E2E** en navegador sería un paso opcional aparte.
+Vitest usa **jsdom** para probar el DOM. Las pruebas de integración de `App` cubren la creación de libros, varias vistas y el guardado inmediato. Las del repositorio usan **fake-indexeddb** en memoria y comprueban también la lectura de datos con el esquema anterior a esta reorganización. La suite incluye modelos, fragmentos, preferencias, autoguardado, editor y funciones narrativas.
 
 **Limitación:** la suite no sustituye pruebas manuales de **impresión / PDF** entre navegadores ni el aspecto exacto del maquetado en pantalla.
 
@@ -124,18 +124,30 @@ Agrupada en secciones:
 index.html
 vite.config.js
 tailwind.config.js
-assets/css/app.css
-assets/js/app.js
-assets/js/core/           (utilidades, tipos)
-assets/js/domain/         (modelos, preferencias, almacenamiento)
-assets/js/narrative/      (exportación, búsqueda, análisis, relaciones, …)
-assets/js/editor/         (editor enriquecido, paginación, fuentes)
-assets/js/ui/             (shell, vistas, modales)
-assets/js/ui/views/*.js   (vistas por dominio; reexportadas desde ui-views.js)
-assets/js/**/*.test.js    (pruebas Vitest)
-components/shell.js
+src/
+  main.js                Arranque, estilos y conexión con IndexedDB
+  app.js                 Estado, navegación y coordinación de la interfaz
+  application/           Autoguardado
+  infrastructure/        Repositorio IndexedDB y preferencias locales
+  domain/                Modelos, fragmentos e intercambio del workspace
+  core/                  Tipos y utilidades compartidas
+  editor/                Texto enriquecido, fuentes y paginación
+  narrative/             Análisis, búsqueda, relaciones y exportación
+  ui/
+    components/          Estructura de la ventana
+    views/               Plantillas de las vistas
+    bindings/            Eventos y formularios por funcionalidad
+    ui-main.js           Selección de la vista y registro de manejadores
+  styles/                CSS y Tailwind
+  assets/                Imágenes e iconos locales
 public/data/templates.json
 ```
+
+### Cómo extender la aplicación
+
+- **Persistencia**. `main.js` inyecta en `App` un repositorio con `load`, `save` y `clear`. El servicio de autoguardado controla los tiempos y notifica el estado. Se puede probar con un objeto que implemente `save`.
+- **Editor**. Centraliza en `domain/fragments.js` la lectura, escritura y título de exportación de cada tipo de fragmento. Añade el caso correspondiente a `fragments.test.js`.
+- **Vistas de libro**. Añade la plantilla en `ui/views/`, selecciónala en `renderMain` y registra su manejador de eventos en `bookBindings` si lo necesita. Usa `src/app.test.js` para comprobar la interacción desde el DOM.
 
 ## Licencia
 

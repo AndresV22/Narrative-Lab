@@ -14,7 +14,7 @@ import {
   getEditorMarginHorizontalCm,
   getEditorMarginVerticalCm,
   getEditorPageSize,
-} from '../domain/prefs.js';
+} from '../infrastructure/prefs.js';
 import { stripNlCommentMarks, stripNlHighlightMarks } from '../editor/editor-helpers.js';
 import { sortByOrder, stripHtml, wordCountFromHtml } from '../core/utils.js';
 import {
