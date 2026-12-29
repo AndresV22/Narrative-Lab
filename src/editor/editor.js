@@ -917,10 +917,20 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   }
 
   const debouncedPageLayout = debounce(() => {
+    const dialog = document.querySelector('dialog.nl-manuscript[open]');
+    if (dialog) {
+      dialog.addEventListener('close', schedulePageLayout, { once: true });
+      return;
+    }
     if (getEditorPageMode() && editor.host.classList.contains('nl-editor-page-layout')) {
       layoutEditorPages(editor.host);
     }
   }, 450);
+  // Las fuentes web pueden cambiar el número de líneas después de la primera medición.
+  const schedulePageLayout = () => {
+    if (editor.host?.isConnected && getEditorPageMode()) debouncedPageLayout();
+  };
+  document.fonts?.addEventListener('loadingdone', schedulePageLayout);
   let layoutFrame;
   const onEditorInput = (event) => {
     if (event.isComposing) return;
@@ -1307,6 +1317,7 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   const unbindModes = bindWritingModes(editor.host,toolbarEl);
   const cleanup = () => {
     unbindModes();
+    document.fonts?.removeEventListener('loadingdone', schedulePageLayout);
     debouncedPageLayout.cancel();
     toolbarEl.removeEventListener('mousedown', onToolbarMouseDownCapture, true);
     editor.host.removeEventListener('mousedown', clearSavedToolbarRange, true);

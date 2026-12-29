@@ -1,3 +1,6 @@
+import { archive, checkpoint } from './domain/recovery.js';
+import { automaticBackup } from './application/backups.js';
+import { bindManuscriptTools } from './ui/manuscript-tools.js';
 /**
  * Orquestación principal — Narrative Lab
  */
@@ -202,6 +205,9 @@ export class App {
   }
 
   disposeEditor() {
+    this.cleanupTools?.();
+    this.cleanupTools=null;
+    this.sceneCheckpointed=false;
     this._editorToolbarCleanup?.();
     this._editorToolbarCleanup = null;
     this._editorContext = null;
@@ -242,6 +248,7 @@ export class App {
       },
     });
     this.editor.mount(initial);
+    this.cleanupTools = bindManuscriptTools(this,book,kind,id,chapterId);
     if (kind === 'scene') rememberWritingPosition(book.id, chapterId, id);
     if (kind === 'chapter') rememberWritingPosition(book.id, id);
     queueMicrotask(() => {
@@ -483,6 +490,13 @@ export class App {
   applyEditorHtml(kind, id, chapterId, html) {
     const book = this.getCurrentBook();
     if (!book) return;
+    if(kind==='scene' && !this.sceneCheckpointed){
+      const scene=book.chapters.find(c=>c.id===chapterId)?.scenes.find(s=>s.id===id);
+      if(scene && scene.content!==html){
+        if(scene.content) checkpoint(scene);
+        this.sceneCheckpointed=true;
+      }
+    }
     resolveFragment(book, kind, id, chapterId).write(html);
     this.persist();
   }
@@ -813,7 +827,7 @@ export class App {
     if (!book || !this.workspace) return;
     const ok = await showConfirmModal(this, {
       title: 'Eliminar libro',
-      message: `¿Eliminar «${book.name}»? Esta acción no se puede deshacer.`,
+      message: `¿Eliminar «${book.name}»? Podrás restaurarlo desde la papelera.`,
       confirmLabel: 'Eliminar',
       cancelLabel: 'Cancelar',
       danger: true,
@@ -823,7 +837,7 @@ export class App {
       await this.autosave.background();
       if (this.autosave.dirty) return;
     }
-    this.workspace.books = this.workspace.books.filter((b) => b.id !== book.id);
+    archive(this.workspace,book);
     this.state.bookId = null;
     this.state.view = 'library';
     this.persist();
@@ -845,17 +859,7 @@ export class App {
       danger: true,
     });
     if (!ok) return;
-    const sceneIds = new Set((ch.scenes || []).map((s) => s.id));
-    book.chapters = book.chapters.filter((c) => c.id !== chapterId);
-    for (const act of book.acts || []) {
-      act.chapterIds = (act.chapterIds || []).filter((id) => id !== chapterId);
-    }
-    book.relationships = (book.relationships || []).filter((r) => {
-      if (r.to.kind === 'chapter' && r.to.id === chapterId) return false;
-      if (r.from.kind === 'chapter' && r.from.id === chapterId) return false;
-      if (r.type === 'character_scene' && r.to.kind === 'scene' && sceneIds.has(r.to.id)) return false;
-      return true;
-    });
+    archive(this.workspace,book,ch);
     if (this.state.chapterId === chapterId) {
       this.state.chapterId = null;
       this.state.sceneId = null;
@@ -1037,7 +1041,8 @@ export class App {
     if (!book) return;
     const ch = book.chapters.find((c) => c.id === chapterId);
     if (!ch) return;
-    if (!ch.scenes.some((s) => s.id === sceneId)) return;
+    const scene = ch.scenes.find((s) => s.id === sceneId);
+    if (!scene) return;
     const ok = await showConfirmModal(this, {
       title: 'Eliminar escena',
       message: '¿Eliminar esta escena?',
@@ -1045,10 +1050,7 @@ export class App {
       danger: true,
     });
     if (!ok) return;
-    ch.scenes = ch.scenes.filter((s) => s.id !== sceneId);
-    book.relationships = (book.relationships || []).filter(
-      (r) => !(r.type === 'character_scene' && r.to.kind === 'scene' && r.to.id === sceneId)
-    );
+    archive(this.workspace, book, ch, scene);
     if (this.state.sceneId === sceneId) this.state.sceneId = null;
     this.persist();
     this.refresh();
@@ -1154,6 +1156,7 @@ export class App {
       if (this.autosave.dirty) return;
     }
     const incoming = result.workspace;
+    const trash = this.workspace.trash;
     if (mode === 'replace') {
       const okReplace = await showConfirmModal(this, {
         title: 'Reemplazar workspace',
@@ -1168,6 +1171,7 @@ export class App {
     } else {
       this.workspace = mergeWorkspacesKeepBoth(/** @type {any} */(this.workspace), incoming);
     }
+    if (trash) this.workspace.trash=trash;
     await this.persistImmediate();
     this.state.bookId = null;
     this.state.view = 'library';
@@ -1238,7 +1242,12 @@ export class App {
     this.autosave.onStatus((status, error) => {
       if (this.els) setSaveBadge(this.els.saveStatus, status);
       const alert = root.querySelector('[data-save-error]');
-      if (status === 'saved') alert.hidden=true;
+      if (status === 'saved') {
+        alert.hidden=true;
+        this.sceneCheckpointed=false;
+        try { automaticBackup(this.workspace); }
+        catch { showToast('No se pudo descargar el respaldo automático.', 'error'); }
+      }
       if (status === 'error') {
         alert.hidden=false;
         alert.querySelector('span').textContent = error?.name === 'VersionError'

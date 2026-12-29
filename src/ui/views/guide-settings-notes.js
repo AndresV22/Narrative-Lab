@@ -140,6 +140,11 @@ export function renderAppSettingsPanel() {
         <p class="text-xs text-nl-muted">El modo de progreso se aplica al abrir o cambiar de editor.</p>
       </section>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
+        <label class="block text-sm">Descargar respaldos JSON automáticamente
+        <select data-auto-backup class="ml-2 rounded bg-nl-raised p-2">
+          <option value="0">Desactivado</option><option value="15">Cada 15 minutos</option><option value="60">Cada hora</option><option value="1440">Cada día</option>
+        </select></label>
+        <p class="text-xs text-nl-muted">Al activar se descarga una copia. Después se descarga otra al guardar cambios una vez transcurrido el intervalo. Permite las descargas en el navegador.</p>
         <h3 class="font-medium text-white">Recuperación local</h3>
         <p class="text-sm text-slate-300">Cada guardado conserva la versión inmediatamente anterior en este navegador. Descárgala antes de seguir editando. Para recuperarla, usa Importar desde la biblioteca.</p>
         <button data-previous class="px-4 py-2 rounded-lg border border-nl-border text-sm">Descargar versión anterior (JSON)</button>
