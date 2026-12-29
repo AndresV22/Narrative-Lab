@@ -203,57 +203,6 @@ function countTextChars(el) {
 }
 
 /**
- * Recorta el subárbol a los primeros maxChars caracteres de texto (orden documento).
- * @param {HTMLElement} root
- * @param {number} maxChars
- */
-function truncateElementToTextLength(root, maxChars) {
-  if (maxChars <= 0) {
-    root.textContent = '';
-    return;
-  }
-  let remaining = maxChars;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-  let n;
-  while ((n = walker.nextNode())) {
-    const text = n.textContent;
-    const len = text.length;
-    if (remaining <= 0) {
-      removeNodeAndFollowingInDocument(n, root);
-      return;
-    }
-    if (remaining >= len) {
-      remaining -= len;
-    } else {
-      n.textContent = text.slice(0, remaining);
-      remaining = 0;
-      removeNodeAndFollowingInDocument(n, root);
-      return;
-    }
-  }
-}
-
-/**
- * Elimina el nodo de texto dado y todo lo que le sigue en orden de documento dentro de root.
- * @param {Node} textNode
- * @param {HTMLElement} root
- */
-function removeNodeAndFollowingInDocument(textNode, root) {
-  let cur = /** @type {Node | null} */ (textNode);
-  while (cur && cur !== root) {
-    while (cur.nextSibling) {
-      cur.nextSibling.remove();
-    }
-    const parent = cur.parentNode;
-    if (!parent || parent === root) break;
-    cur = parent;
-    while (cur.nextSibling) {
-      cur.nextSibling.remove();
-    }
-  }
-}
-
-/**
  * Quita elementos vacíos (p. ej. strong sin texto) de abajo arriba.
  * No toca el marcador de cursor ni sus ancestros: si no, el caret se pierde al partir un párrafo.
  * @param {HTMLElement} root
@@ -325,18 +274,21 @@ function isSplittableBlock(block) {
 function maxCharsFitInPage(block, page) {
   const total = countTextChars(block);
   if (total < 2) return null;
+  // Medir el mismo fragmento que se extraerá, incluso en límites de etiquetas y saltos.
+  function fits(length) {
+    const range = rangeCoveringFirstCharCount(block, length);
+    const head = wrapFragmentInBlockLike(block, range.cloneContents());
+    page.appendChild(head);
+    const ok = page.scrollHeight <= page.clientHeight;
+    head.remove();
+    return ok;
+  }
   let lo = 1;
   let hi = total - 1;
   let best = 0;
   while (lo <= hi) {
     const mid = (lo + hi) >> 1;
-    const clone = block.cloneNode(true);
-    truncateElementToTextLength(clone, mid);
-    pruneEmptyElements(clone);
-    page.appendChild(clone);
-    const ok = page.scrollHeight <= page.clientHeight;
-    page.removeChild(clone);
-    if (ok) {
+    if (fits(mid)) {
       best = mid;
       lo = mid + 1;
     } else {
@@ -345,23 +297,9 @@ function maxCharsFitInPage(block, page) {
   }
   if (best < 1) return null;
   const raw = block.textContent || '';
-  let use = best;
-  const lastSpace = raw.slice(0, best).lastIndexOf(' ');
-  const lastNl = raw.slice(0, best).lastIndexOf('\n');
-  const boundary = Math.max(lastSpace, lastNl);
-  if (boundary >= 0) {
-    const snapped = boundary + 1;
-    if (snapped < best && snapped >= 1) {
-      const clone = block.cloneNode(true);
-      truncateElementToTextLength(clone, snapped);
-      pruneEmptyElements(clone);
-      page.appendChild(clone);
-      const ok = page.scrollHeight <= page.clientHeight;
-      page.removeChild(clone);
-      if (ok) use = snapped;
-    }
-  }
-  return use;
+  if (/\s/.test(raw[best])) return best;
+  const boundary = Math.max(raw.lastIndexOf(' ', best - 1), raw.lastIndexOf('\n', best - 1)) + 1;
+  return boundary && boundary < best && fits(boundary) ? boundary : best;
 }
 
 /**
@@ -493,6 +431,7 @@ export function normalizeEditorHostContent(host) {
  */
 export function editorContentHtml(host) {
   const clone = /** @type {HTMLElement} */ (host.cloneNode(true));
+  clone.querySelectorAll("[data-dictionary]").forEach(span=>span.replaceWith(...span.childNodes));
   normalizeEditorHostContent(clone);
   stripCaretPlaceholders(clone);
   return clone.innerHTML;

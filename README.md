@@ -80,11 +80,17 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 - **Papel cálido** cambia el fondo del documento y **Máquina de escribir** centra la línea activa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
 - **Ctrl/⌘ K** busca acciones y secciones. **Ctrl/⌘ S** guarda los cambios pendientes. En escritorio se puede arrastrar el borde de los paneles o usar las flechas al enfocarlo. Un doble clic recupera el ancho inicial.
 
+### Consulta y revisión del manuscrito
+
+- En el editor, abre **Consultar** para ver personajes, lugares y notas. Vuelve con **Manuscrito** o Esc para recuperar el cursor y la posición de lectura. Si escribes `@Nombre` y coincide con el nombre de un personaje, pulsa el botón que muestra ese nombre para consultar su ficha. La mención queda como texto.
+- En **Consultar → Diccionario** añade una palabra por línea para que el corrector del navegador omita nombres y términos inventados. La lista es local y se comparte entre libros.
+- En **Capítulos → Lectura continua** puedes leer el libro seguido. En **Buscar y reemplazar** revisa la vista previa, desmarca los campos que quieras conservar y aplica los cambios. Se guarda una copia del libro en el historial antes del reemplazo. La búsqueda distingue mayúsculas y trabaja dentro de cada fragmento de texto, sin atravesar etiquetas de formato.
+
 ### Escritura y estructura
 
 Al entrar en un capítulo puedes abrir una escena, crearla o elegir **Escribir el capítulo completo**. Si el capítulo ya tiene texto, el botón se llama **Editar texto del capítulo**. La barra de herramientas se mantiene visible mientras se desplaza el documento.
 
-Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la última línea vacía para volver al texto normal.
+Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la última línea vacía para volver al texto normal. En modo página, el editor vuelve a calcular los cortes cuando termina de cargar la tipografía.
 
 - Metadatos del libro (nombre, autor, fecha, categoría, narrador, estado, meta de palabras, carátula).
 - Sinopsis, prólogo, epílogo, **extras** como bloques listables; **notas**; capítulos con **objetivo del capítulo**; escenas con **arrastrar y soltar**; **actos** que agrupan capítulos.
@@ -118,6 +124,8 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 
 ### Versiones y exportación
 
+El **Historial** de una escena permite guardar, comparar y restaurar hasta 20 versiones del título y el texto. Al empezar a modificar una escena con contenido guardado se conserva el estado anterior. Restaurar una versión también conserva el estado que estás sustituyendo.
+
 En **Exportar capítulo completo** se incluye el texto del capítulo seguido de sus escenas en orden. Tanto ahí como en **Exportar libro** puedes activar los títulos de escenas y los objetivos del capítulo. Ambos se ocultan por defecto. Estas opciones no cambian el JSON de respaldo.
 
 - **Snapshots** del libro (historial); creación manual desde la cabecera y **snapshots automáticos** configurables en **Ajustes** (intervalo en minutos o desactivado).
@@ -127,9 +135,13 @@ En **Exportar capítulo completo** se incluye el texto del capítulo seguido de 
 
 El autoguardado espera una pausa y, si se continúa escribiendo, intenta guardar cada 10 segundos o al cumplirse el intervalo configurado si es mayor. También intenta guardar al ocultar la pestaña. El indicador confirma el guardado al completarse la transacción.
 
+La **Papelera** de la biblioteca y de Capítulos permite recuperar libros, capítulos y escenas o eliminarlos definitivamente. Si también eliminaste el libro o capítulo que contenía una escena, restáuralo primero. La papelera queda en el navegador y se excluye del respaldo.
+
+En **Ajustes → Descargar respaldos JSON automáticamente**, elige 15 minutos, una hora o un día. Se solicita una descarga al activar la opción y otra al guardar cambios una vez transcurrido el intervalo. Está desactivada por defecto. Comprueba que el navegador permite las descargas automáticas y revisa la carpeta de descargas.
+
 **Ajustes → Recuperación local** permite descargar el JSON del guardado inmediatamente anterior. Cada nuevo guardado reemplaza esa copia. Se almacena en el mismo navegador y también se elimina al borrar los datos locales. Guarda respaldos externos periódicamente. Un cierre inesperado puede perder cambios aún pendientes.
 
-Si otra pestaña ha guardado una versión más reciente, la aplicación bloquea la sobrescritura. Descarga el respaldo de tus cambios antes de recargar. Puedes importar esa copia conservando ambos libros. Las preferencias visuales y el control de versiones locales quedan fuera del JSON v7.
+Si otra pestaña ha guardado una versión más reciente, la aplicación bloquea la sobrescritura. Descarga el respaldo de tus cambios antes de recargar. Puedes importar esa copia conservando ambos libros. Los JSON v7 anteriores se siguen admitiendo. El historial de cada escena viaja en el campo opcional `versions`. Las preferencias, el diccionario y la copia de recuperación local quedan fuera del JSON.
 
 - Los datos se guardan en **IndexedDB** en este origen (dominio/puerto).
 - **Exportar workspace (JSON)** en la barra lateral para una copia completa (libros, relaciones, tableros Kanban, snapshots, etc.).

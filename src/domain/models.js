@@ -545,6 +545,7 @@ function normalizeScene(raw) {
     title: typeof s.title === 'string' ? s.title : 'Escena',
     order: typeof s.order === 'number' ? s.order : 0,
     content: typeof s.content === 'string' ? s.content : '',
+    ...(Array.isArray(s.versions) ? {versions:s.versions.filter(v=>typeof v?.title==='string' && typeof v.content==='string' && Number.isFinite(v.date)).slice(0,20)} : {}),
   });
 }
 

@@ -2,7 +2,24 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## Sin publicar
+## [1.1.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.1.1)
+
+### Protección y recuperación
+
+- Papelera local para libros, capítulos y escenas, con restauración de vínculos y asignaciones a actos.
+- Historial de hasta 20 versiones por escena con comparación y restauración.
+- Descargas automáticas opcionales del respaldo JSON al guardar, con intervalos de 15 minutos, una hora o un día.
+
+### Biblioteca y escritura
+
+- Lectura continua y búsqueda con reemplazo por campos, vista previa y copia del libro antes de aplicar los cambios.
+- Consulta de personajes, lugares y notas desde el editor, acceso por `@Nombre` y diccionario personal.
+
+### Compatibilidad
+
+- El historial de escena usa el campo opcional `versions` del JSON v7. Se admiten respaldos anteriores sin ese campo. La papelera y el diccionario se guardan en el navegador.
+
+## [1.1.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.1.0) — 2026-12-29
 
 ### Protección y recuperación
 

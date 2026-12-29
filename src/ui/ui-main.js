@@ -1,3 +1,5 @@
+import {automaticBackup} from '../application/backups.js';
+import { bindBookTools } from './manuscript-tools.js';
 import { createChapter, createScene, createEmptyAuthorProfile } from '../domain/models.js';
 import {
   exportReminderSummaryLine,
@@ -286,6 +288,13 @@ function bindChapterSceneDnD(main, book, ch, app) {
  * @param {import('../app.js').App} app
  */
 function bindAppSettingsPanel(main, app) {
+  const backup=main.querySelector('[data-auto-backup]');
+  backup.value=localStorage.getItem('nl_backup_minutes')||'0';
+  backup.onchange=()=>{
+    localStorage.setItem('nl_backup_minutes',backup.value);
+    localStorage.removeItem('nl_backup_last');
+    automaticBackup(app.workspace);
+  };
   const lastExportEl = main.querySelector('[data-last-export-label]');
   if (lastExportEl) lastExportEl.textContent = exportReminderSummaryLine();
   main.querySelector('[data-export-workspace-settings]')?.addEventListener('click', () => {
@@ -341,6 +350,7 @@ export function renderMain(app) {
       return;
     }
     main.innerHTML = renderLibraryDashboard(app);
+    bindBookTools(main,app);
     return;
   }
 
@@ -421,6 +431,7 @@ export function renderMain(app) {
   }
   if (v === 'chapters') {
     main.innerHTML = renderChaptersList(book, app);
+    bindBookTools(main,app,book);
     bindChaptersDnD(main, book, app);
     return;
   }
