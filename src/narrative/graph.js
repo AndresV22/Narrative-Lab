@@ -464,7 +464,7 @@ export function mountGraph(container, book, options) {
     line.setAttribute('y1', String(a.y));
     line.setAttribute('x2', String(b.x));
     line.setAttribute('y2', String(b.y));
-    line.setAttribute('stroke', '#3f4f63');
+    line.setAttribute('stroke', 'rgb(var(--nl-control))');
     line.setAttribute('stroke-width', '1.2');
     line.setAttribute('opacity', '0.85');
     const tip =
@@ -495,7 +495,7 @@ export function mountGraph(container, book, options) {
     text.setAttribute('x', String(n.x));
     text.setAttribute('y', String(n.y + 22));
     text.setAttribute('text-anchor', 'middle');
-    text.setAttribute('fill', '#94a3b8');
+    text.setAttribute('fill', 'rgb(var(--nl-ink))');
     text.setAttribute('font-size', '10');
     text.textContent = n.label;
     g.appendChild(text);
@@ -507,7 +507,7 @@ export function mountGraph(container, book, options) {
     t.setAttribute('x', String(cx));
     t.setAttribute('y', String(cy));
     t.setAttribute('text-anchor', 'middle');
-    t.setAttribute('fill', '#64748b');
+    t.setAttribute('fill', 'rgb(var(--nl-muted))');
     t.setAttribute('font-size', '14');
     t.textContent = 'No hay nodos para este alcance.';
     svg.appendChild(t);

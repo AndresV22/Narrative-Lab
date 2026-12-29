@@ -1,0 +1,54 @@
+# Historial de cambios
+
+Cambios destacados de Rinconcito narrativo (Narrative Lab).
+
+## Sin publicar
+
+### Protección y recuperación
+
+- El autoguardado funciona incluso al escribir sin pausas. También intenta guardar al ocultar la pestaña. Puedes guardar manualmente con Ctrl/⌘ + S.
+- El indicador de guardado espera la confirmación de IndexedDB. Si falla, puedes reintentar o descargar un respaldo JSON.
+- La aplicación evita que una pestaña desactualizada sobrescriba los cambios guardados desde otra.
+- **Ajustes → Recuperación local** permite descargar la versión inmediatamente anterior de la biblioteca. Cada guardado reemplaza esa copia.
+
+### Biblioteca y escritura
+
+- La biblioteca muestra las portadas antes de las estadísticas. Los libros sin imagen reciben una portada tipográfica.
+- **Continuar escribiendo** abre la última escena o el último texto de capítulo que editaste en ese navegador.
+- **Concentración** oculta los paneles y la barra de herramientas. **Máquina de escribir** mantiene centrada la línea activa.
+- Los paneles laterales se pueden redimensionar en escritorio y recuerdan su ancho.
+- Ctrl/⌘ + K abre un buscador de acciones y secciones.
+
+### Apariencia
+
+- Cuatro [temas de color](docs/temas.md) disponibles en la cabecera y en Ajustes. Grafito es el predeterminado. También puedes elegir Lino, Brasas o Salvia.
+- **Papel cálido** permite usar una hoja crema con cualquiera de los cuatro temas.
+
+### Compatibilidad
+
+- Se mantiene el esquema JSON v7. Las preferencias visuales, la última posición de escritura y la copia de recuperación se guardan por separado en el navegador.
+
+## [1.0.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.0.0) — 2026-12-29
+
+### Biblioteca y planificación
+
+- Biblioteca local con funcionamiento sin conexión, perfil de autor y plantillas de libros.
+- Fichas de personajes, lugares y tramas, línea temporal, mapa de relaciones, tableros Kanban y análisis narrativo.
+- Estadísticas de escritura, objetivos de palabras y versiones del libro con comparación de cambios.
+
+### Editor
+
+- Al abrir un libro se muestra el índice de capítulos. Cada capítulo permite trabajar por escenas o escribir un texto continuo.
+- Editor de texto enriquecido con paginación, comentarios, destacados y búsqueda global.
+- Correcciones de la posición del cursor al pulsar Enter y del desplazamiento de la barra de herramientas.
+- Enter continúa dentro de la misma cita. En la última línea vacía, permite salir de ella.
+
+### Exportación y respaldos
+
+- Exportación del libro o de un capítulo con sus escenas en Markdown, TXT, PDF mediante impresión, DOCX y EPUB.
+- Opciones para incluir títulos de escenas y objetivos de capítulo, desactivadas por defecto.
+- Importación y exportación de la biblioteca en JSON con opciones de reemplazo y fusión.
+
+### Desarrollo
+
+- Código organizado en `src/` y pruebas automatizadas con Vitest y Playwright.

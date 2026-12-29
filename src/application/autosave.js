@@ -1,47 +1,76 @@
-import { debounce } from '../core/utils.js';
-
-/**
- * Cada aplicación gestiona su propio temporizador y observador.
- * @param {{save: (workspace: import('../core/types.js').Workspace) => Promise<void>}} repository
- * @param {number} delay
- */
+/** Agrupa pulsaciones sin posponer indefinidamente una sesión de escritura. */
 export function createAutosave(repository, delay) {
   let notify = () => {};
-  let scheduled = debounce(saveInBackground, delay);
+  let pending, timer, deadline, idle;
+  let generation = 0;
+  let unsaved = false;
+  let inFlight;
 
-  async function save(workspace) {
-    notify('saving');
-    await repository.save(workspace);
-    notify('saved');
-    setTimeout(() => notify('idle'), 1500);
+  function stopTimers() {
+    clearTimeout(timer);
+    clearTimeout(deadline);
+    clearTimeout(idle);
+    deadline = undefined;
   }
 
-  async function saveInBackground(workspace) {
+  async function flush(workspace = pending) {
+    if (!workspace) return inFlight;
+    stopTimers();
+    pending = undefined;
+    const version = ++generation;
+    unsaved = true;
+    notify('saving');
     try {
-      await save(workspace);
+      inFlight = repository.save(workspace);
+      await inFlight;
+      if (version !== generation) return;
+      unsaved = false;
+      notify('saved');
+      idle = setTimeout(() => notify('idle'), 1500);
     } catch (error) {
-      console.error(error);
-      notify('error');
+      if (version === generation) {
+        pending = workspace;
+        notify('error', error);
+      }
+      throw error;
+    } finally {
+      if (version === generation) inFlight = undefined;
     }
+  }
+
+  function background() {
+    return flush().catch((error) => console.error(error));
   }
 
   return {
     onStatus(listener) {
       notify = listener;
     },
+    get dirty() {
+      return unsaved;
+    },
     schedule(workspace) {
-      scheduled(workspace);
+      generation++;
+      if (!pending) notify('pending');
+      pending = workspace;
+      unsaved = true;
+      clearTimeout(idle);
+      clearTimeout(timer);
+      timer = setTimeout(background, delay);
+      deadline ??= setTimeout(background, Math.max(10000, delay));
     },
     cancel() {
-      scheduled.cancel();
+      generation++;
+      stopTimers();
+      pending = undefined;
+      inFlight = undefined;
+      unsaved = false;
     },
     setDelay(ms) {
-      scheduled.cancel();
-      scheduled = debounce(saveInBackground, ms);
+      delay = ms;
+      if (pending) this.schedule(pending);
     },
-    flush(workspace) {
-      scheduled.cancel();
-      return save(workspace);
-    },
+    flush,
+    background,
   };
 }

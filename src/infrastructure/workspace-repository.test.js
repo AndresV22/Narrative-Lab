@@ -37,3 +37,20 @@ it('mantiene la base, almacén y clave compatibles con los datos existentes', as
   await repository.clear();
   expect(await repository.load()).toEqual(createEmptyWorkspace());
 });
+
+it('conserva la versión anterior y evita sobrescribir desde una pestaña desactualizada', async () => {
+  const db = new IDBFactory();
+  const a = createWorkspaceRepository(db);
+  const b = createWorkspaceRepository(db);
+  const ws = await a.load();
+  ws.books.push(createEmptyBook({ name: 'Uno' }));
+  await a.save(ws);
+  const stale = await b.load();
+  ws.books[0].name = 'Dos';
+  await a.save(ws);
+  await expect(b.save(stale)).rejects.toMatchObject({ name: 'VersionError' });
+  expect((await a.previous()).data.books[0].name).toBe('Uno');
+  expect((await a.load()).books[0].name).toBe('Dos');
+  await a.clear();
+  expect(await a.previous()).toBeNull();
+});

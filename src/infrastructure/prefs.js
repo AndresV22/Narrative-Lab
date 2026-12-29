@@ -338,6 +338,12 @@ export function setSidebarCollapsed(collapsed) {
  */
 export function clearAllAppLocalPreferences() {
   const keys = [
+    'nl_width_sidebar',
+    'nl_width_right',
+    'nl_theme',
+    'nl_resume',
+    'nl_mode_paper',
+    'nl_mode_typewriter',
     KEY_AUTOSAVE,
     KEY_PROGRESS,
     KEY_LAST_EXPORT,
@@ -361,5 +367,28 @@ export function clearAllAppLocalPreferences() {
     } catch {
       /* ignore */
     }
+  }
+}
+
+export function rememberWritingPosition(bookId, chapterId, sceneId = null) {
+  try {
+    localStorage.setItem('nl_resume', JSON.stringify({bookId,chapterId,sceneId}));
+  } catch {
+    // Una preferencia opcional no debe impedir escribir.
+  }
+}
+
+export function lastWritingPosition(workspace) {
+  try {
+    const ids=JSON.parse(localStorage.getItem('nl_resume') || 'null');
+    if (!ids) return null;
+    const book=workspace.books.find(b=>b.id===ids.bookId);
+    const chapter=book?.chapters.find(ch=>ch.id===ids.chapterId);
+    if(!chapter) return null;
+    const scene=chapter.scenes.find(sc=>sc.id===ids.sceneId);
+    if(ids.sceneId && !scene) return null;
+    return {book,chapter,scene};
+  } catch {
+    return null;
   }
 }

@@ -75,14 +75,14 @@ html {
 
 [contenteditable="true"]:empty::before {
   content: attr(data-placeholder);
-  color: rgb(148 163 184 / 0.5);
+  color: rgb(var(--nl-muted));
   pointer-events: none;
 }
 
 /* Un <p><br> no es :empty, pero el editor sigue visualmente vacío. */
 .nl-editor.nl-editor-empty:not(:empty)::before {
   content: attr(data-placeholder);
-  color: rgb(148 163 184 / 0.5);
+  color: rgb(var(--nl-muted));
   pointer-events: none;
 }
 
@@ -102,7 +102,7 @@ mark.nl-search-hit {
   font-size: 1.0625rem;
   font-weight: 400;
   margin: 0.5rem 0;
-  color: rgb(226 232 240);
+  color: rgb(var(--nl-ink));
 }
 
 /* Menos aire vacío arriba del primer bloque de texto (fluido o dentro de .nl-page) */
@@ -128,7 +128,7 @@ mark.nl-search-hit {
   letter-spacing: -0.02em;
   line-height: 1.25;
   margin: 1.35rem 0 0.5rem;
-  color: rgb(248 250 252);
+  color: rgb(var(--nl-ink));
 }
 
 .nl-editor h3 {
@@ -138,7 +138,7 @@ mark.nl-search-hit {
   letter-spacing: -0.015em;
   line-height: 1.35;
   margin: 1rem 0 0.35rem;
-  color: rgb(226 232 240);
+  color: rgb(var(--nl-ink));
 }
 
 .nl-editor:focus,
@@ -187,7 +187,7 @@ mark.nl-search-hit {
 }
 
 .nl-editor li::marker {
-  color: rgb(148 163 184);
+  color: rgb(var(--nl-muted));
 }
 
 .nl-toolbar-icon {
@@ -200,7 +200,7 @@ mark.nl-search-hit {
 }
 
 .nl-editor-desk.nl-editor-page-mode {
-  background: rgb(15 23 42 / 0.92);
+  background: rgb(var(--nl-bg));
   padding: 0.25rem 1rem 2.5rem;
 }
 
@@ -264,8 +264,8 @@ mark.nl-search-hit {
 .nl-editor-sheet.nl-editor-sheet--page .nl-page {
   box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.45);
   border-radius: 0.375rem;
-  border: 1px solid rgb(51 65 85 / 0.55);
-  background: rgb(30 41 59 / 0.96);
+  border: 1px solid rgb(var(--nl-border));
+  background: rgb(var(--nl-page));
   box-sizing: border-box;
   width: 100%;
   overflow: hidden;
@@ -298,10 +298,10 @@ mark.nl-search-hit {
 .nl-editor blockquote {
   margin: 0.75rem 0;
   padding: 0.65rem 0.85rem 0.65rem 1rem;
-  border-left: 4px solid rgb(99 102 241 / 0.55);
-  background: rgb(15 23 42 / 0.45);
+  border-left: 4px solid rgb(var(--nl-accent) / 0.55);
+  background: rgb(var(--nl-accent) / 0.08);
   font-style: italic;
-  color: rgb(203 213 225);
+  color: rgb(var(--nl-ink));
 }
 
 .nl-lh-compact {
@@ -317,20 +317,20 @@ mark.nl-search-hit {
 }
 
 span.nl-comment-mark {
-  background: rgb(99 102 241 / 0.18);
-  border-bottom: 1px dotted rgb(165 180 252 / 0.45);
+  background: rgb(var(--nl-accent) / 0.18);
+  border-bottom: 1px dotted rgb(var(--nl-accent) / 0.45);
   cursor: pointer;
   border-radius: 0.125rem;
 }
 
 span.nl-comment-mark:hover {
-  background: rgb(99 102 241 / 0.28);
+  background: rgb(var(--nl-accent) / 0.28);
 }
 
 span.nl-highlight-mark {
   position: relative;
   display: inline;
-  background: rgb(250 204 21 / 0.22);
+  background: rgb(var(--nl-warning) / 0.22);
   border-radius: 0.125rem;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
@@ -345,13 +345,13 @@ span.nl-highlight-mark::before {
   position: absolute;
   left: -0.15em;
   top: -0.65em;
-  color: rgb(250 204 21);
+  color: rgb(var(--nl-warning));
   line-height: 1;
   pointer-events: none;
 }
 
 .nl-editor-fullscreen-root:fullscreen {
-  background: rgb(15 23 42);
+  background: rgb(var(--nl-bg));
   width: 100%;
   min-height: 100%;
   box-sizing: border-box;
@@ -364,7 +364,7 @@ span.nl-highlight-mark::before {
   height: 8px;
 }
 .nl-scroll::-webkit-scrollbar-thumb {
-  background: rgb(42 49 64);
+  background: rgb(var(--nl-control));
   border-radius: 4px;
 }
 .nl-scroll::-webkit-scrollbar-track {
@@ -373,7 +373,7 @@ span.nl-highlight-mark::before {
 
 /* Timeline */
 .nl-timeline-line {
-  background: linear-gradient(to bottom, rgb(99 102 241 / 0.5), rgb(99 102 241 / 0.15));
+  background: linear-gradient(to bottom, rgb(var(--nl-accent) / 0.5), rgb(var(--nl-accent) / 0.15));
 }
 
 /* Print export preview */
@@ -449,4 +449,65 @@ span.nl-highlight-mark::before {
     margin: 0 0 0.65rem;
     padding-left: 1.35rem;
   }
+}
+
+/* Biblioteca y escritorio */
+#app-root { --gold: rgb(var(--nl-accent)); }
+#app-root > header .tracking-tight {font: 600 1.4rem 'Crimson Pro',serif;color:var(--gold)}
+.nl-command-key,[data-writing-controls] button,[data-save-status] {
+  border-radius: .45rem; padding: .35rem .55rem; font-size:.75rem; color:rgb(var(--nl-muted));
+}
+.nl-command-key:hover,[data-writing-controls] button:hover,[data-save-status]:hover {background:rgb(var(--nl-raised))}
+[data-save-status]::before {content:'●'; color:rgb(var(--nl-success)); margin-right:.4rem}
+[data-save-status]:is([data-state=pending],[data-state=saving])::before {color:var(--gold)}
+[data-save-status][data-state=error]::before {color:rgb(var(--nl-danger))}
+.nl-commands { margin:auto; padding:1.25rem; border-radius:1rem; background:rgb(var(--nl-surface)); border:1px solid rgb(var(--nl-border)); color:rgb(var(--nl-ink)); width:min(92vw,28rem)}
+.nl-commands::backdrop {background:#030609b8;backdrop-filter:blur(5px)}
+.nl-commands input {width:100%;padding:.65rem;background:rgb(var(--nl-bg));border:1px solid rgb(var(--nl-control));border-radius:.5rem;margin:1rem 0}
+.nl-commands [data-results]{max-height:45vh;overflow:auto}
+.nl-commands [data-results] button{display:block;text-align:left;font-size:.88rem;padding:.65rem;width:100%;border-radius:.45rem}
+.nl-commands [data-results] button:is(:hover,:focus){background:rgb(var(--nl-raised))}
+.nl-library {padding-block:1rem 2.5rem;border-bottom:1px solid rgb(var(--nl-border))}
+.nl-shelf {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(9.5rem,100%),1fr));gap:1.75rem}
+.nl-book {min-width:0;text-align:left}
+.nl-book > strong{font:600 1.2rem 'Crimson Pro',serif}
+.nl-cover {display:block;position:relative;overflow:hidden;aspect-ratio:2/3;margin-bottom:.8rem;border-radius:3px 8px 8px 3px;box-shadow:0 12px 18px #0005;transition:transform .2s;background:linear-gradient(145deg,#305959,#122e34)}
+.nl-cover[data-tint="1"] {background:linear-gradient(145deg,#773f4c,#391c2e)}
+.nl-cover[data-tint="2"] {background:linear-gradient(145deg,#455881,#1a213c)}
+.nl-cover[data-tint="3"] {background:linear-gradient(145deg,#865534,#442e24)}
+.nl-cover::after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0004,transparent 3%,#0003 5%,#fff1 6%,transparent 10%);border:1px solid #ffffff1f}
+.nl-cover img {width:100%;height:100%;object-fit:cover}
+.nl-cover-type {position:absolute;inset:6% 7% 6% 10%;border:1px solid #ecd5a566;color:#fbe5bb;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:12% 6%;font-family:'Crimson Pro',serif}
+.nl-cover-type small {font: .64rem Inter,sans-serif;text-transform:uppercase;letter-spacing:.09em;max-width:100%;overflow:hidden;white-space:nowrap}
+.nl-cover-type strong {font-size:1.55rem;line-height:1.06;overflow-wrap:anywhere;overflow:hidden;max-height:5.3em}
+.nl-book:is(:hover,:focus-visible) .nl-cover {transform:translateY(-4px)}
+[data-writing-controls] {display:flex;gap:.25rem;align-items:center;flex-wrap:wrap;padding:.35rem .55rem;background:rgb(var(--nl-surface));border-bottom:1px solid rgb(var(--nl-border))}
+[data-writing-controls] i {margin-right:.3rem}
+[data-writing-controls] [aria-pressed=true] {background:rgb(var(--nl-raised));color:rgb(var(--nl-accent))}
+[data-writing-mode=focus] {margin-left:auto}
+.nl-toolbar[hidden] {display:none}
+.nl-editor-card.nl-focus {position:fixed;inset:0;z-index:30;border:none;border-radius:0}
+.nl-focus [data-writing-mode=focus]::after {content:' · Esc'}
+.nl-editor-desk {overscroll-behavior:contain;container-type:size;background:rgb(var(--nl-bg))}
+.nl-editor-desk:not(.nl-editor-page-mode) .nl-editor-sheet {max-width:49rem;margin-block:1rem;min-height:calc(100cqh - 3rem);background:rgb(var(--nl-page));border-radius:.5rem}
+.nl-editor-desk.nl-paper :is(.nl-page,.nl-editor-sheet:not(.nl-editor-sheet--page)) {background:#f7efdd;border-color:#d8c9ac;color:#382f26}
+.nl-paper .nl-editor,.nl-paper .nl-editor :is(p,h1,h2,h3,li,blockquote){color:#382f26}
+.nl-paper .nl-editor.nl-editor-empty::before{color:#715f47}
+.nl-typewriter [data-nl-zoom-wrap] {padding-block:46cqh}
+@media(max-width:900px){
+  #app-root header [data-action=author-profile],.nl-command-key kbd {display:none}
+  #app-root header > div {gap:.35rem;padding-inline:.5rem}
+  [data-writing-controls] button {font-size:.68rem;padding:.25rem}
+}
+
+.nl-divider { display:none }
+@media(min-width:1100px){
+  [data-sidebar]:not(.nl-sidebar-collapsed),[data-right]:not(.w-0) {
+    width:var(--panel-width); min-width:var(--panel-width);
+  }
+  [data-sidebar]:not(.nl-sidebar-collapsed) + .nl-divider,
+  .nl-divider-right:has(+ [data-right]:not(.w-0)) {
+    display:block; width:6px; margin-inline:-3px; z-index:2; cursor:col-resize; touch-action:none;
+  }
+  .nl-divider:is(:hover,:focus-visible) { background:rgb(var(--nl-accent) / .4) }
 }

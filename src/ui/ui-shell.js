@@ -7,11 +7,9 @@ import { escapeHtml } from '../core/utils.js';
 import {
   EXPORT_REMINDER_DAYS,
   daysSinceLastExport,
-  exportReminderSummaryLine,
   getSidebarCollapsed,
   setSidebarCollapsed,
   shouldShowExportReminder,
-  setLastExportNow,
   setEditorCommentsPanelOpen,
 } from '../infrastructure/prefs.js';
 import { createSnapshot } from '../domain/models.js';
@@ -96,14 +94,13 @@ function exportReminderBanner() {
   const d = daysSinceLastExport();
   const lead =
     d === null
-      ? 'Es aconsejable exportar el workspace JSON desde la barra lateral de vez en cuando.'
+      ? 'Conserva una copia fuera de este navegador.'
       : `Llevas ${d} días sin registrar una exportación (aviso tras ${EXPORT_REMINDER_DAYS} días).`;
   return `
     <div class="px-3 py-2 mb-2 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-100/90" role="status">
       <strong class="block text-amber-200 mb-1">Copia de seguridad</strong>
       <p class="mb-1">${lead}</p>
-      <p class="text-nl-muted">${exportReminderSummaryLine()}</p>
-      <button type="button" data-dismiss-export-reminder class="mt-2 block text-indigo-300 hover:text-indigo-200 underline">He exportado ahora</button>
+      <button type="button" data-download-reminder class="mt-2 block text-indigo-300 hover:text-indigo-200 underline">Descargar respaldo</button>
     </div>
   `;
 }
@@ -165,11 +162,13 @@ export function updateHeaderSnapshotButton(app) {
 export function setSaveBadge(el, status) {
   if (!el) return;
   const map = {
-    idle: '',
+    idle: 'Al día',
+    pending: 'Pendiente',
     saving: 'Guardando…',
     saved: 'Guardado ✔️',
     error: 'Error al guardar',
   };
+  el.dataset.state = status;
   el.textContent = map[status] || '';
 }
 
@@ -287,9 +286,8 @@ export function renderSidebar(app) {
     sidebar.querySelector('[data-act="import-ws"]')?.addEventListener('click', () => app.triggerImportWorkspace());
     sidebar.querySelector('[data-act="writing-guide"]')?.addEventListener('click', () => app.openWritingGuide(null));
     sidebar.querySelector('[data-act="app-settings"]')?.addEventListener('click', () => app.setView('appSettings'));
-    sidebar.querySelector('[data-dismiss-export-reminder]')?.addEventListener('click', () => {
-      setLastExportNow();
-      app.refreshSidebar();
+    sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
+      app.exportWorkspace();
     });
     sidebar.querySelectorAll('[data-open-book]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -389,9 +387,8 @@ export function renderSidebar(app) {
   `;
 
   sidebar.querySelector('[data-back]')?.addEventListener('click', () => app.closeBook());
-  sidebar.querySelector('[data-dismiss-export-reminder]')?.addEventListener('click', () => {
-    setLastExportNow();
-    app.refreshSidebar();
+  sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
+    app.exportWorkspace();
   });
   sidebar.querySelector('[data-act="writing-guide"]')?.addEventListener('click', () => app.openWritingGuide(null));
   sidebar.querySelectorAll('[data-nav]').forEach((btn) => {

@@ -2,6 +2,7 @@
  * Editor enriquecido (contenteditable) — Narrative Lab
  */
 
+import { bindWritingModes } from './writing-modes.js';
 import { handleQuoteBreak } from './quote-break.js';
 import { debounce, stripHtml } from '../core/utils.js';
 import {
@@ -1303,7 +1304,9 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   document.addEventListener('fullscreenchange', onFullscreenChange);
   queueMicrotask(() => onFullscreenChange());
 
+  const unbindModes = bindWritingModes(editor.host,toolbarEl);
   const cleanup = () => {
+    unbindModes();
     debouncedPageLayout.cancel();
     toolbarEl.removeEventListener('mousedown', onToolbarMouseDownCapture, true);
     editor.host.removeEventListener('mousedown', clearSavedToolbarRange, true);
@@ -1352,6 +1355,11 @@ export function editorCardWithHost(hostAttrs) {
   return `
     <div class="nl-editor-fullscreen-root flex flex-col flex-1 min-h-0 min-w-0" data-nl-editor-fullscreen-root>
       <div class="nl-editor-card rounded-t-xl border-x border-t border-nl-border border-b-0 overflow-hidden bg-nl-surface flex flex-col flex-1 min-h-0 shadow-none">
+        <div data-writing-controls>
+          <button data-writing-mode="paper"><i class="fa-solid fa-scroll"></i> Papel cálido</button>
+          <button data-writing-mode="typewriter" title="Mantener la línea activa centrada"><i class="fa-solid fa-align-center"></i> Máquina de escribir</button>
+          <button data-writing-mode="focus" title="Pulsa Esc para salir"><i class="fa-solid fa-expand"></i> Concentración</button>
+        </div>
         ${toolbarHtml()}
         <div class="flex flex-1 min-h-0 flex-col min-w-0">
           ${editorFrameHtml(hostAttrs)}

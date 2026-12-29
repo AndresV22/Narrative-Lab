@@ -1,0 +1,124 @@
+/* Las paletas se declaran en ui/themes.js. Los controles comparten los tonos de Tailwind. */
+:root {
+  accent-color: rgb(var(--nl-action));
+}
+:where(input, textarea)::placeholder {
+  color: rgb(var(--nl-muted));
+  opacity: 1;
+}
+:where(button, a, select, input, textarea, summary):focus-visible {
+  outline: 2px solid rgb(var(--nl-accent));
+  outline-offset: 2px;
+}
+:is(input, select, textarea).border-nl-border {
+  border-color: rgb(var(--nl-control));
+}
+:is(.bg-indigo-600, .bg-indigo-600\/90) {
+  color: #fff;
+  background-color: rgb(var(--nl-action));
+}
+:is(.bg-indigo-600, .bg-indigo-600\/90):hover {
+  background-color: rgb(var(--nl-hover));
+}
+:is(.bg-red-600, .bg-red-600\/90):is(button, a) {
+  color: #fff;
+  background-color: #a32e2a;
+}
+:is(.bg-red-600, .bg-red-600\/90):is(button, a):hover {
+  background-color: #881d1a;
+}
+.nl-toast-host .nl-toast,
+[data-save-error] {
+  color: #fff8ee;
+}
+.nl-editor-desk.nl-paper {
+  --nl-accent: 135 64 31;
+  --nl-muted: 104 87 74;
+  --nl-ink: 56 47 38;
+}
+.nl-editor :is(font[color='#e2e8f0' i], span[style*='color: rgb(226, 232, 240)']) {
+  color: rgb(var(--nl-ink)) !important;
+}
+.nl-editor :is(p, h2, h3, blockquote) {
+  caret-color: currentColor;
+}
+.nl-editor .nl-highlight-mark {
+  background: rgb(206 151 14 / 0.25);
+}
+[data-writing-controls] button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px rgb(var(--nl-accent) / 0.5);
+}
+#theme-picker {
+  position: fixed;
+  inset: 4rem 1rem auto auto;
+  margin: 0;
+  padding: 1rem;
+  background: rgb(var(--nl-surface));
+  color: rgb(var(--nl-ink));
+  border: 1px solid rgb(var(--nl-border));
+  border-radius: 1rem;
+  box-shadow: 0 16px 55px #12090040;
+  width: min(27rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 5rem);
+  overflow: auto;
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(10rem, 100%), 1fr));
+  gap: 0.75rem;
+}
+.theme-grid button {
+  position: relative;
+  text-align: left;
+  display: grid;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 1px solid rgb(var(--nl-border));
+  border-radius: 0.75rem;
+}
+.theme-grid button:hover {
+  background: rgb(var(--nl-raised));
+}
+.theme-grid button[aria-pressed='true'] {
+  border-color: rgb(var(--nl-accent));
+  box-shadow: inset 0 0 0 1px rgb(var(--nl-accent));
+}
+.theme-grid strong {
+  font:
+    600 1.25rem 'Crimson Pro',
+    serif;
+}
+.theme-grid small {
+  display: block;
+  color: rgb(var(--nl-muted));
+  font-size: 0.75rem;
+}
+.theme-grid i {
+  position: absolute;
+  bottom: 2rem;
+  right: 0.8rem;
+  color: rgb(var(--nl-accent));
+}
+.theme-grid button[aria-pressed='false'] i {
+  display: none;
+}
+.theme-sample {
+  display: grid;
+  place-items: center;
+  padding: 0.75rem;
+  border-radius: 0.45rem;
+}
+.theme-sample span {
+  text-align: center;
+  width: 74%;
+  border-left: 4px solid;
+  font:
+    600 2rem/1.6 'Crimson Pro',
+    serif;
+  border-radius: 0.25rem;
+}
+[data-kan-task][style*='--card-ink'] {
+  --nl-ink: var(--card-ink);
+  --nl-muted: var(--card-ink);
+  --nl-danger: var(--card-ink);
+}

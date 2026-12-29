@@ -1,3 +1,6 @@
+const tone = (role) => 'rgb(var(--nl-' + role + ') / <alpha-value>)';
+const steps = (role, levels) => Object.fromEntries(levels.map((level) => [level, tone(role)]));
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./index.html', './src/**/*.{js,html}', '!./src/**/*.test.js'],
@@ -9,16 +12,16 @@ export default {
         serif: ['Crimson Pro', 'Georgia', 'serif'],
       },
       colors: {
-        nl: {
-          bg: '#0c0e12',
-          surface: '#13161c',
-          raised: '#1a1f28',
-          border: '#2a3140',
-          muted: '#8b95a8',
-          accent: '#6366f1',
-          accentMuted: '#4f46e5',
-        },
+        nl: Object.fromEntries(
+          ['bg', 'surface', 'raised', 'border', 'muted', 'accent'].map((role) => [role, tone(role)])
+        ),
+        slate: { ...steps('ink', [100, 200, 300]), ...steps('muted', [400, 500]) },
+        indigo: { ...steps('accent', [200, 300, 400, 500]), 600: tone('action') },
+        amber: steps('warning', [100, 200, 300, 400, 500]),
+        emerald: steps('success', [100, 300, 400, 500]),
+        red: steps('danger', [100, 200, 300, 400, 500]),
       },
+      textColor: { white: tone('ink') },
     },
   },
   plugins: [],

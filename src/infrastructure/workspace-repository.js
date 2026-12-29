@@ -1,3 +1,4 @@
+import { uuid } from '../core/utils.js';
 import { createEmptyWorkspace, migrateWorkspace } from '../domain/models.js';
 
 const DB_NAME = 'narrative_lab_db';
@@ -8,6 +9,7 @@ const STORE = 'workspace';
 export function createWorkspaceRepository(indexedDB) {
   /** @type {IDBDatabase|null} */
   let connection = null;
+  let revision;
 
   /**
    * @returns {Promise<IDBDatabase>}
@@ -19,6 +21,10 @@ export function createWorkspaceRepository(indexedDB) {
       req.onerror = () => reject(req.error);
       req.onsuccess = () => {
         connection = req.result;
+        connection.onversionchange = () => {
+          connection.close();
+          connection = null;
+        };
         resolve(connection);
       };
       req.onupgradeneeded = () => {
@@ -44,6 +50,7 @@ export function createWorkspaceRepository(indexedDB) {
       g.onerror = () => reject(g.error);
       g.onsuccess = () => {
         const row = g.result;
+        revision = row?.revision ?? row?.updatedAt;
         if (!row || !row.data) {
           resolve(migrateWorkspace(createEmptyWorkspace()));
           return;
@@ -62,9 +69,42 @@ export function createWorkspaceRepository(indexedDB) {
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite');
       const st = tx.objectStore(STORE);
-      const put = st.put({ id: DOC_ID, data: workspace, updatedAt: Date.now() });
-      put.onerror = () => reject(put.error);
-      put.onsuccess = () => resolve();
+      const read = st.get(DOC_ID);
+      const next = uuid();
+      let failure;
+      tx.oncomplete = () => {
+        revision = next;
+        resolve();
+      };
+      tx.onabort = () => reject(failure || tx.error);
+      read.onsuccess = () => {
+        const previous = read.result;
+        if ((previous?.revision ?? previous?.updatedAt) !== revision) {
+          failure = new DOMException(
+            'Otra pestaña modificó la biblioteca. Descarga tu copia antes de recargar.',
+            'VersionError'
+          );
+          tx.abort();
+          return;
+        }
+        try {
+          // Ambas versiones se confirman juntas. El esquema del JSON permanece intacto.
+          if (previous?.data) st.put({ ...previous, id: 'previous' });
+          st.put({ id: DOC_ID, data: workspace, updatedAt: Date.now(), revision: next });
+        } catch (error) {
+          failure = error;
+          tx.abort();
+        }
+      };
+    });
+  }
+
+  async function previous() {
+    const db = await openDatabase();
+    return new Promise((resolve, reject) => {
+      const request = db.transaction(STORE).objectStore(STORE).get('previous');
+      request.onsuccess = () => resolve(request.result ?? null);
+      request.onerror = () => reject(request.error);
     });
   }
 
@@ -80,8 +120,11 @@ export function createWorkspaceRepository(indexedDB) {
     return new Promise((resolve, reject) => {
       const req = indexedDB.deleteDatabase(DB_NAME);
       req.onerror = () => reject(req.error);
-      req.onsuccess = () => resolve();
+      req.onsuccess = () => {
+        revision = undefined;
+        resolve();
+      };
     });
   }
-  return { load: loadWorkspace, save: saveWorkspace, clear: deleteWorkspaceDatabase };
+  return { previous, load: loadWorkspace, save: saveWorkspace, clear: deleteWorkspaceDatabase };
 }

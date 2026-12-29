@@ -3,7 +3,7 @@
  */
 
 import { escapeHtml } from '../../core/utils.js';
-import { getDashboardBookFilter } from '../../infrastructure/prefs.js';
+import { getDashboardBookFilter, lastWritingPosition } from '../../infrastructure/prefs.js';
 import { aggregateWorkspaceStats } from '../../narrative/workspace-stats.js';
 
 /** @param {number} cx @param {number} cy @param {number} r @param {number} angleRad */
@@ -20,7 +20,7 @@ function donutSvg(segments) {
   const cy = 72;
   const rOuter = 56;
   const rInner = 34;
-  const colors = ['#6366f1', '#818cf8', '#a5b4fc', '#4f46e5', '#c7d2fe', '#94a3b8'];
+  const colors = ['accent','success','danger','muted','warning','control'].map(role=>`rgb(var(--nl-${role}))`);
   let angle = -Math.PI / 2;
   const paths = segments.map((seg, i) => {
     const sweep = seg.fraction * Math.PI * 2;
@@ -44,6 +44,7 @@ function donutSvg(segments) {
 export function renderLibraryDashboard(app) {
   const ws = app.workspace;
   if (!ws) return '<div class="p-8 text-nl-muted">Sin datos.</div>';
+  const last = lastWritingPosition(ws);
   const dash = getDashboardBookFilter();
   /** @type {Set<string>|null} */
   const bookFilter =
@@ -182,26 +183,33 @@ export function renderLibraryDashboard(app) {
           .join('')
       : '<p class="text-xs text-nl-muted">Sin categorías asignadas.</p>';
 
-  const cards = ws.books
-    .map((b) => {
-      const cover = b.coverImageDataUrl
-        ? `<img src="${b.coverImageDataUrl}" alt="" class="w-full aspect-[2/3] object-cover"/>`
-        : '<div class="w-full aspect-[2/3] border border-dashed border-nl-border bg-nl-raised/40 flex items-center justify-center text-[10px] text-nl-muted px-2 text-center">Sin carátula</div>';
-      return `
-        <button type="button" data-lib-open="${escapeHtml(b.id)}" class="group text-left rounded-xl border border-nl-border bg-nl-surface overflow-hidden hover:border-indigo-500/50 transition-colors">
-          <div class="overflow-hidden rounded-t-xl border-b border-nl-border">${cover}</div>
-          <div class="p-3">
-            <div class="font-medium text-white text-sm truncate group-hover:text-indigo-200">${escapeHtml(b.name)}</div>
-          </div>
-        </button>
-      `;
-    })
-    .join('');
+  const cards = ws.books.map((book,i) => {
+    const title=escapeHtml(book.name || 'Sin título');
+    const cover=book.coverImageDataUrl
+      ? `<img src="${escapeHtml(book.coverImageDataUrl)}" alt="" />`
+      : `<span class="nl-cover-type"><small>${escapeHtml(book.author || 'Manuscrito')}</small><strong>${title}</strong><span aria-hidden="true">✦</span></span>`;
+    return `<button type="button" data-lib-open="${escapeHtml(book.id)}" class="nl-book">
+      <span class="nl-cover" data-tint="${i%4}">${cover}</span>
+      <strong class="block truncate">${title}</strong>
+      <span class="text-xs text-nl-muted">${escapeHtml(book.status || 'Borrador')} · ${book.chapters.length} ${book.chapters.length===1?'capítulo':'capítulos'}</span>
+    </button>`;
+  }).join('');
 
   return `
     <div class="nl-view-wide space-y-10 pb-16">
+      <section class="nl-library">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <h1 class="font-serif text-4xl text-white">Mi biblioteca</h1>
+          <button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
+        </div>
+        ${last ? `<button data-resume class="block text-left rounded-lg border border-nl-border bg-nl-surface hover:bg-nl-raised w-full p-4 mb-6">
+          <span class="text-xs uppercase tracking-widest text-amber-200">Continuar escribiendo →</span>
+          <span class="block font-serif text-xl mt-1 truncate">${[last.book.name,last.chapter.title,last.scene?.title].filter(Boolean).map(escapeHtml).join(' · ')}</span>
+        </button>` : ''}
+        <div class="nl-shelf">${cards || '<p class="text-slate-300 col-span-full">Crea tu primer libro o importa un respaldo desde la barra lateral.</p>'}</div>
+      </section>
       <div>
-        <h2 class="text-xl font-semibold text-white mb-2">Resumen del workspace</h2>
+        <h2 class="text-2xl font-serif text-white mb-2">Actividad de la biblioteca</h2>
         <p class="text-sm text-nl-muted mb-4">${escapeHtml(summaryHint)}</p>
         ${filterBlock}
         <dl class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
@@ -256,12 +264,6 @@ export function renderLibraryDashboard(app) {
       <div>
         <h3 class="text-sm font-medium text-slate-200 mb-3">Palabras por libro</h3>
         <div class="max-w-xl space-y-3">${bars}</div>
-      </div>
-      <div>
-        <h3 class="text-sm font-medium text-slate-200 mb-4">Tus libros</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          ${cards || '<p class="text-sm text-nl-muted col-span-full">Aún no hay libros. Usa «Nuevo libro» en la barra lateral.</p>'}
-        </div>
       </div>
     </div>
   `;

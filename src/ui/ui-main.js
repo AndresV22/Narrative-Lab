@@ -2,6 +2,7 @@ import { createChapter, createScene, createEmptyAuthorProfile } from '../domain/
 import {
   exportReminderSummaryLine,
   getAutosaveMs,
+  lastWritingPosition,
   setAutosaveMs,
   setDashboardBookFilter,
   setProgressMode,
@@ -618,6 +619,15 @@ export function bindMainInteractions(app) {
       // Los bindings ya se aplican en renderMain (evita doble listener en el botón de exportar).
       return;
     }
+    main.querySelector('[data-resume]')?.addEventListener('click', () => {
+      const last = lastWritingPosition(app.workspace);
+      if (!last) return;
+      app.openBook(last.book.id);
+      app.state.chapterId = last.chapter.id;
+      app.state.sceneId = last.scene?.id ?? null;
+      app.setView(last.scene ? 'scene' : 'chapterText');
+    });
+    main.querySelector('[data-create-book]')?.addEventListener('click',()=>app.createBook());
     main.querySelectorAll('[data-lib-open]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-lib-open');

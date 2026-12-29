@@ -2,6 +2,7 @@
  * Guía de escritura, ajustes de app, notas y destacados — Narrative Lab
  */
 
+import { themeChoices } from '../themes.js';
 import { escapeHtml } from '../../core/utils.js';
 import { formatCharacterDisplayName } from '../../domain/character-display.js';
 import { formatHighlightSource, canNavigateHighlightSource } from '../../editor/highlight-source.js';
@@ -95,6 +96,11 @@ export function renderAppSettingsPanel() {
   return `
     <div class="nl-view space-y-6">
       <h2 class="text-lg font-semibold text-white">Ajustes</h2>
+      <section class="p-4 rounded-xl border border-nl-border bg-nl-surface">
+        <h3 class="font-medium mb-3">Apariencia</h3>
+        ${themeChoices()}
+        <p class="text-xs text-nl-muted mt-3">Se aplica al instante en este navegador. «Papel cálido» mantiene la hoja en tono crema con cualquier tema.</p>
+      </section>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Corrector ortográfico del navegador</h3>
         <p class="text-xs text-nl-muted">Subraya posibles errores según el idioma del sistema (no sustituye texto automáticamente).</p>
@@ -132,6 +138,11 @@ export function renderAppSettingsPanel() {
           <span>Actualizar mientras escribes (ligero retraso)</span>
         </label>
         <p class="text-xs text-nl-muted">El modo de progreso se aplica al abrir o cambiar de editor.</p>
+      </section>
+      <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
+        <h3 class="font-medium text-white">Recuperación local</h3>
+        <p class="text-sm text-slate-300">Cada guardado conserva la versión inmediatamente anterior en este navegador. Descárgala antes de seguir editando. Para recuperarla, usa Importar desde la biblioteca.</p>
+        <button data-previous class="px-4 py-2 rounded-lg border border-nl-border text-sm">Descargar versión anterior (JSON)</button>
       </section>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3" data-export-reminder-section>
         <h3 class="text-sm font-medium text-slate-200">Copia de seguridad</h3>

@@ -70,6 +70,16 @@ Agrupada en secciones:
 
 ## Funciones destacadas por área
 
+### Apariencia
+
+Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar entre Lino, Grafito, Brasas y Salvia. La elección se guarda en este navegador. Consulta las [paletas y sus mediciones de contraste](docs/temas.md).
+
+### Espacio de escritura
+
+- **Continuar escribiendo** abre la última escena o el último texto de capítulo de este navegador. Abrir la portada sigue llevando al índice de capítulos.
+- **Papel cálido** cambia el fondo del documento y **Máquina de escribir** centra la línea activa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
+- **Ctrl/⌘ K** busca acciones y secciones. **Ctrl/⌘ S** guarda los cambios pendientes. En escritorio se puede arrastrar el borde de los paneles o usar las flechas al enfocarlo. Un doble clic recupera el ancho inicial.
+
 ### Escritura y estructura
 
 Al entrar en un capítulo puedes abrir una escena, crearla o elegir **Escribir el capítulo completo**. Si el capítulo ya tiene texto, el botón se llama **Editar texto del capítulo**. La barra de herramientas se mantiene visible mientras se desplaza el documento.
@@ -114,6 +124,12 @@ En **Exportar capítulo completo** se incluye el texto del capítulo seguido de 
 - Exportación del libro: Markdown, TXT, PDF (vía impresión del navegador), DOCX, EPUB mínimo (JSZip). La **impresión / PDF** y la exportación **DOCX / EPUB** tienen en cuenta el **tamaño de página** y los **márgenes en centímetros** guardados en preferencias (modo página del editor), además de la tipografía por defecto del editor donde aplica la conversión.
 
 ## Datos, copias de seguridad y ajustes
+
+El autoguardado espera una pausa y, si se continúa escribiendo, intenta guardar cada 10 segundos o al cumplirse el intervalo configurado si es mayor. También intenta guardar al ocultar la pestaña. El indicador confirma el guardado al completarse la transacción.
+
+**Ajustes → Recuperación local** permite descargar el JSON del guardado inmediatamente anterior. Cada nuevo guardado reemplaza esa copia. Se almacena en el mismo navegador y también se elimina al borrar los datos locales. Guarda respaldos externos periódicamente. Un cierre inesperado puede perder cambios aún pendientes.
+
+Si otra pestaña ha guardado una versión más reciente, la aplicación bloquea la sobrescritura. Descarga el respaldo de tus cambios antes de recargar. Puedes importar esa copia conservando ambos libros. Las preferencias visuales y el control de versiones locales quedan fuera del JSON v7.
 
 - Los datos se guardan en **IndexedDB** en este origen (dominio/puerto).
 - **Exportar workspace (JSON)** en la barra lateral para una copia completa (libros, relaciones, tableros Kanban, snapshots, etc.).

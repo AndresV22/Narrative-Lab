@@ -2,13 +2,14 @@
  * Plantilla del layout principal — Narrative Lab
  */
 
+import { themeChoices } from '../themes.js';
+
 export function shellMarkup() {
   return `
     <header class="shrink-0 border-b border-nl-border bg-nl-surface/95 backdrop-blur z-20">
       <div class="flex items-center gap-4 px-4 py-3 max-w-[100vw]">
         <div class="flex items-center gap-2 min-w-0">
           <span class="text-lg font-semibold tracking-tight text-white truncate">Rinconcito narrativo</span>
-          <span class="hidden sm:inline text-xs text-nl-muted font-normal">escritura de libros</span>
         </div>
         <div class="flex-1 flex justify-center min-w-0">
           <button type="button" data-action="search" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-nl-border bg-nl-raised text-sm text-nl-muted hover:text-slate-200 max-w-md w-full justify-start" aria-label="Abrir búsqueda global">
@@ -17,7 +18,13 @@ export function shellMarkup() {
           </button>
         </div>
         <div class="flex items-center gap-2 shrink-0">
-          <span data-save-status class="text-xs text-nl-muted tabular-nums w-[11rem] shrink-0 text-right truncate" aria-live="polite"></span>
+          <button popovertarget="theme-picker" aria-label="Cambiar tema" title="Cambiar tema" class="nl-command-key"><i class="fa-solid fa-palette" aria-hidden="true"></i></button>
+          <section popover id="theme-picker" aria-label="Apariencia">
+            <h2 class="text-2xl font-serif mb-3">Apariencia</h2>
+            ${themeChoices()}
+          </section>
+          <button data-commands title="Acciones rápidas (Ctrl/⌘ K)" class="nl-command-key" aria-label="Acciones rápidas"><i class="fa-solid fa-bolt"></i> <kbd>⌘ K</kbd></button>
+          <button data-save-status title="Guardar cambios (Ctrl/⌘ S)" class="text-xs tabular-nums" aria-live="polite">Al día</button>
           <button type="button" data-action="app-settings" class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-nl-border text-slate-300 hover:bg-nl-raised" title="Ajustes" aria-label="Ajustes">
             <i class="fa-solid fa-gear text-sm" aria-hidden="true"></i>
           </button>
@@ -29,6 +36,10 @@ export function shellMarkup() {
         </div>
       </div>
     </header>
+    <div data-save-error hidden role="alert" class="bg-red-950 text-red-100 px-4 py-2 text-sm">
+      <span></span> <button class="underline mx-2" data-retry>Reintentar</button>
+      <button data-save-backup class="underline">Descargar respaldo JSON</button>
+    </div>
     <div class="flex flex-1 min-h-0">
       <aside data-sidebar class="w-64 shrink-0 border-r border-nl-border bg-nl-surface flex flex-col nl-scroll overflow-y-auto transition-[width] duration-200 ease-out" aria-label="Navegación del libro"></aside>
       <main data-main class="flex-1 min-w-0 flex flex-col bg-nl-bg nl-scroll overflow-y-auto" role="main" aria-label="Editor y vistas"></main>

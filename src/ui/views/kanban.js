@@ -2,6 +2,7 @@
  * Kanban por libro — Narrative Lab
  */
 
+import { cardInk } from '../contrast.js';
 import { escapeHtml } from '../../core/utils.js';
 import { createKanbanBoard, createKanbanColumn, createKanbanTask } from '../../domain/models.js';
 import { showConfirmModal } from '../ui-modals.js';
@@ -301,7 +302,7 @@ export function renderKanbanBoardView(_book, board, _app) {
           (t) => `
         <li draggable="true" data-kan-task="${escapeHtml(t.id)}" data-kan-task-col="${escapeHtml(col.id)}"
             class="p-2 rounded-lg border border-nl-border cursor-grab active:cursor-grabbing text-left ${t.backgroundColor ? '' : 'bg-nl-bg'}"
-            style="${t.backgroundColor ? `background-color: ${escapeHtml(t.backgroundColor)}` : ''}">
+            style="${cardInk(t.backgroundColor) ? `background-color: ${escapeHtml(t.backgroundColor)}; --card-ink: ${cardInk(t.backgroundColor)}` : ''}">
           <button type="button" data-kan-task-open="${escapeHtml(t.id)}" class="w-full text-left">
             <span class="text-sm font-medium text-white block truncate">${escapeHtml(t.title)}</span>
             ${t.description ? `<span class="text-xs text-nl-muted line-clamp-2">${escapeHtml(t.description)}</span>` : ''}

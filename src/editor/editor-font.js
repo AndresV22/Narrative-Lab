@@ -375,14 +375,7 @@ export function clearSelectionFormattingToDefaults(host, rangeOpt) {
   range = sel.getRangeAt(0).cloneRange();
   if (range.collapsed) return false;
 
-  try {
-    document.execCommand('foreColor', false, EDITOR_DEFAULT_FORE_COLOR);
-  } catch {
-    /* ignore */
-  }
-
-  if (!sel.rangeCount) return false;
-  range = sel.getRangeAt(0).cloneRange();
+  // El color base se hereda de la hoja, sin grabar el tema en el manuscrito.
   resetBlockFormattingForRange(range, host);
 
   return true;

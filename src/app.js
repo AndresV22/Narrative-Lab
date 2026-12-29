@@ -2,9 +2,11 @@
  * Orquestación principal — Narrative Lab
  */
 
+import { restoreTheme } from './ui/themes.js';
 import { createAutosave } from './application/autosave.js';
 import { resolveFragment } from './domain/fragments.js';
 import {
+  rememberWritingPosition,
   getEditorCommentsPanelOpen,
   setEditorCommentsPanelOpen,
   getAutosaveMs,
@@ -240,6 +242,8 @@ export class App {
       },
     });
     this.editor.mount(initial);
+    if (kind === 'scene') rememberWritingPosition(book.id, chapterId, id);
+    if (kind === 'chapter') rememberWritingPosition(book.id, id);
     queueMicrotask(() => {
       if (this.editor) {
         this.editorMetrics = computeEditorRealtimeMetrics(this.editor.getHtml());
@@ -815,6 +819,10 @@ export class App {
       danger: true,
     });
     if (!ok) return;
+    if (this.autosave.dirty) {
+      await this.autosave.background();
+      if (this.autosave.dirty) return;
+    }
     this.workspace.books = this.workspace.books.filter((b) => b.id !== book.id);
     this.state.bookId = null;
     this.state.view = 'library';
@@ -1072,6 +1080,7 @@ export class App {
     this.autosave.cancel();
     await this.repository.clear();
     clearAllAppLocalPreferences();
+    restoreTheme();
     this.autosave.setDelay(getAutosaveMs());
     this.workspace = migrateWorkspace(createEmptyWorkspace());
     if (!this.workspace.authorProfile) {
@@ -1139,6 +1148,10 @@ export class App {
     if (!result.ok) {
       alert(result.error);
       return;
+    }
+    if (this.autosave.dirty) {
+      await this.autosave.background();
+      if (this.autosave.dirty) return;
     }
     const incoming = result.workspace;
     if (mode === 'replace') {
@@ -1222,9 +1235,15 @@ export class App {
     }
     this.autosave.setDelay(getAutosaveMs());
     this.els = mountShell(root, this);
-    this.autosave.onStatus((status) => {
+    this.autosave.onStatus((status, error) => {
       if (this.els) setSaveBadge(this.els.saveStatus, status);
-      if (status === 'error') showToast('Error al guardar los datos', 'error');
+      const alert = root.querySelector('[data-save-error]');
+      if (status === 'saved') alert.hidden=true;
+      if (status === 'error') {
+        alert.hidden=false;
+        alert.querySelector('span').textContent = error?.name === 'VersionError'
+          ? error.message : 'Cambios sin guardar. Comprueba el espacio disponible o descarga una copia.';
+      }
     });
 
     this.refresh();

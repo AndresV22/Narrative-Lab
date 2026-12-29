@@ -549,6 +549,10 @@ export function revealEditorCaret(host) {
   }
   if (!rect?.height) return;
   const viewport = desk.getBoundingClientRect();
+  if (desk.classList.contains('nl-typewriter')) {
+    desk.scrollTop += (rect.top + rect.bottom - viewport.top - viewport.bottom) / 2;
+    return;
+  }
   const bottom = viewport.bottom - 16;
   const top = viewport.top + 16;
   if (rect.bottom > bottom) desk.scrollTop += rect.bottom - bottom;
