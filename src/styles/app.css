@@ -764,3 +764,16 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
     max-height: calc(100% - max(3rem, env(safe-area-inset-top, 0px)) - 3.5rem);
   }
 }
+
+.nl-continuity { overflow-wrap:anywhere; }
+.nl-continuity h2 { font:600 1.8rem 'Crimson Pro',serif; }
+.nl-continuity :is(p,small,span) { color:rgb(var(--nl-muted)); font-size:.85rem; }
+.nl-actions,.nl-evidence { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin-top:.8rem; }
+.nl-actions select { max-width:100%; text-overflow:ellipsis; }
+.nl-continuity [data-counts] { justify-content:start; margin:1rem 0; }
+.nl-continuity article { margin:.8rem 0; padding:1rem; border-radius:.85rem; background:rgb(var(--nl-surface)); border:1px solid rgb(var(--nl-border)); border-left:4px solid rgb(var(--nl-muted)); }
+.nl-continuity article[data-level=Alta] { border-left-color:rgb(var(--nl-danger)); }
+.nl-continuity article[data-level=Media] { border-left-color:rgb(var(--nl-accent)); }
+.nl-continuity h3 { font-weight:600; margin:.25rem 0; }
+.nl-continuity .nl-evidence button:first-child { flex:1 1 12rem; text-align:left; background:rgb(var(--nl-raised)); }
+.nl-evidence span { display:block; }

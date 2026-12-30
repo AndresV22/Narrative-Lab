@@ -371,6 +371,7 @@ export function renderSidebar(app) {
       ${nav('notes', 'Notas', 'fa-note-sticky')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Herramientas</p>
       ${nav('highlights', 'Frases destacadas', 'fa-star')}
+      ${nav('continuity', 'Continuidad', 'fa-code-branch')}
       <button type="button" data-nav="analysis" title="Análisis" aria-label="Análisis" class="nav-item w-full flex items-center gap-2.5 justify-between px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'analysis' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-chart-line w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Análisis</span></span>${analysisBadge}</button>

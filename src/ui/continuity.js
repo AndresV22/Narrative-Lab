@@ -1,0 +1,93 @@
+import { esc, options, people, sceneCard } from './planning.js';
+import { continuity, sceneRows } from '../narrative/continuity.js';
+
+export function describeScene({ scene: s, place }) {
+  return [s.storyDate, s.storyTime, s.endDate || s.endTime ? '→' : '', s.endDate, s.endTime, place]
+    .filter(Boolean)
+    .join(' · ');
+}
+export function openScene(app, { chapter, scene }) {
+  app.state.chapterId = chapter.id;
+  app.state.sceneId = scene.id;
+  app.setView('scene');
+}
+const levels = ['Alta', 'Media', 'Informativa'];
+function card(issue, n) {
+  const { message, refs, event, level } = issue;
+  return `<article data-issue="${n}" data-level="${level}">
+ <small>Prioridad ${level.toLowerCase()}</small>
+ <h3>${esc(message)}</h3>
+ ${refs
+   .map(
+     (r, j) => `<div class="nl-evidence">
+ <button data-jump="${j}"><strong>${esc(r.chapter.title)} › ${esc(r.scene.title)}</strong>
+ <span>${esc(describeScene(r))}</span></button>
+ <button data-edit-card="${j}">Ficha</button></div>`
+   )
+   .join('')}
+ <div class="nl-actions">${event ? '<button data-event>Ver evento</button>' : ''}</div></article>`;
+}
+export function showContinuity(app, book, main) {
+  const rows = sceneRows(book);
+  const issues = continuity(book, rows).sort(
+    (a, b) => levels.indexOf(a.level) - levels.indexOf(b.level)
+  );
+  main.innerHTML = `<div class="nl-view nl-organize nl-continuity">
+ <h2>Continuidad narrativa</h2>
+ <p>Contrasta las fichas de escena con los personajes y los eventos del libro.</p>
+ <div class="nl-actions nl-tabs" data-counts></div>
+ <div class="nl-actions">
+ <select aria-label="Personaje">${options(people(book), '', 'Todos los personajes')}</select>
+ <select aria-label="Capítulo">${options(book.chapters, '', 'Todos los capítulos')}</select>
+ </div>
+ <p role="status"></p><div data-results></div>
+ </div>`;
+  const root = main.querySelector('.nl-continuity');
+  const [person, chapter] = root.querySelectorAll('select');
+  const list = root.querySelector('[data-results]');
+  let level = '';
+  function refresh() {
+    const matches = issues.filter(
+      (i) =>
+        (!person.value ||
+          (i.person
+            ? i.person.id === person.value
+            : i.refs.some((r) => r.people.includes(person.value)))) &&
+        (!chapter.value || i.refs.some((r) => r.chapter.id === chapter.value))
+    );
+    root.querySelector('[data-counts]').innerHTML = ['', ...levels]
+      .map(
+        (l) =>
+          `<button data-filter="${l}" aria-pressed="${level === l}">${l || 'Todas'} · ${matches.filter((i) => !l || i.level === l).length}</button>`
+      )
+      .join('');
+    const filtered = matches.filter((i) => !level || i.level === level);
+    root.querySelector('[role=status]').textContent =
+      rows.filter((r) => r.start).length + ' de ' + rows.length + ' escenas con fecha comparable';
+    list.innerHTML =
+      filtered.map((i) => card(i, issues.indexOf(i))).join('') ||
+      '<p class="py-4">Sin avisos para esta selección. Completa las fichas con fechas, horarios, lugares y personajes presentes para comprobar coincidencias.</p>';
+  }
+  root.onchange = refresh;
+  root.onclick = (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-filter')) {
+      level = b.dataset.filter;
+      refresh();
+      return;
+    }
+    const issue = issues[b.closest('[data-issue]')?.dataset.issue];
+    if (!issue) return;
+    if (b.hasAttribute('data-jump')) openScene(app, issue.refs[b.dataset.jump]);
+    if (b.hasAttribute('data-edit-card')) {
+      const { chapter, scene } = issue.refs[b.dataset.editCard];
+      sceneCard(app, book, chapter, scene);
+    }
+    if (b.hasAttribute('data-event')) {
+      app.state.timelineEventId = issue.event.id;
+      app.setView('timeline');
+    }
+  };
+  refresh();
+}

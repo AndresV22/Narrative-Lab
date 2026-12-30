@@ -56,6 +56,7 @@ import { NOVEL_CATEGORY_OTHER } from '../domain/book-categories.js';
 import { gv, rerenderRightPanelChrome } from './bindings/shared.js';
 
 import { bindCharactersView } from './bindings/characters.js';
+import { showContinuity } from './continuity.js';
 import { bindTimelineView } from './bindings/timeline.js';
 import { bindSectionsView } from './bindings/sections.js';
 import { bindPlotsView } from './bindings/plots.js';
@@ -541,6 +542,7 @@ export function renderMain(app) {
     main.innerHTML = renderHighlightsList(book);
     return;
   }
+  if (v === 'continuity') return showContinuity(app, book, main);
   if (v === 'analysis') {
     main.innerHTML = renderAnalysisPanel(book);
     return;
