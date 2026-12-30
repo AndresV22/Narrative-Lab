@@ -2,7 +2,7 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## En desarrollo
+## [1.1.2](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.1.2) — 2026-12-29
 
 ### Editor de texto
 
