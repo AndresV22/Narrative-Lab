@@ -687,3 +687,9 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-reader .nl-find input[type=search]{width:min(15rem,100%);margin:0}
 ::highlight(nl-results){background:#eac568;color:#322513}
 ::highlight(nl-current){background:#a0340f;color:white}
+.nl-reader .nl-reading[hidden]{display:none}
+.nl-reader .paged article{height:100%;width:100%;max-width:none!important;overflow:hidden;column-count:1;column-fill:auto;column-gap:3rem;padding:1rem 1.5rem;touch-action:pan-y;column-rule:1px solid rgb(var(--nl-border))}
+.nl-reader .paged article :is(h1,h2,h3){break-after:avoid}
+@media(min-width:900px){.nl-reader .paged.double article{column-count:2}}
+.nl-reader footer button{padding:0 .75rem;font-size:1.25rem}
+.nl-reader footer button:disabled{opacity:.5}

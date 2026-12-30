@@ -67,15 +67,23 @@ export function setupReader(dialog,app,book){
  if(!current)return;
  try{localStorage.setItem(storage,JSON.stringify({kind:current.kind,id:current.id,offset}));localStorage.setItem('nl-last-reader',book.id);}catch{/* Sesión local */}
  }
+ const paged=()=>section.classList.contains('paged');
  function go(item,pos=0){
  if(!item)return;
  current=item;offset=pos;
+ if(paged()) {nav.hidden=true;article.hidden=false;}
  item.heading.tabIndex=-1;item.heading.focus({preventScroll:true});
  const target=pos?point(item.body,pos):item.heading;
+ if(paged()){
+ const x=target.getBoundingClientRect().left-article.getBoundingClientRect().left+article.scrollLeft;
+ article.scrollLeft=Math.floor(x/article.clientWidth)*article.clientWidth;
+ status();save();return;
+ }
  section.scrollTop+=target.getBoundingClientRect().top-section.getBoundingClientRect().top-6;
  save();
  }
  function locate(){
+ if(paged())return;
  const top=section.getBoundingClientRect().top;
  if(article.getBoundingClientRect().top>top+10)return;
  current=items.find(i=>i.body.getBoundingClientRect().bottom>top+8)||items.at(-1);
@@ -109,13 +117,13 @@ export function setupReader(dialog,app,book){
  }else{index.append(entry);chapter=entry;}
  }
  if(!items.length){nav.remove();return;}
- button('↑ Índice',()=>{section.scrollTop=0;index.querySelector('button').focus({preventScroll:true});});
+ button('↑ Índice',()=>{if(paged()){nav.hidden=false;article.hidden=true;}section.scrollTop=0;index.querySelector('button').focus({preventScroll:true});});
  button('Desde el inicio',()=>go(items[0]));
  section.addEventListener('scroll',locate);
  let saved;
  try{saved=JSON.parse(localStorage.getItem(storage));}catch{/* Posición no disponible */}
  const last=items.find(i=>i.kind===saved?.kind&&i.id===saved.id);
- if(last)go(last,saved.offset);
+ if(last){current=last;offset=saved.offset;}
 
  const footer=document.createElement('footer');dialog.append(footer);
  const info=document.createElement('span');footer.append(info);
@@ -136,10 +144,14 @@ export function setupReader(dialog,app,book){
  select.onchange=()=>{localStorage.setItem('nl-reader-'+name,select.value);applyOptions();};
  return select;
  }
+ const layout=option('layout','Vista',{flow:'Continua',page:'Página',double:'Doble página'},'flow');
+ const prev=button('‹',()=>turn(-1),footer),pageLabel=document.createElement('span');footer.append(pageLabel);
+ const next=button('›',()=>turn(1),footer);
+ prev.setAttribute('aria-label','Página anterior');next.setAttribute('aria-label','Página siguiente');
  const speed=option('speed','Palabras por minuto',{150:150,200:200,250:250,300:300},'200');
  const indicators=option('indicators','Indicadores',{on:'Mostrar',off:'Ocultar'},'on');
  function status(){
- const end=section.scrollTop>0&&section.scrollTop+section.clientHeight>=section.scrollHeight-1;
+ const end=paged()?article.scrollLeft+article.clientWidth>=article.scrollWidth-1:section.scrollTop>0&&section.scrollTop+section.clientHeight>=section.scrollHeight-1;
  const fraction=offset/Math.max(1,current.body.textContent.length);
  const done=current.words*fraction;
  const pc=(n,d)=>end?100:Math.floor(100*n/Math.max(1,d));
@@ -155,6 +167,11 @@ export function setupReader(dialog,app,book){
  const marks=option('marks','Anotaciones',{yes:'Mostrar',no:'Ocultar'},'yes');
  function applyOptions(){
  section.dataset.paper=paper.value;
+ section.classList.toggle('paged',layout.value!=='flow');
+ section.classList.toggle('double',layout.value==='double');
+ nav.hidden=paged();article.hidden=false;
+ prev.hidden=next.hidden=pageLabel.hidden=!paged();
+ if(!paged())article.scrollLeft=0;
  article.style.setProperty('--gap',spacing.value+'em');
  article.style.setProperty('--indent',indent.value==='yes'?'1.5em':'0');
  article.style.textAlign=align.value;
@@ -166,11 +183,15 @@ export function setupReader(dialog,app,book){
  form.querySelector('.nl-reader-options button').addEventListener('click',()=>{
  form.querySelectorAll('.nl-reader-options select').forEach(s=>localStorage.removeItem('nl-reader-'+s.name));applyOptions();
  });
+ form.querySelector('details').addEventListener('change',()=>{
+ const focus=document.activeElement;go(current,offset);focus?.focus({preventScroll:true});if(paged())pagePosition();
+ });
  section.addEventListener('scroll',status);
  applyOptions();
 
 
 
+ if(last)go(current,offset);
  const drawer=document.createElement('aside');drawer.hidden=true;dialog.append(drawer);
  function closeDrawer(){drawer.hidden=true;}
  function openDrawer(title){
@@ -353,5 +374,46 @@ export function setupReader(dialog,app,book){
  if(e.key==='Escape'&&!search.hidden){e.preventDefault();e.stopImmediatePropagation();clearSearch();}
  if((e.ctrlKey||e.metaKey)&&e.key==='f'){e.preventDefault();search.hidden=false;input.focus();find();}
  },true);
+
+
+ function turn(direction){
+ article.scrollLeft+=direction*article.clientWidth;
+ }
+ function pagePosition(){
+ if(!paged()||!article.clientWidth)return;
+ const width=article.clientWidth;
+ const max=article.scrollWidth-width;
+ const left=article.getBoundingClientRect().left;
+ const page=Math.round(article.scrollLeft/width);
+ const pages=Math.round(max/width)+1;
+ pageLabel.textContent=(page+1)+' / '+pages;
+ prev.disabled=page===0;next.disabled=page>=pages-1;
+ dialog.querySelector('progress').value=max?article.scrollLeft/max:1;
+ const visible=items.find(i=>i.body.getBoundingClientRect().right>left+24);
+ if(!visible)return;
+ current=visible;
+ let a=0,b=current.body.textContent.length;
+ while(a<b){
+ const mid=(a+b)>>1;
+ if(point(current.body,mid).getBoundingClientRect().left<left)a=mid+1;else b=mid;
+ }
+ offset=a;save();status();
+ }
+ article.addEventListener('scroll',pagePosition);
+ dialog.addEventListener('keydown',e=>{
+ if(!paged()||!drawer.hidden||e.target.matches('input,textarea,select'))return;
+ const dir=['ArrowRight','PageDown'].includes(e.key)?1:['ArrowLeft','PageUp'].includes(e.key)?-1:0;
+ if(dir){e.preventDefault();turn(dir);}
+ });
+ let finger;
+ article.addEventListener('touchstart',e=>{finger=e.touches[0]});
+ article.addEventListener('touchend',e=>{
+ if(!paged()||!finger||!getSelection().isCollapsed)return;
+ const dx=finger.clientX-e.changedTouches[0].clientX;
+ if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(finger.clientY-e.changedTouches[0].clientY))turn(Math.sign(dx));
+ });
+ const resize=new ResizeObserver(()=>{if(paged())go(current,offset)});
+ resize.observe(section);
+ dialog.addEventListener('close',()=>resize.disconnect());
 
 }

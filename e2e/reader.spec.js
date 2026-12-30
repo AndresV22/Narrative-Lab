@@ -50,3 +50,13 @@ await read(p);await p.locator('dialog').getByText('Buscar',{exact:true}).click()
 await expect(p.locator('.nl-find')).toContainText('1 de 14');await p.click('.nl-find button');await expect(p.locator('.nl-find')).toContainText('14 de 14');
 await p.check('.nl-find input[type=checkbox]');await expect(p.locator('.nl-find')).toContainText('0 resultados');
 });
+test('paginación y doble página',async({page:p})=>{
+ await read(p);await p.click('dialog summary');await p.selectOption('dialog [name=layout]','page');await p.click('dialog summary');
+ const article=p.locator('dialog article');
+ await expect(article).toHaveCSS('column-count','1');
+ await p.getByRole('button',{name:'Página siguiente'}).click();
+ await expect.poll(()=>article.evaluate(a=>a.scrollLeft)).toBeGreaterThan(0);
+ await p.keyboard.press('ArrowLeft');await expect.poll(()=>article.evaluate(a=>a.scrollLeft)).toBe(0);
+ await p.click('dialog summary');await p.selectOption('dialog [name=layout]','double');
+ await expect(article).toHaveCSS('column-count','2');
+});
