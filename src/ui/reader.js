@@ -144,7 +144,19 @@ export function setupReader(dialog,app,book){
  const g=current.group;
  info.textContent=[g.title,current.kind==='scene'?current.title:'', 'Capítulo '+pc(current.local+done,g.size)+'% · '+mins(g.size-current.local-done)+' min','Libro '+pc(current.start+done,total)+'% · '+mins(total-current.start-done)+' min'].filter(Boolean).join('  ·  ');
  }
+ const paper=option('paper','Papel',{theme:'Tema',white:'Blanco',cream:'Crema',sepia:'Sepia',night:'Nocturno'},'theme');
+ const spacing=option('spacing','Entre párrafos',{0:'Sin espacio',0.6:'Normal',1.2:'Amplio'},'0.6');
+ const indent=option('indent','Sangría',{no:'Sin sangría',yes:'Primera línea'},'no');
+ const align=option('align','Alineación',{left:'Izquierda',justify:'Justificada'},'left');
+ const scenes=option('titles','Títulos de escenas',{yes:'Mostrar',no:'Ocultar'},'yes');
+ const marks=option('marks','Anotaciones',{yes:'Mostrar',no:'Ocultar'},'yes');
  function applyOptions(){
+ section.dataset.paper=paper.value;
+ article.style.setProperty('--gap',spacing.value+'em');
+ article.style.setProperty('--indent',indent.value==='yes'?'1.5em':'0');
+ article.style.textAlign=align.value;
+ article.classList.toggle('no-marks',marks.value==='no');
+ article.classList.toggle('no-scenes',scenes.value==='no');
  info.hidden=dialog.querySelector('progress').hidden=indicators.value==='off';
  status();
  }
@@ -153,5 +165,6 @@ export function setupReader(dialog,app,book){
  });
  section.addEventListener('scroll',status);
  applyOptions();
+
 
 }

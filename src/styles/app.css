@@ -670,3 +670,12 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-reader form {gap:.4rem}
 .nl-reader form button {padding:.4rem .55rem}
 .nl-reader .nl-reader-options {z-index:4}
+.nl-reader section[data-paper=white]{--nl-page:255 255 255;--nl-ink:42 39 37;--nl-accent:122 59 22}
+.nl-reader section[data-paper=cream]{--nl-page:255 246 222;--nl-ink:55 43 31;--nl-accent:126 62 21}
+.nl-reader section[data-paper=sepia]{--nl-page:235 214 178;--nl-ink:63 39 23;--nl-accent:114 51 21}
+.nl-reader section[data-paper=night]{--nl-page:27 24 23;--nl-ink:232 215 193;--nl-accent:237 180 128}
+.nl-reader section,.nl-reader section article {color:rgb(var(--nl-ink))}
+.nl-reader .nl-prose p {margin:var(--gap) 0;text-indent:var(--indent)}
+.nl-reader article.no-scenes>h3 {height:0;overflow:hidden;margin:0}
+.nl-reader article:not(.no-marks) [data-nl-highlight-id]{background:#eaa92f66}
+.nl-reader article:not(.no-marks) [data-nl-comment-id]{text-decoration:underline dotted 2px}

@@ -17,3 +17,7 @@ await read(p);await expect(p.locator('dialog footer')).toContainText('Libro');
 await p.click('dialog summary');await p.selectOption('[name=indicators]','off');
 await expect(p.locator('dialog progress')).toBeHidden();
 });
+test('papel y sangría independientes',async({page:p})=>{
+await read(p);await p.click('dialog summary');await p.selectOption('[name=paper]','sepia');await p.selectOption('[name=indent]','yes');
+await expect(p.locator('dialog .nl-prose p').first()).toHaveCSS('text-indent','30px');
+});
