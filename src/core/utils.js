@@ -69,7 +69,17 @@ export function wordCountFromText(text) {
  * @returns {number}
  */
 export function wordCountFromHtml(html) {
-  return wordCountFromText(stripHtml(html));
+  return manuscriptWords(html).length;
+}
+
+// Los saltos de bloque separan palabras aunque textContent no incluya espacios.
+export function manuscriptWords(html) {
+  const text = (html || '')
+    .replace(/<(?:[^>"']|"[^"]*"|'[^']*')*>/g, tag =>
+      /^<\/?(?:br|div|p|li|h[1-6]|blockquote|hr|pre|td)\b/i.test(tag) ? ' ' : '')
+    .replace(/&nbsp;/gi, ' ');
+  const decoded = /&(?:#\d+|#x[0-9a-f]+|[a-z]+);/i.test(text) ? stripHtml(text) : text;
+  return decoded.replace(/[\u200b\ufeff]/g, '').match(/\S+/g) || [];
 }
 
 /**
