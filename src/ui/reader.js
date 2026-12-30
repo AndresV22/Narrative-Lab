@@ -271,7 +271,7 @@ export function setupReader(dialog,app,book){
  const back=document.createElement('button');back.className='text-sm text-indigo-400 mb-2';back.textContent='← Volver a la lectura';
  app.els.main.prepend(back);
  back.onclick=()=>document.querySelector('[data-nav=reader]').click();
- requestAnimationFrame(()=>{if(host.isConnected)jump(host,start);});
+ jump(host,start);
  },menu);
 
 
