@@ -1,0 +1,41 @@
+import { expect, it } from 'vitest';
+import { buildExportPayload, parseAndValidate } from './import-export-workspace.js';
+
+export function roundTrip(book) {
+  const result = parseAndValidate({ schemaVersion: 7, books: [book] });
+  expect(result.ok).toBe(true);
+  return buildExportPayload(result.workspace).books[0];
+}
+
+it('conserva fechas libres, texto y relaciones anteriores junto con los nuevos campos opcionales', () => {
+  const scene = {
+    id: 's',
+    storyDate: 'Primer invierno',
+    content: '<p>El puente</p>',
+    placeId: 'l',
+    povId: 'c',
+  };
+  const book = roundTrip({
+    chapters: [{ scenes: [scene] }],
+    relationships: [
+      {
+        id: 'r',
+        type: 'character_scene',
+        from: { kind: 'character', id: 'c' },
+        to: { kind: 'scene', id: 's' },
+      },
+    ],
+  });
+  expect(book.chapters[0].scenes[0]).toMatchObject(scene);
+  const fields = {
+    storyTime: '23:00',
+    endTime: '01:00',
+    endDate: 'Día 2',
+    eventIds: ['e'],
+    temporalType: 'flashback',
+  };
+  Object.assign(book.chapters[0].scenes[0], fields);
+  const copy = roundTrip(book);
+  expect(copy.chapters[0].scenes[0]).toMatchObject({ ...scene, ...fields });
+  expect(copy.relationships).toEqual(book.relationships);
+});

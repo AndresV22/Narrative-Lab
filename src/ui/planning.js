@@ -59,16 +59,30 @@ export function sceneCard(app, book, chapter, scene, host) {
  <label>Estado${statusField(book, scene)}</label>
  <label>Punto de vista<select name="povId">${options(chars, scene.povId, 'Sin definir')}</select></label>
  <label>Lugar<select name="placeId">${options(book.places, scene.placeId, 'Sin definir')}</select></label>
- <label>Fecha narrativa<input name="storyDate" value="${esc(scene.storyDate)}"></label>
+ <label>Fecha narrativa<input name="storyDate" placeholder="DD/MM/AAAA o Día 1" value="${esc(scene.storyDate)}"></label>
+ <label>Hora inicial<input type="time" name="storyTime" value="${esc(scene.storyTime)}"></label>
+ <label>Fecha final<input name="endDate" placeholder="Mismo día" value="${esc(scene.endDate)}"></label>
+ <label>Hora final<input type="time" name="endTime" value="${esc(scene.endTime)}"></label>
+ <label>Tipo temporal<select name="temporalType">${options(
+   [
+     { id: 'present', name: 'Presente' },
+     { id: 'flashback', name: 'Flashback' },
+     { id: 'flashforward', name: 'Flashforward' },
+     { id: 'dream', name: 'Sueño' },
+     { id: 'memory', name: 'Recuerdo' },
+   ],
+   scene.temporalType
+ )}</select></label>
  <label>Tensión (1–10)<input name="tension" type="number" min="1" max="10" value="${esc(scene.tension)}"></label>
  <label>Emoción<input name="emotion" value="${esc(scene.emotion)}"></label>
  <label class="wide">Etiquetas<input name="tags" value="${esc(scene.tags)}"></label>
  ${checks(
-   'Personajes',
+   'Personajes presentes',
    'characters',
    chars,
    links.map((r) => r.from.id)
  )}
+ ${checks('Eventos relacionados', 'events', book.events, scene.eventIds || [])}
  ${checks('Tramas', 'plots', book.plots, scene.plotIds || [])}
  ${Object.entries(inputs)
    .map(
@@ -92,6 +106,7 @@ export function sceneCard(app, book, chapter, scene, host) {
     const checked = (name) =>
       [...dialog.querySelectorAll('[name=' + name + ']:checked')].map((input) => input.value);
     scene.plotIds = checked('plots');
+    scene.eventIds = checked('events');
     const ids = checked('characters');
     book.relationships = book.relationships.filter(
       (r) => !links.includes(r) || ids.includes(r.from.id)
