@@ -20,6 +20,8 @@ Cada libro tiene su propia portada. **Continuar escribiendo** te devuelve al úl
 
 ### Editor de texto
 
+Usa **Nueva nota** o **Diario** para [guardar apuntes](USER_MANUAL.md#apuntes-del-editor) y volver al mismo punto del texto.
+
 Escribe en una hoja con márgenes o en una vista continua. Al mover un fragmento entre escenas, puedes conservar su formato, incluidas las citas, las listas y las sangrías.
 
 ![Editor de la escena Marea baja con la barra de formato y la vista de página](docs/editor.png)

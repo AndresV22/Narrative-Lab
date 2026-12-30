@@ -267,6 +267,18 @@ export function bindManuscriptTools(app, book, kind, id, chapterId) {
   controls.prepend(button);
   button.onmousedown = (e) => e.preventDefault();
   button.onclick = () => references(book, host);
+  for (const [action, label] of [['note', 'Nueva nota'], ['journal', 'Diario']]) {
+    const capture = document.createElement('button');
+    capture.type = 'button';
+    capture.dataset.capture = action;
+    capture.textContent = label;
+    capture.onmousedown = (event) => event.preventDefault();
+    capture.onclick = async () => {
+      const { captureEntry } = await import('./editor-capture.js');
+      if (host.isConnected) captureEntry(app, book, host, action);
+    };
+    button.after(capture);
+  }
   if (kind === 'scene') {
     const scene = book.chapters.find((c) => c.id === chapterId)?.scenes.find((s) => s.id === id);
     const history = document.createElement('button');

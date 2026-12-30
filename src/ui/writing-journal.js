@@ -12,7 +12,7 @@ export function nextStep(plan) {
     ? `<article><h3>Para retomar</h3><p class="whitespace-pre-wrap">${esc(latest.next)}</p><button data-open="Diario" data-date="${latest.date}">Ver entrada del ${dayLabel(latest.date)}</button></article>`
     : '';
 }
-export function journal(body, plan, date, persist) {
+export function journal(body, plan, date, persist, close) {
   const entry = plan.journal.find((e) => e.date === date);
   body.innerHTML = `<article><h3>Diario de escritura</h3>
  <p>Deja una nota por día. El siguiente paso de tu última entrada aparecerá en el resumen.</p>
@@ -31,10 +31,11 @@ export function journal(body, plan, date, persist) {
      )
      .join('') || '<p>Guarda tu primera entrada para verla aquí.</p>'
  }`;
+  if (close) body.replaceChildren(body.firstElementChild);
   const form = body.querySelector('form');
   const picker = form.querySelector('input');
   function open(day) {
-    journal(body, plan, day, persist);
+    journal(body, plan, day, persist, close);
     body.querySelector('textarea').focus();
   }
   picker.onchange = () => {
@@ -45,7 +46,8 @@ export function journal(body, plan, date, persist) {
     plan.journal = plan.journal.filter((e) => e.date !== date);
     if (item) plan.journal.push(item);
     persist();
-    journal(body, plan, date, persist);
+    if (close) close();
+    else journal(body, plan, date, persist);
     showToast(item ? 'Entrada guardada.' : 'Entrada eliminada.');
   }
   form.onsubmit = (e) => {

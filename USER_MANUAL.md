@@ -33,6 +33,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Tendencias de escritura](#tendencias-de-escritura)
 - [Diario de escritura](#diario-de-escritura)
 - [Hitos del libro](#hitos-del-libro)
+- [Apuntes del editor](#apuntes-del-editor)
 - [Actos](#actos)
 - [Explorador](#explorador)
 - [Escaleta y CSV](#escaleta-y-csv)
@@ -307,6 +308,8 @@ Estos gráficos terminan hoy. Puedes consultar otro mes en el calendario y mante
 
 ### Diario de escritura
 
+Pulsa **Diario** en la barra del editor para abrir directamente la entrada de hoy.
+
 Abre **Planificación → Diario**. Elige primero la fecha y escribe qué ocurrió en la sesión o por dónde quieres seguir. Por ejemplo, en **Siguiente paso** escribe «Mostrar por qué Clara vuelve al puerto». Pulsa **Guardar entrada** antes de cambiar de fecha o sección.
 
 Hay una entrada por día y por libro. El siguiente paso de la entrada más reciente aparece en **Resumen**. Pulsa la fecha para abrirla y continuar. Para corregir una nota anterior, elige su fecha, edita y vuelve a guardar. **Eliminar entrada** pide confirmación.
@@ -321,6 +324,15 @@ En **Planificación → Hitos**, pulsa **Nuevo hito**. Dale un nombre, añade un
 - Para «Llegar a 10.000 palabras», introduce 10000. El hito se cumple al alcanzar esa extensión real del libro y vuelve a pendiente si el texto se acorta por debajo de ella.
 
 Puedes editar los hitos y eliminarlos con confirmación. El respaldo JSON incluye los hitos, sus fechas y el estado de los manuales.
+
+### Apuntes del editor
+
+Mientras escribes en un capítulo, escena, prólogo, epílogo, sinopsis u otro editor del libro, usa la barra junto a **Consultar**.
+
+- **Nueva nota** guarda una idea independiente en **Notas del autor → Notas**. Escribe el contenido y, si quieres, un título. Pulsa **Guardar nota**.
+- **Diario** abre la entrada de hoy. Si ya existe, puedes ampliarla. Elige la fecha antes de escribir y pulsa **Guardar entrada**. La encontrarás en **Planificación → Diario**.
+
+Al guardar vuelves al punto donde escribías. Para descartar lo escrito en el cuadro pulsa **Cerrar** o Escape.
 
 ### Actos
 
@@ -575,6 +587,8 @@ En **Extras → + Nuevo extra** crea un texto complementario, por ejemplo un glo
 Los extras se pueden localizar desde la búsqueda global. Aparecen en Material de planificación. Si una carta debe leerse entre dos capítulos, copia su contenido al manuscrito.
 
 ### Notas
+
+También puedes pulsar **Nueva nota** en la barra del editor y guardar una idea sin salir del texto.
 
 En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala de forma que puedas buscarla, por ejemplo «Revisar mareas». Escribe el contenido, pulsa **Guardar nota** y vuelve a la lista. Abre la entrada para actualizarla o usa la cruz para eliminarla.
 

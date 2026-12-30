@@ -31,6 +31,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Tendencias de escritura](tendencias-de-escritura/README.md)
 - [Diario de escritura](diario-de-escritura/README.md)
 - [Hitos del libro](hitos-del-libro/README.md)
+- [Apuntes del editor](apuntes-del-editor/README.md)
 - [Actos](actos/README.md)
 - [Explorador](explorador/README.md)
 - [Escaleta y CSV](escaleta/README.md)
