@@ -1,3 +1,4 @@
+import { showChronology } from '../chronology.js';
 import { createEvent } from '../../domain/models.js';
 import { sortByOrder } from '../../core/utils.js';
 import { linkCharacterToEvent, removeRelationship } from '../../narrative/relations.js';
@@ -5,6 +6,7 @@ import { isoDateToDisplay, displayDateToIso } from '../../core/date-format.js';
 import { rerenderRightPanelChrome } from './shared.js';
 
 export function bindTimelineView({ app, book, main, redraw }) {
+  main.querySelector('[data-chronology]').onclick = () => showChronology(app, book, main, redraw);
   if (!book.events) book.events = [];
   main.querySelector('[data-add-ev]')?.addEventListener('click', () => {
     const last = book.events.reduce((max, event) => Math.max(max, event.sortKey), -1);

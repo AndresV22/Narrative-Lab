@@ -100,3 +100,24 @@ test('crea un calendario y contrasta fechas ficticias y eventos', async ({ page:
   await p.click('[data-save-card]');
   await expect(p.locator('[data-issue]')).toContainText('40 Bruma 10');
 });
+test('cronología agrupa escenas simultáneas y filtra, cambia el zoom y abre el editor', async ({
+  page: p,
+}) => {
+  await open(p);
+  await p.click('[data-nav=timeline]');
+  await p.click('[data-chronology]');
+  const grid = p.locator('.nl-chronology');
+  await expect(grid.locator('button')).toHaveCount(3);
+  await expect(grid.getByText('↔ Escena simultánea')).toHaveCount(2);
+  await expect(grid.locator('div').filter({ hasText: 'El faro' })).toContainText('Los barcos');
+  await p.getByLabel('Zoom temporal').selectOption('hour');
+  await expect(grid).toContainText('10:00');
+  await p.getByLabel('Orden', { exact: true }).selectOption('story');
+  await p.getByLabel('Personaje', { exact: true }).selectOption('p');
+  await expect(grid.locator('button')).toHaveCount(2);
+  await p.getByLabel('Lugar', { exact: true }).selectOption('x');
+  await p.getByLabel('Trama', { exact: true }).selectOption('z');
+  await expect(grid.locator('button')).toHaveCount(1);
+  await grid.locator('button').click();
+  await expect(p.locator('[data-sc-title]')).toHaveValue('El faro');
+});

@@ -120,6 +120,7 @@ export function renderTimelineMerged(book, app) {
           <h2 class="text-lg font-semibold text-white">Línea de tiempo</h2>
           <p class="text-xs text-nl-muted mt-2 max-w-xl">Arrastra para reordenar. Pulsa un evento para seleccionarlo y editarlo abajo.</p>
         </div>
+        <button type="button" data-chronology class="rounded-lg border border-nl-border p-2 text-sm">Cronología visual</button>
         <button type="button" data-add-ev class="shrink-0 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm text-white">+ Evento</button>
       </div>
       <div class="relative pl-8">

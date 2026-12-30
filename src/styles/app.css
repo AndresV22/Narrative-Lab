@@ -779,3 +779,11 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-evidence span { display:block; }
 .nl-continuity summary { color:rgb(var(--nl-accent)); font-size:.875rem; padding:.4rem 0; }
 .nl-continuity [data-reason] { display:block; width:100%; }
+.nl-chronology { display:grid; grid-template-columns:minmax(6rem, 9rem) repeat(var(--columns),minmax(12rem,1fr)); gap:.4rem; margin-top:1rem; overflow:auto; max-height:58dvh; border:1px solid rgb(var(--nl-border)); border-radius:.7rem; }
+.nl-chronology > strong,.nl-chronology > b { position:sticky; padding:.7rem; font-size:.86rem; background:rgb(var(--nl-raised)); }
+.nl-chronology > strong { top:0; z-index:2; }
+.nl-chronology > b { left:0; grid-column:1; z-index:1; }
+.nl-chronology > strong:first-child { left:0; z-index:3; }
+.nl-chronology > div { display:grid; align-content:start; gap:.35rem; padding-bottom:.4rem; }
+.nl-chronology button[data-entry] { border-left:3px solid rgb(var(--nl-accent)); display:grid; text-align:left; gap:.2rem; }
+.nl-chronology button.nl-event { border-style:dashed; }
