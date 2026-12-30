@@ -1,3 +1,4 @@
+import { characterHistory } from '../character-continuity.js';
 import { readFileAsDataUrl } from '../../core/utils.js';
 import { exportCharacterPdfPrint, exportAllCharactersPdfPrint } from '../../narrative/export.js';
 import { createCharacter } from '../../domain/models.js';
@@ -126,6 +127,19 @@ export function bindCharactersView({ app, book, main, redraw }) {
       maternalSurname: ch.maternalSurname || '',
       nicknames: ch.nicknames || '',
     };
+    const fields = main.querySelector('[data-bio-fields]');
+    const history = main.querySelector('[data-trajectory]');
+    const bio = main.querySelector('[data-bio]');
+    const trajectory = main.querySelector('[data-history-tab]');
+    function switchTab(showHistory) {
+      fields.hidden = showHistory;
+      history.hidden = !showHistory;
+      bio.setAttribute('aria-pressed', String(!showHistory));
+      trajectory.setAttribute('aria-pressed', String(showHistory));
+      if (showHistory) history.innerHTML = characterHistory(book, { ...ch, ...readCharacterFormValues(main) });
+    }
+    trajectory.onclick = () => switchTab(true);
+    bio.onclick = () => switchTab(false);
     bindCharacterTextareaAutosize(main);
     const displayName = formatCharacterDisplayName(ch);
     main.querySelector('[data-char-img]')?.addEventListener('click', () => {

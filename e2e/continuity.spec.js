@@ -121,3 +121,17 @@ test('cronología agrupa escenas simultáneas y filtra, cambia el zoom y abre el
   await grid.locator('button').click();
   await expect(p.locator('[data-sc-title]')).toHaveValue('El faro');
 });
+test('seguimiento de personaje calcula edad y conserva el borrador de la ficha', async ({
+  page: p,
+}) => {
+  await open(p);
+  await p.click('[data-nav=characters]');
+  await p.click('[data-open-char=p]');
+  await p.fill('[data-f=birthDate]', '02/01/2000');
+  await p.click('[data-history-tab]');
+  const history = p.locator('[data-trajectory]');
+  for (const text of ['El viaje › El faro', 'El viaje › Los barcos', '25 años', 'Isla, Puerto'])
+    await expect(history).toContainText(text);
+  await p.click('[data-bio]');
+  await expect(p.locator('[data-f=birthDate]')).toHaveValue('02/01/2000');
+});
