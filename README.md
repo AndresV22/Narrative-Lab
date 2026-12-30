@@ -84,7 +84,7 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | Comentarios y destacados | Anotar fragmentos de varios párrafos y volver al texto desde una frase destacada. |
 | Búsqueda global y acciones rápidas | Localizar contenido desde la cabecera o abrir una acción con Ctrl/⌘ + K. |
 | Buscar y reemplazar | Revisar coincidencias por campo y excluir las que quieras conservar. |
-| Lectura continua | Saltar a una escena desde el índice y ajustar la fuente, el interlineado y el ancho en pantalla completa. |
+| Modo lectura | Retomar un pasaje, buscar en el manuscrito y revisar comentarios, destacados y marcadores sin perder el lugar. |
 | Panel de progreso | Comparar las palabras escritas con la meta y consultar métricas del fragmento activo. |
 | Análisis narrativo | Revisar avisos sobre la historia y posibles conflictos cronológicos. |
 | Guía de escritura | Consultar la guía desde la barra lateral sin salir de la aplicación. |
@@ -185,7 +185,13 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 
 - En el editor, abre **Consultar** para ver personajes, lugares y notas. Vuelve con **Manuscrito** o Esc para recuperar el cursor y la posición de lectura. Si escribes `@Nombre` y coincide con el nombre de un personaje, pulsa el botón que muestra ese nombre para consultar su ficha. La mención queda como texto.
 - En **Consultar → Diccionario** añade una palabra por línea para que el corrector del navegador omita nombres y términos inventados. La lista es local y se comparte entre libros.
-- En **Capítulos → Lectura continua** puedes leer el libro seguido. El índice agrupa las escenas con viñetas bajo cada capítulo. Pulsa un título para ir al texto y **↑ Índice** para volver. **Pantalla completa** amplía el lector y la barra superior indica tu avance. Abre **Aa** para elegir fuente, tamaño, interlineado y ancho de columna. Las preferencias se recuerdan en el navegador y puedes usar **Restablecer**. Estos ajustes no cambian el manuscrito ni la exportación.
+- Abre **Modo lectura** desde la barra lateral o **Capítulos → Lectura continua**. Usa el índice para ir a un capítulo o escena. La biblioteca ofrece **Continuar leyendo**. El navegador recuerda la posición por libro y puedes elegir **Desde el inicio**.
+- En **Aa**, elige lectura continua, página o doble página en pantallas amplias. Pasa de página con los botones, las flechas del teclado o deslizando el dedo. Puedes ampliar a pantalla completa y ajustar el papel, la fuente, el tamaño, el interlineado, la sangría, la alineación, el espacio entre párrafos y el ancho de la columna continua.
+- Los indicadores muestran el avance y los minutos restantes del capítulo y del libro. En **Aa → Palabras por minuto → Personalizar** puedes indicar tu ritmo. En **Aa** también puedes ocultar los indicadores, los títulos de escena o las anotaciones y restablecer las preferencias. Estos ajustes son locales y no cambian el texto ni la exportación.
+- Selecciona texto dentro de un capítulo o escena para destacar, comentar, copiar, marcar o **Editar**. Tras corregir el pasaje, pulsa **Volver a la lectura**. Con **Marcar** recuperas la selección al abrir el marcador. **Marcadores → Marcar aquí** guarda solo la posición. Para quitar un destacado, selecciona parte de la frase y pulsa **Quitar destacado**.
+- Las vistas de página usan hojas verticales de proporción A5 y texto justificado por defecto. En doble página, el lector muestra una sola hoja en pantallas estrechas.
+- **Revisión** reúne comentarios, destacados y marcadores. Filtra por tipo y fragmento, salta al pasaje y resuelve o reabre comentarios. Los marcadores y el estado de los comentarios viajan en el respaldo JSON. Los respaldos anteriores siguen siendo compatibles.
+- **Buscar** recorre coincidencias con la opción de distinguir mayúsculas. **Exportar** abre las opciones del manuscrito sin salir del lector.
 - En **Buscar y reemplazar** revisa la vista previa, desmarca los campos que quieras conservar y aplica los cambios. Se guarda una copia del libro en el historial antes del reemplazo. La búsqueda distingue mayúsculas y trabaja dentro de cada fragmento de texto, sin atravesar etiquetas de formato.
 
 ### Organización del manuscrito
