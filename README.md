@@ -171,7 +171,7 @@ Agrupada en secciones:
 
 | Sección | Contenido |
 |--------|-----------|
-| **Plan** | Prólogo, capítulos y escenas, modo lectura, actos, epílogo |
+| **Plan** | Prólogo, capítulos y escenas, modo lectura, planificación, actos, epílogo |
 | **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, objetos, línea de tiempo, **Kanban**, extras, notas |
 | **Herramientas** | Frases destacadas, revisión de estilo, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
 | **Guía** | Guía de escritura y manual de usuario |
@@ -200,6 +200,12 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 - **Revisión** reúne comentarios, destacados y marcadores. Filtra por tipo y fragmento, salta al pasaje y resuelve o reabre comentarios. Los marcadores y el estado de los comentarios viajan en el respaldo JSON. Los respaldos anteriores siguen siendo compatibles.
 - **Buscar** recorre coincidencias con la opción de distinguir mayúsculas. **Exportar** abre las opciones del manuscrito sin salir del lector.
 - En **Buscar y reemplazar** revisa la vista previa, desmarca los campos que quieras conservar y aplica los cambios. Se guarda una copia del libro en el historial antes del reemplazo. La búsqueda distingue mayúsculas y trabaja dentro de cada fragmento de texto, sin atravesar etiquetas de formato.
+
+### Planificación de la escritura
+
+En **Plan → Planificación** puedes [definir metas](USER_MANUAL.md#metas-de-escritura) por libro, elegir una fecha objetivo o un ritmo flexible, reservar descansos y [planificar la semana](USER_MANUAL.md#plan-semanal-de-escritura) por días, minutos y capítulos. El resumen compara el plan con el ritmo reciente.
+
+Las [sesiones](USER_MANUAL.md#sesiones-de-escritura) se registran localmente de forma automática o manual. Puedes corregir el historial, distinguir palabras escritas, pegadas y eliminadas y decidir si el pegado cuenta para tus metas. Los respaldos antiguos siguen siendo compatibles.
 
 ### Organización del manuscrito
 

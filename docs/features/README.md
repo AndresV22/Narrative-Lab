@@ -18,6 +18,13 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 
 - [Prólogo y epílogo](prologo/README.md)
 - [Capítulos y escenas](capitulos/README.md)
+- [Metas de escritura](metas-de-escritura/README.md)
+- [Fecha objetivo y descansos](fecha-de-escritura/README.md)
+- [Plan semanal de escritura](semana-de-escritura/README.md)
+- [Sesiones de escritura](sesiones-de-escritura/README.md)
+- [Balance de palabras](balance-de-palabras/README.md)
+- [Historial de sesiones](historial-de-sesiones/README.md)
+- [Previsión de escritura](prevision-de-escritura/README.md)
 - [Actos](actos/README.md)
 - [Explorador](explorador/README.md)
 - [Escaleta y CSV](escaleta/README.md)

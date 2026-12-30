@@ -2,6 +2,16 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.6.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.6.0)
+
+### Planificación de la escritura · Etapa 1
+
+- Metas por libro, día, semana y mes. Fecha objetivo o ritmo flexible, descansos y estimaciones según el avance reciente.
+- Plan semanal de días, minutos y capítulos prioritarios con acceso directo al manuscrito.
+- Sesiones automáticas opcionales y manuales con pausas, registro retroactivo e historial editable.
+- Balance de escritura, pegado y eliminación con ajustes al deshacer y rehacer. El recuento separa las palabras de párrafos contiguos.
+- Planificación incluida en los respaldos JSON sin cambiar los campos anteriores. Las restauraciones del manuscrito conservan el historial de actividad.
+
 ## [1.5.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.5.0) — 2026-12-30
 
 ### Revisión de estilo · Etapa 2

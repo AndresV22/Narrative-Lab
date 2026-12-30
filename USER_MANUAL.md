@@ -20,6 +20,13 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 
 - [Prólogo y epílogo](#prólogo-y-epílogo)
 - [Capítulos y escenas](#capítulos-y-escenas)
+- [Metas de escritura](#metas-de-escritura)
+- [Fecha objetivo y descansos](#fecha-objetivo-y-descansos)
+- [Plan semanal de escritura](#plan-semanal-de-escritura)
+- [Sesiones de escritura](#sesiones-de-escritura)
+- [Balance de palabras](#balance-de-palabras)
+- [Historial de sesiones](#historial-de-sesiones)
+- [Previsión de escritura](#previsión-de-escritura)
 - [Actos](#actos)
 - [Explorador](#explorador)
 - [Escaleta y CSV](#escaleta-y-csv)
@@ -203,6 +210,58 @@ En **Plan → Capítulos y escenas**, pulsa **+ Capítulo**. Abre su título par
 - **Exportar capítulo completo.** Selecciona las opciones de títulos y objetivos y elige un formato. Para compartir una sola escena usa **Exportar** dentro del editor.
 
 Alterna **Lista**, **Explorador** y **Escaleta** para trabajar sobre los mismos contenidos. El navegador recuerda la vista elegida.
+
+### Metas de escritura
+
+Abre **Plan → Planificación → Configuración** dentro de un libro. Define la extensión total y las palabras que quieres escribir cada día, semana o mes. Puedes dejar cualquier meta en 0. Pulsa **Guardar planificación**. La extensión se comparte con los metadatos del libro.
+
+En **Resumen** ves cuánto llevas desde el inicio de cada periodo. La semana empieza el lunes. Por ejemplo, si escribes 300 palabras y eliminas 20, avanzas 300 hacia tu meta diaria y el manuscrito crece 280. El panel de progreso también resume el día y la semana.
+
+En **Historial de metas** puedes consultar la última configuración guardada cada día. Los planes y las sesiones viajan en el respaldo JSON. Los libros antiguos mantienen su extensión objetivo y empiezan sin actividad registrada.
+
+### Fecha objetivo y descansos
+
+En **Planificación → Configuración**, elige **Con fecha objetivo**, indica la extensión prevista y el último día para escribir. Marca tus días habituales. Usa **Añadir descanso** para excluir vacaciones, incluidos ambos extremos del intervalo. Guarda la planificación.
+
+Si faltan 1.200 palabras y hay cuatro días de trabajo disponibles, el resumen sugerirá 300 para hoy. La cifra se recalcula con lo que queda del manuscrito y los días disponibles. Las metas de actividad permanecen independientes. Si ya no quedan días, ajusta el plazo o los descansos.
+
+Elige **A mi ritmo** para trabajar sin fecha límite. Se usa la meta diaria o, si vale 0, la semanal repartida entre los días habituales.
+
+### Plan semanal de escritura
+
+En **Planificación → Semana** usa **Anterior**, **Esta semana** o **Siguiente**. Elige días, minutos por día y capítulos prioritarios. Pulsa **Guardar semana**. Por ejemplo, puedes dedicar tres días de 30 minutos al capítulo del reencuentro.
+
+El cambio solo afecta a esa semana. Los descansos tienen prioridad. Deja todos los días sin marcar para tomarte la semana libre. **Volver al horario habitual** elimina las excepciones, los minutos y las prioridades de esa semana.
+
+En **Resumen → Tu semana** puedes abrir directamente los capítulos elegidos y comparar los minutos registrados con los previstos.
+
+### Sesiones de escritura
+
+El registro automático local está activo por defecto. Al editar el prólogo, un capítulo, una escena o el epílogo empieza una sesión. Se pausa tras cinco minutos sin escribir o al ocultar la pestaña y se reanuda al escribir. Termina tras media hora sin actividad, al cambiar de capítulo y volver a escribir o al cerrar el libro. El tiempo se separa por día local.
+
+En **Planificación → Configuración** puedes desactivar **Registrar sesiones automáticamente**. En **Sesiones**, usa **Iniciar sesión** para dedicar tiempo a escritura, revisión, planificación, investigación, corrección o lectura. Puedes asociar un capítulo. Si ya hay una sesión, pulsa **Finalizar** antes de iniciar otra.
+
+Vuelve a **Sesiones** para **Pausar**, **Reanudar** o **Finalizar**. Si ocultas la pestaña durante una sesión iniciada a mano, pulsa **Reanudar** al volver. Para registrar tiempo fuera de la aplicación usa **Anotar sesión**.
+
+### Balance de palabras
+
+Abre **Planificación → Resumen → Balance de hoy**. Las palabras netas son las escritas más las pegadas menos las eliminadas. Por ejemplo, 100 escritas, 30 pegadas y 10 eliminadas dan 120 netas. Por defecto solo 100 cuentan para las metas. Activa **Contar también las palabras pegadas para las metas** en **Configuración** para que cuenten 130.
+
+Se comparan las palabras antes y después de editar. Alargar una palabra o cambiar su formato no añade otra. Deshacer y rehacer ajustan el registro original. Eliminar escenas o capítulos registra las palabras eliminadas. Organizar escenas, importar un libro o restaurar una versión no se registra como escritura.
+
+La extensión del manuscrito refleja el texto actual, incluidos prólogo y epílogo. Puede diferir del balance de sesiones si has restaurado texto, trabajado con el registro desactivado o anotado trabajo externo.
+
+### Historial de sesiones
+
+En **Planificación → Sesiones**, pulsa **Anotar sesión** para añadir una jornada pasada. Indica fecha, actividad y minutos o palabras. Por ejemplo, registra 40 minutos de investigación en la biblioteca. Pulsa **Guardar sesión**.
+
+En el historial usa **Editar** para corregir un registro terminado o **Eliminar** para quitarlo con confirmación. Si tienes muchas sesiones usa **Mostrar más**. Cambiar los registros modifica las estadísticas, las metas alcanzadas y las estimaciones sin editar el manuscrito. Evita registrar dos veces el mismo trabajo.
+
+### Previsión de escritura
+
+En **Planificación → Resumen** compara el final previsto según tu plan con la estimación basada en tu ritmo reciente. Para la primera fecha se respetan los días de escritura y las vacaciones. Para la segunda se divide el avance neto registrado entre los días naturales desde la primera sesión de los últimos 28 días, incluidos los descansos.
+
+Si quedan 3.000 palabras y avanzas 300 netas al día, la estimación es de diez días. Es orientativa, sobre todo con pocas sesiones. Se necesita una extensión objetivo y un avance neto positivo para ver la previsión reciente.
 
 ### Actos
 
