@@ -11,10 +11,9 @@ import {
   linkPlaceToCharacter,
   linkPlaceToPlot,
   linkPlaceToEvent,
-  removeRelationship,
 } from '../../narrative/relations.js';
 import { showToast } from '../toast.js';
-import { showConfirmModal } from '../ui-modals.js';
+import { bindRelationshipList } from './relationship-list.js';
 import { rerenderRightPanelChrome } from './shared.js';
 
 export function bindRelationsView({ app, book, main, redraw }) {
@@ -242,30 +241,5 @@ export function bindRelationsView({ app, book, main, redraw }) {
     }
     createLink(() => linkCharacterToCharacter(book, a, b, { role }));
   });
-  main.querySelectorAll('[data-rel-del]').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const id = btn.getAttribute('data-rel-del');
-      if (!id) return;
-      const ok = await showConfirmModal(app, {
-        title: 'Eliminar relación',
-        message: '¿Eliminar esta relación del mapa?',
-        confirmLabel: 'Eliminar',
-        danger: true,
-      });
-      if (!ok) return;
-      removeRelationship(book, id);
-      app.persist();
-      redraw();
-    });
-  });
-  book.relationships?.forEach((r) => {
-    main.querySelector(`[data-rel-desc="${r.id}"]`)?.addEventListener('change', (e) => {
-      r.description = /** @type {HTMLTextAreaElement} */ (e.target).value;
-      app.persist();
-    });
-    main.querySelector(`[data-rel-visible="${r.id}"]`)?.addEventListener('change', (e) => {
-      r.disabled = !(/** @type {HTMLInputElement} */ (e.target).checked);
-      app.persist();
-    });
-  });
+  bindRelationshipList(main.querySelector('[data-relation-list]'), book, app);
 }

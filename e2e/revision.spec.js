@@ -180,3 +180,42 @@ test('Asistente avisa de datos incompletos y duplicados sin perder la descripci�
   await expect(page.locator('[data-rel-modal]')).toBeHidden();
   await expect(page.locator('#nl-toast-host')).toContainText('Relación creada');
 });
+
+test('Relaciones pagina, busca sin tildes, filtra y permite editar y eliminar', async ({
+  page,
+}) => {
+  await open(page, 'relations');
+  const root = page.locator('[data-relation-list]');
+  const count = root.locator('[data-rel-count]');
+  const query = root.locator('[data-rel-query]');
+  const kind = root.locator('[data-rel-kind]');
+  const filter = root.locator('[data-rel-filter]');
+  await expect(count).toContainText('1–20 de 129');
+  await expect(root.locator('li')).toHaveCount(20);
+  await root.locator('[data-rel-next]').click();
+  await expect(count).toContainText('21–40 de 129');
+  await kind.selectOption('character_chapter');
+  await expect(count).toContainText('1–20 de 120');
+  await query.fill('ursula');
+  await expect(count).toContainText('Sin coincidencias');
+  await kind.selectOption('');
+  await expect(root.locator('li')).toHaveCount(1);
+  await expect(count).toHaveText('1 relación');
+  await root.locator('summary').click();
+  await root.locator('textarea').fill('Anuncio en el muelle');
+  await root.locator('input[type=checkbox]').uncheck();
+  await query.fill('muelle anuncio');
+  await filter.selectOption('shown');
+  await expect(count).toContainText('Sin coincidencias');
+  await filter.selectOption('hidden');
+  await expect(root.locator('li')).toContainText('Úrsula');
+  await root.locator('summary').click();
+  await expect(root.locator('textarea')).toHaveValue('Anuncio en el muelle');
+  await root.locator('[data-rel-del]').click();
+  await page.click('[data-cf-ok]');
+  await expect(count).toContainText('Sin coincidencias');
+  await root.locator('[data-rel-clear]').click();
+  await expect(count).toContainText('1–20 de 128');
+  await page.locator('.nl-quick-links summary').click();
+  await expect(page.locator('[data-rel-pc-add]')).toBeVisible();
+});

@@ -7,65 +7,9 @@ import { escapeHtml, sortByOrder } from '../../core/utils.js';
 import { formatCharacterDisplayName } from '../../domain/character-display.js';
 import { formatDateTimeShort } from '../../core/date-format.js';
 import {
-  listRelationships,
   CHARACTER_LINK_ROLE_OPTIONS,
-  characterLinkCanonicalPhrase,
 } from '../../narrative/relations.js';
 import { CHARACTER_LINK_ROLE_EDGE_COLORS } from '../../narrative/graph-network.js';
-
-/**
- * @param {import('../../core/types.js').Book} book
- * @param {string} kind
- * @param {string} id
- */
-function entityLabel(book, kind, id) {
-  if (kind === 'character') {
-    const c = book.characters.find((x) => x.id === id);
-    return c ? formatCharacterDisplayName(c) : id;
-  }
-  if (kind === 'chapter') {
-    const c = book.chapters.find((x) => x.id === id);
-    return c?.title || id;
-  }
-  if (kind === 'event') {
-    const e = (book.events || []).find((x) => x.id === id);
-    return e?.title || id;
-  }
-  if (kind === 'scene') {
-    for (const ch of book.chapters || []) {
-      const sc = ch.scenes.find((s) => s.id === id);
-      if (sc) return `${ch.title} · ${sc.title}`;
-    }
-    return id;
-  }
-  if (kind === 'plot') {
-    const p = book.plots?.find((x) => x.id === id);
-    return p?.title || id;
-  }
-  if (kind === 'place') {
-    const pl = book.places?.find((x) => x.id === id);
-    return pl?.name || id;
-  }
-  return id;
-}
-
-/**
- * @param {string} t
- */
-function relTypeLabel(t) {
-  if (t === 'character_chapter') return 'Personaje → Capítulo';
-  if (t === 'character_scene') return 'Personaje → Escena';
-  if (t === 'event_event') return 'Evento ↔ Evento';
-  if (t === 'character_character') return 'Personaje ↔ Personaje';
-  if (t === 'character_event') return 'Personaje → Evento';
-  if (t === 'plot_character') return 'Trama → Personaje';
-  if (t === 'plot_event') return 'Trama → Evento';
-  if (t === 'plot_chapter') return 'Trama → Capítulo';
-  if (t === 'place_character') return 'Lugar → Personaje';
-  if (t === 'place_plot') return 'Lugar → Trama';
-  if (t === 'place_event') return 'Lugar → Evento';
-  return String(t);
-}
 
 /**
  * @param {string} iso
@@ -197,36 +141,6 @@ export function renderRelations(book, _app) {
   const roleOpts = CHARACTER_LINK_ROLE_OPTIONS.map(
     (o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`
   ).join('');
-
-  const relRows = listRelationships(book)
-    .map((r) => {
-      const a = entityLabel(book, r.from.kind, r.from.id);
-      const b = entityLabel(book, r.to.kind, r.to.id);
-      const desc = typeof r.description === 'string' ? r.description : '';
-      const ccPhrase =
-        r.type === 'character_character' && r.from.kind === 'character' && r.to.kind === 'character'
-          ? characterLinkCanonicalPhrase(r, a, b)
-          : '';
-      return `
-        <li class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-2">
-          <div class="flex justify-between gap-2 items-start">
-            <div>
-              <span class="text-[10px] uppercase tracking-wider text-indigo-300/90">${escapeHtml(relTypeLabel(r.type))}</span>
-              <p class="text-sm text-slate-200 mt-1">${escapeHtml(a)} → ${escapeHtml(b)}</p>
-              ${ccPhrase ? `<p class="text-xs text-slate-400 mt-1">${escapeHtml(ccPhrase)}</p>` : ''}
-            </div>
-            <button type="button" data-rel-del="${r.id}" class="text-red-400 text-sm shrink-0">✕</button>
-          </div>
-          <label class="block text-[10px] text-nl-muted">Descripción (por qué están relacionados)</label>
-          <textarea data-rel-desc="${r.id}" rows="2" class="w-full text-xs bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-slate-200">${escapeHtml(desc)}</textarea>
-          <label class="flex items-center gap-2 text-xs text-slate-400 cursor-pointer">
-            <input type="checkbox" data-rel-visible="${r.id}" class="rounded border-nl-border" ${r.disabled ? '' : 'checked'} />
-            <span>Visible en el grafo</span>
-          </label>
-        </li>
-      `;
-    })
-    .join('');
 
   return `
     <div class="nl-view space-y-6">
@@ -375,6 +289,8 @@ export function renderRelations(book, _app) {
         </div>
       </div>
 
+      <details class="nl-quick-links space-y-2">
+        <summary class="cursor-pointer text-sm text-nl-muted">Vínculos rápidos</summary>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Personaje → Capítulo</h3>
         <div class="flex flex-wrap gap-2">
@@ -439,12 +355,25 @@ export function renderRelations(book, _app) {
           <button type="button" data-rel-cc-add class="px-3 py-1 rounded bg-indigo-600 text-sm text-white">Vincular</button>
         </div>
       </section>
-      <div>
-        <h3 class="text-sm font-medium text-slate-200 mb-3">Todas las relaciones</h3>
-        <ul class="space-y-2 text-sm">
-          ${relRows || '<li class="text-nl-muted text-sm">No hay relaciones.</li>'}
-        </ul>
-      </div>
+      </details>
+      <section data-relation-list class="nl-links" aria-label="Listado de relaciones">
+        <div class="nl-links-filters">
+          <input type="search" data-rel-query aria-label="Buscar relaciones" placeholder="Buscar por nombre o descripción…">
+          <select data-rel-kind aria-label="Tipo de relación"><option value="">Todos los tipos</option></select>
+          <select data-rel-filter aria-label="Visibilidad en el grafo">
+            <option value="">Visibles y ocultas</option>
+            <option value="shown">Visibles en el grafo</option>
+            <option value="hidden">Ocultas en el grafo</option>
+          </select>
+          <button type="button" data-rel-clear>Limpiar</button>
+        </div>
+        <div class="nl-links-nav">
+          <span data-rel-count role="status"></span>
+          <button type="button" data-rel-prev>Anterior</button>
+          <button type="button" data-rel-next>Siguiente</button>
+        </div>
+        <ul></ul>
+      </section>
     </div>
   `;
 }
