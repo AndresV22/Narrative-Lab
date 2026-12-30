@@ -679,3 +679,6 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-reader article.no-scenes>h3 {height:0;overflow:hidden;margin:0}
 .nl-reader article:not(.no-marks) [data-nl-highlight-id]{background:#eaa92f66}
 .nl-reader article:not(.no-marks) [data-nl-comment-id]{text-decoration:underline dotted 2px}
+.nl-reader>aside:not([hidden]){position:absolute;inset:0 0 0 auto;z-index:6;width:min(25rem,100%);background:rgb(var(--nl-surface));box-shadow:-10px 0 30px #0003;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
+.nl-reader>aside>*{flex-shrink:0;overflow-wrap:anywhere}
+.nl-reader>aside button{text-align:left}

@@ -21,3 +21,8 @@ test('papel y sangría independientes',async({page:p})=>{
 await read(p);await p.click('dialog summary');await p.selectOption('[name=paper]','sepia');await p.selectOption('[name=indent]','yes');
 await expect(p.locator('dialog .nl-prose p').first()).toHaveCSS('text-indent','30px');
 });
+test('exportar con opciones',async({page:p})=>{
+await read(p);await p.getByRole('dialog').getByText('Exportar',{exact:true}).click();
+await p.check('dialog [data-scene-titles]');const file=p.waitForEvent('download');await p.click('dialog [data-exp=txt]');
+expect((await file).suggestedFilename()).toMatch(/txt$/);
+});

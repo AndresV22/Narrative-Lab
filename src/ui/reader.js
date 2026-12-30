@@ -1,3 +1,4 @@
+import {renderManuscriptOptions} from './views/manuscript-options.js'; import {bindExportView} from './bindings/export.js';
 import { sortByOrder,stripHtml } from '../core/utils.js';
 import {resolveFragment} from '../domain/fragments.js';
 
@@ -167,4 +168,20 @@ export function setupReader(dialog,app,book){
  applyOptions();
 
 
+
+ const drawer=document.createElement('aside');drawer.hidden=true;dialog.append(drawer);
+ function closeDrawer(){drawer.hidden=true;}
+ function openDrawer(title){
+ drawer.replaceChildren();drawer.hidden=false;
+ button('Cerrar panel',closeDrawer,drawer);
+ const h=document.createElement('h2');h.textContent=title;drawer.append(h);
+ }
+ dialog.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!drawer.hidden){e.preventDefault();e.stopImmediatePropagation();closeDrawer();}
+ },true);
+ button('Exportar',()=>{
+ openDrawer('Exportar libro');
+ drawer.insertAdjacentHTML('beforeend',renderManuscriptOptions());
+ bindExportView({book,main:drawer});
+ });
 }
