@@ -7,7 +7,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 ### Continuidad narrativa · Etapa 2
 
 - Conocimiento compara cuándo descubre y cuándo usa un dato cada personaje. Objetos muestra el historial de portadores, lugares y estados, y avisa de usos o entregas incompatibles.
-- Ambas herramientas están disponibles en Continuidad y en la ficha de escena. Los registros usan fechas y horas comparables o, cuando faltan, el orden del manuscrito con un aviso orientativo.
+- Ambas herramientas están disponibles en Continuidad y en la ficha de escena. Objetos también tiene una sección propia en Notas del autor. Los registros usan fechas y horas comparables o, cuando faltan, el orden del manuscrito con un aviso orientativo.
 - Cada libro permite elegir qué comprobar y ajustar el tiempo mínimo de desplazamiento. El informe completo de avisos y decisiones se puede imprimir, guardar como PDF o descargar en DOCX y CSV.
 - Los nuevos datos son opcionales y se conservan al importar y volver a exportar respaldos del esquema 7.
 

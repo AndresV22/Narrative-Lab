@@ -316,3 +316,18 @@ test('las fichas de objetos y conocimiento caben en una pantalla estrecha', asyn
     await dialog.locator('[aria-label=Cerrar]').click();
   }
 });
+
+test('Objetos del autor comparte las fichas con Continuidad', async ({ page: p }) => {
+  await open(p);
+  await p.click('[data-nav=objects]');
+  await p.click('[data-create-record]');
+  await p.fill('[data-record-title]', 'Reloj de arena');
+  await p.click('[data-save-record]');
+  await p.click('[data-record]');
+  await p.fill('[data-record-title]', 'Borrador');
+  await p.click('[data-cancel]');
+  await expect(p.locator('[data-record]')).toContainText('Reloj de arena');
+  await p.click('[data-nav=continuity]');
+  await p.click('[data-records=storyObjects]');
+  await expect(p.locator('[data-record]')).toContainText('Reloj de arena');
+});

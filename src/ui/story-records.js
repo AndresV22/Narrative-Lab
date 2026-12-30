@@ -15,14 +15,13 @@ function choices(items, id, empty) {
   return options(missing ? [...items, { id, name: 'Referencia no disponible' }] : items, id, empty);
 }
 
-export function manageRecords(book, key, onSave, scene) {
+export function manageRecords(book, key, onSave, scene, listHost) {
   const records = book[key] || [];
   const isObject = key === 'storyObjects';
   const actions = isObject ? objectActions : knowledgeActions;
   const title = isObject ? 'Objetos' : 'Conocimiento';
   const singular = isObject ? 'objeto' : 'dato';
-  const dialog = panel(title, '');
-  const body = dialog.querySelector('section');
+  let dialog = listHost ? null : panel(title, '');
   const characters = people(book);
   const rows = sceneRows(book);
   const index = sceneIndex(rows);
@@ -57,6 +56,7 @@ export function manageRecords(book, key, onSave, scene) {
     onSave(key, items);
   }
   function list() {
+    const body = listHost || dialog.querySelector('section');
     body.innerHTML = `<p class="text-sm text-nl-muted">${isObject ? 'Estado, portador y lugar tras el último cambio registrado.' : 'Registra qué descubre o usa cada personaje y en qué escena.'}</p>
   ${scene ? `<p>Escena actual · ${esc(scene.title)}</p>` : ''}
   <button data-create-record>+ Nuevo ${singular}</button>
@@ -73,6 +73,8 @@ export function manageRecords(book, key, onSave, scene) {
       .forEach((b) => (b.onclick = () => edit(records[b.dataset.record])));
   }
   function edit(record) {
+    if (listHost) dialog = panel(title, '');
+    const body = dialog.querySelector('section');
     const draft = record ? structuredClone(record) : { id: uuid(), entries: [] };
     dialog.scrollTop = 0;
     body.innerHTML = `<div class="nl-fields">
@@ -163,7 +165,7 @@ export function manageRecords(book, key, onSave, scene) {
     } else draft.entries.forEach(add);
     if (scene && !record) add();
     body.querySelector('[data-add-entry]').onclick = () => add().querySelector('select').focus();
-    body.querySelector('[data-cancel]').onclick = list;
+    body.querySelector('[data-cancel]').onclick = listHost ? () => dialog.close() : list;
     body.querySelector('[data-remove]')?.addEventListener('click', () => {
       if (window.confirm('¿Eliminar «' + record.title + '» y su historial?'))
         commit(records.filter((r) => r !== record));
@@ -190,6 +192,6 @@ export function manageRecords(book, key, onSave, scene) {
     };
     body.querySelector('[data-record-title]').focus();
   }
-  if (records.length) list();
+  if (listHost || records.length) list();
   else edit();
 }

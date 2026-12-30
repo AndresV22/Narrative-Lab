@@ -364,6 +364,7 @@ export function renderSidebar(app) {
       ${nav('characters', 'Personajes', 'fa-users')}
       ${nav('plots', 'Tramas', 'fa-route')}
       ${nav('places', 'Lugares', 'fa-map-location-dot')}
+      ${nav('objects', 'Objetos', 'fa-box-open')}
       ${nav('timeline', 'Línea de tiempo', 'fa-clock')}
       <button type="button" data-nav="kanban" title="Kanban" aria-label="Kanban" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'kanban' || app.state.view === 'kanbanBoard' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
