@@ -1,3 +1,7 @@
+import { manuscriptStats } from '../narrative/style-stats.js';
+import { statistics, commentsPanel } from './style-insights.js';
+import { exportStyle } from '../narrative/style-report.js';
+import { showToast } from './toast.js';
 import { guidance } from './style-guidance.js';
 import { reviewSettings, rules } from '../domain/style-review.js';
 import { createSnapshot } from '../domain/models.js';
@@ -36,6 +40,7 @@ function edit(app, book, hit, state) {
   back.onclick = () => app.setView('styleReview');
   requestAnimationFrame(() => {
     if (!host.isConnected) return;
+    if (hit.comment) return app.scrollToEditorComment(hit.comment.id);
     jump(host, hit.start);
     const range = rangeAt(host, hit);
     if (range) {
@@ -53,15 +58,37 @@ export function showStyleReview(app, book, main) {
   const p = settings.profiles[settings.active];
   const decisions = new Map(settings.decisions.map((d) => [d.key, d.action]));
   const items = fragments(book);
+  const stats = manuscriptStats(items, book.editorComments);
   const hits = [];
   main.innerHTML = `<div class="nl-view nl-organize nl-continuity nl-style">
 <h2>Revisión de estilo</h2>
 <p>Busca patrones que podrían distraer al leer. Cada aviso es una sugerencia. Elige qué conservar y qué cambiar.</p>
-<div class="nl-actions nl-tabs"><button data-tab="summary">Resumen</button><button data-tab="review">Revisar</button><button data-tab="settings">Configuración</button></div>
+<div class="nl-actions nl-tabs"><button data-tab="summary">Resumen</button><button data-tab="review">Revisar</button><button data-tab="stats">Estadísticas</button><button data-tab="comments">Comentarios</button><button data-tab="settings">Configuración</button></div>
+<details hidden data-export-style><summary>Exportar informe</summary><p>Incluye estadísticas, avisos, decisiones y comentarios pendientes del manuscrito. Revisa el contenido antes de compartirlo.</p><div class="nl-actions"><button data-format="pdf">Imprimir / PDF</button><button data-format="docx">Word (DOCX)</button><button data-format="csv">CSV</button></div></details>
 <p role="status"></p><section></section></div>`;
   const root = main.querySelector('.nl-style');
+  root.addEventListener('reader-closed', () => {
+    const fresh = manuscriptStats(items, book.editorComments);
+    stats.groups.forEach((group, i) => {
+      group.comments = fresh.groups[i].comments;
+    });
+    if (state.tab === 'comments') render();
+  });
   const status = root.querySelector('[role=status]');
   const body = root.querySelector('section');
+  root.querySelectorAll('[data-format]').forEach(
+    (btn) =>
+      (btn.onclick = async () => {
+        btn.disabled = true;
+        try {
+          await exportStyle(book, p, stats, hits, decisions, btn.dataset.format);
+        } catch {
+          showToast('No se pudo exportar el informe de estilo.', 'warning');
+        } finally {
+          btn.disabled = false;
+        }
+      })
+  );
   function save(next) {
     book.styleReview = next;
     app.persist();
@@ -100,6 +127,15 @@ export function showStyleReview(app, book, main) {
       ' pendientes · ' +
       done.length +
       ' decisiones';
+    root.querySelector('[data-export-style]').hidden = false;
+    if (state.tab === 'stats') return statistics(body, stats);
+    if (state.tab === 'comments')
+      return commentsPanel(
+        body,
+        stats,
+        (hit) => edit(app, book, hit, state),
+        () => app.persist()
+      );
     if (state.tab === 'settings') return configure(body, settings, save);
     const categories = Object.entries(rules).filter(([key]) => !p.disabled.includes(key));
     const counts = new Map();
@@ -255,7 +291,10 @@ ${hit.fix !== undefined ? '<button data-preview>Vista previa</button>' : ''}`
       const item = items[n++];
       const template = document.createElement('template');
       template.innerHTML = item.source.read();
-      for (const hit of analyze(paragraphs(template.content), p, skip, session, item)) {
+      const rows = paragraphs(template.content);
+      const found = analyze(rows, p, skip, session, item);
+      stats.collect(item, rows, found);
+      for (const hit of found) {
         hit.key = JSON.stringify([item.kind, item.id, hit.key]);
         hits.push({ ...hit, item });
       }
