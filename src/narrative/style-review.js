@@ -89,7 +89,7 @@ export function analyze(
       const left = text.slice(Math.max(0, at - 32), at),
         right = text.slice(at + size, at + size + 40);
       const sample = text.slice(at, at + Math.min(size, 100));
-      const signature = JSON.stringify([rule, left, sample, size, right, detail]);
+      const signature = JSON.stringify([rule, left, text.slice(at, at + size), right, detail]);
       const occurrence = seen.get(signature) || 0;
       seen.set(signature, occurrence + 1);
       findings.push({
@@ -196,8 +196,15 @@ export function analyze(
         '¿Es diálogo? Comprueba si corresponde una raya (—).'
       );
     if (/^\s*—/.test(text)) {
+      for (const m of text.matchAll(/\.\s+—(?:dijo|preguntó|respondió|murmuró)(?!\p{L})/gu))
+        add(
+          'dialogue',
+          m.index,
+          m[0].length,
+          'Si el inciso introduce un verbo de habla, revisa el punto antes de la raya.'
+        );
       for (const m of text.matchAll(
-        /— +(?=\p{L})|\S—(?=(?:dijo|preguntó|respondió|murmuró)\b)|—(?:Dijo|Preguntó|Respondió|Murmuró)\b|— +[.,;:]/gu
+        /— +(?=\p{L})|\S—(?=(?:dijo|preguntó|respondió|murmuró)(?!\p{L}))|—(?:Dijo|Preguntó|Respondió|Murmuró)(?!\p{L})|— +[.,;:]/gu
       ))
         add(
           'dialogue',
@@ -207,9 +214,9 @@ export function analyze(
         );
     }
     for (const m of text.matchAll(
-      /(?<=\S) {2,}(?=\S)|(?<=\S) +(?=[,.;:!?])|[,;:]{2,}|[!?]{2,}|\.{4,}|(?<!\.)\.\.(?!\.)/gu
+      /(?<=\S)[ \u00a0]{2,}(?=\S)|(?<=\S) +(?=[,.;:!?])|[,;:]{2,}|[!?]{2,}|\.{4,}|(?<!\.)\.\.(?!\.)/gu
     )) {
-      const spaces = m[0].startsWith(' ');
+      const spaces = !m[0].trim();
       add(
         'spacing',
         m.index,

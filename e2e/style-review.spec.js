@@ -86,3 +86,19 @@ test('perfiles y expresiones del autor', async ({ page: p }) => {
   await p.selectOption('[data-profile]', '0');
   await expect(p.locator('[data-category=custom] strong')).toHaveText('0');
 });
+test('configuración accesible con los cuatro temas en una ventana estrecha', async ({
+  page: p,
+}) => {
+  await open(p);
+  await p.click('[data-sidebar-collapse]');
+  await p.setViewportSize({ width: 540, height: 760 });
+  for (const theme of ['lino', 'brasas', 'salvia', 'grafito']) {
+    await p.getByRole('button', { name: 'Cambiar tema' }).click();
+    await p.click('#theme-picker [data-theme-id=' + theme + ']');
+    await p.click('[data-tab=settings]');
+    await expect(p.locator('.nl-style [name=custom]')).toBeVisible();
+    expect(
+      await p.locator('main').evaluate((el) => el.scrollWidth - el.clientWidth)
+    ).toBeLessThanOrEqual(1);
+  }
+});

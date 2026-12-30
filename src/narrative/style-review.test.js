@@ -32,3 +32,15 @@ it('mantiene posiciones entre estilos y separa párrafos', () => {
   expect(h.fix).toBe(' ');
   expect(h.key).not.toBe(analyze([{ text: 'Dos  más.', start: 3 }])[0].key);
 });
+it('detecta puntuación de incisos y espacios de edición sin tocar un espacio protegido aislado', () => {
+  expect(check('—Hola. —dijo Ana.')).toContain('dialogue');
+  expect(check('—Hola —preguntó Ana.')).not.toContain('dialogue');
+  expect(check('Hola\u00a0 Ana.')).toContain('spacing');
+  expect(check('Hola\u00a0Ana.')).not.toContain('spacing');
+});
+it('reactiva una oración larga si cambia después de los primeros cien caracteres', () => {
+  const key = (end) =>
+    analyze([{ text: 'Camino '.repeat(40) + end, start: 0 }]).find((h) => h.rule === 'sentence')
+      .key;
+  expect(key('cerca')).not.toEqual(key('lejos'));
+});
