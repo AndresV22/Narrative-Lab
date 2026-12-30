@@ -2,6 +2,18 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.2.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.2.1)
+
+### Planificación y revisión
+
+- Relaciones permite buscar por nombre o descripción, filtrar por tipo y visibilidad y editar vínculos en páginas de 20. El asistente avisa de selecciones incompletas y duplicados, mantiene el foco dentro del diálogo y se cierra con Esc.
+- El mapa de personajes muestra la red completa al abrirse, evita solapamientos y permite centrar la raíz. Una carga atrasada ya no borra el mapa activo.
+- Tramas conserva los campos al modificar hitos y vuelve al listado tras eliminar una trama.
+- Línea de tiempo conserva los cambios al vincular personajes, respeta fechas textuales antiguas y evita duplicar el orden al crear eventos tras un borrado.
+- Reglas, Extras y Notas guardan el título mientras escribes. Las frases destacadas conservan su texto y avisan si el origen ya no existe.
+- Análisis reconoce los vínculos con eventos, tramas y lugares, y detecta fechas invertidas aunque haya eventos sin fecha comparable entre ellas.
+- Se mantiene el esquema de respaldo JSON v7. Consulta el [informe de revisión](docs/revision-1.2.1.md).
+
 ## [1.2.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.2.0) — 2026-12-29
 
 ### Organización del manuscrito
