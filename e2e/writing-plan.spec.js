@@ -87,3 +87,35 @@ for (const paged of [false, true])
       await expect(p.locator('.nl-plan-grid strong').first()).toHaveText(String(words * 2));
     }
   );
+
+test('semana independiente y acceso al capítulo prioritario', async ({ page: p }) => {
+  await p.click(plan);
+  await p.click('[data-open="Semana"]');
+  await p.fill('[name=minutes]', '30');
+  await p.check('.nl-writing [name=chapter]');
+  await p.click('.nl-writing .nl-primary');
+  await expect(p.locator('.nl-writing')).toContainText('150 minutos previstos');
+  await p.click('[data-open="Semana"]');
+  await p.click('[data-offset="7"]');
+  await expect(p.locator('[name=minutes]')).toHaveValue('0');
+  await p.click('[data-offset="0"]');
+  await expect(p.locator('[name=minutes]')).toHaveValue('30');
+  await p.click('[data-open="Resumen"]');
+  await p.click('[data-focus-chapter]');
+  await expect(p.locator('[data-add-sc]')).toBeVisible();
+});
+test('planificación en ventana estrecha con los cuatro temas', async ({ page: p }) => {
+  await p.click(plan);
+  await p.click('[data-sidebar-collapse]');
+  await p.setViewportSize({ width: 540, height: 760 });
+  for (const theme of ['lino', 'brasas', 'salvia', 'grafito']) {
+    await p.getByRole('button', { name: 'Cambiar tema' }).click();
+    await p.click('#theme-picker [data-theme-id=' + theme + ']');
+    for (const tab of ['Resumen', 'Configuración', 'Semana', 'Sesiones']) {
+      await p.click('.nl-writing nav [data-open="' + tab + '"]');
+      expect(
+        await p.locator('main').evaluate((el) => el.scrollWidth - el.clientWidth)
+      ).toBeLessThanOrEqual(1);
+    }
+  }
+});

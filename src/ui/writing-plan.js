@@ -1,3 +1,4 @@
+import { weekSummary, showWeek } from './writing-week.js';
 import { dayLabel, numberInput, chooseDays } from './writing-controls.js';
 import { sessions } from './writing-sessions.js';
 import { planOf, progress, localDay, saveTargets } from '../domain/writing-plan.js';
@@ -131,10 +132,20 @@ export function showPlan(app, book, root) {
       go();
     };
     root.innerHTML = `<h2>Planificación</h2><p>Organiza tu escritura y consulta el avance de este libro. Puedes empezar a escribir sin definir metas.</p>
- <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Sesiones', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
+ <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Semana', 'Sesiones', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
  <div data-content></div>`;
     const body = root.querySelector('[data-content]');
-    if (tab === 'Resumen') body.innerHTML = summary(book, p);
+    if (tab === 'Resumen') {
+      body.innerHTML = summary(book, p) + weekSummary(book, p);
+      body.querySelectorAll('[data-focus-chapter]').forEach(
+        (button) =>
+          (button.onclick = () => {
+            app.state.chapterId = button.dataset.focusChapter;
+            app.setView('chapter');
+          })
+      );
+    }
+    if (tab === 'Semana') showWeek(body, book, p, save);
     if (tab === 'Sesiones') sessions(body, app, book);
     if (tab === 'Configuración') settings(body, book, p, save);
     root.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => go(b.dataset.open)));
