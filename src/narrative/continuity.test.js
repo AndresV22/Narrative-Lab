@@ -1,0 +1,70 @@
+import { it, expect } from 'vitest';
+import { normalizeBook } from '../domain/models.js';
+import { linkCharacterToScene } from './relations.js';
+import { continuity } from './continuity.js';
+import { storyDay, lifeAt } from './story-time.js';
+
+function story() {
+  const book = normalizeBook({
+    characters: [{ id: 'p', name: 'Ana', birthDate: '01/07/2000', deathDate: '01/07/2030' }],
+    places: [
+      { id: 'x', name: 'Isla' },
+      { id: 'y', name: 'Puerto' },
+    ],
+    events: [{ id: 'e', dateLabel: '2026-01-02', title: 'Llegada' }],
+    chapters: [
+      {
+        id: 'c',
+        scenes: [
+          { id: 's', storyDate: '01/01/2026', storyTime: '09:00', endTime: '11:00', placeId: 'x' },
+          { id: 't', storyDate: '2026-01-01', storyTime: '10:00', placeId: 'y' },
+        ],
+      },
+    ],
+  });
+  for (const id of ['s', 't']) linkCharacterToScene(book, 'p', 'c', id);
+  return book;
+}
+const codes = (b) => continuity(b).map((i) => i.code);
+it('identifica dos ubicaciones simultáneas, pero no inventa horarios ni presencias', () => {
+  const b = story();
+  expect(codes(b)).toEqual(['overlap']);
+  const [, t] = b.chapters[0].scenes;
+  t.storyTime = '';
+  expect(codes(b)).toEqual([]);
+  t.storyTime = '09:00';
+  expect(codes(b)).toEqual(['overlap']);
+  b.relationships.pop();
+  t.povId = 'p';
+  expect(codes(b)).toEqual([]);
+});
+it('contrasta nacimiento, muerte, orden, fechas de eventos y rangos', () => {
+  const b = story();
+  const [s, t] = b.chapters[0].scenes;
+  s.storyDate = 'Día 1';
+  s.eventIds = ['e'];
+  t.storyDate = 'Invierno';
+  expect(codes(b)).toEqual([]);
+  s.storyDate = '02/07/2030';
+  t.storyDate = '01/01/1995';
+  t.endTime = '08:00';
+  expect(codes(b)).toEqual(['event', 'death', 'inverted', 'order', 'birth']);
+  t.temporalType = 'flashback';
+  expect(codes(b)).not.toContain('order');
+  t.temporalType = 'dream';
+  expect(codes(b)).not.toContain('birth');
+});
+it('respeta los cambios de día y los intervalos sin hora final', () => {
+  const b = story();
+  const [s, t] = b.chapters[0].scenes;
+  s.endDate = '02/01/2026';
+  s.endTime = '00:20';
+  s.eventIds = ['e'];
+  t.storyDate = '02/01/2026';
+  t.storyTime = '00:10';
+  expect(codes(b)).toEqual(['overlap']);
+  t.storyTime = '00:21';
+  expect(codes(b)).not.toContain('overlap');
+  expect(storyDay('31/02/2025')).toBeNull();
+  expect(lifeAt(b.characters[0], storyDay('30/06/2025')).age).toBe(24);
+});
