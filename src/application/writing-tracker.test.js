@@ -92,3 +92,19 @@ it('Pomodoro descuenta el descanso y espera el inicio del siguiente bloque', () 
   expect(t.countdown).toBeNull();
   expect(vi.getTimerCount()).toBe(0);
 });
+
+it('usa el mismo instante al pausar el registro y el reloj aunque transcurra un milisegundo', () => {
+  vi.useFakeTimers();
+  let time = 100000;
+  const book = {};
+  const tracker = createWritingTracker(vi.fn(), () => time++);
+  tracker.sync(book);
+  tracker.start('Escritura', '', 1);
+  time += 15000;
+  tracker.pause();
+  time += 2000;
+  tracker.resume();
+  time += 60000;
+  tracker.tick();
+  expect(book.writingPlan.sessions[0].ms).toBe(60000);
+});

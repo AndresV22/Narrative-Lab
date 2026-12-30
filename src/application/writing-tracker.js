@@ -104,11 +104,12 @@ export function createWritingTracker(persist, now = Date.now) {
     book = next;
   }
   function pause() {
-    tick();
+    const time = now();
+    tick(time);
     if (!active() || paused) return;
     if (cycle) {
       clearTimeout(cycle.timeout);
-      cycle.remaining = Math.max(0, cycle.ends - now());
+      cycle.remaining = Math.max(0, cycle.ends - time);
     }
     paused = true;
   }
