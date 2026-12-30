@@ -36,7 +36,6 @@ import {
   renderNoteEditor,
   renderHighlightsList,
   renderHighlightEditor,
-  renderAnalysisPanel,
   renderGraphHost,
   renderSnapshots,
   renderRelations,
@@ -565,24 +564,21 @@ export function renderMain(app) {
     });
     return;
   }
-  if (v === 'styleReview') {
+  if (['styleReview', 'continuity', 'analysis'].includes(v)) {
     main.innerHTML = '<p class="nl-view" role="status">Preparando revisión…</p>';
     const loading = main.firstElementChild;
-    import('./style-review.js').then(({ showStyleReview }) => {
-      if (main.contains(loading)) showStyleReview(app, book, main);
+    const view = {
+      styleReview: () => import('./style-review.js').then(m => m.showStyleReview),
+      continuity: () => import('./continuity.js').then(m => m.showContinuity),
+      analysis: () => import('./views/analysis.js').then(m => () => {
+        main.innerHTML = m.renderAnalysisPanel(book);
+      }),
+    };
+    view[v]().then(render => {
+      if (main.contains(loading)) render(app, book, main);
+    }).catch(() => {
+      if (main.contains(loading)) loading.textContent = 'No se pudo abrir la sección. Vuelve a intentarlo.';
     });
-    return;
-  }
-  if (v === 'continuity') {
-    main.innerHTML = '<p class="nl-view" role="status">Revisando continuidad…</p>';
-    const loading = main.firstElementChild;
-    import('./continuity.js').then(({ showContinuity }) => {
-      if (main.contains(loading)) showContinuity(app, book, main);
-    });
-    return;
-  }
-  if (v === 'analysis') {
-    main.innerHTML = renderAnalysisPanel(book);
     return;
   }
   if (v === 'graph') {

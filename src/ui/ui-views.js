@@ -21,7 +21,6 @@ export {
   renderHighlightsList,
   renderHighlightEditor,
 } from './views/guide-settings-notes.js';
-export { renderAnalysisPanel } from './views/analysis.js';
 export {
   renderGraphHost,
   renderSnapshots,
