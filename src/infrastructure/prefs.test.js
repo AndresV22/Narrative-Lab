@@ -66,3 +66,12 @@ describe('prefs — márgenes y localStorage', () => {
     expect(localStorage.getItem('nl_dashboard_book_ids')).toBeNull();
   });
 });
+
+it('limpia el modo de revisión por libro sin tocar otros datos', () => {
+  localStorage.setItem('nl_live_style_b', 'on');
+  localStorage.setItem('otra_app', '1');
+  clearAllAppLocalPreferences();
+  expect(localStorage.getItem('nl_live_style_b')).toBeNull();
+  expect(localStorage.getItem('otra_app')).toBe('1');
+  localStorage.removeItem('otra_app');
+});

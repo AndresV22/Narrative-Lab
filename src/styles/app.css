@@ -831,3 +831,13 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-style [data-criteria] {margin-top:.65rem;font-size:.85rem}
 .nl-style [data-match] {text-align:left;margin:.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
 .nl-style details {margin:.8rem 0}
+.nl-bars {display:grid;gap:.65rem;margin:1rem 0;font-size:.9rem}
+.nl-bars strong {float:right;color:rgb(var(--nl-accent))}
+.nl-bars progress {width:100%;display:block;accent-color:rgb(var(--nl-accent));height:.65rem}
+.nl-live-list {display:grid;gap:.5rem;overflow-wrap:anywhere}
+.nl-live-list button {text-align:left;white-space:pre-wrap}
+@media screen {
+  ::highlight(nl-error) {text-decoration:underline wavy #dc5555}
+  ::highlight(nl-advice) {text-decoration:underline dotted #c98818}
+  ::highlight(nl-info) {text-decoration:underline dashed #538dd7}
+}

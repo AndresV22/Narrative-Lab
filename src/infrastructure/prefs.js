@@ -338,6 +338,7 @@ export function setSidebarCollapsed(collapsed) {
  */
 export function clearAllAppLocalPreferences() {
   const keys = [
+    ...Object.keys(localStorage).filter(k=>k.startsWith('nl_live_style_')),
     'nl_width_sidebar',
     'nl_width_right',
     'nl_dictionary', 'nl_backup_minutes', 'nl_backup_last',

@@ -120,6 +120,10 @@ export function continuousReading(app) {
   const dialog = panel('Modo lectura', '<nav class="nl-reading" aria-label="Índice del manuscrito"><ol></ol></nav><article></article>');
   readingControls(dialog);
   setupReader(dialog, app, book);
+  const review = app.els.main.querySelector('.nl-style');
+  if (review) dialog.addEventListener('close', () => {
+    if (review.isConnected) review.dispatchEvent(new Event('reader-closed'));
+  }, { once: true });
 }
 
 export function bindBookTools(main, app, book) {
@@ -291,5 +295,16 @@ export function bindManuscriptTools(app, book, kind, id, chapterId) {
     button.onclick = () => references(book, host, character?.name || '');
   };
   host.addEventListener('input', consult);
-  return () => host.removeEventListener('input', consult);
+  let disposeLive;
+  let disposed=false;
+  if (['chapter','scene','prologue','epilogue'].includes(kind)) {
+    import('../editor/style-live.js').then(({bindLive})=>{
+      if (!disposed && host.isConnected) disposeLive=bindLive(app,book,controls,kind,id,panel);
+    });
+  }
+  return () => {
+    disposed=true;
+    disposeLive?.();
+    host.removeEventListener('input', consult);
+  };
 }
