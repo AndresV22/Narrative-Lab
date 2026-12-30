@@ -1,3 +1,4 @@
+import { normalizePlan } from './writing-plan.js';
 import { reviewSettings } from './style-review.js';
 import { storyRecords } from './story-records.js';
 import { continuitySettings } from './continuity-settings.js';
@@ -240,7 +241,7 @@ export function createSnapshot(label, bookPayload, overrides = {}) {
     id: uuid(),
     label: label || 'Snapshot',
     createdAt: new Date().toISOString(),
-    payload: deepClone(bookPayload),
+    payload: deepClone(Object.fromEntries(Object.entries(bookPayload).filter(([key]) => key !== 'writingPlan'))),
     ...overrides,
   };
 }
@@ -452,6 +453,7 @@ export function normalizeBook(raw) {
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
     ...normalizeStates(b.writingStates),
     ...storyRecords(b),
+    ...(b.writingPlan ? { writingPlan: normalizePlan(b.writingPlan) } : {}),
     ...(b.styleReview ? { styleReview: reviewSettings(b.styleReview) } : {}),
     ...(b.continuityRules ? { continuityRules: continuitySettings(b.continuityRules) } : {}),
     ...(validCalendar(b.storyCalendar) ? { storyCalendar: b.storyCalendar } : {}),
