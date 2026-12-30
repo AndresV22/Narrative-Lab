@@ -184,4 +184,32 @@ export function setupReader(dialog,app,book){
  drawer.insertAdjacentHTML('beforeend',renderManuscriptOptions());
  bindExportView({book,main:drawer});
  });
+
+ const bookmarks=book.readingBookmarks??=[];
+ function itemFor(row){return items.find(i=>i.kind===row.sourceKind&&i.id===row.sourceId);}
+ function markAt(item,pos){
+ openDrawer('Nuevo marcador');
+ drawer.insertAdjacentHTML('beforeend','<label>Nombre<input data-mark-name placeholder="Opcional"></label><label>Nota<textarea data-mark-note placeholder="Opcional"></textarea></label>');
+ button('Guardar marcador',()=>{
+ bookmarks.push({sourceKind:item.kind,sourceId:item.id,offset:pos,name:drawer.querySelector('input').value.trim()||item.title,note:drawer.querySelector('textarea').value});
+ app.persist();listMarks();
+ },drawer);
+ drawer.querySelector('input').focus();
+ }
+ function listMarks(){
+ openDrawer('Marcadores de lectura');
+ button('Marcar aquí',()=>markAt(current,offset),drawer);
+ for(const group of groups.values()){
+ const rows=bookmarks.filter(b=>itemFor(b)?.group===group);
+ if(!rows.length)continue;
+ const title=document.createElement('strong');title.textContent=group.title;drawer.append(title);
+ for(const row of rows){
+ const line=document.createElement('div');drawer.append(line);
+ button(row.name+(row.note?' · '+row.note:''),()=>{closeDrawer();go(itemFor(row),row.offset)},line);
+ button('Quitar',()=>{bookmarks.splice(bookmarks.indexOf(row),1);app.persist();listMarks()},line);
+ }
+ }
+ }
+ button('Marcadores',listMarks);
+
 }

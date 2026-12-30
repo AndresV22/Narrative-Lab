@@ -26,3 +26,7 @@ await read(p);await p.getByRole('dialog').getByText('Exportar',{exact:true}).cli
 await p.check('dialog [data-scene-titles]');const file=p.waitForEvent('download');await p.click('dialog [data-exp=txt]');
 expect((await file).suggestedFilename()).toMatch(/txt$/);
 });
+test('marcadores independientes',async({page:p})=>{
+await read(p);await p.locator('dialog').getByText('Marcadores',{exact:true}).click();await p.click('text=Marcar aquí');
+await p.fill('[data-mark-name]','Pista');await p.click('text=Guardar marcador');await expect(p.locator('dialog aside')).toContainText('Pista');
+});
