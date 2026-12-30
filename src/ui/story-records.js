@@ -62,10 +62,7 @@ export function manageRecords(book, key, onSave, scene) {
   <button data-create-record>+ Nuevo ${singular}</button>
   <div class="nl-record-list">${records
     .map(
-      (
-        r,
-        i
-      ) => `<button data-record="${i}">${isObject && safePicture(r.imageDataUrl) ? `<img alt="" class="w-16 rounded" src="${esc(r.imageDataUrl)}">` : ''}<strong>${esc(r.title)}</strong>
+      (r, i) => `<button data-record="${i}">${isObject && safePicture(r.imageDataUrl) ? `<img alt="" class="w-16 rounded" src="${esc(r.imageDataUrl)}">` : ''}<strong>${esc(r.title)}</strong>
     <span>${esc(summary(r))}</span>
     <small>${r.entries.length} registros ${scene && r.entries.some((e) => e.sceneId === scene.id) ? '· En esta escena' : ''}</small></button>`
     )
@@ -77,6 +74,7 @@ export function manageRecords(book, key, onSave, scene) {
   }
   function edit(record) {
     const draft = record ? structuredClone(record) : { id: uuid(), entries: [] };
+    dialog.scrollTop = 0;
     body.innerHTML = `<div class="nl-fields">
     <label class="wide">${isObject ? 'Nombre del objeto' : 'Información o secreto'}<input data-record-title required value="${esc(draft.title)}"></label>
     <label class="wide">Descripción<textarea data-description rows="2">${esc(draft.description)}</textarea></label>
@@ -94,6 +92,7 @@ export function manageRecords(book, key, onSave, scene) {
    }
    </div><h3>Historial</h3>
    <p class="text-sm text-nl-muted">Se usan las fechas comparables. Sin fecha u hora suficiente, el orden del manuscrito es orientativo.</p>
+   ${scene?`<p>Al añadir un registro se selecciona «${esc(scene.title)}».</p>`:''}
    <div data-entries></div>
    <button data-add-entry ${scenes.length ? '' : 'disabled'}>+ Añadir registro</button>
    ${!scenes.length ? '<p>Crea una escena para añadir registros.</p>' : ''}
@@ -162,7 +161,7 @@ export function manageRecords(book, key, onSave, scene) {
       history.forEach((h) => add(h.entry));
       draft.entries.filter((e) => !index.has(e.sceneId)).forEach(add);
     } else draft.entries.forEach(add);
-    if (scene && !draft.entries.some((e) => e.sceneId === scene.id)) add();
+    if (scene && !record) add();
     body.querySelector('[data-add-entry]').onclick = () => add().querySelector('select').focus();
     body.querySelector('[data-cancel]').onclick = list;
     body.querySelector('[data-remove]')?.addEventListener('click', () => {

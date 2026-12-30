@@ -285,3 +285,34 @@ test('el informe conserva decisiones y contexto en CSV, DOCX e impresión', asyn
   await p.click('[data-report=pdf]');
   expect(await p.evaluate(() => window.report)).toContain('Dos testimonios');
 });
+
+test('la ficha no añade usos implícitos ni guarda cambios de objetos al cancelar', async ({
+  page: p,
+}) => {
+  await open(p, (b) => {
+    b.storyObjects = [{ id: 'i', title: 'La carta', entries: [] }];
+  });
+  await p.locator('[data-edit-card]').first().click();
+  await p.click('dialog [data-records=storyObjects]');
+  await p.click('[data-record]');
+  await expect(p.locator('[data-scene-ref]')).toHaveCount(0);
+  await p.click('[data-add-entry]');
+  await expect(p.locator('[data-scene-ref]')).toHaveValue('s');
+  await p.selectOption('[data-action-ref]', 'lost');
+  await p.click('[data-save-record]');
+  await p.getByRole('dialog', { name: 'Ficha de escena' }).getByLabel('Cerrar').click();
+  await p.click('[data-records=storyObjects]');
+  await expect(p.locator('[data-record]')).toContainText('0 registros');
+});
+
+test('las fichas de objetos y conocimiento caben en una pantalla estrecha', async ({ page: p }) => {
+  await open(p);
+  await p.setViewportSize({ width: 390, height: 750 });
+  for (const key of ['storyObjects', 'knowledgeFacts']) {
+    await p.click('[data-records=' + key + ']');
+    await p.click('[data-add-entry]');
+    const dialog = p.locator('dialog[open]');
+    expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    await dialog.locator('[aria-label=Cerrar]').click();
+  }
+});
