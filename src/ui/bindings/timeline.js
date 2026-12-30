@@ -60,9 +60,17 @@ export function bindTimelineView({ app, book, main, redraw }) {
       const dateIn = /** @type {HTMLInputElement|null} */ (
         main.querySelector(`[data-ev-date="${ev.id}"]`)
       );
-      if (dateIn) {
-        const iso = displayDateToIso(ev.dateLabel || '');
-        dateIn.value = iso || '';
+      const label = ev.dateLabel || '';
+      dateIn.value = displayDateToIso(label) || (/^\d{4}-\d{2}-\d{2}$/.test(label) ? label : '');
+      const legacy = main.querySelector('[data-ev-label]');
+      if (label && !dateIn.value) {
+        legacy.hidden = false;
+        legacy.querySelector('span').textContent = label;
+        legacy.querySelector('button').onclick = () => {
+          ev.dateLabel = '';
+          legacy.hidden = true;
+          app.persist();
+        };
       }
       const fields = [
         ['title', 'title'],
@@ -78,6 +86,7 @@ export function bindTimelineView({ app, book, main, redraw }) {
             if (!Number.isNaN(order)) ev.sortKey = order;
           } else if (key === 'date') {
             ev.dateLabel = isoDateToDisplay(field.value);
+            legacy.hidden = true;
           } else {
             ev[property] = field.value;
           }
@@ -85,7 +94,6 @@ export function bindTimelineView({ app, book, main, redraw }) {
         });
       }
       main.querySelector('[data-save-ev]')?.addEventListener('click', () => {
-        ev.dateLabel = isoDateToDisplay(dateIn.value);
         app.state.timelineEventId = null;
         app.persist();
         app.refresh();

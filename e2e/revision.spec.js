@@ -116,3 +116,13 @@ test('Eventos conserva el borrador al vincular y quitar personajes', async ({ pa
   await expect(page.locator('[data-ev-title]')).toHaveValue('Niebla gris');
   await expect(page.locator('[data-ev-body]')).toHaveValue('El puerto');
 });
+test('Fechas antiguas se conservan al guardar y admiten reemplazo', async ({ page }) => {
+  await open(page, 'timeline');
+  await page.click('[data-timeline-ev=e1]');
+  await page.click('[data-save-ev]');
+  await expect(page.locator('[data-timeline-ev=e1]')).toContainText('Invierno');
+  await page.click('[data-timeline-ev=e1]');
+  await page.fill('[data-ev-date]', '1990-05-24');
+  await page.click('[data-save-ev]');
+  await expect(page.locator('[data-timeline-ev=e1]')).toContainText('24/05/1990');
+});
