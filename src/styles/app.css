@@ -682,3 +682,4 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-reader>aside:not([hidden]){position:absolute;inset:0 0 0 auto;z-index:6;width:min(25rem,100%);background:rgb(var(--nl-surface));box-shadow:-10px 0 30px #0003;overflow:auto;padding:1rem;display:flex;flex-direction:column;gap:.6rem}
 .nl-reader>aside>*{flex-shrink:0;overflow-wrap:anywhere}
 .nl-reader>aside button{text-align:left}
+.nl-read-selection:not([hidden]){position:absolute;inset:auto 0 3rem;margin:auto;width:fit-content;max-width:95%;display:flex;justify-content:center;flex-wrap:wrap;padding:.45rem;background:rgb(var(--nl-surface));border:1px solid rgb(var(--nl-border));border-radius:.7rem;box-shadow:0 5px 25px #0004}

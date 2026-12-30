@@ -30,3 +30,11 @@ test('marcadores independientes',async({page:p})=>{
 await read(p);await p.locator('dialog').getByText('Marcadores',{exact:true}).click();await p.click('text=Marcar aquí');
 await p.fill('[data-mark-name]','Pista');await p.click('text=Guardar marcador');await expect(p.locator('dialog aside')).toContainText('Pista');
 });
+async function choose(p,label){
+await p.locator('dialog .nl-prose p').first().dblclick();
+await p.locator('.nl-read-selection').getByText(label,{exact:true}).click();
+}
+test('destacado compartido',async({page:p})=>{
+await read(p);await choose(p,'Destacar');await expect(p.locator('dialog [data-nl-highlight-id]')).toBeVisible();
+await p.click('dialog [aria-label=Cerrar]');await p.click('[data-nav=highlights]');await expect(p.locator('[data-open-hl]')).toHaveCount(1);
+});

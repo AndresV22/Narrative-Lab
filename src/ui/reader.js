@@ -1,3 +1,4 @@
+import {createEditorComment,createHighlight} from '../domain/models.js';
 import {renderManuscriptOptions} from './views/manuscript-options.js'; import {bindExportView} from './bindings/export.js';
 import { sortByOrder,stripHtml } from '../core/utils.js';
 import {resolveFragment} from '../domain/fragments.js';
@@ -211,5 +212,51 @@ export function setupReader(dialog,app,book){
  }
  }
  button('Marcadores',listMarks);
+
+
+ const menu=document.createElement('div');menu.className='nl-read-selection';menu.hidden=true;dialog.append(menu);
+ let selected;
+ function pick(){
+ const sel=window.getSelection();
+ if(!sel.rangeCount||sel.isCollapsed)return;
+ const range=sel.getRangeAt(0);
+ const item=items.find(i=>i.body.contains(range.commonAncestorContainer));
+ if(!item)return;
+ const before=range.cloneRange();before.selectNodeContents(item.body);before.setEnd(range.startContainer,range.startOffset);
+ const start=before.toString().length;
+ selected={item,start,end:start+range.toString().length,text:sel.toString()};
+ menu.hidden=false;
+ }
+ article.addEventListener('pointerup',()=>requestAnimationFrame(pick));
+ article.addEventListener('keyup',pick);
+ dialog.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))menu.hidden=true;});
+ menu.addEventListener('click',()=>{menu.hidden=true;});
+ function annotate(body){
+ const {item,start,end,text}=selected;
+ const template=document.createElement('template');template.innerHTML=item.source.read();
+ if(template.content.textContent!==item.body.textContent||start===end)return;
+ const type=body?'comment':'highlight';
+ const extra={chapterId:item.chapterId||''};
+ const row=body?createEditorComment(book.id,item.kind,item.id,body,extra):createHighlight(book.id,item.kind,item.id,text,extra);
+ let cursor=0;
+ for(const n of textNodes(template.content)){
+ const a=Math.max(0,start-cursor),b=Math.min(n.length,end-cursor);
+ cursor+=n.length;
+ if(a>=b)continue;
+ const span=document.createElement('span');span.className='nl-'+type+'-mark';span.setAttribute('data-nl-'+type+'-id',row.id);
+ const range=document.createRange();range.setStart(n,a);range.setEnd(n,b);range.surroundContents(span);
+ }
+ item.source.write(template.innerHTML);
+ (body?book.editorComments:book.highlights).push(row);app.persist();
+ draw(item);closeDrawer();
+ }
+ button('Destacar',()=>annotate(),menu);
+ button('Comentar',()=>{
+ openDrawer('Comentar pasaje');
+ const input=document.createElement('textarea');input.placeholder='Comentario';drawer.append(input);
+ button('Guardar comentario',()=>{if(input.value.trim())annotate(input.value.trim())},drawer);input.focus();
+ },menu);
+ button('Marcar',()=>markAt(selected.item,selected.start),menu);
+ button('Copiar',async()=>{try{await navigator.clipboard.writeText(selected.text)}catch{openDrawer('Copia el texto');const t=document.createElement('textarea');t.value=selected.text;drawer.append(t);t.select();}},menu);
 
 }
