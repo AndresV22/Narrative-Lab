@@ -42,3 +42,6 @@ test('corregir y volver',async({page:p})=>{
 await read(p);await choose(p,'Editar');await p.keyboard.type('Nueva ');await p.getByText('← Volver a la lectura').click();
 await expect(p.locator('dialog article')).toContainText('Nueva');
 });
+test('resolver comentarios de lectura',async({page:p})=>{
+await read(p);await choose(p,'Comentar');await p.fill('dialog aside textarea','Verificar');await p.click('text=Guardar comentario');await p.getByText('Revisión · 1').click();await p.click('text=Resolver');await expect(p.locator('dialog aside')).toContainText('Reabrir');
+});

@@ -10,3 +10,9 @@ it('reexporta un libro anterior con sus notas y marcadores opcionales',()=>{
  expect(copy.notes[0].content).toBe('texto');
  expect(copy.readingBookmarks).toEqual(book.readingBookmarks);
 });
+it('conserva el estado opcional del comentario',()=>{
+ const old=normalizeBook({editorComments:[{id:'c',body:'Nota'}]});
+ expect(old.editorComments[0].resolved).toBeFalsy();
+ old.editorComments[0].resolved=true;
+ expect(normalizeBook(old).editorComments[0].resolved).toBe(true);
+});

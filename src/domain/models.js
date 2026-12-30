@@ -480,6 +480,7 @@ function normalizeEditorComment(raw) {
     createdAt: typeof c.createdAt === 'string' ? c.createdAt : now,
     chapterId: typeof c.chapterId === 'string' ? c.chapterId : '',
   };
+  if (c.resolved === true) o.resolved = true;
   if (typeof c.updatedAt === 'string' && c.updatedAt) o.updatedAt = c.updatedAt;
   return createEditorComment(
     String(c.bookId || ''),

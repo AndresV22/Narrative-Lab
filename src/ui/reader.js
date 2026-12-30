@@ -249,7 +249,7 @@ export function setupReader(dialog,app,book){
  }
  item.source.write(template.innerHTML);
  (body?book.editorComments:book.highlights).push(row);app.persist();
- draw(item);closeDrawer();
+ draw(item);countPending();closeDrawer();
  }
  button('Destacar',()=>annotate(),menu);
  button('Comentar',()=>{
@@ -273,5 +273,41 @@ export function setupReader(dialog,app,book){
  back.onclick=()=>document.querySelector('[data-nav=reader]').click();
  requestAnimationFrame(()=>{if(host.isConnected)jump(host,start);});
  },menu);
+
+
+ const reviewButton=button('Revisión',review);
+ function observations(){
+ return [...book.editorComments.map(r=>[r,r.resolved?'resolved':'pending']),...book.highlights.map(r=>[r,'highlight']),...bookmarks.map(r=>[r,'bookmark'])].filter(([r])=>itemFor(r));
+ }
+ function countPending(){reviewButton.textContent='Revisión · '+observations().filter(([,k])=>k==='pending').length;}
+ countPending();
+ function review(){
+ openDrawer('Revisión');
+ const kind=document.createElement('select'),scope=document.createElement('select'),rows=document.createElement('div');
+ kind.setAttribute('aria-label','Tipo de observación');scope.setAttribute('aria-label','Capítulo o escena');
+ for(const [key,label] of Object.entries({all:'Todas',pending:'Pendientes',resolved:'Resueltos',highlight:'Destacados',bookmark:'Marcadores'}))kind.add(new Option(label,key));
+ scope.add(new Option('Todo el libro',''));
+ items.forEach((i,n)=>scope.add(new Option(i.kind==='scene'?i.group.title+' · '+i.title:i.title,String(n))));
+ drawer.append(kind,scope,rows);
+ function refresh(){
+ countPending();rows.replaceChildren();
+ const fragment=items[scope.value];
+ for(const [r,k] of observations()){
+ const i=itemFor(r);
+ if(kind.value!=='all'&&k!==kind.value)continue;
+ if(fragment&&(fragment.kind==='scene'?i!==fragment:i.group!==fragment.group))continue;
+ const line=document.createElement('div');line.className='py-2 border-b border-nl-border';rows.append(line);
+ button(i.title+' · '+(r.body||r.excerpt||r.name||'Marcador'),()=>{
+ const mark=[...i.body.querySelectorAll('span')].find(s=>s.dataset.nlCommentId===r.id||s.dataset.nlHighlightId===r.id);
+ let pos=r.offset||0;
+ if(mark){const range=document.createRange();range.selectNodeContents(i.body);range.setEndBefore(mark);pos=range.toString().length;}
+ closeDrawer();go(i,pos);
+ },line);
+ if(k==='pending'||k==='resolved')button(r.resolved?'Reabrir':'Resolver',()=>{r.resolved=!r.resolved;app.persist();refresh()},line);
+ }
+ if(!rows.children.length)rows.textContent='Sin observaciones';
+ }
+ kind.onchange=scope.onchange=refresh;refresh();
+ }
 
 }
