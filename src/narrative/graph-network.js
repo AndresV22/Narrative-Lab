@@ -365,7 +365,7 @@ export function buildCharacterNetworkLayout(book, rootId) {
       const n2 = nodes.get(pb);
       if (!n1 || !n2) continue;
       const midX = (n1.x + n2.x) / 2;
-      const spread = Math.min(56, CELL_W * 0.4);
+      const spread = CELL_W;
       chList.forEach((cid, i) => {
         const n = nodes.get(cid);
         if (!n) return;
@@ -416,6 +416,17 @@ export function buildCharacterNetworkLayout(book, rootId) {
 
   alignCoparentHorizontalSpacing();
   applyCenterChildrenUnderParents();
+
+  // El centrado puede situar a dos familias o parejas en el mismo espacio.
+  for (const row of byLayer.values()) {
+    const boxes = row.map(id => nodes.get(id)).sort((a, b) => a.x - b.x);
+    for (let i = 1; i < boxes.length; i++) {
+      const left = boxes[i - 1];
+      const right = boxes[i];
+      const gap = nodeHalfWidth(left.label) + nodeHalfWidth(right.label) + 24;
+      right.x = Math.max(right.x, left.x + gap);
+    }
+  }
 
   let minXNode = Infinity;
   let maxXNode = -Infinity;
