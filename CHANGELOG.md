@@ -2,6 +2,16 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.3.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.3.0)
+
+### Lectura y revisión
+
+- Modo lectura recuerda el pasaje por libro. Desde la biblioteca puedes continuar leyendo y consultar el avance y el tiempo restante por capítulo y libro.
+- El lector ofrece vista continua, página y doble página, opciones de papel y párrafo, navegación por gestos y teclado, búsqueda y exportación del manuscrito.
+- Al seleccionar texto puedes comentar, destacar, copiar, guardar un marcador o abrir el editor y volver al pasaje.
+- Revisión agrupa comentarios, destacados y marcadores con filtros. Puedes resolver y reabrir comentarios desde el lector y el editor.
+- Los respaldos JSON conservan los marcadores y el estado de los comentarios mediante campos opcionales compatibles con libros anteriores.
+
 ## [1.2.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.2.1) — 2026-12-29
 
 ### Planificación y revisión
