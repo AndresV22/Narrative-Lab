@@ -330,7 +330,7 @@ export function setupReader(dialog, app, book) {
   button('Exportar', () => {
     openDrawer('Exportar libro');
     drawer.insertAdjacentHTML('beforeend', renderManuscriptOptions());
-    bindExportView({ book, main: drawer });
+    bindExportView({ app, book, main: drawer });
   });
 
   const bookmarks = (book.readingBookmarks ??= []);

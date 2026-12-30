@@ -3,7 +3,7 @@ import { bindExportView } from './bindings/export.js';
 import { exportEditorFragmentPdfPrint } from '../narrative/export.js';
 import { resolveFragment } from '../domain/fragments.js';
 
-export function openEditorExport({ book, kind, id, chapterId, html }) {
+export function openEditorExport({ app, book, kind, id, chapterId, html }) {
   const isScene = kind === 'scene';
   const chapter =
     isScene || kind === 'chapter'
@@ -51,7 +51,7 @@ export function openEditorExport({ book, kind, id, chapterId, html }) {
       source = { ...book, chapters: [{ ...chapter, content: isScene ? '' : html, scenes }] };
       if (!isScene) main.querySelector('[data-scene-titles]').closest('label').remove();
     }
-    bindExportView({ main, book: source, chapter: scope.value === 'book' ? null : chapter });
+    bindExportView({ app, main, book: source, chapter: scope.value === 'book' ? null : chapter });
   }
   scope.onchange = render;
   dialog.addEventListener(

@@ -647,7 +647,7 @@ function processBlockForDocx(node, out, docx) {
  * @param {string} html
  * @param {string} filenameStem
  */
-export async function exportDocxFromHtml(html, filenameStem) {
+export async function exportDocxFromHtml(html, filenameStem, page) {
   let docx;
   try {
     docx = await import('docx');
@@ -673,7 +673,7 @@ export async function exportDocxFromHtml(html, filenameStem) {
     children.push(new Paragraph({ children: [new TextRun({ text: '', ...docxDefaultRunStyleProps() })] }));
   }
   const pageId = getEditorPageSize();
-  const dims = editorPageSizeToDocxTwips(pageId);
+  const dims = page ? {width:cmToPageTwip(page.width/10),height:cmToPageTwip(page.height/10)} : editorPageSizeToDocxTwips(pageId);
   const mt = cmToPageTwip(getEditorMarginVerticalCm());
   const ms = cmToPageTwip(getEditorMarginHorizontalCm());
   const doc = new Document({
@@ -686,7 +686,10 @@ export async function exportDocxFromHtml(html, filenameStem) {
               height: dims.height,
               orientation: PageOrientation.PORTRAIT,
             },
-            margin: {
+            margin: page ? {
+              top:cmToPageTwip(page.top/10),bottom:cmToPageTwip(page.bottom/10),
+              left:cmToPageTwip(page.inner/10),right:cmToPageTwip(page.outer/10)
+            } : {
               top: mt,
               right: ms,
               bottom: mt,
@@ -724,7 +727,7 @@ export async function exportReferenceBundleDocx(book) {
  * @param {string} bookId
  * @param {string} downloadFilename
  */
-export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename) {
+export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename, publication) {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const mimetype = 'application/epub+zip';
@@ -743,8 +746,9 @@ export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFil
 <package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0">
   <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
     <dc:title>${escapedTitle}</dc:title>
-    <dc:language>es</dc:language>
-    <dc:identifier id="bookid">urn:uuid:${bookId}</dc:identifier>
+    <dc:language>${escape(publication?.language || "es")}</dc:language>
+    ${publication?.xml || ""}
+    <dc:identifier id="bookid">urn:uuid:${escape(bookId)}</dc:identifier>
   </metadata>
   <manifest>
     <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
@@ -765,7 +769,7 @@ export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFil
   const articleXml = new XMLSerializer().serializeToString(xhtml.body.firstElementChild);
   const chapterXhtml = `<?xml version="1.0" encoding="UTF-8"?>
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
-<head><title>${escapedTitle}</title><style type="text/css">${epubCss}</style></head>
+<head><title>${escapedTitle}</title><style type="text/css">${publication?.css || epubCss}</style></head>
 <body>${articleXml}</body>
 </html>`;
 
@@ -773,7 +777,7 @@ export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFil
 <html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
 <head><title>Nav</title></head>
 <body>
-  <nav epub:type="toc"><ol><li><a href="chapter.xhtml">${escapedTitle}</a></li></ol></nav>
+  <nav epub:type="toc"><ol>${publication?.nav || `<li><a href="chapter.xhtml">${escapedTitle}</a></li>`}</ol></nav>
 </body>
 </html>`;
 

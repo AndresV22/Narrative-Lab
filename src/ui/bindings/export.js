@@ -1,3 +1,4 @@
+import { profileSelector } from './publication.js';
 import {
   exportMarkdown,
   exportTxt,
@@ -25,7 +26,8 @@ const reference = new Map([
   ['epub', exportReferenceBundleEpub],
 ]);
 
-export function bindExportView({ book, main, chapter }) {
+export function bindExportView({ app, book, main, chapter }) {
+  const select = profileSelector(app, book, main);
   function bindButtons(attribute, formats) {
     main.querySelectorAll(`[${attribute}]`).forEach((button) => {
       button.addEventListener('click', async () => {
@@ -33,6 +35,14 @@ export function bindExportView({ book, main, chapter }) {
         try {
           if (formats === reference) {
             await run?.(book);
+          } else if (select.value) {
+            const { prepare, exportEdition } = await import('../publication-export.js');
+            const p = {
+              ...book.publication.profiles[+select.value],
+              format: button.getAttribute(attribute),
+            };
+            const layout = await prepare(book, p, chapter?.id);
+            await exportEdition(book, p, layout);
           } else {
             await run?.(book, {
               chapterId: chapter?.id,

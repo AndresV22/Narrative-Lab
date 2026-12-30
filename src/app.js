@@ -280,7 +280,7 @@ export class App {
         onExportFragment: () => {
           const b = this.getCurrentBook();
           if (!b || !this.editor) return;
-          openEditorExport({ book: b, kind, id, chapterId, html: this.editor.getHtml() });
+          openEditorExport({ app: this, book: b, kind, id, chapterId, html: this.editor.getHtml() });
         },
       });
     }
