@@ -693,3 +693,20 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 @media(min-width:900px){.nl-reader .paged.double article{column-count:2}}
 .nl-reader footer button{padding:0 .75rem;font-size:1.25rem}
 .nl-reader footer button:disabled{opacity:.5}
+.nl-reader progress{appearance:none;border:none;background:rgb(var(--nl-border))}
+.nl-reader progress::-webkit-progress-bar{background:rgb(var(--nl-border))}
+.nl-reader progress::-webkit-progress-value{background:rgb(var(--nl-accent))}
+.nl-reader progress::-moz-progress-bar{background:rgb(var(--nl-accent))}
+.nl-reader .nl-prose ul{list-style:disc;padding-inline-start:1.5em}
+.nl-reader .nl-prose ol{list-style:decimal;padding-inline-start:1.5em}
+.nl-reader .nl-prose blockquote{border-color:rgb(var(--nl-accent))}
+.nl-reader aside select{max-width:100%;text-overflow:ellipsis}
+.nl-reader footer span:first-child{overflow-wrap:anywhere;max-height:3.6em;overflow:auto}
+.nl-reader footer span:not(:first-child){white-space:nowrap}
+@media(max-width:700px){
+.nl-reader form{flex-wrap:nowrap;justify-content:start;overflow-x:auto;position:static;flex-shrink:0}
+.nl-reader form button{white-space:nowrap}
+.nl-reader .nl-reader-options{top:3.5rem;max-height:calc(100% - 4rem)}
+.nl-reader footer{font-size:.75rem;padding:.25rem}
+.nl-reader .nl-find{max-height:30%;overflow:auto;flex-shrink:0}
+}

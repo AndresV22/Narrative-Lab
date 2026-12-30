@@ -183,6 +183,11 @@ test('el lector indica el avance y permite ampliar sin la API de pantalla comple
   page,
 }) => {
   await book(page);
+  // El manuscrito debe ocupar más de una pantalla incluso con la barra compacta.
+  for (let i = 0; i < 5; i++) {
+    await page.keyboard.press('Enter');
+    await page.keyboard.type('Regresaron al puerto al amanecer.');
+  }
   await page.click('[data-index]');
   await page.evaluate(() => {
     document.documentElement.requestFullscreen = undefined;

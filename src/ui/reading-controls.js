@@ -46,7 +46,7 @@ export function readingControls(dialog) {
   const progress = dialog.querySelector('progress');
   const section = dialog.querySelector('section');
   function update() {
-    if (section.classList.contains("paged")) return;
+    if (section.classList.contains('paged')) return;
     const distance = section.scrollHeight - section.clientHeight;
     progress.value = distance ? section.scrollTop / distance : 1;
   }
