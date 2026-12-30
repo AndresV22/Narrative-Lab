@@ -1,6 +1,6 @@
 import { it, expect } from 'vitest';
 import { normalizePlan } from './writing-plan.js';
-import { activityDays, monthDates, adjacentMonth } from './writing-activity.js';
+import { writingStreak, activityDays, monthDates, adjacentMonth } from './writing-activity.js';
 it('agrupa sesiones por día y aplica la meta y pegado históricos', () => {
   const date = '2028-02-29';
   const plan = normalizePlan({
@@ -17,4 +17,19 @@ it('agrupa sesiones por día y aplica la meta y pegado históricos', () => {
   expect(days.get(date)).toMatchObject({ credit: 30, daily: 30, met: true, net: 25 });
   expect(monthDates('2028-02').at(-1)).toBe(date);
   expect(adjacentMonth('2028-01', -1)).toBe('2027-12');
+});
+
+it('las rachas respetan el fin de semana, vacaciones, pegado y el día en curso', () => {
+  const plan = normalizePlan({
+    breaks: [{ from: '2027-01-11', to: '2027-01-11' }],
+    sessions: [
+      { id: '1', date: '2027-01-08', typed: 1 },
+      { id: '2', date: '2027-01-12', typed: 1 },
+      { id: '3', date: '2027-01-13', pasted: 4 },
+    ],
+  });
+  expect(writingStreak(plan, '2027-01-13')).toEqual({ current: 2, best: 2 });
+  expect(writingStreak(plan, '2027-01-14')).toEqual({ current: 0, best: 2 });
+  plan.includePaste = true;
+  expect(writingStreak(plan, '2027-01-14').current).toBe(3);
 });

@@ -36,6 +36,7 @@ export function normalizePlan(p = {}) {
   return {
     ...targets(p),
     auto: p.auto !== false,
+    streaks: p.streaks === true,
     milestones: array(p.milestones)
       .filter((m) => id(m?.title).trim())
       .map((m) => ({

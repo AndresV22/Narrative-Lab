@@ -1,3 +1,4 @@
+import { writingStreak } from '../domain/writing-activity.js';
 import { activity } from './writing-activity.js';
 import { milestones, upcoming } from './writing-milestones.js';
 import { journal, nextStep } from './writing-journal.js';
@@ -13,6 +14,10 @@ const n = (value) => value.toLocaleString('es-CL');
 function meter(label, value, goal) {
   return `<section><h3>${label}</h3><strong>${n(value)}</strong> <span>${goal ? '/ ' + n(goal) : 'palabras'}</span>
  ${goal ? `<progress aria-label="${label}" max="${goal}" value="${Math.min(goal, value)}"></progress><small>${value >= goal ? 'Meta alcanzada' : 'Faltan ' + n(goal - value)}</small>` : ''}</section>`;
+}
+function streakSummary(plan) {
+  const { current, best } = writingStreak(plan);
+  return `<article><h3>Racha de escritura</h3><p>${current} días de escritura consecutivos · Mejor racha de ${best} días</p><p>Cuenta los días previstos con palabras para la meta. Los descansos se saltan y hoy tienes hasta el final del día.</p></article>`;
 }
 function summary(book, p) {
   const { total, goal } = computeProgressWordStats(book);
@@ -35,6 +40,7 @@ function summary(book, p) {
  ${f.planned ? `<p>${p.mode === 'deadline' ? 'Fecha objetivo' : 'Final al ritmo elegido'} · ${dayLabel(f.planned)} ${f.workdays ? ' · ' + n(f.workdays) + ' días de escritura disponibles' : ''}</p>` : ''}
  ${f.remaining ? `<p>${f.estimated ? `Al ritmo reciente terminarías el ${dayLabel(f.estimated)} (${n(Math.round(f.pace))} palabras netas al día).` : 'La previsión aparecerá cuando haya avance neto positivo.'} Se consideran hasta 28 días, incluidos los descansos.</p>` : ''}
  <button data-open="Configuración">Ajustar metas</button></article>
+ ${p.streaks ? streakSummary(p) : ''}
  ${upcoming(p, total)}
  <h3>Actividad de escritura</h3>
  <p>${p.includePaste ? 'Incluye las palabras pegadas.' : 'Solo cuentan las palabras escritas para las metas.'} Borrar texto reduce la extensión del libro, sin restar trabajo a tus metas.</p>
@@ -60,6 +66,7 @@ function settings(root, book, p, save) {
  <div class="wide"><h3>Descansos y vacaciones</h3><div data-breaks>${p.breaks.map(vacation).join('')}</div>
  <button type="button" data-add-break>Añadir descanso</button></div></article>
  <article><h3>Registro local</h3>
+ <label><input name="streaks" type="checkbox" ${p.streaks ? 'checked' : ''}> Mostrar rachas de escritura en el resumen</label>
  <label><input name="auto" type="checkbox" ${p.auto ? 'checked' : ''}> Registrar sesiones automáticamente</label>
  <p>Comienza al escribir en el manuscrito. Se pausa tras 5 minutos sin escribir o al ocultar la pestaña y termina tras 30 minutos de inactividad o al cerrar el libro.</p>
  <label><input name="includePaste" type="checkbox" ${p.includePaste ? 'checked' : ''}> Contar también las palabras pegadas para las metas</label></article>
@@ -116,6 +123,7 @@ function settings(root, book, p, save) {
       mode: data.get('mode'),
       deadline: data.get('deadline'),
       auto: data.has('auto'),
+      streaks: data.has('streaks'),
       includePaste: data.has('includePaste'),
       days,
       breaks,

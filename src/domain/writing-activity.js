@@ -1,4 +1,5 @@
-import { shift, totals } from './writing-plan.js';
+import { isWorkday } from './writing-schedule.js';
+import { localDay, shift, totals } from './writing-plan.js';
 
 export function activityDays(plan) {
   const groups = new Map();
@@ -31,4 +32,31 @@ export function adjacentMonth(month, offset) {
   const date = new Date(month + '-01');
   date.setUTCMonth(date.getUTCMonth() + offset);
   return date.toISOString().slice(0, 7);
+}
+
+// Los días sin plan y los descansos no interrumpen la racha.
+export function writingStreak(plan, today = localDay()) {
+  const dates = [...activityDays(plan)]
+    .filter(([date, day]) => date <= today && day.credit > 0 && isWorkday(plan, date))
+    .map(([date]) => date)
+    .sort();
+  function missed(after, before) {
+    for (let date = shift(after, 1); date < before; date = shift(date, 1)) {
+      const vacation = plan.breaks.find((r) => r.from <= date && date <= r.to);
+      if (vacation) date = vacation.to;
+      else if (isWorkday(plan, date)) return true;
+    }
+    return false;
+  }
+  let current = 0,
+    best = 0,
+    previous;
+  for (const date of dates) {
+    if (previous && missed(previous, date)) current = 0;
+    current++;
+    best = Math.max(best, current);
+    previous = date;
+  }
+  if (previous && missed(previous, today)) current = 0;
+  return { current, best };
 }

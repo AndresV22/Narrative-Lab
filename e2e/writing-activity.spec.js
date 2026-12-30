@@ -59,3 +59,16 @@ test('el calendario anual y mensual comparte el día con el diario', async ({ pa
   await p.click('[data-diary]');
   await expect(p.locator('.nl-writing [type=date]')).toHaveValue(date);
 });
+
+test('las rachas son opcionales y se conservan al reabrir el libro', async ({ page: p }) => {
+  await expect(p.locator('.nl-writing')).not.toContainText('Racha de escritura');
+  await tab(p, 'Configuración');
+  await p.check('[name=streaks]');
+  await p.click('.nl-writing .nl-primary');
+  await p.keyboard.press('ControlOrMeta+s');
+  await expect(p.locator('[data-save-status]')).toHaveAttribute('data-state', 'saved');
+  await p.reload();
+  await p.click('[data-lib-open]');
+  await p.click('[data-nav=writingPlan]');
+  await expect(p.locator('.nl-writing')).toContainText('Racha de escritura');
+});
