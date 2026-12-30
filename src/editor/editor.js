@@ -2,10 +2,13 @@
  * Editor enriquecido (contenteditable) — Narrative Lab
  */
 
+import { copySelection, pasteFormatted } from './clipboard.js';
+import { selectedRuns, rememberSelection } from './selection.js';
 import { bindWritingModes } from './writing-modes.js';
 import { handleQuoteBreak } from './quote-break.js';
 import { debounce, stripHtml } from '../core/utils.js';
 import {
+  blockContainerForNode,
   clampZoom,
   getBlockLineHeightPreset,
   getCurrentBlock,
@@ -291,6 +294,7 @@ export class RichEditor {
     /** @type {((e: InputEvent) => void) | null} */
     this._onBreakBound = null;
     /** @type {((e: ClipboardEvent) => void) | null} */
+    this._onCopyBound = null;
     this._onPasteBound = null;
   }
 
@@ -344,6 +348,8 @@ export class RichEditor {
         this._debouncedRealtime(html);
       }
     };
+    this._onCopyBound = (event) => copySelection(event, this.host);
+    this.host.addEventListener('copy', this._onCopyBound);
     this._onPasteBound = (e) => this._onPaste(e);
     this._onBreakBound = (event) => handleQuoteBreak(event, this.host);
     this.host.addEventListener('input', this._onInput);
@@ -366,9 +372,11 @@ export class RichEditor {
     this._listKeyboardCleanup = null;
     if (this._onInput) this.host.removeEventListener('input', this._onInput);
     if (this._onBreakBound) this.host.removeEventListener('beforeinput', this._onBreakBound);
+    if (this._onCopyBound) this.host.removeEventListener('copy', this._onCopyBound);
     if (this._onPasteBound) this.host.removeEventListener('paste', this._onPasteBound);
     this._onInput = null;
     this._onBreakBound = null;
+    this._onCopyBound = null;
     this._onPasteBound = null;
     if (this._keyHandler) {
       this.host.removeEventListener('keydown', this._keyHandler, true);
@@ -452,6 +460,10 @@ export class RichEditor {
    */
   _onPaste(e) {
     e.preventDefault();
+    if (pasteFormatted(this.host, e.clipboardData?.getData('text/html'))) {
+      this._afterInsert();
+      return;
+    }
     const text = e.clipboardData?.getData('text/plain') || '';
     if (!text) return;
     this._insertPlainText(text);
@@ -690,7 +702,7 @@ function syncToolbarToSelection(toolbarEl, editor) {
     /** @type {HTMLSelectElement} */ (lh).value = preset || '';
   }
 
-  for (const cmd of ['bold', 'italic', 'underline']) {
+  for (const cmd of ['bold', 'italic', 'underline', 'strikeThrough', 'superscript', 'subscript']) {
     const btn = toolbarEl.querySelector(`[data-cmd="${cmd}"]`);
     if (!(btn instanceof HTMLElement)) continue;
     let on = false;
@@ -774,20 +786,17 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   };
 
   const restoreSelectionFromSaved = () => {
-    if (!savedToolbarRange) return;
+    if (!savedToolbarRange || !editor.host.contains(savedToolbarRange.commonAncestorContainer)) return;
     const sel = window.getSelection();
     sel.removeAllRanges();
     sel.addRange(savedToolbarRange.cloneRange());
   };
 
-  const selectionNonCollapsedInHost = (r) =>
-    !r.collapsed && (r.commonAncestorContainer === editor.host || editor.host.contains(r.commonAncestorContainer));
-
   const syncSavedRangeAfterCommand = () => {
     const sel = window.getSelection();
     if (sel && sel.rangeCount) {
       const nr = sel.getRangeAt(0);
-      if (selectionNonCollapsedInHost(nr)) {
+      if (editor.host.contains(nr.commonAncestorContainer)) {
         savedToolbarRange = nr.cloneRange();
       }
     }
@@ -808,7 +817,7 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
     const sel = window.getSelection();
     if (sel && sel.rangeCount) {
       const r = sel.getRangeAt(0);
-      if (selectionNonCollapsedInHost(r)) {
+      if (editor.host.contains(r.commonAncestorContainer)) {
         savedToolbarRange = r.cloneRange();
       }
     }
@@ -904,7 +913,9 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
         queueMicrotask(() => layoutEditorPages(editor.host));
       } else {
         editor.host.classList.remove('nl-editor-page-layout');
+        const restore = rememberSelection(editor.host);
         normalizeEditorHostContent(editor.host);
+        restore?.();
         if (sheet) {
           for (const p of EDITOR_PAGE_SIZE_PRESETS) {
             sheet.classList.remove(`nl-editor-sheet--${p.id}`);
@@ -917,6 +928,14 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   }
 
   const debouncedPageLayout = debounce(() => {
+    if (document.querySelector('[data-ec-panel], [data-cf-ok]')) {
+      debouncedPageLayout();
+      return;
+    }
+    if (toolbarEl.contains(document.activeElement)) {
+      toolbarEl.addEventListener('focusout', schedulePageLayout, { once: true });
+      return;
+    }
     const dialog = document.querySelector('dialog.nl-manuscript[open]');
     if (dialog) {
       dialog.addEventListener('close', schedulePageLayout, { once: true });
@@ -999,6 +1018,17 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   editor.host.addEventListener('nl-editor-zoom-out', onZoomOut);
   editor.host.addEventListener('nl-editor-zoom-reset', onZoomReset);
 
+  toolbarEl.querySelector('[data-undo]')?.addEventListener('click', () => editor._editorUndo());
+  toolbarEl.querySelector('[data-redo]')?.addEventListener('click', () => editor._editorRedo());
+
+  const selectedBlocks = () => {
+    const selection = window.getSelection();
+    if (!selection?.rangeCount) return [];
+    const runs = selectedRuns(selection.getRangeAt(0));
+    const blocks = runs.length ? runs.map(run => blockContainerForNode(run.node, editor.host)) : [getCurrentBlock(editor.host)];
+    return [...new Set(blocks)].filter(block => block && block !== editor.host);
+  };
+
   toolbarEl.querySelectorAll('[data-cmd]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const cmd = btn.getAttribute('data-cmd');
@@ -1028,6 +1058,20 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
         execInsertList(editor.host, cmd);
         syncSavedRangeAfterCommand();
         return;
+      }
+      if (cmd === 'indent' || cmd === 'outdent') {
+        restoreSelectionFromSaved();
+        const blocks = selectedBlocks();
+        if (blocks.length && blocks.every(block => !block.closest('li'))) {
+          for (const block of blocks) {
+            const margin = parseFloat(getComputedStyle(block).marginLeft) || 0;
+            const next = Math.max(0, margin + (cmd === 'indent' ? 32 : -32));
+            block.style.marginLeft = next ? next + 'px' : '';
+          }
+          editor.host.dispatchEvent(new Event('input'));
+          syncSavedRangeAfterCommand();
+          return;
+        }
       }
       if (cmd) run(cmd, val);
     });
@@ -1108,42 +1152,34 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       const clamped = Math.min(96, Math.max(8, Math.round(n)));
       fontSizeInput.value = String(clamped);
       const r = savedToolbarRange ? savedToolbarRange.cloneRange() : null;
-      const keepFontField = document.activeElement === fontSizeInput;
-      if (!keepFontField) editor.focus();
+      editor.focus();
+      if (r && !editor.host.contains(r.commonAncestorContainer)) return;
+      if (!r && !editor.host.contains(window.getSelection()?.anchorNode)) return;
       applyFontSizePxToSelection(clamped, r || undefined);
       editor.host.dispatchEvent(new Event('input'));
-      const sel = window.getSelection();
-      if (sel && sel.rangeCount) {
-        const nr = sel.getRangeAt(0);
-        if (selectionNonCollapsedInHost(nr)) {
-          savedToolbarRange = nr.cloneRange();
-        }
-      }
-      if (keepFontField) fontSizeInput.focus();
-      refreshPinnedHighlight();
+      syncSavedRangeAfterCommand();
     };
     const onFontSizePxFocus = () => {
       const sel = window.getSelection();
       if (sel && sel.rangeCount) {
         const r = sel.getRangeAt(0);
-        if (selectionNonCollapsedInHost(r)) {
+        if (editor.host.contains(r.commonAncestorContainer)) {
           savedToolbarRange = r.cloneRange();
         }
       }
       refreshPinnedHighlight();
     };
+    let dirtySize = false;
     const commitTypedFontSize = () => {
-      if (fontSizeInput.dataset.nlFontSizeCommit === '1') return;
+      if (!dirtySize) return;
+      dirtySize = false;
       const n = parseInt(fontSizeInput.value, 10);
       if (!Number.isFinite(n)) return;
-      fontSizeInput.dataset.nlFontSizeCommit = '1';
       applyCommittedFontSize(n);
-      queueMicrotask(() => {
-        delete fontSizeInput.dataset.nlFontSizeCommit;
-      });
     };
     /** El spinner y las flechas no traen inputType; teclear sí. Aplicar en cada tecla roba el foco y el siguiente dígito sustituye el texto seleccionado. */
     const onFontSizeInput = (e) => {
+      dirtySize = true;
       const inputType = /** @type {InputEvent} */ (e).inputType || '';
       if (
         inputType === 'insertText' ||
@@ -1206,9 +1242,12 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       restoreSelectionFromSaved();
       editor.focus();
       const v = /** @type {HTMLSelectElement} */(lh).value;
-      const block = getCurrentBlock(editor.host);
-      if (block) {
-        setBlockLineHeightPreset(block, /** @type {'compact'|'comfort'|'relaxed'|''} */ (v));
+      const blocks = selectedBlocks();
+      if (blocks.length) {
+        for (const block of blocks) {
+          block.style.lineHeight = '';
+          setBlockLineHeightPreset(block, v);
+        }
         editor.host.dispatchEvent(new Event('input'));
       }
       syncSavedRangeAfterCommand();
@@ -1270,7 +1309,7 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
     const sel = window.getSelection();
     if (sel && sel.rangeCount) {
       const r = sel.getRangeAt(0);
-      if (selectionNonCollapsedInHost(r)) {
+      if (editor.host.contains(r.commonAncestorContainer)) {
         savedToolbarRange = r.cloneRange();
       }
     }
@@ -1317,6 +1356,7 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   const unbindModes = bindWritingModes(editor.host,toolbarEl);
   const cleanup = () => {
     unbindModes();
+    toolbarEl.removeEventListener('focusout', schedulePageLayout);
     document.fonts?.removeEventListener('loadingdone', schedulePageLayout);
     debouncedPageLayout.cancel();
     toolbarEl.removeEventListener('mousedown', onToolbarMouseDownCapture, true);
@@ -1412,6 +1452,8 @@ export function toolbarHtml() {
 
   return `
     <div data-nl-toolbar class="nl-toolbar flex flex-wrap items-center gap-1.5 p-2 border-b border-nl-border bg-nl-surface rounded-t-xl">
+      <button type="button" data-undo class="nl-tool-btn p-1.5 rounded" title="Deshacer (Ctrl/⌘ Z)" aria-label="Deshacer"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+      <button type="button" data-redo class="nl-tool-btn p-1.5 rounded" title="Rehacer (Ctrl/⌘ Shift Z)" aria-label="Rehacer"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
       <span class="nl-toolbar-label text-[10px] uppercase tracking-wide text-nl-muted hidden sm:inline">Fuente</span>
       <label class="sr-only" for="nl-font-family">Fuente</label>
       <select data-font-family id="nl-font-family" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[9.5rem] shrink-0" title="Fuente">${fontFamilyOptions}</select>
@@ -1423,6 +1465,9 @@ export function toolbarHtml() {
       <button type="button" data-cmd="bold" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Negrita (Ctrl/Cmd+B)" aria-label="Negrita">${iconBold}</button>
       <button type="button" data-cmd="italic" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Cursiva (Ctrl/Cmd+I)" aria-label="Cursiva">${iconItalic}</button>
       <button type="button" data-cmd="underline" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Subrayado (Ctrl/Cmd+U)" aria-label="Subrayado">${iconUnderline}</button>
+      <button type="button" data-cmd="strikeThrough" class="nl-tool-btn p-1.5 rounded" title="Tachado" aria-label="Tachado"><i class="fa-solid fa-strikethrough" aria-hidden="true"></i></button>
+      <button type="button" data-cmd="superscript" class="nl-tool-btn p-1.5 rounded" title="Superíndice" aria-label="Superíndice"><i class="fa-solid fa-superscript" aria-hidden="true"></i></button>
+      <button type="button" data-cmd="subscript" class="nl-tool-btn p-1.5 rounded" title="Subíndice" aria-label="Subíndice"><i class="fa-solid fa-subscript" aria-hidden="true"></i></button>
       <div class="relative shrink-0" data-text-color-wrap>
         <button type="button" data-text-color-toggle class="nl-tool-btn flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-slate-200 hover:bg-nl-raised min-w-[2rem]" title="Color de texto" aria-label="Color de texto" aria-haspopup="menu" aria-expanded="false" id="nl-text-color-toggle">
           <span class="text-base font-semibold leading-none font-serif" aria-hidden="true">A</span>

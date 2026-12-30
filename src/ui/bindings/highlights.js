@@ -1,4 +1,22 @@
+import { resolveFragment } from '../../domain/fragments.js';
+import { inferChapterIdForSceneHighlight } from '../../editor/highlight-source.js';
 import { showConfirmModal } from '../ui-modals.js';
+
+function removeHighlight(book, id) {
+  const entry = book.highlights.find((item) => item.id === id);
+  if (!entry) return;
+  const chapterId =
+    entry.sourceKind === 'scene' ? inferChapterIdForSceneHighlight(book, entry) : entry.chapterId;
+  const source = resolveFragment(book, entry.sourceKind, entry.sourceId, chapterId);
+  const template = document.createElement('template');
+  template.innerHTML = source.read();
+  const marks = [...template.content.querySelectorAll('[data-nl-highlight-id]')].filter(
+    (mark) => mark.dataset.nlHighlightId === id
+  );
+  for (const mark of marks) mark.replaceWith(...mark.childNodes);
+  if (marks.length) source.write(template.innerHTML);
+  book.highlights = book.highlights.filter((item) => item.id !== id);
+}
 
 export function bindHighlightsView({ app, book, main, redraw }) {
   if (!app.state.highlightId) {
@@ -19,7 +37,7 @@ export function bindHighlightsView({ app, book, main, redraw }) {
           danger: true,
         });
         if (!ok) return;
-        book.highlights = book.highlights.filter((x) => x.id !== id);
+        removeHighlight(book, id);
         app.persist();
         redraw();
       });
@@ -55,7 +73,7 @@ export function bindHighlightsView({ app, book, main, redraw }) {
           danger: true,
         });
         if (!ok) return;
-        book.highlights = book.highlights.filter((x) => x.id !== hl.id);
+        removeHighlight(book, hl.id);
         app.state.highlightId = null;
         app.persist();
         app.refresh();

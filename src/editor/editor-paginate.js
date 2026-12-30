@@ -1,3 +1,4 @@
+import { rememberSelection } from './selection.js';
 /**
  * Paginación visual en modo página (hojas de altura fija).
  */
@@ -506,6 +507,7 @@ export function revealEditorCaret(host) {
 export function layoutEditorPages(host) {
   if (!host.classList.contains('nl-editor-page-layout')) return;
 
+  const restoreSelection = rememberSelection(host);
   const savedOffset = saveCaretTextOffset(host);
   const markerPlaced = insertCaretMarker(host);
 
@@ -570,6 +572,7 @@ export function layoutEditorPages(host) {
   }
 
   queueMicrotask(() => {
+    if (restoreSelection) return restoreSelection();
     if (markerPlaced) {
       if (!removeCaretMarker(host) && savedOffset !== null) {
         restoreCaretTextOffset(host, savedOffset);
