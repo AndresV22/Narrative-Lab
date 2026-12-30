@@ -478,7 +478,8 @@ export class App {
     book.editorComments.push(row);
     this.applyEditorHtml(kind, id, chapterId, this.editor.getHtml());
     this.persist();
-    this.syncEditorCommentsPanel(this.editor.host);
+    if (!getEditorCommentsPanelOpen()) this.toggleEditorCommentsPanel(this.editor.host);
+    else this.syncEditorCommentsPanel(this.editor.host);
   }
 
   /**
@@ -514,6 +515,7 @@ export class App {
       alert('Selecciona un fragmento de texto.');
       return;
     }
+    const range = window.getSelection().getRangeAt(0).cloneRange();
     const okAdd = await showConfirmModal(this, {
       title: 'Frase destacada',
       message: '¿Añadir esta frase a «Frases destacadas»?',
@@ -528,6 +530,9 @@ export class App {
     if (kind === 'worldRule' && !id) return;
     const h = createHighlight(book.id, kind, String(sid), text, extra);
     this.editor.focus();
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
     if (!surroundSelectionWithHighlightMark(this.editor.host, h.id)) {
       alert('No se pudo resaltar esta selección (prueba un fragmento más corto o sin saltos).');
       return;

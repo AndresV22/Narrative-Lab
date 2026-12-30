@@ -1,3 +1,4 @@
+import { selectedRuns, isolateRun, wrapText } from './selection.js';
 /**
  * Utilidades del editor enriquecido (DOM, exportación) — Narrative Lab
  */
@@ -173,71 +174,31 @@ export function getBlockLineHeightPreset(block) {
  * @returns {boolean}
  */
 export function surroundSelectionWithHighlightMark(host, highlightId) {
-  const sel = window.getSelection();
-  if (!sel || sel.rangeCount === 0) return false;
-  const range = sel.getRangeAt(0);
-  if (range.collapsed) return false;
-  if (!host.contains(range.commonAncestorContainer)) return false;
-  const span = document.createElement('span');
-  span.className = 'nl-highlight-mark';
-  span.setAttribute('data-nl-highlight-id', highlightId);
-  try {
-    range.surroundContents(span);
-    sel.removeAllRanges();
-    const r = document.createRange();
-    // Cursor tras el span: lo que se escriba después no hereda el destacado.
-    r.setStartAfter(span);
-    r.collapse(true);
-    sel.addRange(r);
-    return true;
-  } catch {
-    try {
-      const frag = range.extractContents();
-      span.appendChild(frag);
-      range.insertNode(span);
-      sel.removeAllRanges();
-      const r = document.createRange();
-      r.setStartAfter(span);
-      r.collapse(true);
-      sel.addRange(r);
-      return true;
-    } catch {
-      return false;
-    }
-  }
+  return markSelection('highlight', highlightId, host);
 }
 
 export function surroundSelectionWithCommentMark(commentId) {
-  const sel = window.getSelection();
-  if (!sel || sel.rangeCount === 0) return false;
-  const range = sel.getRangeAt(0);
-  if (range.collapsed) return false;
-  const span = document.createElement('span');
-  span.className = 'nl-comment-mark';
-  span.setAttribute('data-nl-comment-id', commentId);
-  try {
-    range.surroundContents(span);
-    sel.removeAllRanges();
-    const r = document.createRange();
-    r.selectNodeContents(span);
-    r.collapse(false);
-    sel.addRange(r);
-    return true;
-  } catch {
-    try {
-      const frag = range.extractContents();
-      span.appendChild(frag);
-      range.insertNode(span);
-      sel.removeAllRanges();
-      const r = document.createRange();
-      r.setStartAfter(span);
-      r.collapse(true);
-      sel.addRange(r);
-      return true;
-    } catch {
-      return false;
-    }
+  return markSelection('comment', commentId);
+}
+
+function markSelection(kind,id,host) {
+  const selection=window.getSelection();
+  if (!selection?.rangeCount) return false;
+  const range=selection.getRangeAt(0);
+  if (host && !host.contains(range.commonAncestorContainer)) return false;
+  const runs=selectedRuns(range);
+  if (!runs.length) return false;
+  let span;
+  for (const run of runs) {
+    span=wrapText(isolateRun(run));
+    span.className='nl-'+kind+'-mark';
+    span.setAttribute('data-nl-'+kind+'-id',id);
   }
+  range.setStartAfter(span);
+  range.collapse(true);
+  selection.removeAllRanges();
+  selection.addRange(range);
+  return true;
 }
 
 /**
@@ -247,12 +208,9 @@ export function surroundSelectionWithCommentMark(commentId) {
  * @returns {boolean}
  */
 export function unwrapCommentMarkInHost(host, commentId) {
-  const el = host.querySelector(`span.nl-comment-mark[data-nl-comment-id="${commentId}"]`);
-  if (!el || !el.parentNode) return false;
-  const parent = el.parentNode;
-  while (el.firstChild) parent.insertBefore(el.firstChild, el);
-  parent.removeChild(el);
-  return true;
+  const marks = [...host.querySelectorAll('span.nl-comment-mark')].filter(el=>el.dataset.nlCommentId===commentId);
+  for(const mark of marks) mark.replaceWith(...mark.childNodes);
+  return marks.length>0;
 }
 
 /**
