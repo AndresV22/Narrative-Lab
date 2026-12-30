@@ -2,7 +2,7 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## [1.5.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.5.0)
+## [1.5.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.5.0) — 2026-12-30
 
 ### Revisión de estilo · Etapa 2
 
