@@ -86,6 +86,7 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | Buscar y reemplazar | Revisar coincidencias por campo y excluir las que quieras conservar. |
 | Modo lectura | Retomar un pasaje, buscar en el manuscrito y revisar comentarios, destacados y marcadores sin perder el lugar. |
 | Panel de progreso | Comparar las palabras escritas con la meta y consultar métricas del fragmento activo. |
+| Continuidad | Detectar contradicciones entre escenas, revisar fechas y justificar excepciones. |
 | Análisis narrativo | Revisar avisos sobre la historia y posibles conflictos cronológicos. |
 | Guía de escritura | Consultar la guía desde la barra lateral sin salir de la aplicación. |
 
@@ -166,7 +167,7 @@ Agrupada en secciones:
 |--------|-----------|
 | **Plan** | Prólogo, capítulos y escenas, actos, epílogo |
 | **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, línea de tiempo, **Kanban**, extras, notas |
-| **Herramientas** | Frases destacadas, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
+| **Herramientas** | Frases destacadas, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
 | **Guía** | Guía de escritura integrada |
 
 ## Funciones destacadas por área
@@ -254,6 +255,27 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 - Uno o varios **tableros** por libro; cada tablero tiene **columnas** y **tareas**.
 - **Arrastrar y soltar** tareas entre columnas y para reordenar; **reordenar columnas** por arrastre.
 - Color de fondo por tablero para diferenciarlos visualmente.
+
+### Continuidad narrativa
+
+1. En **Capítulos y escenas → Ficha**, indica la fecha narrativa, las horas de inicio y fin, el lugar y los personajes presentes. Si la escena cruza medianoche, indica la fecha final. El punto de vista no implica presencia física. Vincula los eventos y las tramas que correspondan.
+2. Abre **Herramientas → Continuidad**. Filtra por prioridad, capítulo o personaje. Pulsa el nombre de una escena para leerla en el editor o **Ficha** para corregir los datos sin salir del panel.
+3. Si una contradicción es deliberada, elige **Descartar o marcar como intencional**. Puedes guardar una justificación y restaurar la alerta en **Decisiones anteriores**. Si cambian los datos que originaron el aviso, la decisión deja de aplicarse.
+4. Desde el editor de capítulos o escenas, pulsa **Continuidad** para desplegar el contador y los detalles. Puedes desactivarlo y volver a habilitarlo en la sección Continuidad. Esta preferencia se guarda en el navegador.
+
+#### Fechas y calendarios
+
+Puedes escribir fechas civiles como `24/05/2026` o `2026-05-24`, días relativos como `Día 15` o fechas de tu mundo. En **Continuidad → Calendario ficticio**, define el nombre, el orden de los meses y cuántos días dura cada uno. Si creas un mes llamado Bruma, escribe `3 Bruma 12` para el tercer día de ese mes en el año 12. La duración de los meses se repite cada año. Usa el mismo formato en personajes y en **Línea de tiempo → Fecha narrativa libre**. Los nombres de meses se guardan como texto. Si los renombras, revisa las fechas que usaban el nombre anterior.
+
+Solo se comparan fechas de un mismo sistema. El texto libre anterior se conserva. La comprobación es local y se basa en las fichas, sin interpretar la prosa.
+
+- **Prioridad alta**. Presencia simultánea en lugares distintos, aparición anterior al nacimiento o posterior a la muerte, o un intervalo invertido.
+- **Prioridad media**. Evento vinculado fuera de las fechas de la escena o cambio de lugar en menos de 15 minutos entre una salida y una llegada conocidas. Este último aviso es orientativo y no calcula distancias.
+- **Informativa**. Retroceso temporal entre escenas del presente. Los flashbacks y anticipaciones se contrastan en su fecha narrativa. Los sueños y recuerdos se excluyen de las comprobaciones de presencia y eventos.
+
+En **Línea de tiempo → Cronología visual**, alterna entre el manuscrito y el orden cronológico. Cada fila agrupa las apariciones de un personaje. Cambia el zoom entre meses, días y horas, filtra por personaje, lugar o trama y pulsa una tarjeta para abrirla. Los días relativos se agrupan en periodos de 30 días en el zoom mensual.
+
+En **Personajes → Ficha del personaje → Continuidad** puedes consultar la primera y la última aparición, las ausencias consecutivas, los lugares y las escenas. La edad se calcula cuando la fecha de nacimiento y la escena tienen años comparables.
 
 ### Análisis y calidad
 

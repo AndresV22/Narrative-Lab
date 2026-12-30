@@ -2,6 +2,15 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.4.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.4.0)
+
+### Continuidad narrativa · Etapa 1
+
+- Las fichas de escena incorporan horarios, fecha final, tipo temporal y eventos relacionados. Cada libro puede definir su calendario ficticio y usar también fechas civiles y días relativos.
+- Continuidad permite revisar conflictos de presencia, desplazamientos y fechas, abrir ambas escenas y justificar o restaurar excepciones. El editor ofrece avisos opcionales.
+- Línea de tiempo incorpora una cronología visual con filtros, zoom y orden narrativo o cronológico. La ficha de personaje muestra apariciones, ausencias, lugares, edad y estado vital.
+- Se conservan el esquema de los respaldos y las fechas libres de libros anteriores. Las nuevas propiedades son opcionales.
+
 ## [1.3.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.3.0) — 2026-12-30
 
 ### Lectura y revisión
