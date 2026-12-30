@@ -135,3 +135,20 @@ test('seguimiento de personaje calcula edad y conserva el borrador de la ficha',
   await p.click('[data-bio]');
   await expect(p.locator('[data-f=birthDate]')).toHaveValue('02/01/2000');
 });
+test('avisos de escena se recalculan sin desmontar el editor y se pueden desactivar', async ({
+  page: p,
+}) => {
+  await open(p);
+  await p.click('[data-jump="0"]');
+  await p.click('[data-alerts]');
+  await expect(p.locator('.nl-alerts')).toContainText('Ana figura');
+  await p.click('[data-card]');
+  await p.fill('[name=endTime]', '09:05');
+  await p.click('[data-save-card]');
+  await expect(p.locator('[data-alerts]')).toHaveText('Continuidad · 0');
+  await p.getByText('Desactivar avisos').click();
+  await expect(p.locator('[data-alerts]')).toHaveCount(0);
+  await p.click('[data-nav=continuity]');
+  await expect(p.locator('[data-enable-alerts]')).not.toBeChecked();
+  await p.check('[data-enable-alerts]');
+});

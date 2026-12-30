@@ -787,3 +787,6 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-chronology > div { display:grid; align-content:start; gap:.35rem; padding-bottom:.4rem; }
 .nl-chronology button[data-entry] { border-left:3px solid rgb(var(--nl-accent)); display:grid; text-align:left; gap:.2rem; }
 .nl-chronology button.nl-event { border-style:dashed; }
+.nl-alerts { flex:1 0 100%; max-height:9rem; overflow:auto; padding:.6rem; border-radius:.6rem; background:rgb(var(--nl-surface)); font-size:.85rem; }
+.nl-alerts button { margin:.5rem .5rem 0 0; }
+.nl-alerts p { margin-bottom:.35rem; overflow-wrap:anywhere; }

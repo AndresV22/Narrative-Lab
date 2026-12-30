@@ -115,8 +115,10 @@ export function sceneCard(app, book, chapter, scene, host) {
     for (const id of ids) linkCharacterToScene(book, id, chapter.id, scene.id);
     dialog.dispatchEvent(new Event('return-to-editor'));
     app.persist();
-    if (host) app.els.main.querySelector('[data-sc-title]').value = scene.title;
-    else app.refresh();
+    if (host) {
+      app.els.main.querySelector('[data-sc-title]').value = scene.title;
+      host.dispatchEvent(new Event('scene-card-saved'));
+    } else app.refresh();
   };
 }
 

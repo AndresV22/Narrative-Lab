@@ -1,3 +1,4 @@
+import { alertsEnabled, toggleAlerts } from './continuity-alerts.js';
 import { editCalendar } from './calendar.js';
 import { esc, options, people, sceneCard } from './planning.js';
 import { continuity, sceneRows } from '../narrative/continuity.js';
@@ -41,6 +42,7 @@ export function showContinuity(app, book, main) {
  <h2>Continuidad narrativa</h2>
  <p>Contrasta las fichas de escena con los personajes y los eventos del libro.</p>
  <div class="nl-actions"><button data-calendar>Calendario ficticio${book.storyCalendar ? ' · ' + esc(book.storyCalendar.name) : ''}</button></div>
+ <label class="text-sm"><input type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label>
  <div class="nl-actions nl-tabs" data-counts></div>
  <div class="nl-actions">
  <select aria-label="Personaje">${options(people(book), '', 'Todos los personajes')}</select>
@@ -52,6 +54,7 @@ export function showContinuity(app, book, main) {
   const root = main.querySelector('.nl-continuity');
   const [person, chapter] = root.querySelectorAll('select');
   root.querySelector('[data-calendar]').onclick = () => editCalendar(app, book);
+  root.querySelector('[data-enable-alerts]').onchange = (e) => toggleAlerts(e.target.checked);
   const list = root.querySelector('[data-results]');
   let level = '';
   function refresh() {

@@ -1,3 +1,4 @@
+import { bindAlerts } from '../continuity-alerts.js';
 import { sortByOrder, stripHtml } from '../../core/utils.js';
 import { createScene } from '../../domain/models.js';
 import {
@@ -92,6 +93,7 @@ function navigation(root, app, book, ch, scene, open) {
  ${scene ? '/ ' + step(scenes, scene, -1, 'Escena') + step(scenes, scene, 1, 'Escena') + '<button data-card="' + esc(scene.id) + '">Ficha</button>' : ''}
  <button data-bookmarks title="Marcadores"><i class="fa-regular fa-bookmark"></i> Marcadores</button>${more(item)}`;
   back.replaceWith(bar);
+  bindAlerts(bar, host, app, book, ch, scene);
   bar.children[1].before(back);
   bar.querySelector('[data-index]').onclick = () => app.setView('chapters');
   bar.querySelectorAll('[data-step]').forEach(
