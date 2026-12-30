@@ -18,6 +18,7 @@ import { rerenderRightPanelChrome } from './shared.js';
 
 export function bindRelationsView({ app, book, main, redraw }) {
   const modal = main.querySelector('[data-rel-modal]');
+  const opener = main.querySelector('[data-rel-open-wizard]');
   function createLink(link) {
     const before = book.relationships.length;
     link();
@@ -29,11 +30,13 @@ export function bindRelationsView({ app, book, main, redraw }) {
     closeModal();
     redraw();
     rerenderRightPanelChrome(app);
+    main.querySelector('[data-rel-open-wizard]')?.focus();
     showToast('Relación creada');
   }
   const showWizardType = () => {
     main.querySelector('[data-rel-wiz-type]')?.classList.remove('hidden');
     main.querySelector('[data-rel-wiz-form]')?.classList.add('hidden');
+    modal.querySelector('[data-rel-wiz-pick]')?.focus();
   };
   const openModal = () => {
     if (modal instanceof HTMLElement) {
@@ -46,9 +49,27 @@ export function bindRelationsView({ app, book, main, redraw }) {
     if (modal instanceof HTMLElement) {
       modal.classList.add('hidden');
       modal.classList.remove('flex', 'items-center', 'justify-center');
+      opener?.focus();
     }
   };
-  main.querySelector('[data-rel-open-wizard]')?.addEventListener('click', openModal);
+  opener?.addEventListener('click', openModal);
+  modal?.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeModal();
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const controls = [...modal.querySelectorAll('button, select, textarea, input')].filter(
+      (el) => !el.disabled && el.getClientRects().length
+    );
+    const first = controls[0];
+    const last = controls.at(-1);
+    if (event.target === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first)?.focus();
+    }
+  });
   main.querySelector('[data-rel-modal-close]')?.addEventListener('click', closeModal);
   modal?.addEventListener('click', (e) => {
     if (e.target === modal) closeModal();
@@ -64,6 +85,7 @@ export function bindRelationsView({ app, book, main, redraw }) {
       for (const p of panels) {
         main.querySelector(`[data-rel-wiz-panel-${p}]`)?.classList.toggle('hidden', p !== k);
       }
+      form.querySelector(`[data-rel-wiz-panel-${k}] select`)?.focus();
       if (k === 'ps') {
         const wzCh = main.querySelector('[data-wz-ps-ch]');
         const wzSc = main.querySelector('[data-wz-ps-sc]');

@@ -268,3 +268,20 @@ test('Nuevo evento no repite el orden al borrar uno intermedio', async ({ page }
   await page.click('[data-add-ev]');
   await expect(page.locator('[data-ev-sort]')).toHaveValue('3');
 });
+
+test('Teclado del asistente mantiene el foco dentro y lo devuelve al cerrar', async ({ page }) => {
+  await open(page, 'relations');
+  const opener = page.locator('[data-rel-open-wizard]');
+  await opener.click();
+  const first = page.locator('[data-rel-wiz-pick=pc]');
+  await expect(first).toBeFocused();
+  await page.keyboard.press('Shift+Tab');
+  await expect(page.locator('[data-rel-modal-close]')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(first).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('[data-wz-pc-char]')).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('[data-rel-modal]')).toBeHidden();
+  await expect(opener).toBeFocused();
+});
