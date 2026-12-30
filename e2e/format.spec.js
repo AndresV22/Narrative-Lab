@@ -230,3 +230,58 @@ test('una selección que cruza hojas conserva el formato y se pega como un solo 
   await expect(page.locator(host + ' p')).toHaveText(story);
   expect(await sizes(page)).toEqual(['26px']);
 });
+
+for (const paged of [false, true]) {
+  test(
+    (paged ? 'hoja' : 'continua') + ' · borrar formato de citas, títulos y listas',
+    async ({ page }) => {
+      await start(page, paged);
+      const editor = page.locator(host);
+      await page.keyboard.type('Una voz');
+      await page.selectOption('[data-block-style]', 'blockquote');
+      await page.keyboard.press('Enter');
+      await page.keyboard.type('Otra voz');
+      await selectAll(page);
+      await cmd(page, 'bold');
+      await cmd(page, 'indent');
+      await page.click('[data-clear-format]');
+      await expect(editor.locator('blockquote, b, strong, [style]')).toHaveCount(0);
+      await expect(editor.locator('p br')).toHaveCount(1);
+      await expect(editor.locator('p')).toHaveText('Una vozOtra voz');
+      await page.click('[data-undo]');
+      await expect(editor.locator('blockquote')).toHaveCount(1);
+      await page.click('[data-redo]');
+      await selectAll(page);
+      await page.keyboard.type('Inicio');
+      await page.selectOption('[data-block-style]', 'h2');
+      await selectAll(page);
+      await page.click('[data-clear-format]');
+      await expect(editor.locator('p')).toHaveText('Inicio');
+      await page.keyboard.press('ArrowRight');
+      for (const line of ['Medio', 'Final']) {
+        await page.keyboard.press('Enter');
+        await page.keyboard.type(line);
+      }
+      for (const [command, tag] of [
+        ['insertOrderedList', 'ol'],
+        ['insertUnorderedList', 'ul'],
+      ]) {
+        await selectAll(page);
+        await cmd(page, command);
+        await expect(editor.locator(tag + ' li')).toHaveCount(3);
+        await editor.locator('li').nth(1).click();
+        await page.click('[data-clear-format]');
+        await expect(editor.locator(tag + ' li')).toHaveText(['Inicio', 'Final']);
+        await expect(editor.locator('p')).toHaveText('Medio');
+        if (tag === 'ol') await expect(editor.locator('ol').last()).toHaveAttribute('start', '3');
+        await selectAll(page);
+        await page.click('[data-clear-format]');
+        await expect(editor.locator('li, ul, ol')).toHaveCount(0);
+        await expect(editor.locator('p')).toHaveText(['Inicio', 'Medio', 'Final']);
+      }
+      await page.click('[data-back-sc]');
+      await page.click('[data-open-sc]');
+      await expect(editor.locator('p')).toHaveText(['Inicio', 'Medio', 'Final']);
+    }
+  );
+}

@@ -3,7 +3,7 @@
  */
 
 import { selectedRuns, isolateRun, wrapText } from './selection.js';
-import { blockContainerForNode, setBlockLineHeightPreset } from './editor-helpers.js';
+export { clearSelectionFormattingToDefaults } from './clear-format.js';
 
 /** @typedef {{ value: string, label: string }} EditorFontOption */
 
@@ -252,72 +252,4 @@ export function applyFontSizePxToSelection(px, rangeOpt) {
   result.setEnd(last,last.length);
   sel.removeAllRanges();
   sel.addRange(result);
-}
-
-/**
- * Quita clases de interlineado y alineación en los bloques que intersectan el rango.
- * @param {Range} range
- * @param {HTMLElement} host
- */
-function resetBlockFormattingForRange(range, host) {
-  const texts = getTextNodesIntersectingRange(range, host);
-  const blocks = new Set();
-  for (const t of texts) {
-    const b = blockContainerForNode(t, host);
-    if (b) blocks.add(b);
-  }
-  for (const b of blocks) {
-    setBlockLineHeightPreset(b, '');
-    b.style.textAlign = '';
-  }
-}
-
-/**
- * Borra formato inline (negrita, subrayado, etc.) y deja fuente, tamaño, color, interlineado y alineación como los valores por defecto del editor.
- * @param {HTMLElement} host
- * @param {Range} [rangeOpt] Selección explícita (p. ej. guardada al usar la barra).
- * @returns {boolean}
- */
-export function clearSelectionFormattingToDefaults(host, rangeOpt) {
-  const sel = window.getSelection();
-  if (!sel) return false;
-  if (rangeOpt) {
-    sel.removeAllRanges();
-    sel.addRange(rangeOpt);
-  }
-  if (!sel.rangeCount) return false;
-  let range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-  if (!(range.commonAncestorContainer === host || host.contains(range.commonAncestorContainer))) return false;
-
-  try {
-    document.execCommand('styleWithCSS', false, 'true');
-  } catch {
-    /* ignore */
-  }
-
-  try {
-    document.execCommand('removeFormat', false);
-  } catch {
-    /* ignore */
-  }
-
-  if (!sel.rangeCount) return false;
-  range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-
-  applyFontFamilyToSelection(EDITOR_DEFAULT_FONT_STACK, range.cloneRange());
-  if (!sel.rangeCount) return false;
-  range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-
-  applyFontSizePxToSelection(EDITOR_DEFAULT_FONT_SIZE_PX, range.cloneRange());
-  if (!sel.rangeCount) return false;
-  range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-
-  // El color base se hereda de la hoja, sin grabar el tema en el manuscrito.
-  resetBlockFormattingForRange(range, host);
-
-  return true;
 }

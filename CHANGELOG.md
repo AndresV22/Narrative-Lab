@@ -6,6 +6,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ### Editor de texto
 
+- **Borrar formato** convierte citas, títulos, viñetas y elementos numerados en párrafos normales. Conserva los saltos de línea y la numeración de los elementos restantes.
 - Copiar y pegar entre capítulos y escenas conserva el formato de las letras, los párrafos, las citas y las listas. Los cortes visuales entre hojas se eliminan al copiar.
 - El tamaño de la letra se aplica a la selección incluso al cambiarlo varias veces o combinar estilos. El interlineado y la sangría se aplican a todos los párrafos seleccionados.
 - La barra incorpora deshacer, rehacer, tachado, superíndice y subíndice.

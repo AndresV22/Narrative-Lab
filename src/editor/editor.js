@@ -1503,7 +1503,7 @@ export function toolbarHtml() {
       <button type="button" data-cmd="justifyCenter" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Centrar" aria-label="Centrar">${iconAlignCenter}</button>
       <button type="button" data-cmd="justifyRight" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Alinear a la derecha" aria-label="Alinear a la derecha">${iconAlignRight}</button>
       <button type="button" data-cmd="justifyFull" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Justificar" aria-label="Justificar">${iconAlignJustify}</button>
-      <button type="button" data-clear-format class="nl-tool-btn px-2 py-1 rounded text-xs text-slate-200 hover:bg-nl-raised shrink-0" title="Quitar formato: fuente, tamaño, color, interlineado y alineación por defecto" aria-label="Borrar formato">Borrar formato</button>
+      <button type="button" data-clear-format class="nl-tool-btn px-2 py-1 rounded text-xs text-slate-200 hover:bg-nl-raised shrink-0" title="Quitar estilos y convertir citas, títulos y listas en párrafos normales" aria-label="Borrar formato">Borrar formato</button>
       <button type="button" data-cmd="indent" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Aumentar sangría" aria-label="Aumentar sangría">${iconIndent}</button>
       <button type="button" data-cmd="outdent" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Reducir sangría" aria-label="Reducir sangría">${iconOutdent}</button>
       ${sep}
