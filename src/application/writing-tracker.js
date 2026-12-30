@@ -10,7 +10,7 @@ export function createWritingTracker(persist, now = Date.now) {
     tickAt,
     timer,
     paused = false;
-  const active = () => key ? book?.writingPlan?.sessions.find((s) => s.id === key) : undefined;
+  const active = () => (key ? book?.writingPlan?.sessions.find((s) => s.id === key) : undefined);
   function finish() {
     clearInterval(timer);
     key = null;
@@ -118,6 +118,12 @@ export function createWritingTracker(persist, now = Date.now) {
     resume,
     stop,
     tick,
+    elapsed() {
+      const row = active();
+      if (!row || paused) return row?.ms || 0;
+      const end = row.source === 'auto' ? Math.min(last + 5 * minute, now()) : now();
+      return row.ms + Math.max(0, end - tickAt);
+    },
     get paused() {
       return paused;
     },

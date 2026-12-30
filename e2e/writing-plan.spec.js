@@ -25,3 +25,65 @@ test('metas, descansos, plazo y panel de avance del libro', async ({ page: p }) 
   await p.click('[data-open="Configuración"]');
   await expect(p.locator('[name=from]')).toHaveValue('2038-01-18');
 });
+
+test('sesión manual, anotación externa, edición y eliminación', async ({ page: p }) => {
+  await p.click(plan);
+  await p.click('[data-open="Sesiones"]');
+  await p.click('[data-start]');
+  await p.selectOption('dialog [name=type]', 'Lectura');
+  await p.click('dialog .nl-fields button');
+  await p.click('[data-toggle]');
+  await expect(p.locator('.nl-writing')).toContainText('En pausa');
+  await p.click('[data-toggle]');
+  await p.click('[data-stop]');
+  await expect(p.locator('[data-records]')).toContainText('Lectura');
+  await p.click('[data-log]');
+  await p.fill('dialog [name=minutes]', '42');
+  await p.fill('dialog [name=typed]', '300');
+  await p.click('dialog .nl-fields button');
+  await p.click('[data-edit="0"]');
+  await p.fill('dialog [name=typed]', '350');
+  await p.click('dialog .nl-fields button');
+  await expect(p.locator('[data-records]')).toContainText('350 escritas');
+  await p.click('[data-open="Resumen"]');
+  await expect(p.locator('.nl-plan-summary strong')).toHaveText('0');
+  await expect(p.locator('.nl-plan-grid')).toContainText('350');
+  await p.click('[data-open="Sesiones"]');
+  p.once('dialog', (d) => d.accept());
+  await p.click('[data-delete="0"]');
+  await expect(p.locator('[data-records]')).not.toContainText('350');
+});
+for (const paged of [false, true])
+  test(
+    'teclado, formato, pegado y deshacer en ' + (paged ? 'página' : 'vista normal'),
+    async ({ page: p }) => {
+      await p.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+      await p.click('[data-add-sc]');
+      if (paged) await p.click('[data-page-mode-toggle]');
+      await p.locator('[data-ed-scene] p').first().click();
+      const count = 16,
+        line = 'La niebla avanza por el puerto y cubre las casas del cerro.';
+      for (let i = 0; i < count; i++) {
+        await p.keyboard.type(line);
+        await p.keyboard.press('Enter');
+      }
+      const words = count * line.split(' ').length;
+      await p.keyboard.press('ControlOrMeta+a');
+      await p.keyboard.press('ControlOrMeta+b');
+      await p.keyboard.press('ControlOrMeta+c');
+      await p.keyboard.press('ArrowRight');
+      await p.keyboard.press('Enter');
+      await p.keyboard.press('ControlOrMeta+v');
+      await p.click('[data-undo]');
+      await p.click('[data-redo]');
+      await p.click(plan);
+      await expect(p.locator('.nl-writing')).toContainText(
+        words + ' escritas · ' + words + ' pegadas · 0 eliminadas'
+      );
+      await expect(p.locator('.nl-plan-summary strong')).toHaveText(String(words * 2));
+      await p.click('[data-open="Configuración"]');
+      await p.check('[name=includePaste]');
+      await p.click('.nl-writing .nl-primary');
+      await expect(p.locator('.nl-plan-grid strong').first()).toHaveText(String(words * 2));
+    }
+  );

@@ -1,19 +1,11 @@
-import { planOf, progress, localDay, weekdays, saveTargets } from '../domain/writing-plan.js';
+import { dayLabel, numberInput, chooseDays } from './writing-controls.js';
+import { sessions } from './writing-sessions.js';
+import { planOf, progress, localDay, saveTargets } from '../domain/writing-plan.js';
 import { forecast } from '../domain/writing-schedule.js';
 import { computeProgressWordStats } from '../narrative/export.js';
 import { showToast } from './toast.js';
 
-export const dayLabel = (date) =>
-  new Date(date + 'T12:00').toLocaleDateString('es', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-  });
 const n = (value) => value.toLocaleString('es-CL');
-export const numberInput = (label, name, value, max = 100000000) =>
-  `<label>${label}<input type="number" name="${name}" min="0" max="${max}" value="${value || 0}" required></label>`;
-export const chooseDays = (days) =>
-  `<fieldset class="wide"><legend>Días de escritura</legend><div class="nl-actions">${weekdays.map((label, i) => `<label><input type="checkbox" name="days" value="${i}" ${days.includes(i) ? 'checked' : ''}> ${label}</label>`).join('')}</div></fieldset>`;
 function meter(label, value, goal) {
   return `<section><h3>${label}</h3><strong>${n(value)}</strong> <span>${goal ? '/ ' + n(goal) : 'palabras'}</span>
  ${goal ? `<progress aria-label="${label}" max="${goal}" value="${Math.min(goal, value)}"></progress><small>${value >= goal ? 'Meta alcanzada' : 'Faltan ' + n(goal - value)}</small>` : ''}</section>`;
@@ -139,10 +131,11 @@ export function showPlan(app, book, root) {
       go();
     };
     root.innerHTML = `<h2>Planificación</h2><p>Organiza tu escritura y consulta el avance de este libro. Puedes empezar a escribir sin definir metas.</p>
- <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
+ <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Sesiones', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
  <div data-content></div>`;
     const body = root.querySelector('[data-content]');
     if (tab === 'Resumen') body.innerHTML = summary(book, p);
+    if (tab === 'Sesiones') sessions(body, app, book);
     if (tab === 'Configuración') settings(body, book, p, save);
     root.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => go(b.dataset.open)));
   };

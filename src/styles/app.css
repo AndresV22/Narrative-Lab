@@ -861,3 +861,4 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-writing [data-breaks] label { flex:1 1 9rem; }
 .nl-writing input { accent-color:rgb(var(--nl-accent)); }
 @media(max-width:760px){.nl-writing .nl-fields{grid-template-columns:minmax(0,1fr)}}
+.nl-manuscript form.nl-fields {display:grid; position:static; align-items:end;}
