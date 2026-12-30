@@ -1,0 +1,107 @@
+import { test, expect } from '@playwright/test';
+function sample() {
+  const characters = [
+    'Clara',
+    'Tomás',
+    'Inés',
+    'Daniel',
+    'Elena',
+    'Mateo',
+    'Lucía',
+    'Bruno',
+    'Úrsula',
+  ].map((name, i) => ({ id: 'p' + i, name }));
+  const relationships = [];
+  function link(type, a, b, role = '') {
+    const [from, to] = type.split('_');
+    relationships.push({
+      id: 'r' + relationships.length,
+      type,
+      from: { kind: from, id: a },
+      to: { kind: to, id: b },
+      meta: { role },
+    });
+  }
+  for (const [a, b, r] of [
+    [1, 0, 'padre'],
+    [2, 0, 'madre'],
+    [1, 3, 'padre'],
+    [2, 3, 'madre'],
+    [3, 4, 'casados'],
+    [5, 2, 'padre'],
+    [6, 2, 'madre'],
+    [4, 7, 'madre'],
+  ])
+    link('character_character', 'p' + a, 'p' + b, r);
+  const chapters = Array.from({ length: 120 }, (_, i) => ({
+    id: 'c' + i,
+    title: 'Refugio ' + (i + 1),
+    order: i,
+    chapterGoal: 'Llegar',
+    content: '<p>El viento gira.</p>',
+  }));
+  chapters.forEach((c, i) => link('character_chapter', 'p' + (i % 8), c.id));
+  link('character_event', 'p8', 'e0');
+  const events = ['22/05/1990', 'Invierno', '12/05/1990'].map((dateLabel, i) => ({
+    dateLabel,
+    id: 'e' + i,
+    title: ['Tormenta', 'Niebla', 'Calma'][i],
+    sortKey: i,
+  }));
+  const item = { id: 'test', title: 'Borrador', content: '<p>El faro</p>' };
+  const highlights = ['note', 'extra', 'worldRule'].map((sourceKind) => ({
+    id: 'h' + sourceKind,
+    bookId: 'libro',
+    sourceKind,
+    sourceId: 'test',
+    excerpt: 'Luz ' + sourceKind,
+  }));
+  return {
+    schemaVersion: 7,
+    exportFormatVersion: 1,
+    books: [
+      {
+        id: 'libro',
+        name: 'Prueba 121',
+        characters,
+        relationships,
+        chapters,
+        events,
+        plots: [{ id: 'plot', title: 'Rescate' }],
+        notes: [item],
+        extraBlocks: [item],
+        rules: [item],
+        highlights,
+      },
+    ],
+  };
+}
+async function open(page, view) {
+  await page.goto('/');
+  const chooser = page.waitForEvent('filechooser');
+  await page.click('[data-act=import-ws]');
+  await (
+    await chooser
+  ).setFiles({
+    name: 'anterior.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(sample())),
+  });
+  await page.click('[data-imp=replace]');
+  await page.click('[data-cf-ok]');
+  await page.click('[data-open-book=libro]');
+  await page.click('[data-nav=' + view + ']');
+}
+test('Tramas conserva los cambios al añadir y quitar hitos', async ({ page }) => {
+  await open(page, 'plots');
+  await page.click('[data-open-plot]');
+  await page.fill('[data-plot-goal]', 'Salvar el faro');
+  await page.click('[data-plot-add-milestone]');
+  await page.fill('[data-mile-title]', 'Subir');
+  await page.check('[data-mile-done]');
+  await page.click('[data-plot-add-milestone]');
+  await page.locator('[data-mile-del]').last().click();
+  await expect(page.locator('[data-plot-goal]')).toHaveValue('Salvar el faro');
+  await expect(page.locator('[data-mile-title]')).toHaveValue('Subir');
+  await expect(page.locator('[data-mile-done]')).toBeChecked();
+});
