@@ -160,3 +160,23 @@ for (const [view, key, source] of [
     await expect(page.locator('main')).toContainText('Origen no disponible');
   });
 }
+
+test('Asistente avisa de datos incompletos y duplicados sin perder la descripción', async ({
+  page,
+}) => {
+  await open(page, 'relations');
+  await page.click('[data-rel-open-wizard]');
+  await page.click('[data-rel-wiz-pick=pc]');
+  await page.click('[data-wz-pc-add]');
+  await expect(page.locator('#nl-toast-host')).toContainText('Completa');
+  await page.selectOption('[data-wz-pc-char]', 'p0');
+  await page.selectOption('[data-wz-pc-ch]', 'c0');
+  await page.fill('[data-wz-pc-desc]', 'Descubre la carta');
+  await page.click('[data-wz-pc-add]');
+  await expect(page.locator('#nl-toast-host')).toContainText('ya existe');
+  await expect(page.locator('[data-wz-pc-desc]')).toHaveValue('Descubre la carta');
+  await page.selectOption('[data-wz-pc-ch]', 'c1');
+  await page.click('[data-wz-pc-add]');
+  await expect(page.locator('[data-rel-modal]')).toBeHidden();
+  await expect(page.locator('#nl-toast-host')).toContainText('Relación creada');
+});

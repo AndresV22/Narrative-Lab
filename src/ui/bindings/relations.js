@@ -19,6 +19,19 @@ import { rerenderRightPanelChrome } from './shared.js';
 
 export function bindRelationsView({ app, book, main, redraw }) {
   const modal = main.querySelector('[data-rel-modal]');
+  function createLink(link) {
+    const before = book.relationships.length;
+    link();
+    if (book.relationships.length === before) {
+      showToast('Esta relación ya existe. Puedes editarla en el listado.', 'warning');
+      return;
+    }
+    app.persist();
+    closeModal();
+    redraw();
+    rerenderRightPanelChrome(app);
+    showToast('Relación creada');
+  }
   const showWizardType = () => {
     main.querySelector('[data-rel-wiz-type]')?.classList.remove('hidden');
     main.querySelector('[data-rel-wiz-form]')?.classList.add('hidden');
@@ -86,62 +99,49 @@ export function bindRelationsView({ app, book, main, redraw }) {
     const c = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-pc-char]'));
     const h = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-pc-ch]'));
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-pc-desc]'));
-    if (!c?.value || !h?.value) return;
-    linkCharacterToChapter(book, c.value, h.value, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!c?.value || !h?.value) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() =>
+      linkCharacterToChapter(book, c.value, h.value, { description: d?.value || '' })
+    );
   });
   main.querySelector('[data-wz-ps-add]')?.addEventListener('click', () => {
     const c = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ps-char]'));
     const chId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ps-ch]')).value;
     const scId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ps-sc]')).value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-ps-desc]'));
-    if (!c?.value || !chId || !scId) return;
-    linkCharacterToScene(book, c.value, chId, scId, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!c?.value || !chId || !scId)
+      return showToast('Completa la selección para vincular', 'warning');
+    createLink(() =>
+      linkCharacterToScene(book, c.value, chId, scId, { description: d?.value || '' })
+    );
   });
   main.querySelector('[data-wz-ee-add]')?.addEventListener('click', () => {
     const a = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ee-a]')).value;
     const b = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ee-b]')).value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-ee-desc]'));
-    if (!a || !b || a === b) return;
-    linkEventToEvent(book, a, b, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (a && a === b) return showToast('Selecciona dos elementos distintos', 'warning');
+    if (!a || !b) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkEventToEvent(book, a, b, { description: d?.value || '' }));
   });
   main.querySelector('[data-wz-cc-add]')?.addEventListener('click', () => {
     const a = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-cc-a]')).value;
     const b = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-cc-b]')).value;
     const role = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-cc-role]')).value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-cc-desc]'));
-    if (!a || !b || a === b) return;
+    if (a && a === b) return showToast('Selecciona dos elementos distintos', 'warning');
+    if (!a || !b) return showToast('Completa la selección para vincular', 'warning');
     if (!role) {
       showToast('Elige el tipo de vínculo entre personajes', 'warning');
       return;
     }
-    linkCharacterToCharacter(book, a, b, { role, description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    createLink(() => linkCharacterToCharacter(book, a, b, { role, description: d?.value || '' }));
   });
   main.querySelector('[data-wz-ce-add]')?.addEventListener('click', () => {
     const c = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ce-char]'))?.value;
     const ev = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ce-ev]'))?.value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-ce-desc]'));
-    if (!c || !ev) return;
-    linkCharacterToEvent(book, c, ev, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!c || !ev) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkCharacterToEvent(book, c, ev, { description: d?.value || '' }));
   });
   main.querySelector('[data-wz-plc-add]')?.addEventListener('click', () => {
     const plotId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plc-plot]'))
@@ -149,36 +149,24 @@ export function bindRelationsView({ app, book, main, redraw }) {
     const charId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plc-char]'))
       ?.value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-plc-desc]'));
-    if (!plotId || !charId) return;
-    linkPlotToCharacter(book, plotId, charId, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!plotId || !charId) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkPlotToCharacter(book, plotId, charId, { description: d?.value || '' }));
   });
   main.querySelector('[data-wz-ple-add]')?.addEventListener('click', () => {
     const plotId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ple-plot]'))
       ?.value;
     const evId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-ple-ev]'))?.value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-ple-desc]'));
-    if (!plotId || !evId) return;
-    linkPlotToEvent(book, plotId, evId, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!plotId || !evId) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkPlotToEvent(book, plotId, evId, { description: d?.value || '' }));
   });
   main.querySelector('[data-wz-plch-add]')?.addEventListener('click', () => {
     const plotId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plch-plot]'))
       ?.value;
     const chId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plch-ch]'))?.value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-plch-desc]'));
-    if (!plotId || !chId) return;
-    linkPlotToChapter(book, plotId, chId, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!plotId || !chId) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkPlotToChapter(book, plotId, chId, { description: d?.value || '' }));
   });
   main.querySelector('[data-wz-plcc-add]')?.addEventListener('click', () => {
     const placeId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plcc-place]'))
@@ -186,12 +174,8 @@ export function bindRelationsView({ app, book, main, redraw }) {
     const charId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plcc-char]'))
       ?.value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-plcc-desc]'));
-    if (!placeId || !charId) return;
-    linkPlaceToCharacter(book, placeId, charId, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!placeId || !charId) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkPlaceToCharacter(book, placeId, charId, { description: d?.value || '' }));
   });
   main.querySelector('[data-wz-plpp-add]')?.addEventListener('click', () => {
     const placeId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plpp-place]'))
@@ -199,24 +183,16 @@ export function bindRelationsView({ app, book, main, redraw }) {
     const plotId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plpp-plot]'))
       ?.value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-plpp-desc]'));
-    if (!placeId || !plotId) return;
-    linkPlaceToPlot(book, placeId, plotId, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!placeId || !plotId) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkPlaceToPlot(book, placeId, plotId, { description: d?.value || '' }));
   });
   main.querySelector('[data-wz-plev-add]')?.addEventListener('click', () => {
     const placeId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plev-place]'))
       ?.value;
     const evId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-wz-plev-ev]'))?.value;
     const d = /** @type {HTMLTextAreaElement} */ (main.querySelector('[data-wz-plev-desc]'));
-    if (!placeId || !evId) return;
-    linkPlaceToEvent(book, placeId, evId, { description: d?.value || '' });
-    app.persist();
-    closeModal();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!placeId || !evId) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkPlaceToEvent(book, placeId, evId, { description: d?.value || '' }));
   });
 
   const chSel = main.querySelector('[data-rel-ps-ch]');
@@ -236,44 +212,35 @@ export function bindRelationsView({ app, book, main, redraw }) {
   main.querySelector('[data-rel-pc-add]')?.addEventListener('click', () => {
     const c = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-pc-char]'));
     const h = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-pc-ch]'));
-    if (!c?.value || !h?.value) return;
-    linkCharacterToChapter(book, c.value, h.value);
-    app.persist();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!c?.value || !h?.value) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkCharacterToChapter(book, c.value, h.value));
   });
   main.querySelector('[data-rel-ps-add]')?.addEventListener('click', () => {
     const c = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-ps-char]'));
     const chId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-ps-ch]')).value;
     const scId = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-ps-sc]')).value;
-    if (!c?.value || !chId || !scId) return;
-    linkCharacterToScene(book, c.value, chId, scId);
-    app.persist();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (!c?.value || !chId || !scId)
+      return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkCharacterToScene(book, c.value, chId, scId));
   });
   main.querySelector('[data-rel-ee-add]')?.addEventListener('click', () => {
     const a = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-ee-a]')).value;
     const b = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-ee-b]')).value;
-    if (!a || !b || a === b) return;
-    linkEventToEvent(book, a, b);
-    app.persist();
-    redraw();
-    rerenderRightPanelChrome(app);
+    if (a && a === b) return showToast('Selecciona dos elementos distintos', 'warning');
+    if (!a || !b) return showToast('Completa la selección para vincular', 'warning');
+    createLink(() => linkEventToEvent(book, a, b));
   });
   main.querySelector('[data-rel-cc-add]')?.addEventListener('click', () => {
     const a = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-cc-a]')).value;
     const b = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-cc-b]')).value;
     const role = /** @type {HTMLSelectElement} */ (main.querySelector('[data-rel-cc-role]')).value;
-    if (!a || !b || a === b) return;
+    if (a && a === b) return showToast('Selecciona dos elementos distintos', 'warning');
+    if (!a || !b) return showToast('Completa la selección para vincular', 'warning');
     if (!role) {
       showToast('Elige el tipo de vínculo', 'warning');
       return;
     }
-    linkCharacterToCharacter(book, a, b, { role });
-    app.persist();
-    redraw();
-    rerenderRightPanelChrome(app);
+    createLink(() => linkCharacterToCharacter(book, a, b, { role }));
   });
   main.querySelectorAll('[data-rel-del]').forEach((btn) => {
     btn.addEventListener('click', async () => {
