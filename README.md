@@ -173,7 +173,7 @@ Agrupada en secciones:
 |--------|-----------|
 | **Plan** | Prólogo, capítulos y escenas, modo lectura, actos, epílogo |
 | **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, objetos, línea de tiempo, **Kanban**, extras, notas |
-| **Herramientas** | Frases destacadas, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
+| **Herramientas** | Frases destacadas, revisión de estilo, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
 | **Guía** | Guía de escritura y manual de usuario |
 
 ## Funciones destacadas por área
@@ -297,6 +297,12 @@ Se usan las fechas comparables y, dentro de un mismo día, las horas conocidas. 
 En **Continuidad → Reglas de continuidad**, activa o desactiva comprobaciones por libro y ajusta el tiempo mínimo entre lugares. Por ejemplo, puedes desactivar los avisos por apariciones después de la muerte si tu historia permite resurrecciones.
 
 **Exportar informe** incluye todos los avisos del libro y las decisiones anteriores, incluso si hay filtros activos. Descarga el informe en Word (DOCX) o CSV, o elige **Imprimir / PDF** y selecciona **Guardar como PDF** en el navegador.
+
+### Revisión de estilo
+
+En el editor, pulsa **Estilo** para activar los subrayados opcionales del fragmento. En la revisión del libro, compara vocabulario, diálogo y ritmo por capítulo, resuelve comentarios y descarga el informe como CSV o DOCX, o guárdalo como PDF desde el diálogo de impresión.
+
+En **Herramientas → Revisión de estilo**, elige una categoría para revisar repeticiones, muletillas, adverbios, extensión, inicios similares, diálogos, tipografía y expresiones propias. Puedes abrir el texto, conservar una decisión o corregir espacios con vista previa. Los perfiles y decisiones de cada libro se incluyen en el JSON. Consulta el [manual](USER_MANUAL.md#revisión-de-estilo) y los [criterios de los cinco perfiles](docs/criterios-de-estilo.md).
 
 ### Análisis y calidad
 

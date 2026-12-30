@@ -59,6 +59,13 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 
 **Continuidad y análisis**
 
+- [Revisión de estilo](#revisión-de-estilo)
+- [Perfiles de estilo](#perfiles-de-estilo)
+- [Diálogos y corrección tipográfica](#diálogos-y-corrección-tipográfica)
+- [Subrayados de estilo en el editor](#subrayados-de-estilo-en-el-editor)
+- [Riqueza léxica y ritmo](#riqueza-léxica-y-ritmo)
+- [Comentarios por capítulo](#comentarios-por-capítulo)
+- [Informe de estilo](#informe-de-estilo)
 - [Continuidad narrativa](#continuidad-narrativa)
 - [Fechas y calendario ficticio](#fechas-y-calendario-ficticio)
 - [Qué sabe cada personaje](#qué-sabe-cada-personaje)
@@ -456,6 +463,70 @@ En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala 
 Las notas también están disponibles en **Consultar** mientras escribes. Para una observación que deba permanecer anclada a una frase, crea un comentario. Revisa las notas antes de compartir una exportación de planificación.
 
 ## Continuidad y análisis
+
+### Revisión de estilo
+
+Abre **Herramientas → Revisión de estilo** para localizar pasajes que podrías pulir. La revisión se ejecuta en tu navegador. Las ventanas de proximidad siguen el orden del manuscrito incluso al cambiar de capítulo o escena. Comprende el prólogo, el texto propio de cada capítulo, sus escenas y el epílogo. Las sugerencias son orientativas.
+
+1. En **Resumen**, pulsa una categoría para ver sus casos o **Revisar pendientes** para recorrer todos en orden de lectura. Las cifras cuentan avisos. En Revisar puedes filtrar por **Posible error**, **Recomendación** o **Informativa**. Cada aviso explica el motivo, da un ejemplo y señala cuándo podría ser intencional. Pulsa **Ajustar criterio** para abrir su configuración. Un pasaje puede tener varios.
+2. En **Revisar**, cambia el filtro o usa **Anterior** y **Siguiente**. En avisos agrupados, abre **Ver todas las apariciones** y elige la que quieres editar. Ignorar afecta al grupo. Lee el contexto marcado y comprueba el capítulo o la escena de origen.
+3. Pulsa **Ir al texto** para seleccionar el pasaje en el editor. Haz tus cambios y usa **Volver a revisión de estilo** para recalcular los avisos.
+4. Usa **Ignorar** para descartar una sugerencia o **Es intencional** si quieres conservar un recurso literario. En **Resumen → Ver decisiones** puedes recuperar un caso con **Restaurar aviso**. Al cambiar el pasaje o su contexto cercano puede volver a aparecer. Las decisiones pertenecen al libro y viajan en el respaldo JSON.
+
+Por ejemplo, escribe «Ventana, ventana, ventana». La tercera aparición genera un aviso. Si el ritmo es deliberado, márcalo como intencional. Para omitir esa palabra en todas las repeticiones del perfil, usa **Ignorar palabra**. Puedes retirarla más tarde en Configuración.
+
+### Perfiles de estilo
+
+En **Revisión de estilo → Configuración**, elige qué comprobar y ajusta los límites al tipo de obra. Cambiar el perfil activo aplica sus criterios. Guarda antes de cambiar para conservar tus ajustes.
+
+- **Repeticiones cercanas** busca palabras de cuatro letras o más desde la tercera aparición en 150 palabras. También señala secuencias de tres palabras desde la segunda aparición. Activa **Agrupar familias léxicas** para aproximar formas como mirar, miraba y miró. Puede confundir palabras distintas. Puedes excluir personajes, lugares, artículos, preposiciones, términos del diccionario y palabras propias.
+- **Muletillas** avisa desde el tercer uso de una expresión en 500 palabras. Puedes activar o desactivar temporales, imprecisión, intensificadores y redundancias. Percepción y construcciones frecuentes comienzan desactivadas. Añade una expresión personal por línea para detectarla desde el primer uso.
+- **Adverbios en -mente** sugiere revisar tres posibles adverbios en 150 palabras. Una terminación no basta para determinar la función gramatical. Comprueba cada caso.
+- **Oraciones largas** y **Párrafos extensos** señalan los que superan 40 y 180 palabras respectivamente. **Inicios similares** busca tres oraciones seguidas con la misma palabra inicial.
+
+Estos son los valores de **Narrativa general**. Prueba **Infantil** para admitir más repeticiones, **Juvenil** o **Thriller** para revisar oraciones más cortas, o **Literaria** para dar más margen a los periodos largos. Los perfiles previos se conservan al importar. Cambia el nombre y pulsa **Guardar como nuevo** para guardar una variante, por ejemplo «Cuentos breves» con un máximo de 20 palabras por oración. **Guardar perfil** actualiza el seleccionado. **Restablecer valores** recupera los ajustes iniciales del formulario, incluidas las listas vacías. Guarda para confirmarlo.
+
+### Diálogos y corrección tipográfica
+
+En **Revisión de estilo → Diálogos**, busca posibles guiones en lugar de rayas, espacios tras la raya inicial o problemas de puntuación y mayúsculas en incisos con verbos de habla frecuentes. Si ves «- Hola. —dijo Ana», revisa si corresponde «—Hola —dijo Ana». Usa **Ir al texto** para decidir en contexto.
+
+**Tipografía** señala signos repetidos, comillas sin pareja en un párrafo y espacios sobrantes. Comprueba si buscas un efecto expresivo o si una cita continúa en otro párrafo.
+
+1. Para espacios repetidos o sobrantes antes de puntuación, pulsa **Vista previa**. Compara el pasaje original y la propuesta.
+2. Elige **Cancelar** para conservar el texto o **Aplicar corrección** para modificar solo ese caso. Cuando hay varios estilos dentro de la selección, corrige manualmente en el editor.
+3. Si necesitas recuperar el original, abre **Historial / snapshots** y busca **Antes de corregir estilo**. Recuerda que restaurar ese snapshot afecta a todo el libro.
+
+### Subrayados de estilo en el editor
+
+Abre un capítulo, una escena, el prólogo o el epílogo. En la barra del editor pulsa **Estilo → Subrayar en tiempo real**. Empieza desactivado y se recuerda por libro en este navegador. Si tu navegador no permite mostrar subrayados, puedes seguir usando la revisión completa.
+
+1. Prueba a escribir «Ventana, ventana, ventana» con el perfil Narrativa general. Tras una pausa breve, el contador de Estilo indica los avisos del fragmento abierto. El rojo señala posibles errores, el ámbar recomendaciones y el azul observaciones informativas.
+2. Pulsa **Estilo** y elige una observación para seleccionar el pasaje. Usa **Mostrar más** para consultar el resto. Los subrayados son visuales y quedan fuera del texto guardado, del portapapeles y de la exportación.
+3. Marca o desmarca las comprobaciones que necesites. Este cambio afecta también al perfil activo de la revisión completa y se guarda en el libro. Si solo quieres escribir sin distracciones, desactiva **Subrayar en tiempo real**.
+4. Elige **Revisión de estilo** para revisar el conjunto de la obra, ajustar umbrales, ver repeticiones entre escenas y registrar decisiones. El contador local puede diferir del general porque solo analiza el texto abierto.
+
+### Riqueza léxica y ritmo
+
+En **Herramientas → Revisión de estilo → Estadísticas** consulta el vocabulario y el ritmo de los fragmentos incluidos en el manuscrito. Cada capítulo suma su texto y sus escenas. Prólogo y epílogo aparecen por separado cuando tienen contenido.
+
+- **Diversidad** divide las formas distintas entre las palabras totales. «Luz, luz, faro, mar» tiene tres formas en cuatro palabras, es decir, un 75 %. Se ignoran las mayúsculas. Compara pasajes de extensión similar porque los textos largos tienden a repetir más términos.
+- En **Ritmo por capítulo**, cambia el indicador para comparar palabras por oración o párrafo, diversidad, avisos, extensión y minutos estimados a 200 palabras por minuto. Los avisos cuentan también casos ya revisados y cada grupo se atribuye al fragmento que lo detectó.
+- El porcentaje de diálogo es una estimación basada en intervenciones que comienzan con raya. Se descuentan los incisos entre rayas y se trata el resto como narración. Los diálogos entre comillas y los usos atípicos de la raya pueden alterar el resultado.
+- En **Palabras más frecuentes**, selecciona el manuscrito o un capítulo para ver hasta diez formas y sus recuentos. Incluye artículos y preposiciones. Para investigar repeticiones cercanas utiliza Revisar.
+
+Usa estas diferencias para localizar pasajes que quieras releer. Una escena de conversación puede tener mucho más diálogo que una de acción sin que sea un problema.
+
+### Comentarios por capítulo
+
+En **Revisión de estilo → Comentarios** encontrarás los comentarios pendientes del manuscrito agrupados por capítulo. Cada entrada muestra la observación y el fragmento al que pertenece. Pulsa **Ir al texto** para abrirlo, comprueba el pasaje y regresa con **Volver a revisión de estilo**.
+
+Usa **Resolver** para retirar una observación de la cola de pendientes. En **Ver resueltos** pulsa **Reabrir** si necesitas volver a trabajarla. El estado se comparte con Modo lectura y viaja en el JSON. Para añadir otro comentario, selecciona el texto en el lector o en el editor.
+
+### Informe de estilo
+
+Abre **Herramientas → Revisión de estilo → Exportar informe** cuando termine el análisis. El informe reúne estadísticas, frecuencias, avisos y decisiones del perfil activo y comentarios pendientes del manuscrito. Los filtros de la pantalla no limitan el informe.
+
+Elige **Imprimir / PDF** y selecciona Guardar como PDF en el navegador, **Word (DOCX)** para editar el informe o **CSV** para analizar las filas en una hoja de cálculo. Antes de compartirlo revisa los extractos y los comentarios privados. Para trasladar el proyecto completo utiliza el respaldo JSON.
 
 ### Continuidad narrativa
 

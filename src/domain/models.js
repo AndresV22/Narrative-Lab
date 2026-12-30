@@ -1,3 +1,4 @@
+import { reviewSettings } from './style-review.js';
 import { storyRecords } from './story-records.js';
 import { continuitySettings } from './continuity-settings.js';
 import { validCalendar } from './story-calendar.js';
@@ -451,6 +452,7 @@ export function normalizeBook(raw) {
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
     ...normalizeStates(b.writingStates),
     ...storyRecords(b),
+    ...(b.styleReview ? { styleReview: reviewSettings(b.styleReview) } : {}),
     ...(b.continuityRules ? { continuityRules: continuitySettings(b.continuityRules) } : {}),
     ...(validCalendar(b.storyCalendar) ? { storyCalendar: b.storyCalendar } : {}),
     ...(Array.isArray(b.continuityDecisions) ? {

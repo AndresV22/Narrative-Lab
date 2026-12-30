@@ -814,3 +814,30 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-manual li + li { margin-top:.65rem; }
 .nl-manual li::marker { color:rgb(var(--nl-accent)); }
 .nl-manual footer { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:space-between; padding-top:1rem; border-top:1px solid rgb(var(--nl-border)); }
+
+.nl-style-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.75rem; margin:1rem 0 }
+.nl-style-grid button { text-align:left }
+.nl-style-grid strong { display:block; font:600 2rem 'Crimson Pro',serif; color:rgb(var(--nl-accent)) }
+.nl-style blockquote { font:1.3rem/1.6 'Crimson Pro',serif; white-space:pre-wrap; margin:1rem 0; padding:.8rem; background:rgb(var(--nl-page)); color:rgb(var(--nl-ink)); border-radius:.5rem }
+.nl-style mark { color:inherit; background:rgb(var(--nl-accent)/.25); border-bottom:2px solid rgb(var(--nl-accent)) }
+.nl-style fieldset label { display:inline-flex; align-items:center; gap:.4rem; margin:.4rem; }
+.nl-style .nl-actions select {min-width:0}
+.nl-style [role=status] {margin-block:1rem}
+.nl-style .nl-fields :is(label,fieldset) {min-width:0}
+.nl-style textarea {background:rgb(var(--nl-raised));border:1px solid rgb(var(--nl-control));padding:.55rem;border-radius:.5rem}
+@media(max-width:760px){.nl-style .nl-fields{grid-template-columns:minmax(0,1fr)}}
+.nl-style .nl-priority {display:block;color:rgb(var(--nl-accent));font-size:.85rem;margin-top:.75rem}
+.nl-style [data-occurrence], .nl-style .nl-actions label {max-width:100%;min-width:0}
+.nl-style [data-criteria] {margin-top:.65rem;font-size:.85rem}
+.nl-style [data-match] {text-align:left;margin:.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.nl-style details {margin:.8rem 0}
+.nl-bars {display:grid;gap:.65rem;margin:1rem 0;font-size:.9rem}
+.nl-bars strong {float:right;color:rgb(var(--nl-accent))}
+.nl-bars progress {width:100%;display:block;accent-color:rgb(var(--nl-accent));height:.65rem}
+.nl-live-list {display:grid;gap:.5rem;overflow-wrap:anywhere}
+.nl-live-list button {text-align:left;white-space:pre-wrap}
+@media screen {
+  ::highlight(nl-error) {text-decoration:underline wavy #dc5555}
+  ::highlight(nl-advice) {text-decoration:underline dotted #c98818}
+  ::highlight(nl-info) {text-decoration:underline dashed #538dd7}
+}
