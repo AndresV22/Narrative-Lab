@@ -112,7 +112,15 @@ test('planificación en ventana estrecha con los cuatro temas', async ({ page: p
   for (const theme of ['lino', 'brasas', 'salvia', 'grafito']) {
     await p.getByRole('button', { name: 'Cambiar tema' }).click();
     await p.click('#theme-picker [data-theme-id=' + theme + ']');
-    for (const tab of ['Resumen', 'Configuración', 'Semana', 'Sesiones']) {
+    for (const tab of [
+      'Resumen',
+      'Configuración',
+      'Semana',
+      'Sesiones',
+      'Actividad',
+      'Diario',
+      'Hitos',
+    ]) {
       await p.click('.nl-writing nav [data-open="' + tab + '"]');
       expect(
         await p.locator('main').evaluate((el) => el.scrollWidth - el.clientWidth)

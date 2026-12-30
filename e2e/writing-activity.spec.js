@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 const tab = (page, name) => page.click(`.nl-writing nav [data-open="${name}"]`);
 test.beforeEach(async ({ page: p }) => {
@@ -120,3 +121,37 @@ for (const mode of ['pomodoro', 'countdown'])
     await expect(p.locator('[data-records]')).toContainText('1 min');
     await expect(p.locator('[data-records]')).toContainText('2 escritas');
   });
+
+test('el JSON recupera el diario, los hitos y la preferencia de rachas', async ({ page: p }) => {
+  await tab(p, 'Configuración');
+  await p.check('[name=streaks]');
+  await p.click('.nl-writing .nl-primary');
+  await tab(p, 'Diario');
+  await p.fill('[name=next]', 'Narrar la tormenta');
+  await p.click('.nl-writing .nl-primary');
+  await tab(p, 'Hitos');
+  await p.click('[data-new-milestone]');
+  await p.fill('dialog [name=title]', 'Segundo acto');
+  await p.click('dialog .nl-fields button');
+  await p.click('[data-back]');
+  const download = p.waitForEvent('download');
+  await p.click('[data-act=export-ws]');
+  const buffer = await readFile(await (await download).path());
+  const imported = JSON.parse(buffer);
+  imported.books[0].id = 'recuperado';
+  const file = p.waitForEvent('filechooser');
+  await p.click('[data-act=import-ws]');
+  await (
+    await file
+  ).setFiles({
+    name: 'copia.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(imported)),
+  });
+  await p.click('[data-imp=replace]');
+  await p.click('[data-cf-ok]');
+  await p.click('[data-open-book=recuperado]');
+  await p.click('[data-nav=writingPlan]');
+  for (const text of ['Segundo acto', 'Narrar la tormenta', 'Racha de escritura'])
+    await expect(p.locator('.nl-writing')).toContainText(text);
+});
