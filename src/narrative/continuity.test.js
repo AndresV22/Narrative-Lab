@@ -101,3 +101,12 @@ it('compara días y edades en años ficticios sin mezclarlos con días relativos
   expect(lifeAt({ birthDate: '3 Luz 4' }, day('2 Luz 12'), calendar).age).toBe(7);
   expect(lifeAt({ birthDate: 'Día 5000' }, day('2 Luz 12'), calendar).code).toBeUndefined();
 });
+
+it('aplica las reglas y el umbral solo al libro configurado', () => {
+  const b = story();
+  b.continuityRules = { disabled: ['overlap'], minutes: 45 };
+  expect(codes(b)).toEqual([]);
+  b.chapters[0].scenes[1].storyTime = '11:30';
+  expect(codes(b)).toEqual(['travel']);
+  expect(codes(story())).toEqual(['overlap']);
+});

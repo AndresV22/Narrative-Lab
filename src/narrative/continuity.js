@@ -1,3 +1,4 @@
+import { continuitySettings } from '../domain/continuity-settings.js';
 import { sortByOrder } from '../core/utils.js';
 import { formatCharacterDisplayName } from '../domain/character-display.js';
 import { interval, lifeAt, storyDay } from './story-time.js';
@@ -32,12 +33,14 @@ export function compareRows(a, b) {
 }
 
 export function continuity(book, rows = sceneRows(book)) {
+  const rules = continuitySettings(book.continuityRules);
   const decisions = new Map((book.continuityDecisions || []).map((d) => [d.key, d]));
   const issues = [],
     byPerson = new Map();
   const events = new Map(book.events.map((e) => [e.id, e]));
   const chars = new Map(book.characters.map((c) => [c.id, c]));
   function report(code, level, message, refs, person, event) {
+    if (rules.disabled.includes(code)) return;
     const key = JSON.stringify([code, person?.id, event?.id, refs.map((r) => r.scene.id)]);
     const signature = JSON.stringify([
       refs.map((r) => [
@@ -145,7 +148,7 @@ export function continuity(book, rows = sceneRows(book)) {
       if (
         gap !== null &&
         gap >= 0 &&
-        gap < 15 &&
+        gap < rules.minutes &&
         previousVisit.start.scale === r.start.scale &&
         previousVisit.scene.placeId !== r.scene.placeId &&
         previousVisit.from !== r.from &&

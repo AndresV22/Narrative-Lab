@@ -185,3 +185,16 @@ test('eliminar un evento desvincula su ficha y retira su aviso', async ({ page: 
   await p.click('[data-edit-card="0"]');
   await expect(p.locator('dialog [name=events]')).toHaveCount(0);
 });
+
+test('configura y restablece reglas de continuidad', async ({ page: p }) => {
+  await open(p);
+  await p.click('[data-rules]');
+  await p.uncheck('dialog input[value=overlap]');
+  await p.click('dialog [data-apply]');
+  await expect(p.locator('[data-rules]')).toContainText('1 inactiv');
+  await expect(p.locator('[data-issue]')).toHaveCount(0);
+  await p.click('[data-rules]');
+  await p.click('dialog [data-default]');
+  await p.click('dialog [data-apply]');
+  await expect(p.locator('[data-issue]')).toHaveCount(1);
+});

@@ -47,3 +47,9 @@ it('conserva el calendario ficticio y descarta meses inválidos sin tocar la fec
     roundTrip({ storyCalendar: { name: 'Era', months: [null] } }).storyCalendar
   ).toBeUndefined();
 });
+
+it('las reglas son opcionales y se conservan por libro', () => {
+  expect(roundTrip({}).continuityRules).toBeUndefined();
+  const continuityRules = { disabled: ['death', 'travel'], minutes: 30 };
+  expect(roundTrip({ continuityRules }).continuityRules).toEqual(continuityRules);
+});

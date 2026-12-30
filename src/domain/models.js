@@ -1,3 +1,4 @@
+import { continuitySettings } from './continuity-settings.js';
 import { validCalendar } from './story-calendar.js';
 import { planFields, normalizeStates } from './planning.js';
 /**
@@ -448,6 +449,7 @@ export function normalizeBook(raw) {
     })(),
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
     ...normalizeStates(b.writingStates),
+    ...(b.continuityRules ? { continuityRules: continuitySettings(b.continuityRules) } : {}),
     ...(validCalendar(b.storyCalendar) ? { storyCalendar: b.storyCalendar } : {}),
     ...(Array.isArray(b.continuityDecisions) ? {
       continuityDecisions: b.continuityDecisions.filter(d =>
