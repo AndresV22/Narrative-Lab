@@ -1,0 +1,14 @@
+import {test,expect} from '@playwright/test';
+async function read(p){
+ await p.goto('/');await p.click('[data-create-book]');await p.click('[data-save-meta]');
+ await p.click('[data-add-ch]');await p.fill('[data-ch-title]','El puerto');await p.click('[data-ch-text]');
+ await p.click('[data-ed-chapter] p');
+ for(let i=0;i<14;i++){await p.keyboard.type('El faro de la costa refleja las luces del puerto y las barcas que vuelven.');await p.keyboard.press('Enter');}
+ await p.click('[data-nav=reader]');
+ await p.locator('dialog nav button').first().click();
+}
+test('reanuda el libro desde biblioteca',async({page:p})=>{
+ await read(p);await p.click('dialog [aria-label=Cerrar]');await p.click('[data-back]');
+ await p.getByText(/Continuar leyendo/).click();
+ await expect(p.locator('dialog article')).toContainText('El faro');
+});

@@ -353,6 +353,7 @@ export function renderSidebar(app) {
       <p class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Plan</p>
       ${nav('prologue', 'Prólogo', 'fa-book-open')}
       ${nav('chapters', 'Capítulos y escenas', 'fa-list-ol')}
+      ${nav('reader', 'Modo lectura', 'fa-book-open')}
       ${nav('acts', 'Actos', 'fa-layer-group')}
       ${nav('epilogue', 'Epílogo', 'fa-book-bookmark')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Notas del autor</p>
@@ -394,6 +395,10 @@ export function renderSidebar(app) {
   sidebar.querySelectorAll('[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const v = btn.getAttribute('data-nav');
+      if (v === 'reader') {
+        import('./manuscript-tools.js').then(({ continuousReading }) => continuousReading(app));
+        return;
+      }
       if (v) app.setView(/** @type {any} */ (v));
     });
   });
