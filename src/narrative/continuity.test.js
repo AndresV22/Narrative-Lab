@@ -129,6 +129,20 @@ it('contrasta el conocimiento por personaje y conserva la prioridad de las fecha
   expect(warning()).toBeUndefined();
 });
 
+it('enlaza el primer descubrimiento aunque haya otro al día siguiente', () => {
+  const b = story();
+  const scenes = b.chapters[0].scenes;
+  scenes.push({ ...scenes[1], id: 'u', storyDate: '2026-01-02' });
+  const entries = [
+    { action: 'use', personId: 'p', sceneId: 's' },
+    { action: 'learn', personId: 'p', sceneId: 'u' },
+    { action: 'learn', personId: 'p', sceneId: 't' },
+  ];
+  b.knowledgeFacts = [{ id: 'k', title: 'El mapa', entries }];
+  const issue = continuity(b).find((i) => i.code === 'knowledge');
+  expect(issue.refs.map((r) => r.scene.id)).toEqual(['s', 't']);
+});
+
 it('un objeto perdido o destruido necesita recuperarse o repararse antes del uso', () => {
   const b = story();
   const entries = [

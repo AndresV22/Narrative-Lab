@@ -64,9 +64,9 @@ export function recordIssues(book, rows, chars, report) {
         .map((e) => index.get(e.sceneId))
         .filter(Boolean);
       if (!discoveries.length) continue;
-      const comparisons = discoveries.map((d) => ({ ...compare(d, at), d }));
+      const comparisons = discoveries.map((d) => compare(d, at));
       if (comparisons.some((c) => c.delta <= 0)) continue;
-      const first = comparisons.sort((a, b) => a.delta - b.delta)[0].d;
+      const first = chronological(discoveries)[0];
       const estimated = comparisons.some((c) => c.estimated);
       report(
         'knowledge',
@@ -101,11 +101,8 @@ function sortSlots(items, key, compareValues) {
   }
 }
 
-export function objectHistory(item, index, visit) {
-  const history = item.entries
-    .map((entry) => ({ entry, ...index.get(entry.sceneId) }))
-    .filter((h) => h.row)
-    .sort((a, b) => a.n - b.n);
+function chronological(history) {
+  history.sort((a, b) => a.n - b.n);
   sortSlots(
     history,
     (h) => h.row.start?.scale,
@@ -115,6 +112,15 @@ export function objectHistory(item, index, visit) {
     history,
     (h) => (h.row.from === null ? undefined : h.row.start.scale + ':' + h.row.start.day),
     (a, b) => a.row.from - b.row.from
+  );
+  return history;
+}
+
+export function objectHistory(item, index, visit) {
+  const history = chronological(
+    item.entries
+      .map((entry) => ({ entry, ...index.get(entry.sceneId) }))
+      .filter((h) => h.row)
   );
   let state = item.state || 'intact',
     ownerId = item.ownerId,
