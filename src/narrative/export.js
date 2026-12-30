@@ -177,6 +177,7 @@ function cleanExportHtml(html) {
  * @property {string} [chapterId]
  * @property {boolean} [showSceneTitles]
  * @property {boolean} [showChapterGoals]
+ * @property {boolean} [readingIndex] Identifica los títulos del índice de lectura.
  */
 
 /**
@@ -189,18 +190,19 @@ function cleanExportHtml(html) {
 export function assembleBookHtml(book, options = {}) {
   const { chapterId, showSceneTitles = false, showChapterGoals = false } = options;
   const parts = [];
+  const section = options.readingIndex ? ' data-reading-section' : '';
   if (!chapterId) parts.push(`<h1>${escape(book.name)}</h1>`);
   if (!chapterId && book.author) parts.push(`<p class="meta"><em>${escape(book.author)}</em></p>`);
 
   if (!chapterId && book.prologue && stripHtml(book.prologue)) {
-    parts.push('<h2>Prólogo</h2>', cleanExportHtml(book.prologue));
+    parts.push(`<h2${section}>Prólogo</h2>`, cleanExportHtml(book.prologue));
   }
 
   const chapters = sortByOrder(book.chapters || [], 'order');
   for (const ch of chapters) {
-    if (chapterId && chapterId !== ch.id) continue;
+    if (chapterId ? chapterId !== ch.id : ch.excluded) continue;
     const heading = chapterId ? 'h1' : 'h2';
-    parts.push(`<${heading}>${escape(ch.title)}</${heading}>`);
+    parts.push(`<${heading}${section}>${escape(ch.title)}</${heading}>`);
     if (showChapterGoals && ch.chapterGoal) {
       parts.push(`<p><strong>Objetivo del capítulo:</strong> ${escape(ch.chapterGoal)}</p>`);
     }
@@ -209,13 +211,14 @@ export function assembleBookHtml(book, options = {}) {
     }
     const scenes = sortByOrder(ch.scenes || [], 'order');
     for (const sc of scenes) {
-      if (showSceneTitles) parts.push(`<h3>${escape(sc.title)}</h3>`);
+      if (sc.excluded) continue;
+      if (showSceneTitles) parts.push(`<h3${section}>${escape(sc.title)}</h3>`);
       if (sc.content) parts.push(cleanExportHtml(sc.content));
     }
   }
 
   if (!chapterId && book.epilogue && stripHtml(book.epilogue)) {
-    parts.push('<h2>Epílogo</h2>', cleanExportHtml(book.epilogue));
+    parts.push(`<h2${section}>Epílogo</h2>`, cleanExportHtml(book.epilogue));
   }
 
   return `<article class="nl-book-export">${parts.join('')}</article>`;

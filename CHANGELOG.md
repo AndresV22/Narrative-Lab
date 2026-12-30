@@ -2,6 +2,23 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.2.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.2.0) — 2026-12-29
+
+### Organización del manuscrito
+
+- Lectura continua incluye un índice navegable con las escenas bajo cada capítulo. El lector ofrece pantalla completa, barra de progreso y ajustes de fuente, tamaño, interlineado y ancho de columna guardados en el navegador.
+- Los selectores de estado y de opciones de lectura tienen más espacio junto a la flecha.
+- Explorador de actos, capítulos y escenas con arrastre, numeración opcional y acceso al editor.
+- Escaleta editable con filtros, orden, columnas configurables, selección múltiple y descarga CSV.
+- Estados y colores por libro, progreso y fichas narrativas para las escenas.
+- División en el cursor, fusión, duplicación, conversión entre escenas y capítulos y copia previa a los cambios de estructura.
+- Banco de escenas recuperables, exclusión de exportaciones, navegación rápida, marcadores y recuperación del cursor.
+- Se mantienen los respaldos JSON v7 con campos opcionales. Ajustes muestra la versión del paquete.
+
+### Despliegue
+
+- GitHub Pages compila con Node.js 24 y utiliza acciones compatibles con ese entorno.
+
 ## [1.1.2](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.1.2) — 2026-12-29
 
 ### Editor de texto
