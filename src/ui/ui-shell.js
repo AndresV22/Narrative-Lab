@@ -138,7 +138,7 @@ export function saveSnapshotFromHeader(app) {
   const book = app.getCurrentBook();
   if (!book) return;
   const label = `Snapshot ${formatDateTimeShort(new Date().toISOString())}`;
-  const snap = createSnapshot(label, book);
+  const snap = createSnapshot(label, { ...book, snapshots: [] });
   book.snapshots.unshift(snap);
   app.persist();
   app.refresh();

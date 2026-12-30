@@ -2,6 +2,32 @@
 
 Aplicación web **offline-first** para planificar, estructurar y escribir libros en el navegador. Usa **HTML**, **JavaScript (ES modules)**, **Vite**, **Tailwind CSS** (compilado) y **PWA** (service worker), sin frameworks de UI ni backend.
 
+[Hoja de ruta](ROADMAP.md) · [Historial de cambios](CHANGELOG.md)
+
+## Recorrido por el manuscrito
+
+En **Capítulos y escenas**, usa el **Explorador** para ver la estructura del libro, mover escenas entre capítulos y consultar el avance de cada capítulo.
+
+![Explorador de La memoria del faro con tres capítulos, seis escenas y sus estados](docs/explorador.png)
+
+<details>
+<summary><strong>Escaleta</strong> · Planificar y comparar escenas</summary>
+
+Filtra las escenas por estado, elige las columnas que te interesan y edita varias filas sin abrir cada capítulo. Puedes descargar la selección de columnas en CSV.
+
+![Escaleta con títulos, estados de escritura y recuentos de palabras](docs/escaleta.png)
+
+</details>
+
+<details>
+<summary><strong>Lectura continua</strong> · Revisar el ritmo del libro</summary>
+
+Salta desde el índice a cualquier escena o lee el manuscrito seguido. Abre **Aa** para ajustar la tipografía y el espaciado sin alterar el original.
+
+![Lectura continua con el tema Lino y dos escenas del primer capítulo](docs/lectura.png)
+
+</details>
+
 ## Requisitos
 
 - [Node.js](https://nodejs.org/) 24 recomendado para desarrollo, pruebas y compilación.
@@ -84,7 +110,26 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 
 - En el editor, abre **Consultar** para ver personajes, lugares y notas. Vuelve con **Manuscrito** o Esc para recuperar el cursor y la posición de lectura. Si escribes `@Nombre` y coincide con el nombre de un personaje, pulsa el botón que muestra ese nombre para consultar su ficha. La mención queda como texto.
 - En **Consultar → Diccionario** añade una palabra por línea para que el corrector del navegador omita nombres y términos inventados. La lista es local y se comparte entre libros.
-- En **Capítulos → Lectura continua** puedes leer el libro seguido. En **Buscar y reemplazar** revisa la vista previa, desmarca los campos que quieras conservar y aplica los cambios. Se guarda una copia del libro en el historial antes del reemplazo. La búsqueda distingue mayúsculas y trabaja dentro de cada fragmento de texto, sin atravesar etiquetas de formato.
+- En **Capítulos → Lectura continua** puedes leer el libro seguido. El índice agrupa las escenas con viñetas bajo cada capítulo. Pulsa un título para ir al texto y **↑ Índice** para volver. **Pantalla completa** amplía el lector y la barra superior indica tu avance. Abre **Aa** para elegir fuente, tamaño, interlineado y ancho de columna. Las preferencias se recuerdan en el navegador y puedes usar **Restablecer**. Estos ajustes no cambian el manuscrito ni la exportación.
+- En **Buscar y reemplazar** revisa la vista previa, desmarca los campos que quieras conservar y aplica los cambios. Se guarda una copia del libro en el historial antes del reemplazo. La búsqueda distingue mayúsculas y trabaja dentro de cada fragmento de texto, sin atravesar etiquetas de formato.
+
+### Organización del manuscrito
+
+En **Capítulos y escenas** puedes alternar entre tres vistas del mismo libro. El navegador recuerda la vista elegida.
+
+- **Lista** conserva el acceso habitual al capítulo y a sus escenas.
+- **Explorador** agrupa los capítulos por acto. Abre una escena pulsando el título o arrástrala sobre otro capítulo para moverla. Puedes plegar ramas y activar la numeración visual. El orden general de los capítulos determina el orden de lectura.
+- **Escaleta** permite editar celdas, filtrar, ordenar por encabezado y elegir columnas. Selecciona filas para cambiar varios estados o selecciona solo escenas para moverlas juntas. El CSV contiene las filas filtradas y las columnas visibles, incluidas las notas privadas si seleccionaste esa columna.
+
+**Estados** permite elegir nombres, colores y orden para cada libro. El primer estado es el predeterminado. Marca como **Final** los estados que cuentan para el progreso. Se contabiliza cada escena y, en capítulos sin escenas, el capítulo completo.
+
+Abre **Ficha** para editar el resumen, objetivo, conflicto, resultado, punto de vista, personajes, lugar, fecha narrativa, tramas, tensión, emoción, etiquetas y notas privadas. Las fichas se guardan en el respaldo y quedan fuera del texto exportado.
+
+Usa **•••** o el botón secundario en una fila para duplicar, fusionar con el siguiente fragmento, mover, convertir o excluir de la exportación. En el editor, coloca el cursor entre dos fragmentos y elige **Dividir en el cursor**. Al dividir el texto de un capítulo, las escenas pasan a la segunda parte. También puedes iniciar un capítulo desde una escena. Las fusiones conservan el primer título. Antes de modificar la estructura se crea una copia en **Historial**.
+
+**Banco** guarda escenas fuera del manuscrito y del recuento de palabras. Busca una escena y elige un capítulo para recuperarla. El banco viaja en el JSON v7. Excluir un capítulo afecta a la exportación del libro y excluir una escena afecta también a la del capítulo.
+
+En el editor, usa las flechas para cambiar de capítulo o escena. **Marcadores** guarda posiciones con nombre en el respaldo. La última posición del cursor se guarda en el navegador.
 
 ### Escritura y estructura
 

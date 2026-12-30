@@ -112,7 +112,7 @@ export function mergeWorkspacesKeepBoth(base, incoming) {
       const oldId = nb.id;
       nb.id = uuid();
       // Actualizar referencias internas bookId en highlights
-      for (const h of nb.highlights || []) {
+      for (const h of [...(nb.highlights || []), ...(nb.editorComments || [])]) {
         if (h.bookId === oldId) h.bookId = nb.id;
       }
     }
