@@ -591,7 +591,7 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 [data-open-ch],[data-open-sc]{min-width:5rem;overflow-wrap:anywhere}
 
 /* Reservar espacio para el desplegable en los cuatro temas. */
-:is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select) {
+:is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select, .nl-continuity select, .nl-fields select) {
   appearance: none;
   padding-right: 2rem;
   max-width: 10.5rem;
@@ -602,7 +602,7 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
   background-repeat: no-repeat;
 }
 @media (forced-colors: active) {
-  :is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select) { appearance: auto; background-image: none; }
+  :is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select, .nl-continuity select, .nl-fields select) { appearance: auto; background-image: none; }
 }
 
 .nl-manuscript .nl-reading { display: block; margin: .25rem 0 1.5rem; }
@@ -769,7 +769,7 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-continuity h2 { font:600 1.8rem 'Crimson Pro',serif; }
 .nl-continuity :is(p,small,span) { color:rgb(var(--nl-muted)); font-size:.85rem; }
 .nl-actions,.nl-evidence { display:flex; align-items:center; flex-wrap:wrap; gap:.55rem; margin-top:.8rem; }
-.nl-actions select { max-width:100%; text-overflow:ellipsis; }
+.nl-continuity .nl-actions select { max-width:100%; text-overflow:ellipsis; }
 .nl-continuity [data-counts] { justify-content:start; margin:1rem 0; }
 .nl-continuity article { margin:.8rem 0; padding:1rem; border-radius:.85rem; background:rgb(var(--nl-surface)); border:1px solid rgb(var(--nl-border)); border-left:4px solid rgb(var(--nl-muted)); }
 .nl-continuity article[data-level=Alta] { border-left-color:rgb(var(--nl-danger)); }

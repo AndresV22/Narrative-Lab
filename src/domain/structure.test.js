@@ -140,3 +140,15 @@ it('admite un libro antiguo, excluye capítulos y escenas y revierte un cambio f
   book.chapters[0].excluded = true;
   expect(assembleBookHtml(roundTrip(book))).not.toContain('Texto');
 });
+
+it('al fusionar mantiene los eventos de ambas escenas y el intervalo de la ficha fechada', () => {
+  const first = createScene({ eventIds: ['a'] });
+  const second = createScene({
+    eventIds: ['a', 'b'], storyDate: 'Día 1', storyTime: '18:00', endTime: '18:30',
+  });
+  const book = createEmptyBook({ chapters: [createChapter({ scenes: [first, second] })] });
+  mergeNext(book, first.id);
+  expect(first).toMatchObject({
+    eventIds: ['a', 'b'], storyDate: 'Día 1', storyTime: '18:00', endTime: '18:30',
+  });
+});

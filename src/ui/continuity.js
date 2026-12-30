@@ -4,9 +4,9 @@ import { esc, options, people, sceneCard } from './planning.js';
 import { continuity, sceneRows } from '../narrative/continuity.js';
 
 export function describeScene({ scene: s, place }) {
-  return [s.storyDate, s.storyTime, s.endDate || s.endTime ? '→' : '', s.endDate, s.endTime, place]
-    .filter(Boolean)
-    .join(' · ');
+  const start = [s.storyDate, s.storyTime].filter(Boolean).join(' ');
+  const end = [s.endDate, s.endTime].filter(Boolean).join(' ');
+  return [end ? (start || 'Sin inicio') + ' → ' + end : start, place].filter(Boolean).join(' · ');
 }
 export function openScene(app, { chapter, scene }) {
   app.state.chapterId = chapter.id;
@@ -41,14 +41,14 @@ export function showContinuity(app, book, main) {
   main.innerHTML = `<div class="nl-view nl-organize nl-continuity">
  <h2>Continuidad narrativa</h2>
  <p>Contrasta las fichas de escena con los personajes y los eventos del libro.</p>
- <div class="nl-actions"><button data-calendar>Calendario ficticio${book.storyCalendar ? ' · ' + esc(book.storyCalendar.name) : ''}</button></div>
- <label class="text-sm"><input type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label>
+ <div class="nl-actions"><button data-calendar>Calendario ficticio${book.storyCalendar ? ' · ' + esc(book.storyCalendar.name) : ''}</button>
+ <label class="text-sm"><input type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label></div>
  <div class="nl-actions nl-tabs" data-counts></div>
  <div class="nl-actions">
  <select aria-label="Personaje">${options(people(book), '', 'Todos los personajes')}</select>
  <select aria-label="Capítulo">${options(book.chapters, '', 'Todos los capítulos')}</select>
  </div>
- <p role="status"></p><div data-results></div>
+ <p role="status" class="mt-3"></p><div data-results></div><button hidden data-load>Mostrar más avisos</button>
  <details data-history></details>
  </div>`;
   const root = main.querySelector('.nl-continuity');
@@ -57,6 +57,8 @@ export function showContinuity(app, book, main) {
   root.querySelector('[data-enable-alerts]').onchange = (e) => toggleAlerts(e.target.checked);
   const list = root.querySelector('[data-results]');
   let level = '';
+  const more = root.querySelector('[data-load]');
+  const index = new Map(issues.map((issue, n) => [issue, n]));
   function refresh() {
     const history = root.querySelector('[data-history]');
     const saved = book.continuityDecisions || [];
@@ -90,9 +92,18 @@ export function showContinuity(app, book, main) {
     const filtered = matches.filter((i) => !level || i.level === level);
     root.querySelector('[role=status]').textContent =
       rows.filter((r) => r.start).length + ' de ' + rows.length + ' escenas con fecha comparable';
-    list.innerHTML =
-      filtered.map((i) => card(i, issues.indexOf(i))).join('') ||
-      '<p class="py-4">Sin avisos para esta selección. Completa las fichas con fechas, horarios, lugares y personajes presentes para comprobar coincidencias.</p>';
+    let shown = 0;
+    function nextPage() {
+      const page = filtered.slice(shown, shown + 25);
+      list.insertAdjacentHTML('beforeend', page.map((i) => card(i, index.get(i))).join(''));
+      shown += page.length;
+      more.hidden = shown >= filtered.length;
+    }
+    more.onclick = nextPage;
+    list.innerHTML = filtered.length
+      ? ''
+      : '<p class="py-4">Sin avisos para esta selección. Completa las fichas con fechas, horarios, lugares y personajes presentes para comprobar coincidencias.</p>';
+    nextPage();
   }
   person.onchange = chapter.onchange = refresh;
   root.onclick = (e) => {

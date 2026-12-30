@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-async function open(page) {
+async function open(page, prepare) {
   const book = {
     id: 'b',
     name: 'Las dos orillas',
@@ -41,6 +41,7 @@ async function open(page) {
       to: { kind: 'scene', id },
     })),
   };
+  prepare?.(book);
   await page.goto('/');
   const files = page.waitForEvent('filechooser');
   await page.click('[data-act=import-ws]');
@@ -151,4 +152,36 @@ test('avisos de escena se recalculan sin desmontar el editor y se pueden desacti
   await p.click('[data-nav=continuity]');
   await expect(p.locator('[data-enable-alerts]')).not.toBeChecked();
   await p.check('[data-enable-alerts]');
+});
+test('limita la primera carga y mantiene los filtros al mostrar más avisos', async ({
+  page: p,
+}) => {
+  await open(p, (book) => {
+    for (let n = 0; n < 30; n++)
+      book.chapters[0].scenes.push({
+        id: 'i' + n,
+        title: 'Viaje ' + n,
+        storyDate: 'Día 2',
+        endDate: 'Día 1',
+      });
+  });
+  await expect(p.locator('[data-issue]')).toHaveCount(25);
+  await p.click('[data-load]');
+  await expect(p.locator('[data-issue]')).toHaveCount(31);
+  await p.locator('.nl-continuity select').first().selectOption('p');
+  await expect(p.locator('[data-issue]')).toHaveCount(1);
+  await expect(p.locator('.nl-continuity select').first()).toHaveCSS('padding-right', '32px');
+});
+test('eliminar un evento desvincula su ficha y retira su aviso', async ({ page: p }) => {
+  await open(p, (b) => {
+    b.chapters[0].scenes[0].eventIds = ['e'];
+    b.events[0].dateLabel = '06/01/2026';
+  });
+  await p.click('[data-event]');
+  await p.click('[data-del-ev]');
+  await p.click('[data-cf-ok]');
+  await p.click('[data-nav=continuity]');
+  await expect(p.locator('[data-issue]')).toHaveCount(1);
+  await p.click('[data-edit-card="0"]');
+  await expect(p.locator('dialog [name=events]')).toHaveCount(0);
 });

@@ -263,7 +263,12 @@ export function mergeNext(book, id) {
       item[key] = [item[key], other[key]].filter(Boolean).join(key === 'tags' ? ', ' : '\n');
   }
   if (other.plotIds) item.plotIds = [...new Set([...(item.plotIds || []), ...other.plotIds])];
-  for (const key of ['povId', 'placeId', 'storyDate', 'emotion', 'tension'])
+  if (other.eventIds) item.eventIds = [...new Set([...(item.eventIds || []), ...other.eventIds])];
+  if (!item.storyDate && other.storyDate) {
+    for (const key of ['storyDate', 'storyTime', 'endDate', 'endTime', 'temporalType'])
+      if (other[key]) item[key] = other[key];
+  }
+  for (const key of ['povId', 'placeId', 'emotion', 'tension'])
     if (!item[key] && other[key]) item[key] = other[key];
   if (scene && other.versions)
     item.versions = [...(item.versions || []), ...other.versions]
