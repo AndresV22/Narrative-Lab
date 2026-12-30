@@ -1,16 +1,8 @@
+import { catalog, family } from './style-catalog.js';
 import { profile } from '../domain/style-review.js';
 
 const words = (s) => [...s.matchAll(/[\p{L}\p{M}]+/gu)];
 const lower = (s) => s.normalize('NFC').toLowerCase();
-const fillers = [
-  'de repente',
-  'en realidad',
-  'entonces',
-  'de pronto',
-  'sin duda',
-  'por así decirlo',
-  'de alguna manera',
-];
 const common =
   'el la los las un una unos unas al del a ante bajo cabe con contra de desde durante en entre hacia hasta mediante para por según sin so sobre tras versus vía que como pero este esta';
 export function exceptions(book, p, dictionary) {
@@ -61,16 +53,21 @@ const segmenter = new Intl.Segmenter('es', { granularity: 'sentence' });
 export function analyze(
   rows,
   p = profile(),
-  skip = exceptions({ characters: [], places: [] }, p, [])
+  skip = exceptions({ characters: [], places: [] }, p, []),
+  session = {},
+  item
 ) {
   const findings = [],
-    positions = new Map(),
+    positions = (session.positions ??= new Map()),
     seen = new Map();
   const custom = new Set(
     p.custom
       .split(/\n/)
       .map((s) => lower(s.trim()))
       .filter(Boolean)
+  );
+  const fillers = p.categories.flatMap((k) =>
+    Object.hasOwn(catalog, k) ? catalog[k].slice(1) : []
   );
   const expressions = new Map();
   for (const phrase of [...fillers, ...custom]) {
@@ -79,7 +76,7 @@ export function analyze(
     if (!expressions.has(first)) expressions.set(first, new Set());
     expressions.get(first).add(phrase);
   }
-  let index = 0,
+  let index = session.index || 0,
     previous = '',
     run = 0;
   for (const { text, start } of rows) {
@@ -123,19 +120,39 @@ export function analyze(
         );
     }
     function record(key, rule, threshold, distance, token, size, label) {
-      const list = positions.get(key) || [];
-      list.push(index);
-      if (list.length > threshold) list.shift();
-      positions.set(key, list);
-      if (list.length === threshold && index - list[0] < distance)
-        add(rule, token.index, size, label + ' · ' + threshold + ' apariciones.');
+      if (p.disabled.includes(rule)) return;
+      const group = positions.get(key) || { recent: [] };
+      positions.set(key, group);
+      const recent = group.recent;
+      while (recent.length && index - recent[0].index >= distance) recent.shift();
+      if (!recent.length) group.matches = null;
+      const at = token.index;
+      const match = {
+        index,
+        item,
+        start: start + at,
+        size,
+        left: text.slice(Math.max(0, at - 32), at),
+        sample: text.slice(at, at + size),
+        right: text.slice(at + size, at + size + 40),
+      };
+      recent.push(match);
+      if (recent.length < threshold) return;
+      if (group.matches && group.matches.at(-1) === recent.at(-2)) {
+        group.matches.push(match);
+      } else {
+        add(rule, at, size, label + ' · ' + threshold + ' apariciones.');
+        group.matches = recent.slice();
+        findings.at(-1).matches = group.matches;
+      }
+      if (recent.length > 1) recent.shift();
     }
     for (let i = 0; i < tokens.length; i++, index++) {
       const token = tokens[i],
         w = lower(token[0]);
       if (w.length >= p.length && !skip.has(w)) {
         record(
-          'word:' + w,
+          'word:' + (p.families ? family(w) : w),
           'repeat',
           p.count,
           p.window,
@@ -143,15 +160,21 @@ export function analyze(
           token[0].length,
           'Palabra repetida'
         );
-        const next = tokens[i + 1];
-        if (next && /^\s+$/.test(text.slice(token.index + token[0].length, next.index)))
+      }
+      const third = tokens[i + 2];
+      if (third) {
+        const phrase = text.slice(token.index, third.index + third[0].length);
+        if (
+          /^\p{L}+\s+\p{L}+\s+\p{L}+$/u.test(phrase) &&
+          tokens.slice(i, i + 3).some((t) => !skip.has(lower(t[0])))
+        )
           record(
-            'pair:' + w + ' ' + lower(next[0]),
+            'phrase:' + lower(phrase).replace(/\s+/g, ' '),
             'repeat',
-            p.count,
+            p.phrase,
             p.window,
             token,
-            next.index + next[0].length - token.index,
+            phrase.length,
             'Expresión repetida'
           );
       }
@@ -164,10 +187,10 @@ export function analyze(
           'mente',
           'adverb',
           p.adverb,
-          100,
+          p.adverbWindow,
           token,
           token[0].length,
-          'Posible concentración en 100 palabras'
+          'Posible concentración en ' + p.adverbWindow + ' palabras'
         );
       for (const phrase of expressions.get(w) || []) {
         const end = token.index + phrase.length;
@@ -180,7 +203,7 @@ export function analyze(
             'f:' + phrase,
             'filler',
             p.filler,
-            Infinity,
+            p.fillerWindow,
             token,
             phrase.length,
             'Posible muletilla'
@@ -232,5 +255,6 @@ export function analyze(
     )
       add('spacing', 0, text.length, 'Comprueba la apertura y el cierre de comillas.');
   }
+  session.index = index;
   return findings.sort((a, b) => a.start - b.start);
 }
