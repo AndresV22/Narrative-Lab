@@ -105,3 +105,14 @@ test('Tramas conserva los cambios al añadir y quitar hitos', async ({ page }) =
   await expect(page.locator('[data-mile-title]')).toHaveValue('Subir');
   await expect(page.locator('[data-mile-done]')).toBeChecked();
 });
+test('Eventos conserva el borrador al vincular y quitar personajes', async ({ page }) => {
+  await open(page, 'timeline');
+  await page.click('[data-timeline-ev=e1]');
+  await page.fill('[data-ev-title]', 'Niebla gris');
+  await page.fill('[data-ev-body]', 'El puerto');
+  await page.selectOption('[data-ev-pick-char]', 'p0');
+  await page.click('[data-ev-link-char]');
+  await page.click('[data-ev-unlink-char]');
+  await expect(page.locator('[data-ev-title]')).toHaveValue('Niebla gris');
+  await expect(page.locator('[data-ev-body]')).toHaveValue('El puerto');
+});
