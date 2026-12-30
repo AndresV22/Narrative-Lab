@@ -7,7 +7,8 @@ import { rerenderRightPanelChrome } from './shared.js';
 export function bindTimelineView({ app, book, main, redraw }) {
   if (!book.events) book.events = [];
   main.querySelector('[data-add-ev]')?.addEventListener('click', () => {
-    const ev = createEvent({ title: 'Nuevo evento', sortKey: book.events.length });
+    const last = book.events.reduce((max, event) => Math.max(max, event.sortKey), -1);
+    const ev = createEvent({ title: 'Nuevo evento', sortKey: last + 1 });
     book.events.push(ev);
     app.state.timelineEventId = ev.id;
     app.persist();

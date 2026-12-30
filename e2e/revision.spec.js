@@ -259,3 +259,12 @@ test('Eliminar una trama desde el editor devuelve al listado', async ({ page }) 
   await expect(page.locator('[data-add-plot]')).toBeVisible();
   await expect(page.locator('[data-open-plot]')).toHaveCount(0);
 });
+
+test('Nuevo evento no repite el orden al borrar uno intermedio', async ({ page }) => {
+  await open(page, 'timeline');
+  await page.click('[data-timeline-ev=e1]');
+  await page.click('[data-del-ev]');
+  await page.click('[data-cf-ok]');
+  await page.click('[data-add-ev]');
+  await expect(page.locator('[data-ev-sort]')).toHaveValue('3');
+});
