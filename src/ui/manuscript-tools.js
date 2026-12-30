@@ -1,6 +1,6 @@
 import { escapeHtml, stripHtml } from '../core/utils.js';
 import { checkpoint, restore, restoreVersion } from '../domain/recovery.js';
-import { assembleBookHtml } from '../narrative/export.js';
+import { setupReader } from './reader.js';
 import { replacementPlan, applyPlan } from '../narrative/replacement-plan.js';
 import { formatCharacterDisplayName } from '../domain/character-display.js';
 import { applyDictionary, dictionary } from '../editor/dictionary.js';
@@ -113,62 +113,35 @@ function replace(app, book) {
   };
 }
 
-function continuousReading(book) {
-  const dialog = panel('Lectura continua', '<nav class="nl-reading" aria-label="Índice del manuscrito"><ol></ol></nav><article></article>');
-  const index = dialog.querySelector('ol');
-  const article = dialog.querySelector('article');
-  const html = assembleBookHtml(book, { showSceneTitles: true, readingIndex: true });
-  const doc = new DOMParser().parseFromString(html, 'text/html');
-  let chapter;
-  function goTo(target) {
-    target.tabIndex = -1;
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'start' });
-  }
-  for (const block of doc.querySelector('article').children) {
-    const el = document.createElement(block.matches('h1,h2,h3,blockquote') ? block.localName : 'p');
-    block.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
-    block.querySelectorAll('li').forEach(li => li.after('\n'));
-    el.textContent = block.textContent;
-    article.append(el);
-    if (!block.hasAttribute('data-reading-section')) continue;
-
-    const entry = document.createElement('li');
-    const link = document.createElement('button');
-    link.textContent = el.textContent.trim() || 'Sin título';
-    link.onclick = () => goTo(el);
-    entry.append(link);
-    if (el.matches('h3') && chapter) {
-      if (!chapter.querySelector('ul')) chapter.append(document.createElement('ul'));
-      chapter.querySelector('ul').append(entry);
-    } else {
-      index.append(entry);
-      chapter = entry;
-    }
-  }
+export function continuousReading(app) {
+  if (app.editor) app.setView('chapters');
+  const book = app.getCurrentBook();
+  if (!book) return;
+  const dialog = panel('Modo lectura', '<nav class="nl-reading" aria-label="Índice del manuscrito"><ol></ol></nav><article></article>');
   readingControls(dialog);
-  if (!index.children.length) {
-    index.parentElement.remove();
-    return;
-  }
-  const back = document.createElement('button');
-  back.type = 'button';
-  back.textContent = '↑ Índice';
-  back.onclick = () => goTo(index.querySelector('button'));
-  dialog.querySelector('form details').before(back);
+  setupReader(dialog, app, book);
 }
 
 export function bindBookTools(main, app, book) {
   const bar = document.createElement('div');
   bar.className = 'nl-book-tools';
   bar.innerHTML = '<button data-trash>Papelera</button>';
+  if (!book) {
+    const last = app.workspace.books.find(b => b.id === localStorage.getItem('nl-last-reader'));
+    if (last) {
+      const resume = document.createElement('button');
+      resume.textContent = 'Continuar leyendo · ' + last.name;
+      resume.onclick = () => { app.openBook(last.id); continuousReading(app); };
+      bar.prepend(resume);
+    }
+  }
   if (book) {
     bar.insertAdjacentHTML(
       'afterbegin',
       '<button data-read>Lectura continua</button><button data-replace>Buscar y reemplazar</button>'
     );
     bar.querySelector('[data-replace]').onclick = () => replace(app, book);
-    bar.querySelector('[data-read]').onclick = () => continuousReading(book);
+    bar.querySelector('[data-read]').onclick = () => continuousReading(app);
   }
   bar.querySelector('[data-trash]').onclick = () => trash(app);
   main.firstElementChild.prepend(bar);

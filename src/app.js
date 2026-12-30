@@ -344,12 +344,21 @@ export class App {
       <div class="flex flex-wrap gap-2 mt-2">
         <button type="button" class="text-xs text-indigo-400 hover:text-indigo-300" data-comment-goto="${escapeHtml(c.id)}">Ir al texto</button>
         <button type="button" class="text-xs text-slate-400 hover:text-slate-200" data-comment-edit="${escapeHtml(c.id)}">Editar</button>
+        <button type="button" class="text-xs text-indigo-400" data-comment-resolve="${escapeHtml(c.id)}">${c.resolved ? 'Reabrir' : 'Resolver'}</button>
         <button type="button" class="text-xs text-red-400 hover:text-red-300" data-comment-del="${escapeHtml(c.id)}">Eliminar</button>
       </div>
     </li>`;
             })
             .join('');
 
+    list.querySelectorAll('[data-comment-resolve]').forEach(btn => {
+      btn.onclick = () => {
+        const row = comments.find(c => c.id === btn.dataset.commentResolve);
+        row.resolved = !row.resolved;
+        this.persist();
+        this.syncEditorCommentsPanel(hostEl);
+      };
+    });
     list.querySelectorAll('[data-comment-goto]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const cid = btn.getAttribute('data-comment-goto');

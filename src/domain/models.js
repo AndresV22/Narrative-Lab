@@ -318,6 +318,7 @@ export function createEmptyBook(overrides = {}) {
     events: [],
     relationships: [],
     highlights: [],
+    readingBookmarks: [],
     editorComments: [],
     snapshots: [],
     notes: [],
@@ -455,6 +456,7 @@ export function normalizeBook(raw) {
     events: Array.isArray(b.events) ? b.events.map(normalizeEvent) : [],
     relationships: Array.isArray(b.relationships) ? b.relationships.map(normalizeRelationship) : [],
     highlights: Array.isArray(b.highlights) ? b.highlights.map(normalizeHighlight) : [],
+    readingBookmarks: Array.isArray(b.readingBookmarks) ? b.readingBookmarks.filter(row => row && Number.isInteger(row.offset) && row.offset >= 0) : [],
     editorComments: Array.isArray(b.editorComments) ? b.editorComments.map(normalizeEditorComment) : [],
     snapshots: Array.isArray(b.snapshots) ? b.snapshots.map(normalizeSnapshot) : [],
     notes: Array.isArray(b.notes) ? b.notes.map(normalizeNote) : [],
@@ -478,6 +480,7 @@ function normalizeEditorComment(raw) {
     createdAt: typeof c.createdAt === 'string' ? c.createdAt : now,
     chapterId: typeof c.chapterId === 'string' ? c.chapterId : '',
   };
+  if (c.resolved === true) o.resolved = true;
   if (typeof c.updatedAt === 'string' && c.updatedAt) o.updatedAt = c.updatedAt;
   return createEditorComment(
     String(c.bookId || ''),
