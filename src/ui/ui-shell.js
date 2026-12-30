@@ -1,3 +1,4 @@
+import { continuousReading } from './manuscript-tools.js';
 /**
  * Shell, barra lateral y panel derecho — Narrative Lab
  */
@@ -397,7 +398,7 @@ export function renderSidebar(app) {
     btn.addEventListener('click', () => {
       const v = btn.getAttribute('data-nav');
       if (v === 'reader') {
-        import('./manuscript-tools.js').then(({ continuousReading }) => continuousReading(app));
+        continuousReading(app);
         return;
       }
       if (v) app.setView(/** @type {any} */ (v));
