@@ -219,3 +219,27 @@ it('Enter separa el párrafo aunque el navegador clone el atributo de continuaci
   editor.destroy();
   host.remove();
 });
+
+it('copia una sola vez y libera el portapapeles al desmontar el editor', () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const editor = new RichEditor(host);
+  editor.mount('<blockquote>Una voz</blockquote>');
+  const range = document.createRange();
+  range.selectNodeContents(host.querySelector('blockquote'));
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+  const setData = vi.fn();
+  const copy = new Event('copy', { cancelable: true });
+  Object.defineProperty(copy, 'clipboardData', { value: { setData } });
+  host.dispatchEvent(copy);
+  expect(setData.mock.calls).toEqual([
+    ['text/plain', 'Una voz'],
+    ['text/html', '<blockquote>Una voz</blockquote>'],
+  ]);
+  editor.destroy();
+  host.dispatchEvent(copy);
+  expect(setData).toHaveBeenCalledTimes(2);
+  host.remove();
+});

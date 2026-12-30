@@ -2,7 +2,8 @@
  * Fuente y tamaño (px) en el editor contenteditable.
  */
 
-import { blockContainerForNode, setBlockLineHeightPreset } from './editor-helpers.js';
+import { selectedRuns, isolateRun, wrapText } from './selection.js';
+export { clearSelectionFormattingToDefaults } from './clear-format.js';
 
 /** @typedef {{ value: string, label: string }} EditorFontOption */
 
@@ -124,28 +125,8 @@ function fontSizePxForTextNode(textNode) {
  * @returns {Text[]}
  */
 function getTextNodesIntersectingRange(range, host) {
-  /** @type {Text[]} */
-  const out = [];
-  if (range.collapsed) return out;
-  const ca = range.commonAncestorContainer;
-  const root =
-    ca.nodeType === Node.ELEMENT_NODE
-      ? /** @type {HTMLElement} */ (ca)
-      : ca.parentElement;
-  if (!root || !host.contains(root)) return out;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
-  let n;
-  while ((n = walker.nextNode())) {
-    if (!(n instanceof Text)) continue;
-    if (!n.nodeValue || n.nodeValue.length === 0) continue;
-    try {
-      if (!range.intersectsNode(n)) continue;
-    } catch {
-      continue;
-    }
-    out.push(n);
-  }
-  return out;
+  if (!host.contains(range.commonAncestorContainer)) return [];
+  return selectedRuns(range).map(run => run.node);
 }
 
 /**
@@ -204,16 +185,6 @@ export function applyFontFamilyToSelection(fontStack, rangeOpt) {
 }
 
 /**
- * @param {Node} node
- * @returns {boolean}
- */
-function isBlockTopLevel(node) {
-  if (node.nodeType !== Node.ELEMENT_NODE) return false;
-  const tag = /** @type {Element} */ (node).tagName.toLowerCase();
-  return tag === 'p' || tag === 'h2' || tag === 'h3' || tag === 'blockquote' || tag === 'li' || tag === 'div';
-}
-
-/**
  * @param {number} px
  * @param {Range} [rangeOpt] Selección explícita (p. ej. guardada al mousedown en la barra).
  */
@@ -248,135 +219,37 @@ export function applyFontSizePxToSelection(px, rangeOpt) {
     return;
   }
 
-  const work = base.cloneRange();
-  let frag;
-  try {
-    frag = work.extractContents();
-  } catch {
-    return;
-  }
-
-  const children = Array.from(frag.childNodes);
-  const hasBlockTop = children.some((node) => isBlockTopLevel(node));
-
-  const out = document.createDocumentFragment();
-
-  if (!hasBlockTop) {
-    const span = document.createElement('span');
-    span.style.fontSize = `${n}px`;
-    while (frag.firstChild) span.appendChild(frag.firstChild);
-    out.appendChild(span);
-  } else {
-    children.forEach((node) => {
-      if (node.nodeType === Node.ELEMENT_NODE && isBlockTopLevel(node)) {
-        const el = /** @type {HTMLElement} */ (node);
-        el.style.fontSize = `${n}px`;
-        out.appendChild(el);
-      } else if (node.nodeType === Node.TEXT_NODE && node.textContent) {
-        const span = document.createElement('span');
-        span.style.fontSize = `${n}px`;
-        span.appendChild(node);
-        out.appendChild(span);
-      } else if (node.nodeType === Node.ELEMENT_NODE) {
-        const span = document.createElement('span');
-        span.style.fontSize = `${n}px`;
-        while (node.firstChild) span.appendChild(node.firstChild);
-        node.appendChild(span);
-        out.appendChild(node);
-      } else {
-        out.appendChild(node);
-      }
-    });
-  }
-
-  const first = out.firstChild;
-  const last = out.lastChild;
-  try {
-    work.insertNode(out);
-  } catch {
-    if (!out.childNodes.length) return;
-    try {
-      for (const node of Array.from(out.childNodes)) {
-        work.insertNode(node);
-      }
-    } catch {
-      return;
+  const runs = selectedRuns(base);
+  if (!runs.length) return;
+  const texts = runs.map(isolateRun);
+  const selected = new Set(texts);
+  // Retirar tamaños heredados solo en contenedores seleccionados por completo.
+  const ancestors = new Set();
+  for (const text of texts) {
+    for (let el=text.parentElement; el && !el.hasAttribute('contenteditable') && !el.classList.contains('nl-page'); el=el.parentElement) {
+      if (el.style.fontSize) ancestors.add(el);
     }
   }
-
-  if (first && last) {
-    const nr = document.createRange();
-    nr.setStartBefore(first);
-    nr.setEndAfter(last);
-    sel.removeAllRanges();
-    sel.addRange(nr);
+  for (const el of ancestors) {
+    const walker=document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let complete = true;
+    while (walker.nextNode()) {
+      if (walker.currentNode.length && !selected.has(walker.currentNode)) {
+        complete = false;
+        break;
+      }
+    }
+    if (complete) el.style.fontSize = '';
   }
-}
-
-/**
- * Quita clases de interlineado y alineación en los bloques que intersectan el rango.
- * @param {Range} range
- * @param {HTMLElement} host
- */
-function resetBlockFormattingForRange(range, host) {
-  const texts = getTextNodesIntersectingRange(range, host);
-  const blocks = new Set();
-  for (const t of texts) {
-    const b = blockContainerForNode(t, host);
-    if (b) blocks.add(b);
+  for (const text of texts) {
+    const parent=text.parentElement;
+    const span=parent.matches('span:not([data-nl-comment-id],[data-nl-highlight-id],[data-dictionary])') && parent.childNodes.length===1 ? parent : wrapText(text);
+    span.style.fontSize = n + 'px';
   }
-  for (const b of blocks) {
-    setBlockLineHeightPreset(b, '');
-    b.style.textAlign = '';
-  }
-}
-
-/**
- * Borra formato inline (negrita, subrayado, etc.) y deja fuente, tamaño, color, interlineado y alineación como los valores por defecto del editor.
- * @param {HTMLElement} host
- * @param {Range} [rangeOpt] Selección explícita (p. ej. guardada al usar la barra).
- * @returns {boolean}
- */
-export function clearSelectionFormattingToDefaults(host, rangeOpt) {
-  const sel = window.getSelection();
-  if (!sel) return false;
-  if (rangeOpt) {
-    sel.removeAllRanges();
-    sel.addRange(rangeOpt);
-  }
-  if (!sel.rangeCount) return false;
-  let range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-  if (!(range.commonAncestorContainer === host || host.contains(range.commonAncestorContainer))) return false;
-
-  try {
-    document.execCommand('styleWithCSS', false, 'true');
-  } catch {
-    /* ignore */
-  }
-
-  try {
-    document.execCommand('removeFormat', false);
-  } catch {
-    /* ignore */
-  }
-
-  if (!sel.rangeCount) return false;
-  range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-
-  applyFontFamilyToSelection(EDITOR_DEFAULT_FONT_STACK, range.cloneRange());
-  if (!sel.rangeCount) return false;
-  range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-
-  applyFontSizePxToSelection(EDITOR_DEFAULT_FONT_SIZE_PX, range.cloneRange());
-  if (!sel.rangeCount) return false;
-  range = sel.getRangeAt(0).cloneRange();
-  if (range.collapsed) return false;
-
-  // El color base se hereda de la hoja, sin grabar el tema en el manuscrito.
-  resetBlockFormattingForRange(range, host);
-
-  return true;
+  const last=texts.at(-1);
+  const result=document.createRange();
+  result.setStart(texts[0],0);
+  result.setEnd(last,last.length);
+  sel.removeAllRanges();
+  sel.addRange(result);
 }

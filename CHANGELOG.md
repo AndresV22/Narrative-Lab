@@ -2,6 +2,17 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.1.2](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.1.2) — 2026-12-29
+
+### Editor de texto
+
+- **Borrar formato** convierte citas, títulos, viñetas y elementos numerados en párrafos normales. Conserva los saltos de línea y la numeración de los elementos restantes.
+- Copiar y pegar entre capítulos y escenas conserva el formato de las letras, los párrafos, las citas y las listas. Los cortes visuales entre hojas se eliminan al copiar.
+- El tamaño de la letra se aplica a la selección incluso al cambiarlo varias veces o combinar estilos. El interlineado y la sangría se aplican a todos los párrafos seleccionados.
+- La barra incorpora deshacer, rehacer, tachado, superíndice y subíndice.
+- Los comentarios y destacados pueden abarcar varios párrafos. Al eliminarlos se quitan todas sus marcas del manuscrito.
+- Se conserva el esquema de respaldo JSON v7.
+
 ## [1.1.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.1.1)
 
 ### Protección y recuperación
