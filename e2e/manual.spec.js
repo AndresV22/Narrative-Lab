@@ -74,3 +74,11 @@ test('el índice y la búsqueda llevan al plan semanal', async ({ page }) => {
   await topic.click();
   await expect(page.locator('.nl-manual article')).toContainText('Guardar semana');
 });
+
+test('consulta el temporizador desde el índice del manual', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Manual de usuario' }).click();
+  await page.getByRole('searchbox', { name: 'Buscar en el manual' }).fill('Pomodoro');
+  await page.getByRole('button', { name: 'Temporizador de escritura' }).click();
+  await expect(page.locator('.nl-manual article')).toContainText('Siguiente bloque');
+});

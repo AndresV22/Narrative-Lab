@@ -207,6 +207,8 @@ En **Plan → Planificación** puedes [definir metas](USER_MANUAL.md#metas-de-es
 
 Las [sesiones](USER_MANUAL.md#sesiones-de-escritura) se registran localmente de forma automática o manual. Puedes corregir el historial, distinguir palabras escritas, pegadas y eliminadas y decidir si el pegado cuenta para tus metas. Los respaldos antiguos siguen siendo compatibles.
 
+En **Actividad** puedes consultar el [calendario mensual y anual](USER_MANUAL.md#calendario-de-actividad) y comparar tendencias de palabras y tiempo. Desde **Sesiones** inicia una [cuenta atrás o Pomodoro](USER_MANUAL.md#temporizador-de-escritura). El resumen reúne las rachas opcionales, el próximo hito y el siguiente paso del diario.
+
 ### Organización del manuscrito
 
 En **Capítulos y escenas** puedes alternar entre tres vistas del mismo libro. El navegador recuerda la vista elegida.

@@ -27,6 +27,12 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Balance de palabras](#balance-de-palabras)
 - [Historial de sesiones](#historial-de-sesiones)
 - [Previsión de escritura](#previsión-de-escritura)
+- [Calendario de actividad](#calendario-de-actividad)
+- [Temporizador de escritura](#temporizador-de-escritura)
+- [Rachas de escritura](#rachas-de-escritura)
+- [Tendencias de escritura](#tendencias-de-escritura)
+- [Diario de escritura](#diario-de-escritura)
+- [Hitos del libro](#hitos-del-libro)
 - [Actos](#actos)
 - [Explorador](#explorador)
 - [Escaleta y CSV](#escaleta-y-csv)
@@ -262,6 +268,59 @@ En el historial usa **Editar** para corregir un registro terminado o **Eliminar*
 En **Planificación → Resumen** compara el final previsto según tu plan con la estimación basada en tu ritmo reciente. Para la primera fecha se respetan los días de escritura y las vacaciones. Para la segunda se divide el avance neto registrado entre los días naturales desde la primera sesión de los últimos 28 días, incluidos los descansos.
 
 Si quedan 3.000 palabras y avanzas 300 netas al día, la estimación es de diez días. Es orientativa, sobre todo con pocas sesiones. Se necesita una extensión objetivo y un avance neto positivo para ver la previsión reciente.
+
+### Calendario de actividad
+
+Abre **Plan → Planificación → Actividad**. Pulsa **Mes** para consultar los días de escritura o **Año** para ver de un vistazo en qué épocas trabajaste más. Las flechas cambian el periodo y **Hoy** vuelve a la fecha actual.
+
+El color más intenso corresponde a los días con más palabras para la meta dentro del periodo visible. En el mes, la marca ✓ indica que alcanzaste la meta diaria de esa fecha. También puedes ver días con tiempo registrado y cero palabras, por ejemplo una tarde de lectura.
+
+Selecciona un día para ver el balance y desplegar sus sesiones. Para hoy y fechas pasadas puedes abrir el diario desde el detalle. Si falta una sesión, añádela desde **Sesiones → Anotar sesión**.
+
+### Temporizador de escritura
+
+En **Planificación → Sesiones**, pulsa **Iniciar sesión** y elige la actividad y el capítulo. Si hay una sesión en curso, pulsa primero **Finalizar**. En **Temporizador** tienes tres opciones.
+
+- **Sin límite** registra el tiempo hasta que finalices.
+- **Cuenta atrás** cierra la sesión al agotarse los minutos de trabajo.
+- **Pomodoro** alterna trabajo y descanso. Puedes probar con 25 minutos de escritura y 5 de descanso. Pulsa **Siguiente bloque** al volver, incluso si quieres acortar el descanso.
+
+Pulsa **Iniciar sesión** y abre el editor. La barra lateral expandida permite pausar, reanudar y finalizar. También puedes hacerlo en **Sesiones**. Al ocultar la pestaña se pausa el reloj. Pulsa **Reanudar** al volver.
+
+Solo se registra el trabajo de los bloques activos. Durante la pausa y el descanso puedes editar el libro, pero ese tiempo y esas palabras quedan fuera de la sesión. Cerrar el libro termina el reloj. El respaldo conserva la actividad registrada y al abrirlo podrás iniciar un reloj nuevo.
+
+### Rachas de escritura
+
+Activa **Mostrar rachas de escritura en el resumen** en **Planificación → Configuración** y pulsa **Guardar planificación**. El resumen mostrará tu racha actual y la mejor del libro. Esta opción viene desactivada.
+
+Cuenta cada día previsto en el que sumaste palabras para la meta, aunque escribieras menos de lo planeado. Los descansos y las vacaciones se saltan. Si escribes el viernes y el lunes y descansas el fin de semana, llevas dos días consecutivos. Tienes todo el día de hoy para continuar la racha.
+
+El cálculo usa los días habituales, las excepciones semanales y los descansos configurados. Cambiar el horario o editar sesiones anteriores puede modificar el resultado.
+
+### Tendencias de escritura
+
+En **Planificación → Actividad**, debajo del calendario, encontrarás **Tendencias de escritura**. Elige los últimos 7, 30 o 90 días y compara palabras escritas, netas, pegadas, eliminadas o minutos con el periodo anterior de igual duración.
+
+Cada barra reúne uno, cinco o diez días según el periodo. Las barras rayadas indican valores negativos, por ejemplo si al revisar eliminaste más palabras de las que añadiste. El promedio de palabras escritas considera los días con actividad. **Minutos por actividad** permite comparar el tiempo de escritura con el de lectura o revisión.
+
+Estos gráficos terminan hoy. Puedes consultar otro mes en el calendario y mantener la comparación reciente.
+
+### Diario de escritura
+
+Abre **Planificación → Diario**. Elige primero la fecha y escribe qué ocurrió en la sesión o por dónde quieres seguir. Por ejemplo, en **Siguiente paso** escribe «Mostrar por qué Clara vuelve al puerto». Pulsa **Guardar entrada** antes de cambiar de fecha o sección.
+
+Hay una entrada por día y por libro. El siguiente paso de la entrada más reciente aparece en **Resumen**. Pulsa la fecha para abrirla y continuar. Para corregir una nota anterior, elige su fecha, edita y vuelve a guardar. **Eliminar entrada** pide confirmación.
+
+El diario forma parte del respaldo JSON del libro y se guarda aparte del manuscrito.
+
+### Hitos del libro
+
+En **Planificación → Hitos**, pulsa **Nuevo hito**. Dale un nombre, añade una fecha si te interesa y pulsa **Guardar hito**. El resumen muestra el primer hito pendiente, priorizando las fechas más cercanas.
+
+- Para «Revisar el primer acto», deja **Palabras del manuscrito** en 0. Usa **Completar** y **Reabrir** para cambiar el estado.
+- Para «Llegar a 10.000 palabras», introduce 10000. El hito se cumple al alcanzar esa extensión real del libro y vuelve a pendiente si el texto se acorta por debajo de ella.
+
+Puedes editar los hitos y eliminarlos con confirmación. El respaldo JSON incluye los hitos, sus fechas y el estado de los manuales.
 
 ### Actos
 

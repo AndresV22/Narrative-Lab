@@ -4,6 +4,14 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## [1.6.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.6.0)
 
+### Planificación de la escritura · Etapa 2
+
+- Calendario mensual y mapa anual con detalle de sesiones, metas históricas y acceso al diario por fecha.
+- Temporizador de cuenta atrás y Pomodoro con pausas, descansos y controles en la barra lateral.
+- Rachas opcionales que respetan los días previstos y las vacaciones. Gráficos de palabras y tiempo con comparaciones de 7, 30 y 90 días.
+- Diario por libro e hitos manuales o por extensión. El resumen muestra el siguiente paso y el próximo hito pendiente.
+- Respaldos JSON compatibles con libros anteriores que incluyen ahora las entradas del diario, los hitos y la preferencia de rachas.
+
 ### Planificación de la escritura · Etapa 1
 
 - Metas por libro, día, semana y mes. Fecha objetivo o ritmo flexible, descansos y estimaciones según el avance reciente.
