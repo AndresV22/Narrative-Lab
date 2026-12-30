@@ -2,6 +2,14 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.5.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.5.0)
+
+### Revisión de estilo · Etapa 1
+
+- Revisión local del manuscrito con nueve categorías, perfiles configurables por libro y expresiones personales.
+- Navegación al pasaje, decisiones recuperables y corrección de espacios con vista previa y snapshot del libro.
+- Los perfiles y las decisiones son opcionales en el esquema JSON 7.
+
 ## [1.4.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.4.0) — 2026-12-30
 
 ### Ayuda y documentación

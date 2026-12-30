@@ -57,6 +57,9 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 
 ## Continuidad y análisis
 
+- [Revisión de estilo](revision-estilo/README.md)
+- [Perfiles de estilo](perfiles-estilo/README.md)
+- [Diálogos y corrección tipográfica](correccion-tipografica/README.md)
 - [Continuidad narrativa](continuidad/README.md)
 - [Fechas y calendario ficticio](calendario/README.md)
 - [Qué sabe cada personaje](conocimiento/README.md)

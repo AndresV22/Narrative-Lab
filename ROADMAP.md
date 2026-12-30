@@ -14,13 +14,16 @@ El objetivo es acompañar al escritor desde el primer borrador hasta la publicac
 
 Las fases 1 y 2 se entregaron a lo largo de las versiones 1.1.0 a 1.1.2.
 
+## En desarrollo
+
+**Fase 6 · Revisión de estilo para 1.5.0**. La primera etapa incluye detección, perfiles, navegación, decisiones y correcciones con vista previa. Quedan para la segunda los subrayados opcionales en tiempo real, la riqueza léxica, el ritmo narrativo, los comentarios por capítulo y el informe exportable.
+
 ## Próximas fases propuestas
 
 El alcance y el orden están abiertos a revisión. Las propuestas aún no tienen versión ni fecha asignadas.
 
 | Fase | Mejoras propuestas | Cómo comprobar que está resuelta |
 | --- | --- | --- |
-| 6 · Revisión del estilo | Localizar repeticiones cercanas, revisar diálogos y agrupar comentarios pendientes por capítulo. | Recorrer los hallazgos, corregir o ignorar cada caso y conservar las decisiones al reabrir el libro. |
 | 7 · Planificación de la escritura | Definir metas por proyecto, registrar sesiones y separar las palabras escritas de la variación total del manuscrito. | Consultar el avance semanal sin que mover una escena cuente como escritura nueva. |
 | 8 · Preparación para publicar | Crear perfiles de exportación, previsualizar la maquetación y validar el índice, la portada y los saltos en los formatos existentes. | Generar una copia para revisión y otra para publicación desde el mismo libro sin modificar el original. |
 

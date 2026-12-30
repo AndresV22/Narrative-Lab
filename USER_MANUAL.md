@@ -59,6 +59,9 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 
 **Continuidad y análisis**
 
+- [Revisión de estilo](#revisión-de-estilo)
+- [Perfiles de estilo](#perfiles-de-estilo)
+- [Diálogos y corrección tipográfica](#diálogos-y-corrección-tipográfica)
 - [Continuidad narrativa](#continuidad-narrativa)
 - [Fechas y calendario ficticio](#fechas-y-calendario-ficticio)
 - [Qué sabe cada personaje](#qué-sabe-cada-personaje)
@@ -456,6 +459,38 @@ En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala 
 Las notas también están disponibles en **Consultar** mientras escribes. Para una observación que deba permanecer anclada a una frase, crea un comentario. Revisa las notas antes de compartir una exportación de planificación.
 
 ## Continuidad y análisis
+
+### Revisión de estilo
+
+Abre **Herramientas → Revisión de estilo** para localizar pasajes que podrías pulir. La revisión se ejecuta en tu navegador y por separado para cada fragmento incluido en la obra. Comprende el prólogo, el texto propio de cada capítulo, sus escenas y el epílogo. Las sugerencias son orientativas.
+
+1. En **Resumen**, pulsa una categoría para ver sus casos o **Revisar pendientes** para recorrer todos en orden de lectura. Las cifras cuentan avisos. Un pasaje puede tener varios.
+2. En **Revisar**, cambia el filtro o usa **Anterior** y **Siguiente**. Lee el contexto marcado y comprueba el capítulo o la escena de origen.
+3. Pulsa **Ir al texto** para seleccionar el pasaje en el editor. Haz tus cambios y usa **Volver a revisión de estilo** para recalcular los avisos.
+4. Usa **Ignorar** para descartar una sugerencia o **Es intencional** si quieres conservar un recurso literario. En **Resumen → Ver decisiones** puedes recuperar un caso con **Restaurar aviso**. Al cambiar el pasaje o su contexto cercano puede volver a aparecer. Las decisiones pertenecen al libro y viajan en el respaldo JSON.
+
+Por ejemplo, escribe «Ventana, ventana, ventana». La tercera aparición genera un aviso. Si el ritmo es deliberado, márcalo como intencional. Para omitir esa palabra en todas las repeticiones del perfil, usa **Ignorar palabra**. Puedes retirarla más tarde en Configuración.
+
+### Perfiles de estilo
+
+En **Revisión de estilo → Configuración**, elige qué comprobar y ajusta los límites al tipo de obra. Cambiar el perfil activo aplica sus criterios. Guarda antes de cambiar para conservar tus ajustes.
+
+- **Repeticiones cercanas** busca palabras de cuatro letras o más y parejas que empiezan por esas palabras. Avisa desde la tercera aparición en una ventana de 100 palabras. Puedes excluir personajes, lugares, artículos, preposiciones, términos del diccionario y palabras propias.
+- **Muletillas** señala desde el segundo uso en un fragmento de «de repente», «en realidad», «entonces», «de pronto», «sin duda», «por así decirlo» o «de alguna manera». En **Expresiones personales**, escribe una palabra o frase por línea para marcarla desde su primer uso.
+- **Adverbios en -mente** sugiere revisar tres posibles adverbios en 100 palabras. Una terminación no basta para determinar la función gramatical. Comprueba cada caso.
+- **Oraciones largas** y **Párrafos extensos** señalan los que superan 35 y 150 palabras respectivamente. **Inicios similares** busca tres oraciones seguidas con la misma palabra inicial.
+
+Estos son los valores iniciales. Cambia el nombre y pulsa **Guardar como nuevo** para guardar una variante, por ejemplo «Cuentos breves» con un máximo de 20 palabras por oración. **Guardar perfil** actualiza el seleccionado. **Restablecer valores** recupera los ajustes iniciales del formulario, incluidas las listas vacías. Guarda para confirmarlo.
+
+### Diálogos y corrección tipográfica
+
+En **Revisión de estilo → Diálogos**, busca posibles guiones en lugar de rayas, espacios tras la raya inicial o problemas de puntuación y mayúsculas en incisos con verbos de habla frecuentes. Si ves «- Hola. —dijo Ana», revisa si corresponde «—Hola —dijo Ana». Usa **Ir al texto** para decidir en contexto.
+
+**Tipografía** señala signos repetidos, comillas sin pareja en un párrafo y espacios sobrantes. Comprueba si buscas un efecto expresivo o si una cita continúa en otro párrafo.
+
+1. Para espacios repetidos o sobrantes antes de puntuación, pulsa **Vista previa**. Compara el pasaje original y la propuesta.
+2. Elige **Cancelar** para conservar el texto o **Aplicar corrección** para modificar solo ese caso. Cuando hay varios estilos dentro de la selección, corrige manualmente en el editor.
+3. Si necesitas recuperar el original, abre **Historial / snapshots** y busca **Antes de corregir estilo**. Recuerda que restaurar ese snapshot afecta a todo el libro.
 
 ### Continuidad narrativa
 
