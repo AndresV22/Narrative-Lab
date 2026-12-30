@@ -66,15 +66,13 @@ export async function paginate(edition, p) {
     if (images.length) {
       await Promise.all(
         images.map((img) =>
-          img
-            .decode()
-            .catch(() =>
-              issues.push({
-                message: 'Imagen dañada en el manuscrito.',
-                blocking: true,
-                target: 'content',
-              })
-            )
+          img.decode().catch(() =>
+            issues.push({
+              message: 'Imagen dañada en el manuscrito.',
+              blocking: true,
+              target: 'content',
+            })
+          )
         )
       );
     }
@@ -94,6 +92,15 @@ export async function paginate(edition, p) {
       result = measure(probe, edition.sections, p, d);
       if (stable && previous.pages.length === result.pages.length) break;
     }
+    for (const link of probe.querySelectorAll('.toc-row a')) {
+      if (!result.index.has(link.hash.slice(1))) {
+        issues.push({
+          message: 'El índice apunta a una sección inexistente.',
+          target: 'content',
+          blocking: true,
+        });
+      }
+    }
     issues.push(...errors());
     if (d.kdp && (d.count < d.min || d.count > d.max))
       issues.push({
@@ -104,6 +111,22 @@ export async function paginate(edition, p) {
       if (page.blank) continue;
       const { flow, section, col } = page;
       if (col === 0) {
+        const occupied = new Set();
+        const range = document.createRange();
+        range.selectNodeContents(flow);
+        const origin = flow.getBoundingClientRect().left;
+        for (const rect of range.getClientRects()) {
+          if (rect.width && rect.height < result.height)
+            occupied.add(Math.floor((rect.left - origin + 1) / result.width));
+        }
+        const count = Math.round(flow.scrollWidth / result.width);
+        for (let j = 1; j < count; j++) {
+          if (!occupied.has(j))
+            issues.push({
+              message: 'Revisa la página posiblemente vacía ' + (i + j + 1),
+              page: i + j,
+            });
+        }
         const lines = flow.querySelectorAll('p,li,blockquote');
         for (const line of lines) {
           const rects = [...line.getClientRects()];

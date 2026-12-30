@@ -97,6 +97,12 @@ test('impresión usa hojas medidas y el texto mantiene su cuerpo al cambiar de t
   await expect(frame.locator('.pub-sheet')).toHaveCount(4);
   await expect(frame.locator('.pub-sheet').nth(2)).toContainText('Fin del viaje');
   await expect(frame.locator('.pub-sheet').first()).toHaveCSS('width', /57[56]/);
+  const print = await p.context().newPage();
+  await print.setContent(await frame.locator('html').evaluate((el) => el.outerHTML));
+  const pdf = (await print.pdf({ preferCSSPageSize: true })).toString('latin1');
+  expect(pdf.match(/\/Type\s*\/Page\b/g)).toHaveLength(4);
+  expect(pdf).toMatch(/\/MediaBox\s*\[0 0 432 648\]/);
+  await print.close();
   await p.click('[data-sidebar-collapse]');
   await p.setViewportSize({ width: 560, height: 800 });
   for (const theme of ['lino', 'brasas', 'salvia', 'grafito']) {

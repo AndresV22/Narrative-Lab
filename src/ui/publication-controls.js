@@ -116,7 +116,7 @@ export function controls(book, p, profiles, active) {
      field('outer', 'Exterior (mm)') +
      field('top', 'Superior (mm)') +
      field('bottom', 'Inferior (mm)') +
-     '</div><p data-dimensions></p>'
+     '</div><p data-dimensions></p><a href="https://kdp.amazon.com/es_ES/help/topic/GVBQ3CMEQW3W2VL6" target="_blank" rel="noopener">Medidas oficiales de KDP ↗</a>'
  )}
  ${group('type', 'Tipografía', field('font', 'Fuente', Object.fromEntries(fonts.map((f) => [f, f]))) + field('align', 'Alineación', { justify: 'Justificada', left: 'Izquierda', center: 'Centrada', right: 'Derecha' }) + '<div class="pub-pair">' + field('points', 'Tamaño (pt)') + field('leading', 'Interlineado') + field('indent', 'Sangría (mm)') + field('space', 'Espacio (pt)') + '</div>')}
  ${group('chapters', 'Capítulos y escenas', field('numbers', 'Numeración', { none: 'Usar el título', arabic: '1, 2, 3', roman: 'I, II, III' }) + field('style', 'Título', { center: 'Centrado', left: 'Izquierda', caps: 'Mayúsculas' }) + field('gap', 'Espacio superior (mm)') + field('right', 'Comenzar en página derecha') + field('separator', 'Separador de escenas') + '<small>Prueba con * * *, — o deja vacío para omitir el símbolo.</small>')}

@@ -166,7 +166,13 @@ export function showPublication(app, book, main) {
           `<button data-issue="${i}">${issue.blocking ? 'Error · ' : ''}${esc(issue.message)} ↗</button>`
       )
       .join('');
-    report.querySelectorAll('button').forEach((b, i) => (b.onclick = () => jump(issues[i].target)));
+    report
+      .querySelectorAll('button')
+      .forEach(
+        (b, i) =>
+          (b.onclick = () =>
+            issues[i].page != null ? navigate(issues[i].page) : jump(issues[i].target))
+      );
   }
   function queue(save = true) {
     if (save) {
