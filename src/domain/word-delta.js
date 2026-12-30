@@ -2,6 +2,8 @@ import { manuscriptWords } from '../core/utils.js';
 
 // Recorta el contexto intacto. Al alargar o acortar una palabra no se genera otra.
 export function wordDelta(before, after, origin = '') {
+  // Correcciones de formato y sangría no aportan actividad de escritura.
+  if (origin.startsWith('format')) return { typed: 0, pasted: 0, deleted: 0 };
   const a = manuscriptWords(before),
     b = manuscriptWords(after);
   let start = 0,

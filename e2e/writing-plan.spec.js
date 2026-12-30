@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
@@ -118,4 +119,54 @@ test('planificación en ventana estrecha con los cuatro temas', async ({ page: p
       ).toBeLessThanOrEqual(1);
     }
   }
+});
+
+test('respaldo anterior, movimientos y restauración sin duplicar actividad', async ({
+  page: p,
+}) => {
+  await p.click('[data-back]');
+  const pending = p.waitForEvent('filechooser');
+  await p.click('[data-act=import-ws]');
+  const content = '<p>Una noche sin luna</p>';
+  const old = {
+    id: 'old',
+    name: 'Isla',
+    wordGoal: 20000,
+    chapters: [
+      { id: 'a', title: 'Costa', scenes: [{ id: 's', title: 'Marea', content }] },
+      { id: 'b', title: 'Puerto' },
+    ],
+  };
+  await (
+    await pending
+  ).setFiles({
+    name: 'antiguo.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 6, books: [old] })),
+  });
+  await p.click('[data-imp=replace]');
+  await p.click('[data-cf-ok]');
+  await p.click('[data-open-book=old]');
+  await p.click('[data-mode=tree]');
+  await p.locator('.nl-leaves [data-target]').dragTo(p.locator('summary[data-target]').last());
+  await expect(p.locator('.nl-leaves').last()).toContainText('Marea');
+  await p.click('[data-nav=snapshots]');
+  await p.click('[data-save-snap]');
+  await p.click('[data-nav=prologue]');
+  await p.locator('[contenteditable=true] p').first().click();
+  await p.keyboard.type('Al fin');
+  await p.click('[data-nav=snapshots]');
+  await p.locator('[data-restore]').first().click();
+  await p.click('[data-cf-ok]');
+  await p.click(plan);
+  await expect(p.locator('.nl-plan-summary strong')).toHaveText('4');
+  await expect(p.locator('.nl-writing')).toContainText('2 escritas · 0 pegadas · 0 eliminadas');
+  await p.click('[data-back]');
+  const download = p.waitForEvent('download');
+  await p.click('[data-act=export-ws]');
+  const [book] = JSON.parse(await readFile(await (await download).path(), 'utf8')).books;
+  expect(book.wordGoal).toBe(20000);
+  expect(book.chapters[1].scenes[0].content).toBe(content);
+  expect(book.writingPlan.sessions).toHaveLength(1);
+  expect(book.writingPlan.sessions[0].typed).toBe(2);
 });

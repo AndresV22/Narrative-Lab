@@ -10,7 +10,7 @@ export function createWritingTracker(persist, now = Date.now) {
     tickAt,
     timer,
     paused = false;
-  const active = () => (key ? book?.writingPlan?.sessions.find((s) => s.id === key) : undefined);
+  const active = () => (key ? book?.writingPlan?.sessions.findLast((s) => s.id === key) : undefined);
   function finish() {
     clearInterval(timer);
     key = null;
@@ -37,7 +37,7 @@ export function createWritingTracker(persist, now = Date.now) {
     timer = setInterval(() => tick(), 15000);
     persist();
   }
-  function tick(time = now()) {
+  function tick(time = now(), save = true) {
     let row = active();
     if (!row) {
       finish();
@@ -58,7 +58,7 @@ export function createWritingTracker(persist, now = Date.now) {
       }
       row.ms += end - tickAt;
       tickAt = end;
-      persist();
+      if (save) persist();
     }
     if (auto && time - last >= 30 * minute) finish();
     else if (auto && time - last >= 5 * minute) paused = true;
@@ -88,7 +88,7 @@ export function createWritingTracker(persist, now = Date.now) {
   function record(delta, chapter) {
     if (!book || (!active() && book.writingPlan?.auto === false)) return;
     const time = now();
-    tick(time);
+    tick(time, false);
     if (active()?.source === 'auto' && active().chapter !== chapter) finish();
     if (!active()) {
       if (book.writingPlan?.auto === false) return;
@@ -103,7 +103,7 @@ export function createWritingTracker(persist, now = Date.now) {
       owner = book;
     // El editor persiste el ajuste junto al texto, también al deshacer o rehacer.
     function adjust(sign) {
-      const row = owner.writingPlan.sessions.find((s) => s.id === id);
+      const row = owner.writingPlan.sessions.findLast((s) => s.id === id);
       if (row)
         for (const field of ['typed', 'pasted', 'deleted'])
           row[field] = Math.max(0, row[field] + delta[field] * sign);

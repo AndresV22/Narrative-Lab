@@ -41,6 +41,13 @@ export default defineConfig({
   ],
   build: {
     outDir: 'dist',
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'writing-activity': ['src/application/writing-tracker.js'],
+        },
+      },
+    },
     emptyOutDir: true,
     /** Desactiva <link rel="modulepreload"> en el bundle; en GitHub Pages + PWA a veces se mezclaba la precarga con CSS y el navegador devolvía MIME text/css al cargar un chunk como módulo. */
     modulePreload: false,
