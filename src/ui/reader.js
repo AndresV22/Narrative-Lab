@@ -113,4 +113,45 @@ export function setupReader(dialog,app,book){
  try{saved=JSON.parse(localStorage.getItem(storage));}catch{/* Posición no disponible */}
  const last=items.find(i=>i.kind===saved?.kind&&i.id===saved.id);
  if(last)go(last,saved.offset);
+
+ const footer=document.createElement('footer');dialog.append(footer);
+ const info=document.createElement('span');footer.append(info);
+ const groups=new Map();let total=0;
+ for(const i of items){
+ const key=i.chapterId||i.id;
+ if(!groups.has(key))groups.set(key,{title:i.title,size:0});
+ i.group=groups.get(key);i.start=total;i.local=i.group.size;
+ i.words=i.body.textContent.split(/\s+/).filter(Boolean).length;
+ total+=i.words;i.group.size+=i.words;
+ }
+ function option(name,label,values,initial){
+ const box=document.createElement('label');box.textContent=label;
+ const select=document.createElement('select');select.name=name;
+ for(const [v,t] of Object.entries(values))select.add(new Option(t,v,v===initial));
+ select.value=localStorage.getItem('nl-reader-'+name)||initial;
+ box.append(select);form.querySelector('.nl-reader-options button').before(box);
+ select.onchange=()=>{localStorage.setItem('nl-reader-'+name,select.value);applyOptions();};
+ return select;
+ }
+ const speed=option('speed','Palabras por minuto',{150:150,200:200,250:250,300:300},'200');
+ const indicators=option('indicators','Indicadores',{on:'Mostrar',off:'Ocultar'},'on');
+ function status(){
+ const end=section.scrollTop>0&&section.scrollTop+section.clientHeight>=section.scrollHeight-1;
+ const fraction=offset/Math.max(1,current.body.textContent.length);
+ const done=current.words*fraction;
+ const pc=(n,d)=>end?100:Math.floor(100*n/Math.max(1,d));
+ const mins=n=>Math.ceil((end?0:n)/Number(speed.value));
+ const g=current.group;
+ info.textContent=[g.title,current.kind==='scene'?current.title:'', 'Capítulo '+pc(current.local+done,g.size)+'% · '+mins(g.size-current.local-done)+' min','Libro '+pc(current.start+done,total)+'% · '+mins(total-current.start-done)+' min'].filter(Boolean).join('  ·  ');
+ }
+ function applyOptions(){
+ info.hidden=dialog.querySelector('progress').hidden=indicators.value==='off';
+ status();
+ }
+ form.querySelector('.nl-reader-options button').addEventListener('click',()=>{
+ form.querySelectorAll('.nl-reader-options select').forEach(s=>localStorage.removeItem('nl-reader-'+s.name));applyOptions();
+ });
+ section.addEventListener('scroll',status);
+ applyOptions();
+
 }

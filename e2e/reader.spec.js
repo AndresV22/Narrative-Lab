@@ -12,3 +12,8 @@ test('reanuda el libro desde biblioteca',async({page:p})=>{
  await p.getByText(/Continuar leyendo/).click();
  await expect(p.locator('dialog article')).toContainText('El faro');
 });
+test('indicadores configurables',async({page:p})=>{
+await read(p);await expect(p.locator('dialog footer')).toContainText('Libro');
+await p.click('dialog summary');await p.selectOption('[name=indicators]','off');
+await expect(p.locator('dialog progress')).toBeHidden();
+});
