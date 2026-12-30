@@ -300,6 +300,8 @@ En **Continuidad → Reglas de continuidad**, activa o desactiva comprobaciones 
 
 ### Revisión de estilo
 
+En el editor, pulsa **Estilo** para activar los subrayados opcionales del fragmento. En la revisión del libro, compara vocabulario, diálogo y ritmo por capítulo, resuelve comentarios y descarga el informe como CSV o DOCX, o guárdalo como PDF desde el diálogo de impresión.
+
 En **Herramientas → Revisión de estilo**, elige una categoría para revisar repeticiones, muletillas, adverbios, extensión, inicios similares, diálogos, tipografía y expresiones propias. Puedes abrir el texto, conservar una decisión o corregir espacios con vista previa. Los perfiles y decisiones de cada libro se incluyen en el JSON. Consulta el [manual](USER_MANUAL.md#revisión-de-estilo) y los [criterios de los cinco perfiles](docs/criterios-de-estilo.md).
 
 ### Análisis y calidad

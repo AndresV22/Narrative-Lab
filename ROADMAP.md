@@ -16,7 +16,7 @@ Las fases 1 y 2 se entregaron a lo largo de las versiones 1.1.0 a 1.1.2.
 
 ## En desarrollo
 
-**Fase 6 · Revisión de estilo para 1.5.0**. La primera etapa incluye detección, perfiles, navegación, decisiones y correcciones con vista previa. Quedan para la segunda los subrayados opcionales en tiempo real, la riqueza léxica, el ritmo narrativo, los comentarios por capítulo y el informe exportable.
+**Fase 6 · Revisión de estilo para 1.5.0**. La primera etapa incluye detección, perfiles, navegación, decisiones y correcciones con vista previa. La segunda añade subrayados opcionales en tiempo real, riqueza léxica, ritmo narrativo, comentarios por capítulo e informes exportables. Ambas etapas están implementadas.
 
 ## Próximas fases propuestas
 
