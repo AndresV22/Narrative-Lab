@@ -157,7 +157,7 @@ for (const [view, key, source] of [
     await page.click('[data-nav=highlights]');
     await page.click('[data-open-hl=h' + source + ']');
     await expect(page.locator('[data-go-hl]')).toBeDisabled();
-    await expect(page.locator('main')).toContainText('Origen no disponible');
+    await expect(page.locator('main')).toContainText('Origen: no disponible');
   });
 }
 

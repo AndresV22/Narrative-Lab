@@ -22,7 +22,7 @@ export function inferChapterIdForSceneHighlight(book, h) {
  * @returns {string}
  */
 export function formatHighlightSource(book, h) {
-  if (!canNavigateHighlightSource(book, h)) return 'Origen no disponible';
+  if (!canNavigateHighlightSource(book, h)) return 'no disponible';
   const kind = h.sourceKind || '';
   const id = h.sourceId || '';
   if (kind === 'synopsis') return 'Sinopsis';
