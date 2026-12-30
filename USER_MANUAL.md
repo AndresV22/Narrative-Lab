@@ -20,6 +20,20 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 
 - [Prólogo y epílogo](#prólogo-y-epílogo)
 - [Capítulos y escenas](#capítulos-y-escenas)
+- [Metas de escritura](#metas-de-escritura)
+- [Fecha objetivo y descansos](#fecha-objetivo-y-descansos)
+- [Plan semanal de escritura](#plan-semanal-de-escritura)
+- [Sesiones de escritura](#sesiones-de-escritura)
+- [Balance de palabras](#balance-de-palabras)
+- [Historial de sesiones](#historial-de-sesiones)
+- [Previsión de escritura](#previsión-de-escritura)
+- [Calendario de actividad](#calendario-de-actividad)
+- [Temporizador de escritura](#temporizador-de-escritura)
+- [Rachas de escritura](#rachas-de-escritura)
+- [Tendencias de escritura](#tendencias-de-escritura)
+- [Diario de escritura](#diario-de-escritura)
+- [Hitos del libro](#hitos-del-libro)
+- [Apuntes del editor](#apuntes-del-editor)
 - [Actos](#actos)
 - [Explorador](#explorador)
 - [Escaleta y CSV](#escaleta-y-csv)
@@ -203,6 +217,122 @@ En **Plan → Capítulos y escenas**, pulsa **+ Capítulo**. Abre su título par
 - **Exportar capítulo completo.** Selecciona las opciones de títulos y objetivos y elige un formato. Para compartir una sola escena usa **Exportar** dentro del editor.
 
 Alterna **Lista**, **Explorador** y **Escaleta** para trabajar sobre los mismos contenidos. El navegador recuerda la vista elegida.
+
+### Metas de escritura
+
+Abre **Plan → Planificación → Configuración** dentro de un libro. Define la extensión total y las palabras que quieres escribir cada día, semana o mes. Puedes dejar cualquier meta en 0. Pulsa **Guardar planificación**. La extensión se comparte con los metadatos del libro.
+
+En **Resumen** ves cuánto llevas desde el inicio de cada periodo. La semana empieza el lunes. Por ejemplo, si escribes 300 palabras y eliminas 20, avanzas 300 hacia tu meta diaria y el manuscrito crece 280. El panel de progreso también resume el día y la semana.
+
+En **Historial de metas** puedes consultar la última configuración guardada cada día. Los planes y las sesiones viajan en el respaldo JSON. Los libros antiguos mantienen su extensión objetivo y empiezan sin actividad registrada.
+
+### Fecha objetivo y descansos
+
+En **Planificación → Configuración**, elige **Con fecha objetivo**, indica la extensión prevista y el último día para escribir. Marca tus días habituales. Usa **Añadir descanso** para excluir vacaciones, incluidos ambos extremos del intervalo. Guarda la planificación.
+
+Si faltan 1.200 palabras y hay cuatro días de trabajo disponibles, el resumen sugerirá 300 para hoy. La cifra se recalcula con lo que queda del manuscrito y los días disponibles. Las metas de actividad permanecen independientes. Si ya no quedan días, ajusta el plazo o los descansos.
+
+Elige **A mi ritmo** para trabajar sin fecha límite. Se usa la meta diaria o, si vale 0, la semanal repartida entre los días habituales.
+
+### Plan semanal de escritura
+
+En **Planificación → Semana** usa **Anterior**, **Esta semana** o **Siguiente**. Elige días, minutos por día y capítulos prioritarios. Pulsa **Guardar semana**. Por ejemplo, puedes dedicar tres días de 30 minutos al capítulo del reencuentro.
+
+El cambio solo afecta a esa semana. Los descansos tienen prioridad. Deja todos los días sin marcar para tomarte la semana libre. **Volver al horario habitual** elimina las excepciones, los minutos y las prioridades de esa semana.
+
+En **Resumen → Tu semana** puedes abrir directamente los capítulos elegidos y comparar los minutos registrados con los previstos.
+
+### Sesiones de escritura
+
+El registro automático local está activo por defecto. Al editar el prólogo, un capítulo, una escena o el epílogo empieza una sesión. Se pausa tras cinco minutos sin escribir o al ocultar la pestaña y se reanuda al escribir. Termina tras media hora sin actividad, al cambiar de capítulo y volver a escribir o al cerrar el libro. El tiempo se separa por día local.
+
+En **Planificación → Configuración** puedes desactivar **Registrar sesiones automáticamente**. En **Sesiones**, usa **Iniciar sesión** para dedicar tiempo a escritura, revisión, planificación, investigación, corrección o lectura. Puedes asociar un capítulo. Si ya hay una sesión, pulsa **Finalizar** antes de iniciar otra.
+
+Vuelve a **Sesiones** para **Pausar**, **Reanudar** o **Finalizar**. Si ocultas la pestaña durante una sesión iniciada a mano, pulsa **Reanudar** al volver. Para registrar tiempo fuera de la aplicación usa **Anotar sesión**.
+
+### Balance de palabras
+
+Abre **Planificación → Resumen → Balance de hoy**. Las palabras netas son las escritas más las pegadas menos las eliminadas. Por ejemplo, 100 escritas, 30 pegadas y 10 eliminadas dan 120 netas. Por defecto solo 100 cuentan para las metas. Activa **Contar también las palabras pegadas para las metas** en **Configuración** para que cuenten 130.
+
+Se comparan las palabras antes y después de editar. Alargar una palabra o cambiar su formato no añade otra. Deshacer y rehacer ajustan el registro original. Eliminar escenas o capítulos registra las palabras eliminadas. Organizar escenas, importar un libro o restaurar una versión no se registra como escritura.
+
+La extensión del manuscrito refleja el texto actual, incluidos prólogo y epílogo. Puede diferir del balance de sesiones si has restaurado texto, trabajado con el registro desactivado o anotado trabajo externo.
+
+### Historial de sesiones
+
+En **Planificación → Sesiones**, pulsa **Anotar sesión** para añadir una jornada pasada. Indica fecha, actividad y minutos o palabras. Por ejemplo, registra 40 minutos de investigación en la biblioteca. Pulsa **Guardar sesión**.
+
+En el historial usa **Editar** para corregir un registro terminado o **Eliminar** para quitarlo con confirmación. Si tienes muchas sesiones usa **Mostrar más**. Cambiar los registros modifica las estadísticas, las metas alcanzadas y las estimaciones sin editar el manuscrito. Evita registrar dos veces el mismo trabajo.
+
+### Previsión de escritura
+
+En **Planificación → Resumen** compara el final previsto según tu plan con la estimación basada en tu ritmo reciente. Para la primera fecha se respetan los días de escritura y las vacaciones. Para la segunda se divide el avance neto registrado entre los días naturales desde la primera sesión de los últimos 28 días, incluidos los descansos.
+
+Si quedan 3.000 palabras y avanzas 300 netas al día, la estimación es de diez días. Es orientativa, sobre todo con pocas sesiones. Se necesita una extensión objetivo y un avance neto positivo para ver la previsión reciente.
+
+### Calendario de actividad
+
+Abre **Plan → Planificación → Actividad**. Pulsa **Mes** para consultar los días de escritura o **Año** para ver de un vistazo en qué épocas trabajaste más. Las flechas cambian el periodo y **Hoy** vuelve a la fecha actual.
+
+El color más intenso corresponde a los días con más palabras para la meta dentro del periodo visible. En el mes, la marca ✓ indica que alcanzaste la meta diaria de esa fecha. También puedes ver días con tiempo registrado y cero palabras, por ejemplo una tarde de lectura.
+
+Selecciona un día para ver el balance y desplegar sus sesiones. Para hoy y fechas pasadas puedes abrir el diario desde el detalle. Si falta una sesión, añádela desde **Sesiones → Anotar sesión**.
+
+### Temporizador de escritura
+
+En **Planificación → Sesiones**, pulsa **Iniciar sesión** y elige la actividad y el capítulo. Si hay una sesión en curso, pulsa primero **Finalizar**. En **Temporizador** tienes tres opciones.
+
+- **Sin límite** registra el tiempo hasta que finalices.
+- **Cuenta atrás** cierra la sesión al agotarse los minutos de trabajo.
+- **Pomodoro** alterna trabajo y descanso. Puedes probar con 25 minutos de escritura y 5 de descanso. Pulsa **Siguiente bloque** al volver, incluso si quieres acortar el descanso.
+
+Pulsa **Iniciar sesión** y abre el editor. La barra lateral expandida permite pausar, reanudar y finalizar. También puedes hacerlo en **Sesiones**. Al ocultar la pestaña se pausa el reloj. Pulsa **Reanudar** al volver.
+
+Solo se registra el trabajo de los bloques activos. Durante la pausa y el descanso puedes editar el libro, pero ese tiempo y esas palabras quedan fuera de la sesión. Cerrar el libro termina el reloj. El respaldo conserva la actividad registrada y al abrirlo podrás iniciar un reloj nuevo.
+
+### Rachas de escritura
+
+Activa **Mostrar rachas de escritura en el resumen** en **Planificación → Configuración** y pulsa **Guardar planificación**. El resumen mostrará tu racha actual y la mejor del libro. Esta opción viene desactivada.
+
+Cuenta cada día previsto en el que sumaste palabras para la meta, aunque escribieras menos de lo planeado. Los descansos y las vacaciones se saltan. Si escribes el viernes y el lunes y descansas el fin de semana, llevas dos días consecutivos. Tienes todo el día de hoy para continuar la racha.
+
+El cálculo usa los días habituales, las excepciones semanales y los descansos configurados. Cambiar el horario o editar sesiones anteriores puede modificar el resultado.
+
+### Tendencias de escritura
+
+En **Planificación → Actividad**, debajo del calendario, encontrarás **Tendencias de escritura**. Elige los últimos 7, 30 o 90 días y compara palabras escritas, netas, pegadas, eliminadas o minutos con el periodo anterior de igual duración.
+
+Cada barra reúne uno, cinco o diez días según el periodo. Las barras rayadas indican valores negativos, por ejemplo si al revisar eliminaste más palabras de las que añadiste. El promedio de palabras escritas considera los días con actividad. **Minutos por actividad** permite comparar el tiempo de escritura con el de lectura o revisión.
+
+Estos gráficos terminan hoy. Puedes consultar otro mes en el calendario y mantener la comparación reciente.
+
+### Diario de escritura
+
+Pulsa **Diario** en la barra del editor para abrir directamente la entrada de hoy.
+
+Abre **Planificación → Diario**. Elige primero la fecha y escribe qué ocurrió en la sesión o por dónde quieres seguir. Por ejemplo, en **Siguiente paso** escribe «Mostrar por qué Clara vuelve al puerto». Pulsa **Guardar entrada** antes de cambiar de fecha o sección.
+
+Hay una entrada por día y por libro. El siguiente paso de la entrada más reciente aparece en **Resumen**. Pulsa la fecha para abrirla y continuar. Para corregir una nota anterior, elige su fecha, edita y vuelve a guardar. **Eliminar entrada** pide confirmación.
+
+El diario forma parte del respaldo JSON del libro y se guarda aparte del manuscrito.
+
+### Hitos del libro
+
+En **Planificación → Hitos**, pulsa **Nuevo hito**. Dale un nombre, añade una fecha si te interesa y pulsa **Guardar hito**. El resumen muestra el primer hito pendiente, priorizando las fechas más cercanas.
+
+- Para «Revisar el primer acto», deja **Palabras del manuscrito** en 0. Usa **Completar** y **Reabrir** para cambiar el estado.
+- Para «Llegar a 10.000 palabras», introduce 10000. El hito se cumple al alcanzar esa extensión real del libro y vuelve a pendiente si el texto se acorta por debajo de ella.
+
+Puedes editar los hitos y eliminarlos con confirmación. El respaldo JSON incluye los hitos, sus fechas y el estado de los manuales.
+
+### Apuntes del editor
+
+Mientras escribes en un capítulo, escena, prólogo, epílogo, sinopsis u otro editor del libro, usa la barra junto a **Consultar**.
+
+- **Nueva nota** guarda una idea independiente en **Notas del autor → Notas**. Escribe el contenido y, si quieres, un título. Pulsa **Guardar nota**.
+- **Diario** abre la entrada de hoy. Si ya existe, puedes ampliarla. Elige la fecha antes de escribir y pulsa **Guardar entrada**. La encontrarás en **Planificación → Diario**.
+
+Al guardar vuelves al punto donde escribías. Para descartar lo escrito en el cuadro pulsa **Cerrar** o Escape.
 
 ### Actos
 
@@ -457,6 +587,8 @@ En **Extras → + Nuevo extra** crea un texto complementario, por ejemplo un glo
 Los extras se pueden localizar desde la búsqueda global. Aparecen en Material de planificación. Si una carta debe leerse entre dos capítulos, copia su contenido al manuscrito.
 
 ### Notas
+
+También puedes pulsar **Nueva nota** en la barra del editor y guardar una idea sin salir del texto.
 
 En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala de forma que puedas buscarla, por ejemplo «Revisar mareas». Escribe el contenido, pulsa **Guardar nota** y vuelve a la lista. Abre la entrada para actualizarla o usa la cruz para eliminarla.
 

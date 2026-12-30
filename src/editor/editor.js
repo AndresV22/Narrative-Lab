@@ -249,6 +249,7 @@ export function computeEditorRealtimeMetrics(html) {
 /**
  * @typedef {Object} EditorOptions
  * @property {(html: string) => void} [onChange]
+ * @property {(before: string, after: string, origin: string) => Function|void} [onEdit]
  * @property {string} [placeholder]
  * @property {'boundary'|'debounce'} [progressMode]
  * @property {() => void} [onProgressRefresh]
@@ -282,9 +283,9 @@ export class RichEditor {
         this.options.onRealtimeMetrics(m);
       }
     }, REALTIME_DEBOUNCE_MS);
-    /** @type {string[]} */
+    /** @type {{html: string, adjust?: Function}[]} */
     this._undoStack = [];
-    /** @type {string[]} */
+    /** @type {{html: string, adjust?: Function}[]} */
     this._redoStack = [];
     this._lastKnownHtml = '';
     /** Evita registrar un paso extra al aplicar deshacer/rehacer. */
@@ -338,7 +339,7 @@ export class RichEditor {
       this._syncEmptyState();
       const html = this.getHtml();
       if (!this._ignoreHistoryForUndoRedo) {
-        this._recordHtmlHistoryIfChanged(html);
+        this._recordHtmlHistoryIfChanged(html, this._pasting ? 'insertFromPaste' : event.inputType);
       }
       this._onChange(html);
       if (this.options.progressMode === 'debounce') {
@@ -350,7 +351,14 @@ export class RichEditor {
     };
     this._onCopyBound = (event) => copySelection(event, this.host);
     this.host.addEventListener('copy', this._onCopyBound);
-    this._onPasteBound = (e) => this._onPaste(e);
+    this._onPasteBound = (e) => {
+      this._pasting = true;
+      try {
+        this._onPaste(e);
+      } finally {
+        this._pasting = false;
+      }
+    };
     this._onBreakBound = (event) => handleQuoteBreak(event, this.host);
     this.host.addEventListener('input', this._onInput);
     this.host.addEventListener('beforeinput', this._onBreakBound);
@@ -389,9 +397,10 @@ export class RichEditor {
   /**
    * @param {string} html
    */
-  _recordHtmlHistoryIfChanged(html) {
+  _recordHtmlHistoryIfChanged(html, origin) {
     if (html === this._lastKnownHtml) return;
-    this._undoStack.push(this._lastKnownHtml);
+    const adjust = this.options.onEdit?.(this._lastKnownHtml, html, origin);
+    this._undoStack.push({ html: this._lastKnownHtml, adjust });
     this._lastKnownHtml = html;
     this._redoStack = [];
     while (this._undoStack.length > MAX_UNDO_HISTORY) {
@@ -438,16 +447,18 @@ export class RichEditor {
 
   _editorUndo() {
     if (this._undoStack.length === 0) return;
-    const prev = /** @type {string} */ (this._undoStack.pop());
-    this._redoStack.push(this.getHtml());
-    this._applyHistoryHtml(prev);
+    const { html, adjust } = this._undoStack.pop();
+    this._redoStack.push({ html: this.getHtml(), adjust });
+    adjust?.(-1);
+    this._applyHistoryHtml(html);
   }
 
   _editorRedo() {
     if (this._redoStack.length === 0) return;
-    const next = /** @type {string} */ (this._redoStack.pop());
-    this._undoStack.push(this.getHtml());
-    this._applyHistoryHtml(next);
+    const { html, adjust } = this._redoStack.pop();
+    this._undoStack.push({ html: this.getHtml(), adjust });
+    adjust?.(1);
+    this._applyHistoryHtml(html);
   }
 
   _syncEmptyState() {

@@ -551,6 +551,14 @@ export function renderMain(app) {
     main.innerHTML = renderHighlightsList(book);
     return;
   }
+  if (v === 'writingPlan') {
+    main.innerHTML = '<div class="nl-view nl-organize nl-continuity nl-writing">Abriendo planificación…</div>';
+    const root = main.firstElementChild;
+    import('./writing-plan.js').then(({ showPlan }) => {
+      if (main.contains(root)) showPlan(app, book, root);
+    });
+    return;
+  }
   if (v === 'objects') {
     main.innerHTML = '<div class="nl-view nl-organize nl-continuity"><h2>Objetos</h2><section></section></div>';
     const list = main.querySelector('section');
