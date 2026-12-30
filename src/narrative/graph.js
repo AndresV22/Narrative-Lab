@@ -77,7 +77,8 @@ function mountCharacterNetworkGraph(container, book, rootId) {
     svg.setAttribute('viewBox', `${vbX} ${vbY} ${vbW} ${vbH}`);
   };
   svg.setAttribute('class', 'block w-full h-full');
-  svg.setAttribute('preserveAspectRatio', 'xMinYMin meet');
+  viewport.style.height = 'min(80vh, 720px)';
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   svg.setAttribute('role', 'img');
   const rootLabel = nodes.get(root)?.label || 'Personaje';
   svg.setAttribute(
@@ -221,6 +222,8 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   const btnIn = mkBtn('+', 'Acercar');
   const btnOut = mkBtn('−', 'Alejar');
   const btnReset = mkBtn('⊙', 'Ajustar vista al grafo completo');
+  const btnRoot = mkBtn('Raíz', 'Centrar el personaje raíz');
+  toolbar.appendChild(btnRoot);
   toolbar.appendChild(btnIn);
   toolbar.appendChild(btnOut);
   toolbar.appendChild(btnReset);
@@ -228,7 +231,7 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   const hint = document.createElement('p');
   hint.className = 'absolute bottom-2 left-2 z-10 max-w-[min(100%,20rem)] rounded border border-nl-border/80 bg-nl-bg/90 px-2 py-1 text-[10px] text-nl-muted pointer-events-none';
   hint.textContent =
-    'Vista centrada en el personaje raíz · Arrastra para mover · Rueda para zoom';
+    'Arrastra para mover · Rueda para zoom';
 
   viewport.appendChild(toolbar);
   viewport.appendChild(svg);
@@ -352,7 +355,8 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   });
   btnReset.addEventListener('click', resetView);
 
-  centerViewOnRootCharacter();
+  btnRoot.addEventListener('click', centerViewOnRootCharacter);
+  resetView();
 
   return {
     destroy() {

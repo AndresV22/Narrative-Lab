@@ -4,6 +4,8 @@ export function bindGraphView({ app, book, main }) {
   const host = main.querySelector('[data-graph-host]');
   if (host) {
     import('../../narrative/graph.js').then(({ mountGraph }) => {
+      // La selección o la vista pueden cambiar durante la carga del módulo.
+      if (!main.contains(host)) return;
       app.graphHandle?.destroy();
       app.graphHandle = mountGraph(host, book, {
         mode: app.state.graphMode || 'characters',

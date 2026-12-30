@@ -9,7 +9,7 @@
  */
 export function inferChapterIdForSceneHighlight(book, h) {
   if (h.sourceKind !== 'scene' || !h.sourceId) return '';
-  if (h.chapterId) return h.chapterId;
+  if (book.chapters?.some(ch => ch.id === h.chapterId && ch.scenes?.some(sc => sc.id === h.sourceId))) return h.chapterId;
   for (const ch of book.chapters || []) {
     if ((ch.scenes || []).some((s) => s.id === h.sourceId)) return ch.id;
   }
@@ -22,6 +22,7 @@ export function inferChapterIdForSceneHighlight(book, h) {
  * @returns {string}
  */
 export function formatHighlightSource(book, h) {
+  if (!canNavigateHighlightSource(book, h)) return 'no disponible';
   const kind = h.sourceKind || '';
   const id = h.sourceId || '';
   if (kind === 'synopsis') return 'Sinopsis';
@@ -73,8 +74,13 @@ export function formatHighlightSource(book, h) {
 export function canNavigateHighlightSource(book, h) {
   const kind = h.sourceKind || '';
   if (kind === 'scene') return !!(h.sourceId && inferChapterIdForSceneHighlight(book, h));
-  if (kind === 'chapter' || kind === 'note' || kind === 'extra' || kind === 'worldRule' || kind === 'plot' || kind === 'place')
-    return !!h.sourceId;
+  const sources = {
+    chapter: book.chapters, note: book.notes, extra: book.extraBlocks,
+    worldRule: book.rules, plot: book.plots, place: book.places,
+  };
+  if (Object.hasOwn(sources, kind)) {
+    return !!h.sourceId && !!sources[kind]?.some(item => item.id === h.sourceId);
+  }
   if (
     kind === 'synopsis' ||
     kind === 'historicalContext' ||

@@ -84,6 +84,10 @@ export function renderTimelineMerged(book, app) {
           <input data-ev-sort="${selected.id}" type="number" class="w-16 bg-nl-raised border border-nl-border rounded px-1 py-1" value="${selected.sortKey}" />
         </label>
       </div>
+      <p hidden data-ev-label class="text-sm text-nl-muted">Fecha original: <span></span>.
+        Se conserva hasta que elijas otra fecha.
+        <button type="button" class="underline">Quitar fecha</button>
+      </p>
       <textarea data-ev-body="${selected.id}" rows="5" class="w-full text-sm bg-nl-bg border border-nl-border rounded px-2 py-2 text-slate-200">${escapeHtml(selected.content)}</textarea>
       <div class="pt-2 border-t border-nl-border space-y-2">
         <h4 class="text-xs font-medium text-slate-400 uppercase tracking-wide">Personajes vinculados</h4>
