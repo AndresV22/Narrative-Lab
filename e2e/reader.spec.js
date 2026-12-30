@@ -38,3 +38,7 @@ test('destacado compartido',async({page:p})=>{
 await read(p);await choose(p,'Destacar');await expect(p.locator('dialog [data-nl-highlight-id]')).toBeVisible();
 await p.click('dialog [aria-label=Cerrar]');await p.click('[data-nav=highlights]');await expect(p.locator('[data-open-hl]')).toHaveCount(1);
 });
+test('corregir y volver',async({page:p})=>{
+await read(p);await choose(p,'Editar');await p.keyboard.type('Nueva ');await p.getByText('← Volver a la lectura').click();
+await expect(p.locator('dialog article')).toContainText('Nueva');
+});

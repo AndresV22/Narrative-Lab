@@ -114,6 +114,7 @@ function replace(app, book) {
 }
 
 export function continuousReading(app) {
+  if (app.editor) app.setView('chapters');
   const book = app.getCurrentBook();
   if (!book) return;
   const dialog = panel('Modo lectura', '<nav class="nl-reading" aria-label="Índice del manuscrito"><ol></ol></nav><article></article>');

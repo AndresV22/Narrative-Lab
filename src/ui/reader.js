@@ -1,3 +1,4 @@
+import {jump} from '../editor/positions.js';
 import {createEditorComment,createHighlight} from '../domain/models.js';
 import {renderManuscriptOptions} from './views/manuscript-options.js'; import {bindExportView} from './bindings/export.js';
 import { sortByOrder,stripHtml } from '../core/utils.js';
@@ -258,5 +259,19 @@ export function setupReader(dialog,app,book){
  },menu);
  button('Marcar',()=>markAt(selected.item,selected.start),menu);
  button('Copiar',async()=>{try{await navigator.clipboard.writeText(selected.text)}catch{openDrawer('Copia el texto');const t=document.createElement('textarea');t.value=selected.text;drawer.append(t);t.select();}},menu);
+
+
+ button('Editar',()=>{
+ const {item,start}=selected;
+ current=item;offset=start;save();
+ dialog.dispatchEvent(new Event('return-to-editor'));
+ app.openHighlightSource({bookId:book.id,sourceKind:item.kind,sourceId:item.id,chapterId:item.chapterId});
+ const host=app.editor?.host;
+ if(!host)return;
+ const back=document.createElement('button');back.className='text-sm text-indigo-400 mb-2';back.textContent='← Volver a la lectura';
+ app.els.main.prepend(back);
+ back.onclick=()=>document.querySelector('[data-nav=reader]').click();
+ requestAnimationFrame(()=>{if(host.isConnected)jump(host,start);});
+ },menu);
 
 }
