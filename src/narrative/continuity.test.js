@@ -68,3 +68,12 @@ it('respeta los cambios de día y los intervalos sin hora final', () => {
   expect(storyDay('31/02/2025')).toBeNull();
   expect(lifeAt(b.characters[0], storyDay('30/06/2025')).age).toBe(24);
 });
+it('recupera excepciones del JSON y reactiva el aviso si cambia una hora', () => {
+  const b = story();
+  const [{ key, signature, message }] = continuity(b);
+  b.continuityDecisions = [{ key, signature, message, reason: 'Gemelas', intentional: true }];
+  const copy = normalizeBook(JSON.parse(JSON.stringify(b)));
+  expect(continuity(copy)[0].decision.reason).toBe('Gemelas');
+  copy.chapters[0].scenes[1].storyTime = '10:05';
+  expect(continuity(copy)[0].decision).toBeNull();
+});

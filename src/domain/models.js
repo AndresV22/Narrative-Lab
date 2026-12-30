@@ -447,6 +447,12 @@ export function normalizeBook(raw) {
     })(),
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
     ...normalizeStates(b.writingStates),
+    ...(Array.isArray(b.continuityDecisions) ? {
+      continuityDecisions: b.continuityDecisions.filter(d =>
+        typeof d?.key === 'string' && typeof d.signature === 'string' &&
+        typeof d.reason === 'string' && typeof d.message === 'string'
+      )
+    } : {}),
     ...(Array.isArray(b.sceneBank) ? { sceneBank: b.sceneBank.filter(entry => entry?.scene?.id).map(entry => ({
       scene: normalizeScene(entry.scene), chapterId: String(entry.chapterId || ''),
       links: Array.isArray(entry.links) ? entry.links.map(normalizeRelationship) : [],

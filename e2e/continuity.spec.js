@@ -69,3 +69,16 @@ test('compara ambas escenas y corrige la ficha sin salir de Continuidad', async 
   await p.click('[data-save-card]');
   await expect(p.locator('[data-issue]')).toHaveCount(0);
 });
+test('justifica, conserva y restaura una excepción', async ({ page: p }) => {
+  await open(p);
+  await p.click('[data-issue] summary');
+  await p.fill('[data-reason]', 'Dos versiones');
+  await p.click('[data-decision=intent]');
+  await p.click('[data-nav=chapters]');
+  await p.click('[data-nav=continuity]');
+  await expect(p.locator('[data-issue]')).toHaveCount(0);
+  await p.click('[data-history] summary');
+  await expect(p.locator('[data-history]')).toContainText('Dos versiones');
+  await p.click('[data-restore]');
+  await expect(p.locator('[data-issue]')).toHaveCount(1);
+});

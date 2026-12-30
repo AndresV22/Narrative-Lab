@@ -777,3 +777,5 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-continuity h3 { font-weight:600; margin:.25rem 0; }
 .nl-continuity .nl-evidence button:first-child { flex:1 1 12rem; text-align:left; background:rgb(var(--nl-raised)); }
 .nl-evidence span { display:block; }
+.nl-continuity summary { color:rgb(var(--nl-accent)); font-size:.875rem; padding:.4rem 0; }
+.nl-continuity [data-reason] { display:block; width:100%; }

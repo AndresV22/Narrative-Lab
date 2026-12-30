@@ -25,7 +25,11 @@ function card(issue, n) {
  <button data-edit-card="${j}">Ficha</button></div>`
    )
    .join('')}
- <div class="nl-actions">${event ? '<button data-event>Ver evento</button>' : ''}</div></article>`;
+ <div class="nl-actions">${event ? '<button data-event>Ver evento</button>' : ''}
+ <details><summary>Descartar o marcar como intencional</summary>
+ <label>Justificación opcional<input data-reason></label>
+ <div class="nl-actions"><button data-decision="ignore">Descartar</button><button data-decision="intent">Es intencional</button></div>
+ </details></div></article>`;
 }
 export function showContinuity(app, book, main) {
   const rows = sceneRows(book);
@@ -41,14 +45,30 @@ export function showContinuity(app, book, main) {
  <select aria-label="Capítulo">${options(book.chapters, '', 'Todos los capítulos')}</select>
  </div>
  <p role="status"></p><div data-results></div>
+ <details data-history></details>
  </div>`;
   const root = main.querySelector('.nl-continuity');
   const [person, chapter] = root.querySelectorAll('select');
   const list = root.querySelector('[data-results]');
   let level = '';
   function refresh() {
+    const history = root.querySelector('[data-history]');
+    const saved = book.continuityDecisions || [];
+    history.hidden = !saved.length;
+    const active = new Set(issues.map((i) => i.decision));
+    history.innerHTML =
+      `<summary>Decisiones anteriores · ${saved.length}</summary>` +
+      saved
+        .map(
+          (d, n) => `<article>
+    <small>${d.intentional ? 'Intencional' : 'Descartado'}${active.has(d) ? '' : ' · Ya no se aplica'}</small>
+    <h3>${esc(d.message)}</h3><p>${esc(d.context)}</p><p>${esc(d.reason)}</p>
+    <button data-restore="${n}">Restaurar aviso</button></article>`
+        )
+        .join('');
     const matches = issues.filter(
       (i) =>
+        !i.decision &&
         (!person.value ||
           (i.person
             ? i.person.id === person.value
@@ -68,7 +88,7 @@ export function showContinuity(app, book, main) {
       filtered.map((i) => card(i, issues.indexOf(i))).join('') ||
       '<p class="py-4">Sin avisos para esta selección. Completa las fichas con fechas, horarios, lugares y personajes presentes para comprobar coincidencias.</p>';
   }
-  root.onchange = refresh;
+  person.onchange = chapter.onchange = refresh;
   root.onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
@@ -77,8 +97,31 @@ export function showContinuity(app, book, main) {
       refresh();
       return;
     }
+    if (b.hasAttribute('data-restore')) {
+      const [removed] = book.continuityDecisions.splice(Number(b.dataset.restore), 1);
+      for (const i of issues) if (i.decision === removed) i.decision = null;
+      app.persist();
+      refresh();
+      return;
+    }
     const issue = issues[b.closest('[data-issue]')?.dataset.issue];
     if (!issue) return;
+    if (b.hasAttribute('data-decision')) {
+      const { key, signature, message, refs } = issue;
+      issue.decision = {
+        key,
+        signature,
+        message,
+        context: refs.map((r) => r.chapter.title + ' › ' + r.scene.title).join(' / '),
+        intentional: b.dataset.decision === 'intent',
+        reason: b.closest('details').querySelector('input').value.trim(),
+      };
+      book.continuityDecisions = (book.continuityDecisions || []).filter((d) => d.key !== key);
+      book.continuityDecisions.push(issue.decision);
+      app.persist();
+      refresh();
+      return;
+    }
     if (b.hasAttribute('data-jump')) openScene(app, issue.refs[b.dataset.jump]);
     if (b.hasAttribute('data-edit-card')) {
       const { chapter, scene } = issue.refs[b.dataset.editCard];

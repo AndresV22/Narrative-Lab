@@ -32,6 +32,7 @@ export function compareRows(a, b) {
 }
 
 export function continuity(book, rows = sceneRows(book)) {
+  const decisions = new Map((book.continuityDecisions || []).map((d) => [d.key, d]));
   const issues = [],
     byPerson = new Map();
   const events = new Map(book.events.map((e) => [e.id, e]));
@@ -50,7 +51,9 @@ export function continuity(book, rows = sceneRows(book)) {
       event?.dateLabel,
       code === 'birth' ? person.birthDate : code === 'death' ? person.deathDate : null,
     ]);
-    issues.push({ code, level, message, refs, person, event, key, signature });
+    const saved = decisions.get(key);
+    const decision = saved?.signature === signature ? saved : null;
+    issues.push({ code, level, message, refs, person, event, key, signature, decision });
   }
   let previous;
   for (const r of rows) {
