@@ -72,3 +72,18 @@ test('las rachas son opcionales y se conservan al reabrir el libro', async ({ pa
   await p.click('[data-nav=writingPlan]');
   await expect(p.locator('.nl-writing')).toContainText('Racha de escritura');
 });
+
+test('el gráfico compara palabras y tiempo con los datos del calendario', async ({ page: p }) => {
+  await tab(p, 'Sesiones');
+  await p.click('[data-log]');
+  await p.fill('dialog [name=typed]', '123');
+  await p.fill('dialog [name=minutes]', '19');
+  await p.click('dialog .nl-fields button');
+  await tab(p, 'Actividad');
+  await expect(p.locator('[data-detail]')).toContainText('123 escritas');
+  await expect(p.locator('[data-trends] strong')).toHaveText('123');
+  await p.selectOption('[data-period-days]', '90');
+  await p.selectOption('[data-measure]', 'ms');
+  await expect(p.locator('[data-trends] strong')).toHaveText('19');
+  await expect(p.locator('.nl-bar')).toHaveCount(10);
+});

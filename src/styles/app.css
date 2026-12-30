@@ -882,3 +882,9 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-year h4,.nl-writing [data-caption] {text-transform:capitalize;}
 .nl-writing [data-detail] {border-top:1px solid rgb(var(--nl-border));padding-top:1rem;font-size:.85rem}
 .nl-writing [data-detail] button {margin-top:.65rem}
+
+.nl-bar {display:grid; grid-template-columns:minmax(5rem,31%) 1fr minmax(3rem,auto); align-items:center; gap:.6rem; margin:.55rem 0; font-size:.83rem}
+.nl-bar i {display:block; height:.65rem; background:rgb(var(--nl-accent)); border-radius:.3rem}
+.nl-bar i.negative {background:repeating-linear-gradient(45deg,rgb(var(--nl-accent)) 0 3px,transparent 3px 5px)}
+.nl-bar b {text-align:right;font-variant-numeric:tabular-nums}
+.nl-writing [data-trends] h3 {margin-top:1.3rem}

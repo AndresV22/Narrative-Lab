@@ -1,6 +1,12 @@
 import { it, expect } from 'vitest';
 import { normalizePlan } from './writing-plan.js';
-import { writingStreak, activityDays, monthDates, adjacentMonth } from './writing-activity.js';
+import {
+  trends,
+  writingStreak,
+  activityDays,
+  monthDates,
+  adjacentMonth,
+} from './writing-activity.js';
 it('agrupa sesiones por día y aplica la meta y pegado históricos', () => {
   const date = '2028-02-29';
   const plan = normalizePlan({
@@ -32,4 +38,20 @@ it('las rachas respetan el fin de semana, vacaciones, pegado y el día en curso'
   expect(writingStreak(plan, '2027-01-14')).toEqual({ current: 0, best: 2 });
   plan.includePaste = true;
   expect(writingStreak(plan, '2027-01-14').current).toBe(3);
+});
+
+it('compara periodos contiguos, agrupa por actividad y cuenta días únicos', () => {
+  const plan = normalizePlan({
+    sessions: [
+      { date: '2027-01-01', id: 'a', typed: 5 },
+      { date: '2027-01-02', id: 'b', typed: 11, ms: 60000 },
+      { date: '2027-01-02', id: 'c', type: 'Revisión', ms: 80000, deleted: 3 },
+    ],
+  });
+  const result = trends(plan, 7, '2027-01-08');
+  expect(result.previous.typed).toBe(5);
+  expect(result.series[0].net).toBe(8);
+  expect(result.active).toBe(1);
+  expect(result.byType.get('Revisión')).toBe(80000);
+  expect(trends(plan, 90, '2027-01-08').series).toHaveLength(9);
 });

@@ -1,3 +1,4 @@
+import { showTrends } from './writing-trends.js';
 import { localDay, weekdays } from '../domain/writing-plan.js';
 import { activityDays, monthDates, adjacentMonth } from '../domain/writing-activity.js';
 import { isWorkday } from '../domain/writing-schedule.js';
@@ -36,6 +37,7 @@ export function activity(body, plan, go) {
  <p>Selecciona un día para ver las sesiones. El color indica actividad y se intensifica con las palabras que cuentan para la meta. ✓ indica una meta diaria alcanzada.</p>
  <div data-calendar></div>
  <div data-detail aria-live="polite"></div></article>`;
+  showTrends(body, plan);
   const grid = body.querySelector('[data-calendar]');
   function detail() {
     const day = days.get(selected);
