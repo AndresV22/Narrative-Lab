@@ -45,6 +45,7 @@ Esta regla también se aplica a `git commit --amend` y a cualquier herramienta, 
 
 - Actualiza `README.md` y `CHANGELOG.md` cuando corresponda. Respeta el formato existente del historial de cambios.
 - Si el usuario aún no ha indicado la versión, pregúntale antes de asignarla.
+- En cada cambio de versión actualiza también la versión visible en **Ajustes**. Sincroniza `package.json`, las dos entradas raíz de `package-lock.json` y `CHANGELOG.md`. Mantén `__APP_VERSION__` conectado a `package.json` mediante Vite y verifica en Chrome que Ajustes muestre la versión correcta.
 - Requiere autorización explícita para modificar versiones publicadas.
 
 ## 7. Comunicación y autonomía
@@ -58,3 +59,7 @@ Esta regla también se aplica a `git commit --amend` y a cualquier herramienta, 
 - Lee solo los archivos necesarios y ejecuta primero las pruebas directamente relacionadas con los cambios.
 - Evita refactorizaciones ajenas a la tarea.
 - Mantén las respuestas concisas y evita repetir análisis o explicaciones.
+
+## 3. Otros
+
+- Optimiza el uso de tokens de forma que gastes la menor cantidad de tokens sin perjudicar la calidad del resultado final.

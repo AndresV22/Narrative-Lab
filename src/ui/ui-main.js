@@ -1,3 +1,5 @@
+import { bindOrganization } from './bindings/organization.js';
+import { restructure } from '../domain/structure.js';
 import {automaticBackup} from '../application/backups.js';
 import { bindBookTools } from './manuscript-tools.js';
 import { createChapter, createScene, createEmptyAuthorProfile } from '../domain/models.js';
@@ -196,12 +198,11 @@ function bindChaptersDnD(main, book, app) {
       const from = chapters.findIndex((c) => c.id === dragId);
       const to = chapters.findIndex((c) => c.id === targetId);
       if (from < 0 || to < 0) return;
-      const [moved] = chapters.splice(from, 1);
-      chapters.splice(to, 0, moved);
-      chapters.forEach((c, i) => {
-        c.order = i;
+      restructure(book, 'Reordenar capítulos', draft => {
+        const items = draft.chapters;
+        const [moved] = items.splice(from, 1);
+        items.splice(to, 0, moved);
       });
-      book.chapters = chapters;
       app.persist();
       renderMain(app);
       renderSidebar(app);
@@ -270,12 +271,11 @@ function bindChapterSceneDnD(main, book, ch, app) {
       const from = scenes.findIndex((s) => s.id === dragId);
       const to = scenes.findIndex((s) => s.id === targetId);
       if (from < 0 || to < 0) return;
-      const [moved] = scenes.splice(from, 1);
-      scenes.splice(to, 0, moved);
-      scenes.forEach((s, i) => {
-        s.order = i;
+      restructure(book, 'Reordenar escenas', draft => {
+        const items = draft.chapters.find(c => c.id === ch.id).scenes;
+        const [moved] = items.splice(from, 1);
+        items.splice(to, 0, moved);
       });
-      ch.scenes = scenes;
       app.persist();
       renderMain(app);
       bindMainInteractions(app);
@@ -432,6 +432,7 @@ export function renderMain(app) {
   if (v === 'chapters') {
     main.innerHTML = renderChaptersList(book, app);
     bindBookTools(main,app,book);
+    bindOrganization(main, app, book);
     bindChaptersDnD(main, book, app);
     return;
   }
@@ -445,9 +446,11 @@ export function renderMain(app) {
       main.innerHTML = renderChapterText(ch);
       main.querySelector('[data-back-chapter]').addEventListener('click', () => app.setView('chapter'));
       app.attachEditor(main.querySelector('[data-ed-chapter]'), 'chapter', ch.id);
+    bindOrganization(main, app, book, ch);
       return;
     }
     main.innerHTML = renderChapterOverview(ch);
+    bindOrganization(main, app, book, ch);
     main.querySelector('[data-ch-text]').addEventListener('click', () => app.setView('chapterText'));
     bindExportView({ book, main, chapter: ch });
     bindChapterSceneDnD(main, book, ch, app);
@@ -462,6 +465,7 @@ export function renderMain(app) {
     }
     main.innerHTML = renderSceneEditor(ch, sc);
     app.attachEditor(main.querySelector('[data-ed-scene]'), 'scene', sc.id, ch.id);
+    bindOrganization(main, app, book, ch, sc);
     return;
   }
   if (v === 'characters') {

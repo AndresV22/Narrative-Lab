@@ -11,7 +11,7 @@ export function bindSnapshotsView({ app, book, main, redraw }) {
     const inp = main.querySelector('[data-snap-label]');
     const label =
       inp && 'value' in inp ? String(/** @type {HTMLInputElement} */ (inp).value) : 'Snapshot';
-    const snap = createSnapshot(label || 'Snapshot', book);
+    const snap = createSnapshot(label || 'Snapshot', { ...book, snapshots: [] });
     book.snapshots.unshift(snap);
     app.persist();
     redraw();
@@ -56,7 +56,9 @@ export function bindSnapshotsView({ app, book, main, redraw }) {
       if (!ok) return;
       const idx = app.workspace.books.findIndex((b) => b.id === book.id);
       if (idx >= 0) {
-        app.workspace.books[idx] = deepCloneBook(s.payload);
+        const restored = deepCloneBook(s.payload);
+        restored.snapshots = [createSnapshot('Antes de restaurar', { ...book, snapshots: [] }), ...book.snapshots];
+        app.workspace.books[idx] = restored;
         app.persist();
         app.refresh();
       }

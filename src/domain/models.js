@@ -1,3 +1,4 @@
+import { planFields, normalizeStates } from './planning.js';
 /**
  * Esquema de datos y validación — Narrative Lab
  */
@@ -444,6 +445,11 @@ export function normalizeBook(raw) {
       return blocks;
     })(),
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
+    ...normalizeStates(b.writingStates),
+    ...(Array.isArray(b.sceneBank) ? { sceneBank: b.sceneBank.filter(entry => entry?.scene?.id).map(entry => ({
+      scene: normalizeScene(entry.scene), chapterId: String(entry.chapterId || ''),
+      links: Array.isArray(entry.links) ? entry.links.map(normalizeRelationship) : [],
+    })) } : {}),
     chapters: Array.isArray(b.chapters) ? b.chapters.map(normalizeChapter) : [],
     characters: Array.isArray(b.characters) ? b.characters.map(normalizeCharacter) : [],
     events: Array.isArray(b.events) ? b.events.map(normalizeEvent) : [],
@@ -526,6 +532,7 @@ function normalizeAct(raw) {
 function normalizeChapter(raw) {
   const c = typeof raw === 'object' && raw !== null ? /** @type {Record<string, unknown>} */ (raw) : {};
   return createChapter({
+    ...planFields(c),
     id: typeof c.id === 'string' ? c.id : uuid(),
     title: typeof c.title === 'string' ? c.title : 'Capítulo',
     order: typeof c.order === 'number' ? c.order : 0,
@@ -541,6 +548,7 @@ function normalizeChapter(raw) {
 function normalizeScene(raw) {
   const s = typeof raw === 'object' && raw !== null ? /** @type {Record<string, unknown>} */ (raw) : {};
   return createScene({
+    ...planFields(s),
     id: typeof s.id === 'string' ? s.id : uuid(),
     title: typeof s.title === 'string' ? s.title : 'Escena',
     order: typeof s.order === 'number' ? s.order : 0,
