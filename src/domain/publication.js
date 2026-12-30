@@ -110,6 +110,7 @@ export function profile(book) {
     description: '',
     cover: 'none',
     image: '',
+    solid: false,
     background: '#263b3a',
     ink: '#fff4da',
     coverSize: 48,

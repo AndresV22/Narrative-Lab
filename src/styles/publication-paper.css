@@ -1,0 +1,147 @@
+.pub-flow :is(p, span, a, li) {
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+.pub-flow h1,
+.pub-flow h2,
+.pub-flow h3,
+.pub-flow h4,
+.pub-flow blockquote {
+  margin-block: 0;
+}
+.pub-sheet,
+.pub-flow {
+  box-sizing: border-box;
+  background: white;
+  color: #211c19;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+.pub-sheet {
+  position: relative;
+  overflow: hidden;
+  break-after: page;
+  margin: 0 auto;
+}
+.pub-sheet:last-child {
+  break-after: auto;
+}
+.pub-sheet .pub-window {
+  position: absolute;
+  overflow: hidden;
+}
+.pub-flow {
+  column-fill: auto;
+  column-gap: 0;
+  column-count: 1;
+  overflow: visible;
+  position: relative;
+}
+.pub-flow * {
+  box-sizing: border-box;
+}
+.pub-flow p,
+.pub-flow div,
+.pub-flow pre {
+  margin: 0 0 var(--space);
+  text-indent: var(--indent);
+  orphans: 2;
+  widows: 2;
+  white-space: pre-wrap;
+}
+.pub-flow h1,
+.pub-flow h2,
+.pub-flow h3,
+.pub-flow h4 {
+  font-family: inherit;
+  font-weight: bold;
+  line-height: 1.22;
+  text-indent: 0;
+  break-after: avoid;
+  break-inside: avoid;
+  color: inherit;
+}
+.pub-flow h1 {
+  font-size: 2em;
+  margin: 25% 0 1em;
+}
+.pub-flow h2 {
+  font-size: 1.55em;
+  margin: 0 0 1em;
+  padding-top: var(--gap);
+  text-align: var(--head-align);
+  text-transform: var(--caps);
+}
+.pub-flow h3 {
+  font-size: 1.15em;
+  margin: 1em 0 0.5em;
+}
+.pub-flow blockquote {
+  border-left: 1pt solid #aaa;
+  padding-left: 1em;
+  margin: 1em;
+}
+.pub-flow ul,
+.pub-flow ol {
+  padding-left: 1.5em;
+  margin: 0.6em 0;
+  list-style: disc;
+}
+.pub-flow ol {
+  list-style: decimal;
+}
+.pub-flow strong,
+.pub-flow b {
+  font-weight: bold;
+}
+.pub-flow img {
+  max-width: 100%;
+  max-height: var(--height);
+  object-fit: contain;
+}
+.pub-flow .divider {
+  text-align: center;
+  text-indent: 0;
+  margin: 0.8em 0;
+  break-after: avoid;
+}
+.pub-flow .toc-row {
+  text-indent: 0;
+  margin: 0.3em 0;
+  break-inside: avoid;
+}
+.pub-flow .toc-row a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1em;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px dotted #bbb;
+}
+.pub-flow .toc-row a:after {
+  content: attr(data-folio);
+  font-variant-numeric: tabular-nums;
+}
+.pub-flow[data-kind='title'] {
+  text-align: center;
+  --indent: 0mm;
+}
+.pub-sheet .pub-running {
+  position: absolute;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+  font-size: 9pt;
+  line-height: 1.2;
+}
+.pub-sheet img.pub-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
