@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { getTimelineConflicts } from './analysis.js';
+import { detectNarrativeIssues, getTimelineConflicts } from './analysis.js';
 
 describe('getTimelineConflicts', () => {
   it('avisa si un evento posterior en la línea tiene fecha calendario anterior', () => {
@@ -34,4 +34,29 @@ describe('getTimelineConflicts', () => {
     const c = getTimelineConflicts(/** @type {import('../core/types.js').Book} */ (book));
     expect(c.some((x) => x.code === 'event_date_order_mismatch')).toBe(false);
   });
+});
+
+it('reconoce personajes y tramas conectados a eventos o lugares aunque se oculten en el grafo', () => {
+  const issues = detectNarrativeIssues({
+    characters: [{ id: 'a' }, { id: 'b' }, { id: 'c' }],
+    plots: [{ id: 'p' }],
+    events: [{ id: 'e' }],
+    places: [{ id: 'l' }],
+    relationships: [
+      {
+        type: 'character_event',
+        from: { kind: 'character', id: 'a' },
+        to: { kind: 'event', id: 'e' },
+      },
+      {
+        type: 'place_character',
+        from: { kind: 'place', id: 'l' },
+        to: { kind: 'character', id: 'b' },
+        disabled: true,
+      },
+      { type: 'place_plot', from: { kind: 'place', id: 'l' }, to: { kind: 'plot', id: 'p' } },
+    ],
+  });
+  expect(issues.map((i) => i.code)).toEqual(['character_no_links']);
+  expect(issues[0].characterId).toBe('c');
 });
