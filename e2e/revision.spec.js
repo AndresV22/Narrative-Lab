@@ -126,3 +126,22 @@ test('Fechas antiguas se conservan al guardar y admiten reemplazo', async ({ pag
   await page.click('[data-save-ev]');
   await expect(page.locator('[data-timeline-ev=e1]')).toContainText('24/05/1990');
 });
+for (const [view, key] of [
+  ['worldRules', 'world-rule'],
+  ['extras', 'extra'],
+  ['notes', 'note'],
+]) {
+  test('Título sin perder el foco en ' + view, async ({ page }) => {
+    await open(page, view);
+    await page.click('[data-open-' + key + ']');
+    const title = page.locator('[data-' + key + '-title]');
+    await title.fill('La señal');
+    await expect(page.locator('[data-save-status]')).toContainText('Pendiente');
+    await title.press('ControlOrMeta+s');
+    await expect(page.locator('[data-save-status]')).toContainText('Guardado');
+    await page.reload();
+    await page.click('[data-lib-open]');
+    await page.click('[data-nav=' + view + ']');
+    await expect(page.locator('[data-open-' + key + ']')).toContainText('La señal');
+  });
+}
