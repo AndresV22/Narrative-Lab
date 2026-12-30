@@ -20,3 +20,9 @@ Base revisada `60a8941`. Inspección del código y recorrido manual en navegador
 ## Alcance
 
 No se utilizaron libros reales. Se priorizaron los recorridos de edición, conservación de datos, navegación entre secciones y consulta con muchas relaciones. No se evaluó la fase 4. No se cambia el esquema de respaldo.
+
+## Hallazgo adicional durante la verificación
+
+El mapa iniciaba la vista centrada en la raíz incluso cuando desplazaba fuera del panel parte del árbol. En la prueba con ocho personajes se recortó la generación inferior. Abrir la red completa y conservar la posibilidad de centrar la raíz y de restablecer el encuadre.
+
+Al cambiar de raíz mientras se carga el módulo del mapa, una carga anterior puede desmontar la vista más reciente. Chrome mostró un panel vacío con Clara seleccionada. Ignorar el resultado si el contenedor ya fue reemplazado.

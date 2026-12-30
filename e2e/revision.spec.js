@@ -219,3 +219,34 @@ test('Relaciones pagina, busca sin tildes, filtra y permite editar y eliminar', 
   await page.locator('.nl-quick-links summary').click();
   await expect(page.locator('[data-rel-pc-add]')).toBeVisible();
 });
+
+test('Análisis y mapa con personajes vinculados a eventos y varias generaciones', async ({
+  page,
+}) => {
+  await open(page, 'analysis');
+  await expect(page.locator('main')).not.toContainText('Úrsula» sin vínculos');
+  await expect(page.locator('main')).toContainText('Orden vs fecha');
+  await page.click('[data-nav=graph]');
+  await page.selectOption('[data-graph-root]', 'p0');
+  const nodes = page.locator('.nl-graph-nodes rect');
+  await expect(nodes).toHaveCount(8);
+  const boxes = await nodes.evaluateAll((items) =>
+    items.map((item) => item.getBoundingClientRect().toJSON())
+  );
+  const svg = page.locator('.nl-graph-pan-zoom svg');
+  const bounds = await svg.boundingBox();
+  for (const box of boxes) {
+    expect(box.left).toBeGreaterThanOrEqual(bounds.x);
+    expect(box.right).toBeLessThanOrEqual(bounds.x + bounds.width);
+    expect(box.top).toBeGreaterThanOrEqual(bounds.y);
+    expect(box.bottom).toBeLessThanOrEqual(bounds.y + bounds.height);
+  }
+  const initial = await svg.getAttribute('viewBox');
+  await page.getByRole('button', { name: 'Raíz', exact: true }).click();
+  await expect(svg).not.toHaveAttribute('viewBox', initial);
+  await page.getByTitle('Ajustar vista al grafo completo').click();
+  await expect(svg).toHaveAttribute('viewBox', initial);
+  for (const a of boxes)
+    for (const b of boxes)
+      if (a !== b && a.y === b.y) expect(a.right <= b.left || b.right <= a.left).toBeTruthy();
+});
