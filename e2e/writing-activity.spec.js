@@ -45,3 +45,17 @@ test('hitos manuales y por extensión en el resumen', async ({ page: p }) => {
     'Completado'
   );
 });
+
+test('el calendario anual y mensual comparte el día con el diario', async ({ page: p }) => {
+  await tab(p, 'Actividad');
+  await p.click('[data-period=year]');
+  await expect(p.locator('.nl-year section')).toHaveCount(12);
+  await p.click('[data-offset="-1"]');
+  const first = p.locator('[data-day]').first();
+  const date = await first.getAttribute('data-day');
+  await first.click();
+  await p.click('[data-period=month]');
+  await expect(p.locator('[data-day]')).toHaveCount(31);
+  await p.click('[data-diary]');
+  await expect(p.locator('.nl-writing [type=date]')).toHaveValue(date);
+});

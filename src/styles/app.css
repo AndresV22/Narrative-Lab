@@ -863,3 +863,22 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 @media(max-width:760px){.nl-writing .nl-fields{grid-template-columns:minmax(0,1fr)}}
 .nl-manuscript form.nl-fields {display:grid; position:static; align-items:end;}
 .nl-writing textarea { background:rgb(var(--nl-raised)); border:1px solid rgb(var(--nl-border)); border-radius:.55rem; padding:.65rem; resize:vertical; color:inherit }
+
+.nl-writing [data-calendar] { margin:1rem auto; max-width:42rem; }
+.nl-writing .nl-month { display:grid; grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem;text-align:center; }
+.nl-writing .nl-month button { padding:.2rem 0; font-variant-numeric:tabular-nums; }
+.nl-month small { display:block; font-size:.73rem; overflow:hidden; text-overflow:ellipsis; }
+.nl-month [data-shade="1"] { --shade:.12 }
+.nl-month [data-shade="2"] { --shade:.24 }
+.nl-month [data-shade="3"] { --shade:.36 }
+.nl-month [data-shade="4"] { --shade:.5 }
+.nl-writing .nl-month button[data-day] {background:rgb(var(--nl-accent)/var(--shade,.025));}
+.nl-writing .nl-month small {color:inherit;}
+.nl-month [aria-current=date] {font-weight:800;text-decoration:underline;}
+.nl-month [aria-pressed=true] {outline:2px solid rgb(var(--nl-accent));}
+.nl-writing [data-period][aria-pressed=true] {border-color:rgb(var(--nl-accent));color:rgb(var(--nl-accent));}
+.nl-year { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:1rem; }
+.nl-year .nl-month button {aspect-ratio:1; border-radius:.25rem;}
+.nl-year h4,.nl-writing [data-caption] {text-transform:capitalize;}
+.nl-writing [data-detail] {border-top:1px solid rgb(var(--nl-border));padding-top:1rem;font-size:.85rem}
+.nl-writing [data-detail] button {margin-top:.65rem}

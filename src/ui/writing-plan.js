@@ -1,3 +1,4 @@
+import { activity } from './writing-activity.js';
 import { milestones, upcoming } from './writing-milestones.js';
 import { journal, nextStep } from './writing-journal.js';
 import { weekSummary, showWeek } from './writing-week.js';
@@ -135,7 +136,7 @@ export function showPlan(app, book, root) {
       go();
     };
     root.innerHTML = `<h2>Planificación</h2><p>Organiza tu escritura y consulta el avance de este libro. Puedes empezar a escribir sin definir metas.</p>
- <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Semana', 'Sesiones', 'Diario', 'Hitos', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
+ <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Semana', 'Sesiones', 'Actividad', 'Diario', 'Hitos', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
  <div data-content></div>`;
     const body = root.querySelector('[data-content]');
     if (tab === 'Resumen') {
@@ -152,6 +153,7 @@ export function showPlan(app, book, root) {
       book.writingPlan = p;
       app.persist();
     }
+    if (tab === 'Actividad') activity(body, p, go);
     if (tab === 'Diario') journal(body, p, date, persist);
     if (tab === 'Hitos') milestones(body, p, computeProgressWordStats(book).total, persist);
     if (tab === 'Semana') showWeek(body, book, p, save);
