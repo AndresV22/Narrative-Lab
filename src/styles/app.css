@@ -826,3 +826,8 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-style .nl-fields :is(label,fieldset) {min-width:0}
 .nl-style textarea {background:rgb(var(--nl-raised));border:1px solid rgb(var(--nl-control));padding:.55rem;border-radius:.5rem}
 @media(max-width:760px){.nl-style .nl-fields{grid-template-columns:minmax(0,1fr)}}
+.nl-style .nl-priority {display:block;color:rgb(var(--nl-accent));font-size:.85rem;margin-top:.75rem}
+.nl-style [data-occurrence], .nl-style .nl-actions label {max-width:100%;min-width:0}
+.nl-style [data-criteria] {margin-top:.65rem;font-size:.85rem}
+.nl-style [data-match] {text-align:left;margin:.25rem 0;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+.nl-style details {margin:.8rem 0}

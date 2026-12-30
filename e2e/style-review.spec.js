@@ -102,3 +102,23 @@ test('configuración accesible con los cuatro temas en una ventana estrecha', as
     ).toBeLessThanOrEqual(1);
   }
 });
+test('modelos, orientación y salto a la primera aparición', async ({ page: p }) => {
+  await open(p);
+  await p.click('[data-category=repeat]');
+  await expect(p.locator('.nl-priority')).toHaveText('Recomendación');
+  await expect(p.locator('[data-occurrence] option')).toHaveCount(3);
+  await p.selectOption('.nl-style [aria-label=Prioridad]', 'Recomendación');
+  await p.getByText('Ver todas las apariciones').click();
+  await expect(p.locator('[data-match]')).toHaveCount(3);
+  await p.click('[data-match="0"]');
+  await p.click('.nl-style [data-edit]');
+  await expect.poll(() => p.evaluate(() => window.getSelection().toString())).toBe('Ventana');
+  await p.getByText('← Volver a revisión de estilo').click();
+  await p.click('[data-criteria]');
+  await expect(p.locator('[data-profile] option')).toHaveCount(5);
+  await expect(p.locator('.nl-style [name=window]')).toHaveValue('150');
+  await p.selectOption('[data-profile]', '1');
+  await p.click('[data-tab=settings]');
+  await expect(p.locator('.nl-style [name=sentence]')).toHaveValue('20');
+  await expect(p.locator('[name=families]')).not.toBeChecked();
+});
