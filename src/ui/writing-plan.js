@@ -1,3 +1,4 @@
+import { journal, nextStep } from './writing-journal.js';
 import { weekSummary, showWeek } from './writing-week.js';
 import { dayLabel, numberInput, chooseDays } from './writing-controls.js';
 import { sessions } from './writing-sessions.js';
@@ -122,7 +123,7 @@ function settings(root, book, p, save) {
 }
 export function showPlan(app, book, root) {
   const tracker = app.writingTracker;
-  const go = (tab = 'Resumen') => {
+  const go = (tab = 'Resumen', date = localDay()) => {
     const p = planOf(book);
     const save = () => {
       book.writingPlan = p;
@@ -132,11 +133,11 @@ export function showPlan(app, book, root) {
       go();
     };
     root.innerHTML = `<h2>Planificación</h2><p>Organiza tu escritura y consulta el avance de este libro. Puedes empezar a escribir sin definir metas.</p>
- <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Semana', 'Sesiones', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
+ <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Semana', 'Sesiones', 'Diario', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
  <div data-content></div>`;
     const body = root.querySelector('[data-content]');
     if (tab === 'Resumen') {
-      body.innerHTML = summary(book, p) + weekSummary(book, p);
+      body.innerHTML = summary(book, p) + nextStep(p) + weekSummary(book, p);
       body.querySelectorAll('[data-focus-chapter]').forEach(
         (button) =>
           (button.onclick = () => {
@@ -145,10 +146,17 @@ export function showPlan(app, book, root) {
           })
       );
     }
+    if (tab === 'Diario')
+      journal(body, p, date, () => {
+        book.writingPlan = p;
+        app.persist();
+      });
     if (tab === 'Semana') showWeek(body, book, p, save);
     if (tab === 'Sesiones') sessions(body, app, book);
     if (tab === 'Configuración') settings(body, book, p, save);
-    root.querySelectorAll('[data-open]').forEach((b) => (b.onclick = () => go(b.dataset.open)));
+    root
+      .querySelectorAll('[data-open]')
+      .forEach((b) => (b.onclick = () => go(b.dataset.open, b.dataset.date)));
   };
   go();
 }

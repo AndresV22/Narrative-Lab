@@ -36,6 +36,13 @@ export function normalizePlan(p = {}) {
   return {
     ...targets(p),
     auto: p.auto !== false,
+    journal: array(p.journal)
+      .filter((entry) => dateOK(entry?.date))
+      .map((entry) => ({
+        date: entry.date,
+        note: id(entry.note),
+        next: id(entry.next),
+      })),
     mode: p.mode === 'deadline' ? 'deadline' : 'pace',
     deadline: dateOK(p.deadline) ? p.deadline : '',
     days: selected.length ? selected : [0, 1, 2, 3, 4],

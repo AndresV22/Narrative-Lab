@@ -862,3 +862,4 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-writing input { accent-color:rgb(var(--nl-accent)); }
 @media(max-width:760px){.nl-writing .nl-fields{grid-template-columns:minmax(0,1fr)}}
 .nl-manuscript form.nl-fields {display:grid; position:static; align-items:end;}
+.nl-writing textarea { background:rgb(var(--nl-raised)); border:1px solid rgb(var(--nl-border)); border-radius:.55rem; padding:.65rem; resize:vertical; color:inherit }

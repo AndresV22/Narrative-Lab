@@ -37,3 +37,12 @@ it('separa día local, semana desde lunes y mes incluso en Año Nuevo', () => {
   saveTargets(plan, '2027-01-02');
   expect(plan.history.map((h) => h.daily)).toEqual([0, 900]);
 });
+
+it('conserva entradas de diario y abre planes previos sin diario', () => {
+  const book = createEmptyBook();
+  expect(copy({ ...book, writingPlan: { daily: 40 } }).writingPlan.journal).toEqual([]);
+  const entry = { date: '2027-01-01', note: 'Una idea <br>', next: 'Revisar el final' };
+  expect(copy({ ...book, writingPlan: { journal: [entry, null] } }).writingPlan.journal).toEqual([
+    entry,
+  ]);
+});
