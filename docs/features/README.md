@@ -96,6 +96,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Exportar la biblioteca en JSON](respaldo/README.md)
 - [Importar y fusionar JSON](importacion/README.md)
 - [Recuperación local y borrado](recuperacion/README.md)
+- [Preparar una edición](publicacion/README.md)
 - [Exportar manuscrito y planificación](exportacion/README.md)
 
 ## Ayuda

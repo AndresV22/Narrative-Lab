@@ -98,6 +98,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Exportar la biblioteca en JSON](#exportar-la-biblioteca-en-json)
 - [Importar y fusionar JSON](#importar-y-fusionar-json)
 - [Recuperación local y borrado](#recuperación-local-y-borrado)
+- [Preparar una edición](#preparar-una-edición)
 - [Exportar manuscrito y planificación](#exportar-manuscrito-y-planificación)
 
 **Ayuda**
@@ -828,6 +829,14 @@ Si acabas de guardar por error, evita más cambios. En **Ajustes → Recuperaci�
 3. El borrado elimina la biblioteca local, el perfil, los historiales locales, la papelera, la recuperación y las preferencias. Para reconstruir el trabajo necesitarás un respaldo externo.
 
 Si aparece una biblioteca vacía inesperadamente, comprueba primero dirección, puerto, navegador y perfil. Evita reemplazar datos hasta saber dónde está la biblioteca que buscas.
+
+### Preparar una edición
+
+Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edición independiente. Elige una plantilla y un formato. Los cambios se guardan en el perfil del libro y viajan en el JSON.
+
+En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
+
+Para Amazon KDP elige tapa blanda o dura y confirma el tamaño y el papel. El margen interior automático considera la extensión. Para imprimir usa escala 100 % y desactiva los encabezados del navegador. Word y EPUB pueden redistribuir el contenido. En **Portada** puedes descargar un JPG frontal. Para impresión prepara la cubierta completa por separado con la calculadora oficial de KDP.
 
 ### Exportar manuscrito y planificación
 

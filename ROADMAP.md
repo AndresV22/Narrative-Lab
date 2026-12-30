@@ -22,7 +22,7 @@ El alcance y el orden están abiertos a revisión. Las propuestas aún no tienen
 
 | Fase | Mejoras propuestas | Cómo comprobar que está resuelta |
 | --- | --- | --- |
-| 8 · Preparación para publicar | Crear perfiles de exportación, previsualizar la maquetación y validar el índice, la portada y los saltos en los formatos existentes. | Generar una copia para revisión y otra para publicación desde el mismo libro sin modificar el original. |
+| 8 · Preparación para publicar · 1.7.0 en desarrollo | Crear perfiles de exportación, previsualizar la maquetación y validar el índice, la portada y los saltos en los formatos existentes. | Generar una copia para revisión y otra para publicación desde el mismo libro sin modificar el original. |
 
 ## Criterios comunes
 

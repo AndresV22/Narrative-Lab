@@ -203,6 +203,10 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 - **Buscar** recorre coincidencias con la opción de distinguir mayúsculas. **Exportar** abre las opciones del manuscrito sin salir del lector.
 - En **Buscar y reemplazar** revisa la vista previa, desmarca los campos que quieras conservar y aplica los cambios. Se guarda una copia del libro en el historial antes del reemplazo. La búsqueda distingue mayúsculas y trabaja dentro de cada fragmento de texto, sin atravesar etiquetas de formato.
 
+### Publicación
+
+En **Herramientas → Publicación** puedes duplicar un perfil, preparar una edición de lectura o impresión y revisar la maquetación antes de exportar. Consulta [la guía](USER_MANUAL.md#preparar-una-edición) y las [medidas oficiales de KDP](https://kdp.amazon.com/es_ES/help/topic/GVBQ3CMEQW3W2VL6).
+
 ### Planificación de la escritura
 
 En **Plan → Planificación** puedes [definir metas](USER_MANUAL.md#metas-de-escritura) por libro, elegir una fecha objetivo o un ritmo flexible, reservar descansos y [planificar la semana](USER_MANUAL.md#plan-semanal-de-escritura) por días, minutos y capítulos. El resumen compara el plan con el ritmo reciente.
