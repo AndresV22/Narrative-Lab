@@ -60,3 +60,12 @@ it('reconoce personajes y tramas conectados a eventos o lugares aunque se oculte
   expect(issues.map((i) => i.code)).toEqual(['character_no_links']);
   expect(issues[0].characterId).toBe('c');
 });
+
+it('detecta una inversión aunque haya una etiqueta libre entre fechas comparables', () => {
+  const events = ['22/05/1990', 'Invierno', '1990-05-12'].map((dateLabel, sortKey) => ({
+    id: String(sortKey), dateLabel, sortKey,
+  }));
+  expect(getTimelineConflicts({ events })).toMatchObject([
+    { code: 'event_date_order_mismatch', eventId: '2' },
+  ]);
+});

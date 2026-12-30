@@ -4,7 +4,7 @@
 
 import { computeWordStats } from './export.js';
 import { formatCharacterDisplayName } from '../domain/character-display.js';
-import { displayDateToIso, normalizeDateLabelIfNumeric } from '../core/date-format.js';
+import { displayDateToIso, isoDateToDisplay } from '../core/date-format.js';
 import { listRelationships } from './relations.js';
 import { sortByOrder, wordCountFromHtml } from '../core/utils.js';
 
@@ -16,8 +16,7 @@ import { sortByOrder, wordCountFromHtml } from '../core/utils.js';
 function parseComparableEventDateLabel(label) {
   const s = String(label || '').trim();
   if (!s) return null;
-  const normalized = normalizeDateLabelIfNumeric(s);
-  return displayDateToIso(normalized);
+  return displayDateToIso(isoDateToDisplay(s) || s);
 }
 
 /** Palabras por minuto para tiempo de lectura estimado */
@@ -304,7 +303,7 @@ export function getTimelineConflicts(book) {
     }
   }
 
-  const sortedByLine = sortByOrder(events.slice(), 'sortKey');
+  const sortedByLine = sortByOrder(events.filter(ev => parseComparableEventDateLabel(ev.dateLabel)), 'sortKey');
   for (let i = 0; i < sortedByLine.length - 1; i++) {
     const prevEv = sortedByLine[i];
     const nextEv = sortedByLine[i + 1];
