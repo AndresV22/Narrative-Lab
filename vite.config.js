@@ -44,6 +44,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks: {
+          'publication-settings': ['src/domain/publication.js'],
           'writing-activity': ['src/application/writing-tracker.js'],
         },
       },
