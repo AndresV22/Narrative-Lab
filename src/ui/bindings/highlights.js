@@ -2,7 +2,7 @@ import { resolveFragment } from '../../domain/fragments.js';
 import { inferChapterIdForSceneHighlight } from '../../editor/highlight-source.js';
 import { showConfirmModal } from '../ui-modals.js';
 
-function removeHighlight(book, id) {
+export function removeHighlight(book, id) {
   const entry = book.highlights.find((item) => item.id === id);
   if (!entry) return;
   const chapterId =

@@ -9,7 +9,7 @@ El objetivo es acompañar al escritor desde el primer borrador hasta la publicac
 | 1 · Protección y recuperación | Completada | Guardar sin interrumpir la escritura, recuperar borrados, comparar versiones y conservar respaldos. |
 | 2 · Biblioteca y escritura | Completada | Retomar el último texto, escribir sin distracciones, personalizar la apariencia y copiar entre escenas conservando el formato. |
 | 3 · Organización del manuscrito | Publicada en [1.2.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.2.0) | Organizar actos, capítulos y escenas desde la lista, el explorador o la escaleta. Revisar estados y fichas, reorganizar fragmentos y leer el libro seguido. |
-| 4 · Lectura y revisión | Implementada para 1.3.0 | Retomar la lectura, buscar, marcar y comentar pasajes, corregirlos en el editor y exportar el manuscrito. |
+| 4 · Lectura y revisión | Publicada en [1.3.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.3.0) | Retomar la lectura, buscar, marcar y comentar pasajes, corregirlos en el editor y exportar el manuscrito. |
 
 Las fases 1 y 2 se entregaron a lo largo de las versiones 1.1.0 a 1.1.2.
 

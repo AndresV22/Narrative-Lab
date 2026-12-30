@@ -51,7 +51,9 @@ test('marcadores independientes', async ({ page: p }) => {
   await p.click('text=Marcar aquí');
   await p.fill('[data-mark-name]', 'Pista');
   await p.click('text=Guardar marcador');
-  await expect(p.locator('dialog aside')).toContainText('Pista');
+  await p.locator('dialog aside').getByText('Pista').click();
+  expect(await p.evaluate(() => getSelection().isCollapsed)).toBe(true);
+  await expect(p.locator('dialog [data-nl-highlight-id]')).toHaveCount(0);
 });
 async function choose(p, label) {
   await p.locator('dialog .nl-prose p').first().dblclick();
@@ -78,7 +80,10 @@ test('resolver comentarios de lectura', async ({ page: p }) => {
   await p.fill('dialog aside textarea', 'Verificar');
   await p.click('text=Guardar comentario');
   await p.getByText('Revisión · 1').click();
-  await p.click('text=Resolver');
+  await expect(p.locator('dialog aside h3')).toHaveText('Comentarios sin resolver · 1');
+  await expect(p.locator('dialog aside small')).toHaveText('El puerto');
+  await p.getByRole('button', { name: 'Resolver', exact: true }).click();
+  await expect(p.locator('dialog aside h3')).toHaveText('Comentarios resueltos · 1');
   await expect(p.locator('dialog aside')).toContainText('Reabrir');
 });
 test('búsqueda literal y mayúsculas', async ({ page: p }) => {
@@ -98,6 +103,10 @@ test('paginación y doble página', async ({ page: p }) => {
   await p.click('dialog summary');
   const article = p.locator('dialog article');
   await expect(article).toHaveCSS('column-count', '1');
+  expect(await article.evaluate((el) => (el.clientHeight * 1) / el.clientWidth)).toBeCloseTo(
+    1.414,
+    1
+  );
   await p.getByRole('button', { name: 'Página siguiente' }).click();
   await expect.poll(() => article.evaluate((a) => a.scrollLeft)).toBeGreaterThan(0);
   await p.keyboard.press('ArrowLeft');
@@ -105,9 +114,25 @@ test('paginación y doble página', async ({ page: p }) => {
   await p.click('dialog summary');
   await p.selectOption('dialog [name=layout]', 'double');
   await expect(article).toHaveCSS('column-count', '2');
+  expect(await article.evaluate((el) => (el.clientHeight * 2) / el.clientWidth)).toBeCloseTo(
+    1.414,
+    1
+  );
   await p.click('dialog summary');
+  const next = p.getByRole('button', { name: 'Página siguiente' });
+  await expect(next).toBeEnabled();
+  await next.click();
+  await expect
+    .poll(() => article.evaluate((el) => el.scrollLeft / el.clientWidth))
+    .toBeCloseTo(1, 2);
+  await p.keyboard.press('ArrowLeft');
+  await expect.poll(() => article.evaluate((el) => el.scrollLeft)).toBe(0);
   await p.setViewportSize({ width: 390, height: 540 });
   await expect(article).toHaveCSS('column-count', '1');
+  expect(await article.evaluate((el) => (el.clientHeight * 1) / el.clientWidth)).toBeCloseTo(
+    1.414,
+    1
+  );
   await article.evaluate((el) => {
     const touch = (clientX) => new Touch({ identifier: 1, target: el, clientX, clientY: 270 });
     el.dispatchEvent(new TouchEvent('touchstart', { touches: [touch(320)] }));
@@ -151,4 +176,102 @@ test('cambiar tipografía conserva el lugar y se puede volver al inicio', async 
   await expect.poll(() => section.evaluate((el) => el.scrollTop)).toBeGreaterThan(200);
   await p.getByText('Desde el inicio').click();
   await expect(p.locator('dialog footer')).toContainText('Libro 0%');
+});
+
+test('el marcador recupera la selección desde la lista y desde revisión', async ({ page: p }) => {
+  await read(p);
+  await p.locator('dialog .nl-prose p').first().dblclick();
+  const selection = () => p.evaluate(() => getSelection().toString());
+  const quote = await selection();
+  expect(quote.trim()).toBeTruthy();
+  await expect(p.locator('.nl-read-selection')).toHaveCSS('gap', '8px');
+  await p.locator('.nl-read-selection').getByText('Marcar', { exact: true }).click();
+  await p.fill('[data-mark-name]', 'Detalle');
+  await p.click('text=Guardar marcador');
+  await p.click('text=Cerrar panel');
+  await p.click('dialog [aria-label=Cerrar]');
+  await p.click('[data-nav=reader]');
+  await p.locator('dialog form').getByText('Marcadores', { exact: true }).click();
+  await p.locator('dialog aside').getByText('Detalle').click();
+  await expect.poll(selection).toBe(quote);
+  await p.locator('dialog form').getByText('Revisión').click();
+  await p.locator('dialog aside').getByText('Detalle').click();
+  await expect.poll(selection).toBe(quote);
+});
+
+test('quitar el destacado elimina también la frase y evita capas', async ({ page: p }) => {
+  await read(p);
+  await choose(p, 'Destacar');
+  await p.locator('dialog [data-nl-highlight-id]').dblclick();
+  await p.getByRole('button', { name: 'Quitar destacado' }).click();
+  await expect(p.locator('dialog [data-nl-highlight-id]')).toHaveCount(0);
+  await p.click('dialog [aria-label=Cerrar]');
+  await p.click('[data-nav=highlights]');
+  await expect(p.locator('[data-open-hl]')).toHaveCount(0);
+});
+
+test('ritmo personalizado, contorno y justificación predeterminada', async ({ page: p }) => {
+  await read(p);
+  await expect(p.locator('dialog article')).toHaveCSS('text-align', 'justify');
+  await expect(p.locator('dialog summary')).toHaveCSS('border-top-width', '1px');
+  await p.click('dialog summary');
+  await p.selectOption('[name=speed]', 'custom');
+  await p.fill('[name=customSpeed]', '40');
+  await p.locator('[name=customSpeed]').blur();
+  await expect(p.locator('dialog footer')).toContainText('6 min');
+  await p.click('dialog [aria-label=Cerrar]');
+  await p.click('[data-nav=reader]');
+  await p.click('dialog summary');
+  await expect(p.locator('[name=customSpeed]')).toHaveValue('40');
+  await p.click('text=Restablecer');
+  await expect(p.locator('[name=customSpeed]')).toBeHidden();
+});
+
+test('los paneles dejan accesible la barra en pantalla completa', async ({ page: p }) => {
+  await read(p);
+  const reader = p.locator('dialog.nl-reader');
+  const toolbar = reader.locator('form');
+  const drawer = reader.locator('aside');
+  const press = (name) => toolbar.getByRole('button', { name, exact: true }).click();
+  await press('Pantalla completa');
+  await expect.poll(() => p.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  await press('Marcadores');
+  await expect(drawer).toBeVisible();
+  await press('Buscar');
+  await expect(reader.getByRole('searchbox')).toBeFocused();
+  await reader.getByRole('button', { name: 'Cerrar búsqueda' }).click();
+  await press('Revisión · 0');
+  await expect(drawer.locator('h2')).toHaveText('Revisión');
+  await toolbar.locator('summary').click();
+  await toolbar.locator('[name=layout]').selectOption('double');
+  await toolbar.locator('summary').click();
+  await press('Exportar');
+  await expect(drawer.locator('h2')).toHaveText('Exportar libro');
+  await press('Salir de pantalla completa');
+  await expect.poll(() => p.evaluate(() => !document.fullscreenElement)).toBe(true);
+  await press('Cerrar');
+  await expect(reader).toHaveCount(0);
+});
+
+test('los controles de pantalla completa quedan fuera del borde de la ventana', async ({
+  page: p,
+}) => {
+  await read(p);
+  const form = p.locator('dialog.nl-reader form');
+  await form.getByText('Pantalla completa', { exact: true }).click();
+  await expect.poll(() => p.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  async function clickAtCenter(name) {
+    const box = await form.getByText(name, { exact: true }).boundingBox();
+    expect(box.y).toBeGreaterThanOrEqual(48);
+    await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  }
+  await clickAtCenter('Revisión · 0');
+  await expect(p.locator('dialog aside')).toBeVisible();
+  await p.getByText('Cerrar panel', { exact: true }).click();
+  await clickAtCenter('Buscar');
+  await expect(p.getByRole('searchbox')).toBeFocused();
+  await clickAtCenter('Aa');
+  await expect(form.locator('[name=font-family]')).toBeVisible();
+  await clickAtCenter('Salir de pantalla completa');
+  await expect.poll(() => p.evaluate(() => !document.fullscreenElement)).toBe(true);
 });

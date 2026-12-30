@@ -2,7 +2,8 @@ import { jump } from '../editor/positions.js';
 import { createEditorComment, createHighlight } from '../domain/models.js';
 import { renderManuscriptOptions } from './views/manuscript-options.js';
 import { bindExportView } from './bindings/export.js';
-import { fragments, draw, point, textNodes } from './reading-content.js';
+import { removeHighlight } from './bindings/highlights.js';
+import { bookmarkRange, fragments, draw, point, textNodes } from './reading-content.js';
 import { bindReadingSearch } from './reading-search.js';
 
 export function setupReader(dialog, app, book) {
@@ -46,6 +47,7 @@ export function setupReader(dialog, app, book) {
     item.heading.focus({ preventScroll: true });
     const target = offset ? point(item.body, offset) : item.heading;
     if (paged()) {
+      completeSpread(article.clientWidth);
       const x =
         target.getBoundingClientRect().left -
         article.getBoundingClientRect().left +
@@ -118,6 +120,7 @@ export function setupReader(dialog, app, book) {
     return;
   }
   button('↑ Índice', () => {
+    closeDrawer();
     if (paged()) {
       nav.hidden = false;
       article.hidden = true;
@@ -125,7 +128,10 @@ export function setupReader(dialog, app, book) {
     section.scrollTop = 0;
     index.querySelector('button').focus({ preventScroll: true });
   });
-  button('Desde el inicio', () => go(items[0]));
+  button('Desde el inicio', () => {
+    closeDrawer();
+    go(items[0]);
+  });
   section.addEventListener('scroll', locate);
   let saved;
   try {
@@ -188,9 +194,25 @@ export function setupReader(dialog, app, book) {
   const speed = option(
     'speed',
     'Palabras por minuto',
-    { 150: 150, 200: 200, 250: 250, 300: 300 },
+    { 150: 150, 200: 200, 250: 250, 300: 300, custom: 'Personalizar' },
     '200'
   );
+  const customLabel = document.createElement('label');
+  customLabel.textContent = 'Ritmo personalizado';
+  const customSpeed = document.createElement('input');
+  customSpeed.type = 'number';
+  customSpeed.min = '1';
+  customSpeed.name = 'customSpeed';
+  customSpeed.defaultValue = '100';
+  customSpeed.value = localStorage.getItem('nl-reader-customSpeed') || '100';
+  customSpeed.onchange = () => {
+    if (!customSpeed.value || !customSpeed.validity.valid)
+      customSpeed.value = localStorage.getItem('nl-reader-customSpeed') || '100';
+    localStorage.setItem('nl-reader-customSpeed', customSpeed.value);
+    status();
+  };
+  customLabel.append(customSpeed);
+  speed.parentElement.after(customLabel);
   const indicators = option('indicators', 'Indicadores', { on: 'Mostrar', off: 'Ocultar' }, 'on');
   function status() {
     const end = paged()
@@ -199,7 +221,8 @@ export function setupReader(dialog, app, book) {
     const fraction = offset / Math.max(1, current.body.textContent.length);
     const done = current.words * fraction;
     const pc = (n, d) => (end ? 100 : Math.floor((100 * n) / Math.max(1, d)));
-    const mins = (n) => Math.ceil((end ? 0 : n) / Number(speed.value));
+    const wpm = speed.value === 'custom' ? customSpeed.valueAsNumber : Number(speed.value);
+    const mins = (n) => Math.ceil((end ? 0 : n) / (wpm > 0 ? wpm : 100));
     const g = current.group;
     info.textContent = [
       g.title,
@@ -235,11 +258,12 @@ export function setupReader(dialog, app, book) {
     'align',
     'Alineación',
     { left: 'Izquierda', justify: 'Justificada' },
-    'left'
+    'justify'
   );
   const scenes = option('titles', 'Títulos de escenas', { yes: 'Mostrar', no: 'Ocultar' }, 'yes');
   const marks = option('marks', 'Anotaciones', { yes: 'Mostrar', no: 'Ocultar' }, 'yes');
   function applyOptions() {
+    customLabel.hidden = speed.value !== 'custom';
     section.dataset.paper = paper.value;
     section.classList.toggle('paged', layout.value !== 'flow');
     section.classList.toggle('double', layout.value === 'double');
@@ -258,7 +282,7 @@ export function setupReader(dialog, app, book) {
   }
   form.querySelector('.nl-reader-options button').addEventListener('click', () => {
     form
-      .querySelectorAll('.nl-reader-options select')
+      .querySelectorAll('.nl-reader-options :is(select,input)')
       .forEach((s) => localStorage.removeItem('nl-reader-' + s.name));
     applyOptions();
   });
@@ -275,13 +299,17 @@ export function setupReader(dialog, app, book) {
   else save();
   const drawer = document.createElement('aside');
   drawer.hidden = true;
-  dialog.append(drawer);
+  const readingArea = document.createElement('div');
+  readingArea.className = 'nl-reader-body';
+  section.before(readingArea);
+  readingArea.append(section, drawer);
   function closeDrawer() {
     drawer.hidden = true;
     drawer.replaceChildren();
   }
   function openDrawer(title) {
     drawer.replaceChildren();
+    drawer.className = '';
     drawer.hidden = false;
     button('Cerrar panel', closeDrawer, drawer).focus();
     const h = document.createElement('h2');
@@ -309,7 +337,16 @@ export function setupReader(dialog, app, book) {
   function itemFor(row) {
     return items.find((i) => i.kind === row.sourceKind && i.id === row.sourceId);
   }
-  function markAt(item, pos) {
+  function visitBookmark(row) {
+    const item = itemFor(row);
+    const match = bookmarkRange(item.body, row);
+    closeDrawer();
+    go(item, match?.offset ?? row.offset);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    if (match) selection.addRange(match.range);
+  }
+  function markAt(item, pos, quote) {
     openDrawer('Nuevo marcador');
     drawer.insertAdjacentHTML(
       'beforeend',
@@ -322,6 +359,7 @@ export function setupReader(dialog, app, book) {
           sourceKind: item.kind,
           sourceId: item.id,
           offset: pos,
+          ...(quote ? { quote } : {}),
           name: drawer.querySelector('input').value.trim() || item.title,
           note: drawer.querySelector('textarea').value,
         });
@@ -344,14 +382,7 @@ export function setupReader(dialog, app, book) {
       for (const row of rows) {
         const line = document.createElement('div');
         drawer.append(line);
-        button(
-          row.name + (row.note ? ' · ' + row.note : ''),
-          () => {
-            closeDrawer();
-            go(itemFor(row), row.offset);
-          },
-          line
-        );
+        button(row.name + (row.note ? ' · ' + row.note : ''), () => visitBookmark(row), line);
         button(
           'Quitar',
           () => {
@@ -384,7 +415,23 @@ export function setupReader(dialog, app, book) {
     before.selectNodeContents(item.body);
     before.setEnd(range.startContainer, range.startOffset);
     const start = before.toString().length;
-    selected = { item, start, end: start + range.toString().length, text: sel.toString() };
+    const quote = range.toString();
+    if (!quote) return;
+    const ids = new Set();
+    for (const node of textNodes(item.body)) {
+      if (
+        !node.length ||
+        !range.intersectsNode(node) ||
+        (node === range.startContainer && range.startOffset === node.length) ||
+        (node === range.endContainer && range.endOffset === 0)
+      )
+        continue;
+      for (let el = node.parentElement; el && el !== item.body; el = el.parentElement)
+        if (el.dataset.nlHighlightId) ids.add(el.dataset.nlHighlightId);
+    }
+    highlight.textContent =
+      ids.size > 1 ? 'Quitar destacados' : ids.size ? 'Quitar destacado' : 'Destacar';
+    selected = { item, start, end: start + quote.length, quote, ids, text: sel.toString() };
     menu.hidden = false;
   }
   article.addEventListener('pointerup', () => requestAnimationFrame(pick));
@@ -436,7 +483,31 @@ export function setupReader(dialog, app, book) {
     closeDrawer();
     refreshSearch();
   }
-  button('Destacar', () => annotate(), menu);
+  const highlight = button(
+    'Destacar',
+    () => {
+      const { item, ids } = selected;
+      if (!ids.size) return annotate();
+      const clear = () => {
+        for (const id of ids) removeHighlight(book, id);
+        app.persist();
+        draw(item);
+        closeDrawer();
+        refreshSearch();
+      };
+      if (
+        ids.size > 1 ||
+        book.highlights.some((h) => ids.has(h.id) && (h.description || h.characterId))
+      ) {
+        openDrawer('Quitar destacados');
+        drawer.append(
+          'Se eliminarán las frases destacadas seleccionadas y sus datos asociados. El texto y los comentarios se conservarán.'
+        );
+        button('Confirmar', clear, drawer);
+      } else clear();
+    },
+    menu
+  );
   button(
     'Comentar',
     () => {
@@ -455,7 +526,7 @@ export function setupReader(dialog, app, book) {
     },
     menu
   );
-  button('Marcar', () => markAt(selected.item, selected.start), menu);
+  button('Marcar', () => markAt(selected.item, selected.start, selected.quote), menu);
   button(
     'Copiar',
     async () => {
@@ -532,49 +603,80 @@ export function setupReader(dialog, app, book) {
         new Option(i.kind === 'scene' ? i.group.title + ' · ' + i.title : i.title, String(n))
       )
     );
-    drawer.append(kind, scope, rows);
+    drawer.className = 'nl-review';
+    const filters = document.createElement('div');
+    for (const [title, select] of [
+      ['Revisión por capítulo o escena', scope],
+      ['Tipo de observación', kind],
+    ]) {
+      const label = document.createElement('label');
+      label.append(title, select);
+      filters.append(label);
+    }
+    drawer.append(filters, rows);
     function refresh() {
       countPending();
       rows.replaceChildren();
       const fragment = items[scope.value];
-      for (const [r, k] of observations()) {
-        const i = itemFor(r);
+      const entries = observations();
+      for (const [k, title] of Object.entries({
+        pending: 'Comentarios sin resolver',
+        resolved: 'Comentarios resueltos',
+        highlight: 'Frases destacadas',
+        bookmark: 'Marcadores',
+      })) {
         if (kind.value !== 'all' && k !== kind.value) continue;
-        if (fragment && (fragment.kind === 'scene' ? i !== fragment : i.group !== fragment.group))
-          continue;
-        const line = document.createElement('div');
-        line.className = 'py-2 border-b border-nl-border';
-        rows.append(line);
-        button(
-          i.title + ' · ' + (r.body || r.excerpt || r.name || 'Marcador'),
-          () => {
-            const mark =
-              r.id &&
-              [...i.body.querySelectorAll('span')].find(
-                (s) => s.dataset.nlCommentId === r.id || s.dataset.nlHighlightId === r.id
-              );
-            let pos = r.offset || 0;
-            if (mark) {
-              const range = document.createRange();
-              range.selectNodeContents(i.body);
-              range.setEndBefore(mark);
-              pos = range.toString().length;
-            }
-            closeDrawer();
-            go(i, pos);
-          },
-          line
-        );
-        if (k === 'pending' || k === 'resolved')
+        const group = document.createElement('div');
+        const heading = document.createElement('h3');
+        group.append(heading);
+        for (const [r, type] of entries) {
+          if (type !== k) continue;
+          const i = itemFor(r);
+          if (fragment && (fragment.kind === 'scene' ? i !== fragment : i.group !== fragment.group))
+            continue;
+          const line = document.createElement('div');
+          line.className = 'py-2 border-b border-nl-border';
+          group.append(line);
+          const context = document.createElement('small');
+          context.textContent = i.kind === 'scene' ? i.group.title + ' › ' + i.title : i.title;
+          line.append(context);
           button(
-            r.resolved ? 'Reabrir' : 'Resolver',
+            r.body || r.excerpt || r.name || 'Marcador',
             () => {
-              r.resolved = !r.resolved;
-              app.persist();
-              refresh();
+              if (k === 'bookmark') return visitBookmark(r);
+              const mark =
+                r.id &&
+                [...i.body.querySelectorAll('span')].find(
+                  (s) => s.dataset.nlCommentId === r.id || s.dataset.nlHighlightId === r.id
+                );
+              let pos = r.offset || 0;
+              if (mark) {
+                const range = document.createRange();
+                range.selectNodeContents(i.body);
+                range.setEndBefore(mark);
+                pos = range.toString().length;
+              }
+              closeDrawer();
+              go(i, pos);
             },
             line
           );
+          if (k === 'pending' || k === 'resolved')
+            button(
+              r.resolved ? 'Reabrir' : 'Resolver',
+              () => {
+                r.resolved = !r.resolved;
+                app.persist();
+                refresh();
+              },
+              line
+            );
+        }
+        const count = group.childElementCount - 1;
+        if (count) {
+          heading.textContent = title + ' · ' + count;
+          rows.append(group);
+        }
       }
       if (!rows.children.length) rows.textContent = 'Sin observaciones';
     }
@@ -587,9 +689,20 @@ export function setupReader(dialog, app, book) {
     dialog.focus({ preventScroll: true });
     article.scrollLeft += direction * article.clientWidth;
   }
+  function completeSpread(width) {
+    // Completar el último pliego impar para no repetir la página de la derecha.
+    if (getComputedStyle(article).columnCount === '2') {
+      const last = [...items.at(-1).body.getClientRects()].at(-1);
+      if (last) {
+        const x = last.left - article.getBoundingClientRect().left + article.scrollLeft;
+        article.classList.toggle('odd-end', Math.floor((2 * x) / width) % 2 === 0);
+      }
+    }
+  }
   function pagePosition() {
     if (!paged() || !article.clientWidth) return;
     const width = article.clientWidth;
+    completeSpread(width);
     const max = article.scrollWidth - width;
     const left = article.getBoundingClientRect().left;
     const page = Math.round(article.scrollLeft / width);

@@ -60,3 +60,17 @@ export function draw(item) {
   item.body.replaceChildren();
   for (const child of template.content.childNodes) copy(child, item.body);
 }
+
+// Evitar seleccionar otras palabras si el manuscrito cambió desde que se marcó.
+export function bookmarkRange(root, { offset, quote }) {
+  if (typeof quote !== 'string' || !quote) return null;
+  const text = root.textContent;
+  if (!text.startsWith(quote, offset)) {
+    offset = text.indexOf(quote);
+    if (offset < 0 || offset !== text.lastIndexOf(quote)) return null;
+  }
+  const range = point(root, offset);
+  const last = point(root, offset + quote.length - 1);
+  range.setEnd(last.endContainer, last.endOffset);
+  return { range, offset };
+}
