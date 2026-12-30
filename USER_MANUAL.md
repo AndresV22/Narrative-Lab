@@ -462,10 +462,10 @@ Las notas también están disponibles en **Consultar** mientras escribes. Para u
 
 ### Revisión de estilo
 
-Abre **Herramientas → Revisión de estilo** para localizar pasajes que podrías pulir. La revisión se ejecuta en tu navegador y por separado para cada fragmento incluido en la obra. Comprende el prólogo, el texto propio de cada capítulo, sus escenas y el epílogo. Las sugerencias son orientativas.
+Abre **Herramientas → Revisión de estilo** para localizar pasajes que podrías pulir. La revisión se ejecuta en tu navegador. Las ventanas de proximidad siguen el orden del manuscrito incluso al cambiar de capítulo o escena. Comprende el prólogo, el texto propio de cada capítulo, sus escenas y el epílogo. Las sugerencias son orientativas.
 
-1. En **Resumen**, pulsa una categoría para ver sus casos o **Revisar pendientes** para recorrer todos en orden de lectura. Las cifras cuentan avisos. Un pasaje puede tener varios.
-2. En **Revisar**, cambia el filtro o usa **Anterior** y **Siguiente**. Lee el contexto marcado y comprueba el capítulo o la escena de origen.
+1. En **Resumen**, pulsa una categoría para ver sus casos o **Revisar pendientes** para recorrer todos en orden de lectura. Las cifras cuentan avisos. En Revisar puedes filtrar por **Posible error**, **Recomendación** o **Informativa**. Cada aviso explica el motivo, da un ejemplo y señala cuándo podría ser intencional. Pulsa **Ajustar criterio** para abrir su configuración. Un pasaje puede tener varios.
+2. En **Revisar**, cambia el filtro o usa **Anterior** y **Siguiente**. En avisos agrupados, abre **Ver todas las apariciones** y elige la que quieres editar. Ignorar afecta al grupo. Lee el contexto marcado y comprueba el capítulo o la escena de origen.
 3. Pulsa **Ir al texto** para seleccionar el pasaje en el editor. Haz tus cambios y usa **Volver a revisión de estilo** para recalcular los avisos.
 4. Usa **Ignorar** para descartar una sugerencia o **Es intencional** si quieres conservar un recurso literario. En **Resumen → Ver decisiones** puedes recuperar un caso con **Restaurar aviso**. Al cambiar el pasaje o su contexto cercano puede volver a aparecer. Las decisiones pertenecen al libro y viajan en el respaldo JSON.
 
@@ -475,12 +475,12 @@ Por ejemplo, escribe «Ventana, ventana, ventana». La tercera aparición genera
 
 En **Revisión de estilo → Configuración**, elige qué comprobar y ajusta los límites al tipo de obra. Cambiar el perfil activo aplica sus criterios. Guarda antes de cambiar para conservar tus ajustes.
 
-- **Repeticiones cercanas** busca palabras de cuatro letras o más y parejas que empiezan por esas palabras. Avisa desde la tercera aparición en una ventana de 100 palabras. Puedes excluir personajes, lugares, artículos, preposiciones, términos del diccionario y palabras propias.
-- **Muletillas** señala desde el segundo uso en un fragmento de «de repente», «en realidad», «entonces», «de pronto», «sin duda», «por así decirlo» o «de alguna manera». En **Expresiones personales**, escribe una palabra o frase por línea para marcarla desde su primer uso.
-- **Adverbios en -mente** sugiere revisar tres posibles adverbios en 100 palabras. Una terminación no basta para determinar la función gramatical. Comprueba cada caso.
-- **Oraciones largas** y **Párrafos extensos** señalan los que superan 35 y 150 palabras respectivamente. **Inicios similares** busca tres oraciones seguidas con la misma palabra inicial.
+- **Repeticiones cercanas** busca palabras de cuatro letras o más desde la tercera aparición en 150 palabras. También señala secuencias de tres palabras desde la segunda aparición. Activa **Agrupar familias léxicas** para aproximar formas como mirar, miraba y miró. Puede confundir palabras distintas. Puedes excluir personajes, lugares, artículos, preposiciones, términos del diccionario y palabras propias.
+- **Muletillas** avisa desde el tercer uso de una expresión en 500 palabras. Puedes activar o desactivar temporales, imprecisión, intensificadores y redundancias. Percepción y construcciones frecuentes comienzan desactivadas. Añade una expresión personal por línea para detectarla desde el primer uso.
+- **Adverbios en -mente** sugiere revisar tres posibles adverbios en 150 palabras. Una terminación no basta para determinar la función gramatical. Comprueba cada caso.
+- **Oraciones largas** y **Párrafos extensos** señalan los que superan 40 y 180 palabras respectivamente. **Inicios similares** busca tres oraciones seguidas con la misma palabra inicial.
 
-Estos son los valores iniciales. Cambia el nombre y pulsa **Guardar como nuevo** para guardar una variante, por ejemplo «Cuentos breves» con un máximo de 20 palabras por oración. **Guardar perfil** actualiza el seleccionado. **Restablecer valores** recupera los ajustes iniciales del formulario, incluidas las listas vacías. Guarda para confirmarlo.
+Estos son los valores de **Narrativa general**. Prueba **Infantil** para admitir más repeticiones, **Juvenil** o **Thriller** para revisar oraciones más cortas, o **Literaria** para dar más margen a los periodos largos. Los perfiles previos se conservan al importar. Cambia el nombre y pulsa **Guardar como nuevo** para guardar una variante, por ejemplo «Cuentos breves» con un máximo de 20 palabras por oración. **Guardar perfil** actualiza el seleccionado. **Restablecer valores** recupera los ajustes iniciales del formulario, incluidas las listas vacías. Guarda para confirmarlo.
 
 ### Diálogos y corrección tipográfica
 

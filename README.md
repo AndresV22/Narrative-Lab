@@ -300,7 +300,7 @@ En **Continuidad → Reglas de continuidad**, activa o desactiva comprobaciones 
 
 ### Revisión de estilo
 
-En **Herramientas → Revisión de estilo**, elige una categoría para revisar repeticiones, muletillas, adverbios, extensión, inicios similares, diálogos, tipografía y expresiones propias. Puedes abrir el texto, conservar una decisión o corregir espacios con vista previa. Los perfiles y decisiones de cada libro se incluyen en el JSON. Consulta el [manual](USER_MANUAL.md#revisión-de-estilo).
+En **Herramientas → Revisión de estilo**, elige una categoría para revisar repeticiones, muletillas, adverbios, extensión, inicios similares, diálogos, tipografía y expresiones propias. Puedes abrir el texto, conservar una decisión o corregir espacios con vista previa. Los perfiles y decisiones de cada libro se incluyen en el JSON. Consulta el [manual](USER_MANUAL.md#revisión-de-estilo) y los [criterios de los cinco perfiles](docs/criterios-de-estilo.md).
 
 ### Análisis y calidad
 

@@ -6,6 +6,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ### Revisión de estilo · Etapa 1
 
+- Cinco perfiles editables, familias léxicas opcionales y seis categorías de muletillas. Las ventanas de proximidad atraviesan escenas y capítulos.
+- Avisos con prioridad, ejemplos, acceso al criterio y selección de cada aparición.
 - Revisión local del manuscrito con nueve categorías, perfiles configurables por libro y expresiones personales.
 - Navegación al pasaje, decisiones recuperables y corrección de espacios con vista previa y snapshot del libro.
 - Los perfiles y las decisiones son opcionales en el esquema JSON 7.
