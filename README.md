@@ -270,12 +270,27 @@ Puedes escribir fechas civiles como `24/05/2026` o `2026-05-24`, días relativos
 Solo se comparan fechas de un mismo sistema. El texto libre anterior se conserva. La comprobación es local y se basa en las fichas, sin interpretar la prosa.
 
 - **Prioridad alta**. Presencia simultánea en lugares distintos, aparición anterior al nacimiento o posterior a la muerte, o un intervalo invertido.
-- **Prioridad media**. Evento vinculado fuera de las fechas de la escena o cambio de lugar en menos de 15 minutos entre una salida y una llegada conocidas. Este último aviso es orientativo y no calcula distancias.
+- **Prioridad media**. Evento vinculado fuera de las fechas de la escena o cambio de lugar en menos tiempo del configurado (15 minutos por defecto) entre una salida y una llegada conocidas. Este último aviso es orientativo y no calcula distancias.
 - **Informativa**. Retroceso temporal entre escenas del presente. Los flashbacks y anticipaciones se contrastan en su fecha narrativa. Los sueños y recuerdos se excluyen de las comprobaciones de presencia y eventos.
 
 En **Línea de tiempo → Cronología visual**, alterna entre el manuscrito y el orden cronológico. Cada fila agrupa las apariciones de un personaje. Cambia el zoom entre meses, días y horas, filtra por personaje, lugar o trama y pulsa una tarjeta para abrirla. Los días relativos se agrupan en periodos de 30 días en el zoom mensual.
 
 En **Personajes → Ficha del personaje → Continuidad** puedes consultar la primera y la última aparición, las ausencias consecutivas, los lugares y las escenas. La edad se calcula cuando la fecha de nacimiento y la escena tienen años comparables.
+
+#### Conocimiento y objetos
+
+- En **Continuidad → Conocimiento**, crea un dato o secreto. Añade un registro para la escena en que un personaje lo descubre y otro para la escena en que lo usa. Si lo utiliza antes de descubrirlo, el aviso enlaza las dos escenas. Solo se contrastan registros del mismo personaje.
+- En **Continuidad → Objetos**, añade una descripción, una imagen opcional y el estado, portador y lugar iniciales. Registra entregas, traslados, usos, pérdidas, recuperaciones, destrucciones y reparaciones. El historial permite detectar, por ejemplo, que alguien usa una llave perdida o que la lleva otro personaje.
+
+También puedes abrir ambas herramientas desde **Ficha de escena**. Al añadir un registro se preselecciona esa escena. Pulsa **Aplicar a la ficha** y luego **Guardar ficha**. Si cierras la ficha sin guardarla, se descartan los cambios.
+
+Se usan las fechas comparables y, dentro de un mismo día, las horas conocidas. Si faltan datos para ordenar dos escenas, se toma como referencia el orden del manuscrito y el aviso es orientativo.
+
+#### Reglas e informes
+
+En **Continuidad → Reglas de continuidad**, activa o desactiva comprobaciones por libro y ajusta el tiempo mínimo entre lugares. Por ejemplo, puedes desactivar los avisos por apariciones después de la muerte si tu historia permite resurrecciones.
+
+**Exportar informe** incluye todos los avisos del libro y las decisiones anteriores, incluso si hay filtros activos. Descarga el informe en Word (DOCX) o CSV, o elige **Imprimir / PDF** y selecciona **Guardar como PDF** en el navegador.
 
 ### Análisis y calidad
 
