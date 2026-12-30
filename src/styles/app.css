@@ -888,3 +888,10 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-bar i.negative {background:repeating-linear-gradient(45deg,rgb(var(--nl-accent)) 0 3px,transparent 3px 5px)}
 .nl-bar b {text-align:right;font-variant-numeric:tabular-nums}
 .nl-writing [data-trends] h3 {margin-top:1.3rem}
+
+[data-session-timer]:not(:empty) { background:rgb(var(--nl-raised)); padding:.55rem; font-size:.77rem; text-align:center; font-variant-numeric:tabular-nums; }
+[data-session-timer] div { display:flex; flex-wrap:wrap; gap:.35rem; justify-content:center; margin-top:.4rem; }
+[data-session-timer] button { border:1px solid rgb(var(--nl-border)); background:rgb(var(--nl-surface)); padding:.25rem .45rem; border-radius:.4rem; }
+[data-session-timer] button:hover { color:rgb(var(--nl-accent)); }
+[data-session-timer] output { color:rgb(var(--nl-accent)); }
+.nl-sidebar-collapsed [data-session-timer] {display:none}

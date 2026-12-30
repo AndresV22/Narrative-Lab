@@ -353,6 +353,7 @@ export function renderSidebar(app) {
 
   sidebar.innerHTML = `
     ${bookHeader}
+    <div data-session-timer></div>
     ${!collapsed ? exportReminderBanner() : ''}
     <div class="p-2 space-y-0.5 nl-scroll overflow-y-auto flex-1 min-h-0" data-sidebar-nav>
       <p class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Plan</p>

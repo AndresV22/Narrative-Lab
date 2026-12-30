@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 const tab = (page, name) => page.click(`.nl-writing nav [data-open="${name}"]`);
 test.beforeEach(async ({ page: p }) => {
+  await p.clock.install();
   await p.goto('/');
   await p.click('[data-create-book]');
   await p.click('[data-save-meta]');
@@ -87,3 +88,35 @@ test('el gráfico compara palabras y tiempo con los datos del calendario', async
   await expect(p.locator('[data-trends] strong')).toHaveText('19');
   await expect(p.locator('.nl-bar')).toHaveCount(10);
 });
+
+for (const mode of ['pomodoro', 'countdown'])
+  test('reloj de sesión desde el editor · ' + mode, async ({ page: p }) => {
+    await tab(p, 'Sesiones');
+    await p.click('[data-start]');
+    await p.selectOption('dialog [name=timer]', mode);
+    await p.fill('[name=focusMinutes]', '1');
+    if (mode === 'pomodoro') await p.fill('[name=restMinutes]', '1');
+    await p.click('dialog .nl-fields button');
+    await expect(p.locator('[data-clock]')).toContainText('Trabajo');
+    await p.click('[data-nav=prologue]');
+    await p.locator('[contenteditable=true] p').first().click();
+    await p.keyboard.type('Una noche');
+    await p.click('[data-pause-clock]');
+    await p.clock.fastForward(70000);
+    await expect(p.locator('[data-session-timer]')).toContainText('En pausa');
+    await p.click('[data-pause-clock]');
+    await p.clock.fastForward(62000);
+    await p.clock.runFor(1100);
+    if (mode === 'pomodoro') {
+      await expect(p.locator('[data-session-timer]')).toContainText('Descanso');
+      await p.clock.fastForward(62000);
+      await p.clock.runFor(1100);
+      await p.click('[data-next-clock]');
+      await expect(p.locator('[data-session-timer]')).toContainText('Trabajo');
+      await p.click('[data-end-clock]');
+    }
+    await p.click('[data-nav=writingPlan]');
+    await tab(p, 'Sesiones');
+    await expect(p.locator('[data-records]')).toContainText('1 min');
+    await expect(p.locator('[data-records]')).toContainText('2 escritas');
+  });

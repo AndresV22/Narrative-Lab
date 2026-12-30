@@ -10,9 +10,13 @@ export function createWritingTracker(persist, now = Date.now) {
     tickAt,
     timer,
     paused = false;
-  const active = () => (key ? book?.writingPlan?.sessions.findLast((s) => s.id === key) : undefined);
+  let cycle;
+  const active = () =>
+    key ? book?.writingPlan?.sessions.findLast((s) => s.id === key) : undefined;
   function finish() {
     clearInterval(timer);
+    if (cycle) clearTimeout(cycle.timeout);
+    cycle = null;
     key = null;
     paused = false;
   }
@@ -37,14 +41,40 @@ export function createWritingTracker(persist, now = Date.now) {
     timer = setInterval(() => tick(), 15000);
     persist();
   }
+  // La hora límite evita contar tiempo de descanso si el navegador retrasa un evento.
+  function schedule(phase, duration, start) {
+    clearTimeout(cycle.timeout);
+    cycle.phase = phase;
+    cycle.ends = start + duration;
+    cycle.timeout = setTimeout(() => tick(), Math.max(0, cycle.ends - now()));
+  }
+  function advance(time) {
+    if (!cycle || paused || time < cycle.ends) return;
+    if (!cycle.rest) {
+      finish();
+      return;
+    }
+    if (cycle.phase === 'focus' && time < cycle.ends + cycle.rest) {
+      schedule('rest', cycle.rest, cycle.ends);
+    } else {
+      clearTimeout(cycle.timeout);
+      cycle.phase = 'ready';
+      cycle.remaining = 0;
+      paused = true;
+    }
+  }
   function tick(time = now(), save = true) {
     let row = active();
     if (!row) {
       finish();
       return;
     }
+    if (cycle && cycle.phase !== 'focus') {
+      advance(time);
+      return;
+    }
     const auto = row.source === 'auto';
-    const end = auto ? Math.min(last + 5 * minute, time) : time;
+    const end = auto ? Math.min(last + 5 * minute, time) : Math.min(time, cycle?.ends ?? time);
     if (!paused && end > tickAt) {
       while (row.date !== localDay(new Date(end))) {
         const midnight = new Date(tickAt);
@@ -60,6 +90,7 @@ export function createWritingTracker(persist, now = Date.now) {
       tickAt = end;
       if (save) persist();
     }
+    advance(time);
     if (auto && time - last >= 30 * minute) finish();
     else if (auto && time - last >= 5 * minute) paused = true;
   }
@@ -74,7 +105,12 @@ export function createWritingTracker(persist, now = Date.now) {
   }
   function pause() {
     tick();
-    if (active()) paused = true;
+    if (!active() || paused) return;
+    if (cycle) {
+      clearTimeout(cycle.timeout);
+      cycle.remaining = Math.max(0, cycle.ends - now());
+    }
+    paused = true;
   }
   function resume() {
     tick();
@@ -82,6 +118,11 @@ export function createWritingTracker(persist, now = Date.now) {
     if (!row || !paused) return;
     paused = false;
     const time = now();
+    if (cycle) {
+      if (cycle.phase === 'ready') schedule('focus', cycle.focus, time);
+      else schedule(cycle.phase, cycle.remaining, time);
+      if (cycle.phase === 'rest') return;
+    }
     if (row.date !== localDay(new Date(time))) begin(row.type, row.chapter, row.source, time);
     last = tickAt = time;
   }
@@ -89,6 +130,7 @@ export function createWritingTracker(persist, now = Date.now) {
     if (!book || (!active() && book.writingPlan?.auto === false)) return;
     const time = now();
     tick(time, false);
+    if (cycle && cycle.phase !== 'focus') return;
     if (active()?.source === 'auto' && active().chapter !== chapter) finish();
     if (!active()) {
       if (book.writingPlan?.auto === false) return;
@@ -120,16 +162,34 @@ export function createWritingTracker(persist, now = Date.now) {
     tick,
     elapsed() {
       const row = active();
-      if (!row || paused) return row?.ms || 0;
-      const end = row.source === 'auto' ? Math.min(last + 5 * minute, now()) : now();
+      if (!row || paused || (cycle && cycle.phase !== 'focus')) return row?.ms || 0;
+      const end =
+        row.source === 'auto'
+          ? Math.min(last + 5 * minute, now())
+          : Math.min(now(), cycle?.ends ?? Infinity);
       return row.ms + Math.max(0, end - tickAt);
     },
     get paused() {
       return paused;
     },
-    start(type, chapter) {
+    get countdown() {
+      if (!cycle) return null;
+      const remaining = paused ? cycle.remaining : Math.max(0, cycle.ends - now());
+      return { phase: cycle.phase, remaining };
+    },
+    nextBlock() {
+      if (!cycle || cycle.phase === 'focus') return;
+      cycle.phase = 'ready';
+      paused = true;
+      resume();
+    },
+    start(type, chapter, minutes = 0, rest = 0) {
       stop();
       begin(type, chapter);
+      if (minutes > 0) {
+        cycle = { focus: minutes * minute, rest: rest * minute };
+        schedule('focus', cycle.focus, last);
+      }
     },
     edit(kind, id, chapterId, before, after, origin) {
       if (!['chapter', 'scene', 'prologue', 'epilogue'].includes(kind)) return;

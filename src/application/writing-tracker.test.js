@@ -56,3 +56,39 @@ it('respeta el registro desactivado y separa una sesión manual a medianoche', (
   write();
   expect(t.active().typed).toBe(2);
 });
+
+it('la cuenta atrás respeta la pausa y termina exactamente en el límite', () => {
+  const { t, book } = setup();
+  t.start('Lectura', '', 1);
+  vi.advanceTimersByTime(25000);
+  t.pause();
+  vi.advanceTimersByTime(90000);
+  expect(t.countdown.remaining).toBe(35000);
+  t.resume();
+  vi.advanceTimersByTime(35000);
+  expect(t.active()).toBeUndefined();
+  expect(book.writingPlan.sessions[0].ms).toBe(60000);
+});
+it('Pomodoro descuenta el descanso y espera el inicio del siguiente bloque', () => {
+  const { t, write, book } = setup();
+  t.start('Escritura', '', 1, 1);
+  write();
+  vi.advanceTimersByTime(61000);
+  expect(t.countdown.phase).toBe('rest');
+  write();
+  t.pause();
+  vi.advanceTimersByTime(90000);
+  expect(t.countdown.remaining).toBe(59000);
+  t.resume();
+  vi.advanceTimersByTime(60000);
+  expect(t.countdown.phase).toBe('ready');
+  expect(t.active()).toMatchObject({ typed: 2, ms: 60000 });
+  t.nextBlock();
+  vi.advanceTimersByTime(60000);
+  t.nextBlock();
+  vi.advanceTimersByTime(20000);
+  t.sync({});
+  expect(book.writingPlan.sessions[0].ms).toBe(140000);
+  expect(t.countdown).toBeNull();
+  expect(vi.getTimerCount()).toBe(0);
+});

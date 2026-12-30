@@ -1,3 +1,4 @@
+import { timerFields, bindTimerFields, followTimer, timerText } from './writing-timer.js';
 import { uuid } from '../core/utils.js';
 import { activities, localDay, planOf } from '../domain/writing-plan.js';
 import { panel } from './manuscript-tools.js';
@@ -20,7 +21,7 @@ function editSession(book, commit, session, start) {
  <label>Capítulo<select name="chapter">${options(book.chapters, s.chapter, 'Todo el libro')}</select></label>
  ${
    start
-     ? ''
+     ? timerFields
      : `<label>Fecha<input name="date" type="date" required max="${localDay()}" value="${s.date || localDay()}"></label>
  ${numberInput('Minutos', 'minutes', Math.floor((s.ms || 0) / 60000), 1440)}
  ${numberInput('Escritas', 'typed', s.typed)}
@@ -30,11 +31,15 @@ function editSession(book, commit, session, start) {
  <button class="wide">${start ? title : 'Guardar sesión'}</button></form>`
   );
   const form = dialog.querySelector('.nl-fields');
+  if (start) bindTimerFields(form);
   form.onsubmit = (e) => {
     e.preventDefault();
     const data = new FormData(form);
     const info = { type: data.get('type'), chapter: data.get('chapter') };
-    if (!start) {
+    if (start) {
+      info.minutes = Number(data.get('focusMinutes'));
+      info.rest = Number(data.get('restMinutes'));
+    } else {
       const minutes = +data.get('minutes');
       const ms = session && minutes === Math.floor(s.ms / 60000) ? s.ms : minutes * 60000;
       Object.assign(info, {
@@ -55,6 +60,7 @@ export function sessions(body, app, book) {
   const tracker = app.writingTracker;
   tracker.tick();
   const current = tracker.active();
+  const phase = tracker.countdown?.phase;
   const rows = planOf(book)
     .sessions.slice()
     .reverse()
@@ -65,7 +71,8 @@ export function sessions(body, app, book) {
   };
   body.innerHTML = `<article><h3>${current ? `${current.type} · ${tracker.paused ? 'En pausa' : 'En curso'}` : 'Registrar actividad'}</h3>
  <p>${current ? `${source[current.source]} · <span data-duration>${duration(current.ms)}</span>` : planOf(book).auto ? 'Al escribir en el manuscrito se inicia una sesión automática.' : 'El registro automático está desactivado.'} También puedes anotar lo que hiciste fuera del editor.</p>
- <div class="nl-actions">${current ? `<button data-toggle>${tracker.paused ? 'Reanudar' : 'Pausar'}</button><button data-stop>Finalizar</button>` : '<button data-start>Iniciar sesión</button>'}
+ ${phase ? `<strong data-clock>${timerText(tracker)}</strong>` : ''}
+ <div class="nl-actions">${phase === 'rest' || phase === 'ready' ? '<button data-next-block>Siguiente bloque</button>' : ''}${current ? `<button data-toggle>${tracker.paused ? 'Reanudar' : 'Pausar'}</button><button data-stop>Finalizar</button>` : '<button data-start>Iniciar sesión</button>'}
  <button data-log>Anotar sesión</button></div></article>
  <h3>Historial de sesiones</h3><p>Finaliza una sesión para editarla. Cambiar o eliminar registros afecta a las metas y previsiones. El manuscrito queda intacto.</p>
  <div data-records></div>`;
@@ -73,6 +80,11 @@ export function sessions(body, app, book) {
     const b = body.querySelector('[data-' + key + ']');
     if (b) b.onclick = fn;
   };
+  on('next-block', () => {
+    tracker.nextBlock();
+    refresh();
+  });
+  if (phase === 'ready') body.querySelector('[data-toggle]').hidden = true;
   on('toggle', () => {
     if (tracker.paused) tracker.resume();
     else tracker.pause();
@@ -86,7 +98,8 @@ export function sessions(body, app, book) {
     editSession(
       book,
       (info) => {
-        tracker.start(info.type, info.chapter);
+        tracker.start(info.type, info.chapter, info.minutes, info.rest);
+        if (info.minutes) followTimer(app);
         refresh();
       },
       null,
@@ -146,11 +159,16 @@ export function sessions(body, app, book) {
         clearInterval(timer);
         return;
       }
-      if (current !== tracker.active() || tracker.paused !== wasPaused) {
+      if (
+        phase !== tracker.countdown?.phase ||
+        current !== tracker.active() ||
+        tracker.paused !== wasPaused
+      ) {
         clearInterval(timer);
         sessions(body, app, book);
         return;
       }
+      if (phase) body.querySelector('[data-clock]').textContent = timerText(tracker);
       output.textContent = duration(tracker.elapsed());
     }, 1000);
   }
