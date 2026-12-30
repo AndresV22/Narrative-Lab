@@ -56,7 +56,6 @@ import { NOVEL_CATEGORY_OTHER } from '../domain/book-categories.js';
 import { gv, rerenderRightPanelChrome } from './bindings/shared.js';
 
 import { bindCharactersView } from './bindings/characters.js';
-import { showContinuity } from './continuity.js';
 import { bindTimelineView } from './bindings/timeline.js';
 import { bindSectionsView } from './bindings/sections.js';
 import { bindPlotsView } from './bindings/plots.js';
@@ -542,7 +541,14 @@ export function renderMain(app) {
     main.innerHTML = renderHighlightsList(book);
     return;
   }
-  if (v === 'continuity') return showContinuity(app, book, main);
+  if (v === 'continuity') {
+    main.innerHTML = '<p class="nl-view" role="status">Revisando continuidad…</p>';
+    const loading = main.firstElementChild;
+    import('./continuity.js').then(({ showContinuity }) => {
+      if (main.contains(loading)) showContinuity(app, book, main);
+    });
+    return;
+  }
   if (v === 'analysis') {
     main.innerHTML = renderAnalysisPanel(book);
     return;

@@ -1,4 +1,3 @@
-import { characterHistory } from '../character-continuity.js';
 import { readFileAsDataUrl } from '../../core/utils.js';
 import { exportCharacterPdfPrint, exportAllCharactersPdfPrint } from '../../narrative/export.js';
 import { createCharacter } from '../../domain/models.js';
@@ -136,7 +135,11 @@ export function bindCharactersView({ app, book, main, redraw }) {
       history.hidden = !showHistory;
       bio.setAttribute('aria-pressed', String(!showHistory));
       trajectory.setAttribute('aria-pressed', String(showHistory));
-      if (showHistory) history.innerHTML = characterHistory(book, { ...ch, ...readCharacterFormValues(main) });
+      if (!showHistory) return;
+      import('../character-continuity.js').then(({ characterHistory }) => {
+        if (history.isConnected && !history.hidden)
+          history.innerHTML = characterHistory(book, { ...ch, ...readCharacterFormValues(main) });
+      });
     }
     trajectory.onclick = () => switchTab(true);
     bio.onclick = () => switchTab(false);
