@@ -77,3 +77,13 @@ it('recupera excepciones del JSON y reactiva el aviso si cambia una hora', () =>
   copy.chapters[0].scenes[1].storyTime = '10:05';
   expect(continuity(copy)[0].decision).toBeNull();
 });
+it('solo avisa de trayectos inferiores a 15 minutos con salida y llegada conocidas', () => {
+  const b = story();
+  const [s, t] = b.chapters[0].scenes;
+  t.storyTime = '11:14';
+  expect(codes(b)).toEqual(['travel']);
+  t.storyTime = '11:15';
+  expect(codes(b)).toEqual([]);
+  s.endTime = '';
+  expect(codes(b)).toEqual([]);
+});

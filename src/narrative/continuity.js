@@ -125,7 +125,8 @@ export function continuity(book, rows = sceneRows(book)) {
   }
   for (const [person, appearances] of byPerson) {
     const name = formatCharacterDisplayName(person);
-    let active = [];
+    let active = [],
+      previousVisit;
     for (const r of appearances.sort(compareRows)) {
       active = active.filter(
         (a) => a.start.scale === r.start.scale && (a.from === r.from || a.until > r.from)
@@ -140,6 +141,24 @@ export function continuity(book, rows = sceneRows(book)) {
             person
           );
       }
+      const gap = previousVisit?.until == null ? null : r.from - previousVisit.until;
+      if (
+        gap !== null &&
+        gap >= 0 &&
+        gap < 15 &&
+        previousVisit.start.scale === r.start.scale &&
+        previousVisit.scene.placeId !== r.scene.placeId &&
+        previousVisit.from !== r.from &&
+        !active.length
+      )
+        report(
+          'travel',
+          'Media',
+          name + ' cambia de lugar en ' + gap + ' min. Comprueba si el trayecto es posible.',
+          [previousVisit, r],
+          person
+        );
+      previousVisit = r;
       active.push(r);
     }
   }
