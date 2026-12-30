@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+import JSZip from 'jszip';
 import { test, expect } from '@playwright/test';
 async function open(page, prepare) {
   const book = {
@@ -235,16 +237,14 @@ test('objeto con imagen e historial advierte del uso tras su destrucción y acep
   await open(p);
   await p.click('[data-records=storyObjects]');
   await p.fill('[data-record-title]', 'Brújula de cobre');
-  await p
-    .locator('[data-picture]')
-    .setInputFiles({
-      name: 'foto.png',
-      mimeType: 'image/png',
-      buffer: Buffer.from(
-        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
-        'base64'
-      ),
-    });
+  await p.locator('[data-picture]').setInputFiles({
+    name: 'foto.png',
+    mimeType: 'image/png',
+    buffer: Buffer.from(
+      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
+      'base64'
+    ),
+  });
   await expect(p.locator('[data-preview]')).toBeVisible();
   await addEntry(p, 's', 'destroyed');
   await addEntry(p, 't', 'use');
@@ -259,4 +259,29 @@ test('objeto con imagen e historial advierte del uso tras su destrucción y acep
   await expect(p.locator('[data-issue]').filter({ hasText: 'destruido' })).toHaveCount(0);
   await p.click('[data-records=storyObjects]');
   await expect(p.locator('[data-record]')).toContainText('Intacto · Ana');
+});
+
+test('el informe conserva decisiones y contexto en CSV, DOCX e impresión', async ({ page: p }) => {
+  await open(p);
+  await p.click('[data-issue] summary');
+  await p.fill('[data-reason]', 'Dos testimonios');
+  await p.click('[data-decision=intent]');
+  await p.getByText('Exportar informe', { exact: true }).click();
+  const download = async (format) => {
+    const pending = p.waitForEvent('download');
+    await p.click('[data-report=' + format + ']');
+    return readFile(await (await pending).path());
+  };
+  const csv = (await download('csv')).toString();
+  expect(csv).toContain('Dos testimonios');
+  expect(csv).toContain('El faro');
+  const zip = await JSZip.loadAsync(await download('docx'));
+  expect(await zip.file('word/document.xml').async('string')).toContain('Dos testimonios');
+  await p.evaluate(() => {
+    window.print = () => {
+      window.report = document.querySelector('#nl-print-root article').textContent;
+    };
+  });
+  await p.click('[data-report=pdf]');
+  expect(await p.evaluate(() => window.report)).toContain('Dos testimonios');
 });

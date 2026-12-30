@@ -2,13 +2,10 @@ import { editRules } from './continuity-settings.js';
 import { alertsEnabled, toggleAlerts } from './continuity-alerts.js';
 import { editCalendar } from './calendar.js';
 import { esc, options, people, sceneCard } from './planning.js';
-import { continuity, sceneRows } from '../narrative/continuity.js';
+import { exportReport } from '../narrative/continuity-report.js';
+import { showToast } from './toast.js';
+import { continuity, sceneRows, describeScene } from '../narrative/continuity.js';
 
-export function describeScene({ scene: s, place }) {
-  const start = [s.storyDate, s.storyTime].filter(Boolean).join(' ');
-  const end = [s.endDate, s.endTime].filter(Boolean).join(' ');
-  return [end ? (start || 'Sin inicio') + ' → ' + end : start, place].filter(Boolean).join(' · ');
-}
 export function openScene(app, { chapter, scene }) {
   app.state.chapterId = chapter.id;
   app.state.sceneId = scene.id;
@@ -44,10 +41,14 @@ export function showContinuity(app, book, main) {
  <p>Contrasta las fichas de escena con los personajes y los eventos del libro.</p>
  <div class="nl-actions">
  <button data-records="knowledgeFacts">Conocimiento · ${book.knowledgeFacts?.length || 0}</button>
- <button data-records="storyObjects">Objetos · ${book.storyObjects?.length||0}</button>
+ <button data-records="storyObjects">Objetos · ${book.storyObjects?.length || 0}</button>
  <button data-rules>Reglas de continuidad${book.continuityRules?.disabled.length ? ' · ' + book.continuityRules.disabled.length + (book.continuityRules.disabled.length === 1 ? ' inactiva' : ' inactivas') : ''}</button>
  <button data-calendar>Calendario ficticio${book.storyCalendar ? ' · ' + esc(book.storyCalendar.name) : ''}</button>
- <label class="text-sm"><input type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label></div>
+ <details><summary>Exportar informe</summary>
+ <p>Incluye todos los avisos del libro y las decisiones anteriores, independientemente de los filtros.</p>
+ <div class="nl-actions"><button data-report="pdf">Imprimir / PDF</button><button data-report="docx">Word (DOCX)</button><button data-report="csv">CSV</button></div></details>
+ </div>
+ <label class="text-sm"><input type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label>
  <div class="nl-actions nl-tabs" data-counts></div>
  <div class="nl-actions">
  <select aria-label="Personaje">${options(people(book), '', 'Todos los personajes')}</select>
@@ -57,6 +58,19 @@ export function showContinuity(app, book, main) {
  <details data-history></details>
  </div>`;
   const root = main.querySelector('.nl-continuity');
+  root.querySelectorAll('[data-report]').forEach(
+    (button) =>
+      (button.onclick = async () => {
+        button.disabled = true;
+        try {
+          await exportReport(book, issues, button.dataset.report);
+        } catch {
+          showToast('No se pudo exportar el informe. Vuelve a intentarlo.', 'warning');
+        } finally {
+          button.disabled = false;
+        }
+      })
+  );
   const [person, chapter] = root.querySelectorAll('select');
   root.querySelectorAll('[data-records]').forEach(
     (button) =>

@@ -1,8 +1,8 @@
 import { sortByOrder } from '../core/utils.js';
-import { compareRows, sceneRows } from '../narrative/continuity.js';
+import { compareRows, sceneRows, describeScene } from '../narrative/continuity.js';
 import { storyDay } from '../narrative/story-time.js';
 import { esc, options, people } from './planning.js';
-import { describeScene, openScene } from './continuity.js';
+import { openScene } from './continuity.js';
 
 function entries(book) {
   const scenes = sceneRows(book);

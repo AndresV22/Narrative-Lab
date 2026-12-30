@@ -176,3 +176,9 @@ export function continuity(book, rows = sceneRows(book)) {
   recordIssues(book, rows, chars, report);
   return issues;
 }
+
+export function describeScene({ scene: s, place }) {
+  const start = [s.storyDate, s.storyTime].filter(Boolean).join(' ');
+  const end = [s.endDate, s.endTime].filter(Boolean).join(' ');
+  return [end ? (start || 'Sin inicio') + ' → ' + end : start, place].filter(Boolean).join(' · ');
+}

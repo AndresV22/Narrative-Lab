@@ -1,9 +1,8 @@
-import { sceneRows } from '../narrative/continuity.js';
+import { sceneRows, describeScene } from '../narrative/continuity.js';
 import { lifeAt } from '../narrative/story-time.js';
 import { sortByOrder } from '../core/utils.js';
 import { chaptersForCharacter } from '../narrative/relations.js';
 import { esc } from './planning.js';
-import { describeScene } from './continuity.js';
 
 export function characterHistory(book, person) {
   const rows = sceneRows(book).filter((r) => r.people.includes(person.id));

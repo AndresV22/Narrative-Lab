@@ -1,3 +1,4 @@
+import { csvText } from '../../narrative/csv.js';
 import { sortByOrder, wordCountFromHtml, normalizeSearch } from '../../core/utils.js';
 import { stateOf, statesOf } from '../../domain/planning.js';
 import { esc, people, more, statusField, options } from '../planning.js';
@@ -20,11 +21,6 @@ const columns = {
   privateNotes: 'Notas',
 };
 const defaults = ['chapter', 'title', 'state', 'povId', 'placeId', 'words'];
-const csvCell = (value) => {
-  const text = String(value ?? '');
-  return '"' + (/^[\s]*[=+@-]/.test(text) ? "'" : '') + text.replaceAll('"', '""') + '"';
-};
-
 export function outline(root, book, app, move) {
   const key = 'nl_columns_' + book.id;
   let visible = (localStorage.getItem(key) || defaults.join(','))
@@ -178,9 +174,9 @@ export function outline(root, book, app, move) {
       visible.map((k) => columns[k]),
       ...filtered().map((row) => visible.map((k) => value(row, k))),
     ];
-    const data = lines.map((line) => line.map(csvCell).join(',')).join('\r\n');
+    const data = csvText(lines);
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob(['\uFEFF', data], { type: 'text/csv;charset=utf-8' }));
+    link.href = URL.createObjectURL(new Blob([data], { type: 'text/csv;charset=utf-8' }));
     link.download = 'Escaleta - ' + book.name + '.csv';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
