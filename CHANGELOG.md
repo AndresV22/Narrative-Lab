@@ -2,7 +2,12 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## [1.4.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.4.0)
+## [1.4.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.4.0) — 2026-12-30
+
+### Ayuda y documentación
+
+- La biblioteca y la sección Guía de cada libro permiten abrir el manual de usuario, buscar por título o contenido y recorrer los temas desde un índice interactivo.
+- El [manual](USER_MANUAL.md) y los [README por funcionalidad](docs/features/README.md) incluyen pasos, ejemplos y orientación sobre respaldos y recuperación.
 
 ### Continuidad narrativa · Etapa 2
 

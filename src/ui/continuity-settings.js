@@ -6,7 +6,8 @@ export function editRules(app, book) {
   const dialog = panel(
     'Reglas de continuidad',
     `
-    <p class="text-sm text-nl-muted">Elige qué comprobar en este libro. Si tu historia permite teletransportación, resurrecciones o viajes temporales, desactiva los avisos correspondientes.</p>
+    <p class="text-sm text-nl-muted">Elige qué posibles contradicciones quieres que Continuidad te señale en este libro. Desmarcar una regla oculta sus avisos y conserva los datos de las fichas.</p>
+    <p class="text-sm mt-2">Por ejemplo, si tus personajes pueden teletransportarse, desmarca «Trayectos rápidos entre lugares».</p>
     <fieldset class="space-y-2 my-4"><legend class="mb-2">Comprobaciones activas</legend>
     ${Object.entries(checks)
       .map(
@@ -16,6 +17,7 @@ export function editRules(app, book) {
       .join('')}
     </fieldset>
     <label>Minutos mínimos entre lugares <input data-minutes type="number" required min="1" step="1" value="${settings.minutes}" class="w-24"></label>
+    <p class="text-sm text-nl-muted mt-2">Con la regla de trayectos activa, si eliges 15 minutos y un personaje llega a otro lugar en 10, recibirás un aviso.</p>
     <div class="nl-actions"><button data-default>Restablecer</button><button data-apply>Guardar reglas</button></div>`
   );
   const boxes = [...dialog.querySelectorAll('input[type=checkbox]')];

@@ -328,6 +328,17 @@ export function renderMain(app) {
   const { main } = app.els;
   app.disposeEditor();
 
+  if (app.state.view === 'userManual') {
+    main.innerHTML = '<p class="nl-view" role="status">Abriendo el manual…</p>';
+    const loading = main.firstElementChild;
+    import('./views/user-manual.js').then(({ showManual }) => {
+      if (main.contains(loading)) showManual(main);
+    }).catch(() => {
+      if (main.contains(loading)) loading.textContent = 'No se pudo abrir el manual. Recarga la aplicación e inténtalo de nuevo.';
+    });
+    return;
+  }
+
   if (app.state.view === 'writingGuide') {
     main.innerHTML = renderWritingGuide(app);
     return;

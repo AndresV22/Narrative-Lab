@@ -4,6 +4,12 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 [Recorrido visual](#recorrido-visual) · [Más herramientas](#más-herramientas) · [Instalación](#requisitos) · [Hoja de ruta](ROADMAP.md) · [Historial de cambios](CHANGELOG.md)
 
+## Ayuda
+
+El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. También puedes abrirlo en la biblioteca o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
+
+El [índice de funcionalidades](docs/features/README.md) enlaza cada README con sus instrucciones y módulos de implementación.
+
 ## Recorrido visual
 
 ### Biblioteca
@@ -165,10 +171,10 @@ Agrupada en secciones:
 
 | Sección | Contenido |
 |--------|-----------|
-| **Plan** | Prólogo, capítulos y escenas, actos, epílogo |
-| **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, línea de tiempo, **Kanban**, extras, notas |
+| **Plan** | Prólogo, capítulos y escenas, modo lectura, actos, epílogo |
+| **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, objetos, línea de tiempo, **Kanban**, extras, notas |
 | **Herramientas** | Frases destacadas, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
-| **Guía** | Guía de escritura integrada |
+| **Guía** | Guía de escritura y manual de usuario |
 
 ## Funciones destacadas por área
 
@@ -254,7 +260,7 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 
 - Uno o varios **tableros** por libro; cada tablero tiene **columnas** y **tareas**.
 - **Arrastrar y soltar** tareas entre columnas y para reordenar; **reordenar columnas** por arrastre.
-- Color de fondo por tablero para diferenciarlos visualmente.
+- Cada tarea puede tener fechas de inicio y fin estimado, descripción y color de fondo.
 
 ### Continuidad narrativa
 

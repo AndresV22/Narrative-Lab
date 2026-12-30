@@ -196,6 +196,13 @@ export function renderSidebar(app) {
   const collapsed = getSidebarCollapsed();
   applySidebarCollapseLayout(sidebar, collapsed);
 
+  const nav = (id, label, iconClass) =>
+    `<button type="button" data-nav="${id}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
+      app.state.view === id || (id === 'chapters' && ['chapter', 'chapterText', 'scene'].includes(app.state.view)) ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
+    }"><i class="fa-solid ${iconClass} w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">${escapeHtml(
+      label
+    )}</span></button>`;
+
   if (!app.state.bookId) {
     const libHeader = collapsed
       ? `
@@ -252,6 +259,7 @@ export function renderSidebar(app) {
         <button type="button" data-act="writing-guide" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised ${
           app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300'
         }" title="Guía de escritura" aria-label="Guía de escritura"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></button>
+        ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
         <button type="button" data-act="app-settings" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised ${
           app.state.view === 'appSettings' ? 'bg-nl-raised text-white' : 'text-slate-300'
         }" title="Ajustes" aria-label="Ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
@@ -263,6 +271,7 @@ export function renderSidebar(app) {
         <button type="button" data-act="writing-guide" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised ${
           app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300'
         }">Guía de escritura</button>
+        ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
         <button type="button" data-act="app-settings" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised ${
           app.state.view === 'appSettings' ? 'bg-nl-raised text-white' : 'text-slate-300'
         }">Ajustes</button>
@@ -278,6 +287,7 @@ export function renderSidebar(app) {
       </div>
       ${libFooter}
     `;
+    sidebar.querySelector('[data-nav="userManual"]').onclick = () => app.setView('userManual');
     sidebar.querySelector('[data-act="library-home"]')?.addEventListener('click', () => {
       app.goLibraryHome();
     });
@@ -307,13 +317,6 @@ export function renderSidebar(app) {
     renderSidebar(app);
     return;
   }
-
-  const nav = (id, label, iconClass) =>
-    `<button type="button" data-nav="${id}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
-      app.state.view === id || (id === 'chapters' && ['chapter', 'chapterText', 'scene'].includes(app.state.view)) ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
-    }"><i class="fa-solid ${iconClass} w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">${escapeHtml(
-      label
-    )}</span></button>`;
 
   const warnCount = countWarningIssues(book);
   const analysisBadge =
@@ -386,6 +389,7 @@ export function renderSidebar(app) {
       <button type="button" data-act="writing-guide" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }" title="Guía de escritura" aria-label="Guía de escritura"><i class="fa-solid fa-book-open-reader w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Guía de escritura</span></button>
+      ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
     </div>
     ${delBlock}
   `;
@@ -415,7 +419,7 @@ export function renderSidebar(app) {
  */
 function isBookEditorSurface(app) {
   const v = app.state.view;
-  if (v === 'writingGuide') return false;
+  if (v === 'writingGuide' || v === 'userManual') return false;
   if (v === 'synopsis' || v === 'prologue' || v === 'epilogue') return true;
   if (v === 'extras' && app.state.extraId) return true;
   if (v === 'worldRules' && app.state.worldRuleId) return true;

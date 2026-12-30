@@ -191,6 +191,8 @@ test('eliminar un evento desvincula su ficha y retira su aviso', async ({ page: 
 test('configura y restablece reglas de continuidad', async ({ page: p }) => {
   await open(p);
   await p.click('[data-rules]');
+  await expect(p.getByText(/Desmarcar una regla/)).toBeVisible();
+  await expect(p.getByText(/si eliges 15 minutos/)).toBeVisible();
   await p.uncheck('dialog input[value=overlap]');
   await p.click('dialog [data-apply]');
   await expect(p.locator('[data-rules]')).toContainText('1 inactiv');
@@ -321,7 +323,9 @@ test('las fichas de objetos y conocimiento caben en una pantalla estrecha', asyn
 test('Objetos del autor comparte las fichas con Continuidad', async ({ page: p }) => {
   await open(p);
   await p.click('[data-nav=objects]');
+  await expect(p.getByText(/Sigue cada objeto/)).toBeVisible();
   await p.click('[data-create-record]');
+  await expect(p.getByRole('dialog').getByText(/Ana pierde la llave/)).toBeVisible();
   await p.fill('[data-record-title]', 'Reloj de arena');
   await p.click('[data-save-record]');
   await p.click('[data-record]');

@@ -20,7 +20,10 @@ export function manageRecords(book, key, onSave, scene, listHost) {
   const isObject = key === 'storyObjects';
   const actions = isObject ? objectActions : knowledgeActions;
   const title = isObject ? 'Objetos' : 'Qué sabe cada personaje';
-  const guide = isObject ? '' : `<div class="text-sm space-y-2 mb-3">
+  const guide = isObject ? `<div class="text-sm space-y-2 mb-3">
+    <p>Sigue cada objeto de una escena a otra. Indica quién lo tiene, dónde está y en qué estado se encuentra. Añade un registro cada vez que alguien lo use, lo entregue o cambie su estado.</p>
+    <p>Por ejemplo, si registras que Ana pierde la llave y luego la usa sin haberla recuperado, Continuidad te avisará.</p>
+  </div>` : `<div class="text-sm space-y-2 mb-3">
     <p>¿Un personaje usa una pista antes de descubrirla? Añade dos registros para el mismo personaje y dato. Elige <strong>Descubre</strong> en una escena y <strong>Usa la información</strong> en la otra.</p>
     <p>Por ejemplo, si Ana abre la caja con el código el lunes y lo descubre el martes, Continuidad te avisará. Solo se comparan los registros que añades.</p>
   </div>`;
@@ -61,7 +64,7 @@ export function manageRecords(book, key, onSave, scene, listHost) {
   }
   function list() {
     const body = listHost || dialog.querySelector('section');
-    body.innerHTML = `${isObject ? '<p class="text-sm text-nl-muted">Estado, portador y lugar tras el último cambio registrado.</p>' : guide}
+    body.innerHTML = `${guide}
   ${scene ? `<p>Escena actual · ${esc(scene.title)}</p>` : ''}
   <button data-create-record>+ Nuevo ${singular}</button>
   <div class="nl-record-list">${records
