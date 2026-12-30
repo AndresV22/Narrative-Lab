@@ -1,3 +1,4 @@
+import { createWritingTracker } from './application/writing-tracker.js';
 import { archive, checkpoint } from './domain/recovery.js';
 import { automaticBackup } from './application/backups.js';
 import { bindManuscriptTools } from './ui/manuscript-tools.js';
@@ -100,6 +101,7 @@ export class App {
   /** @param {ReturnType<typeof import('./infrastructure/workspace-repository.js').createWorkspaceRepository>} repository */
   constructor(repository) {
     this.repository = repository;
+    this.writingTracker = createWritingTracker(() => this.persist());
     this.autosave = createAutosave(repository, getAutosaveMs());
     /** @type {import('./core/types.js').Workspace|null} */
     this.workspace = null;
@@ -239,6 +241,8 @@ export class App {
       onProgressRefresh: () => {
         if (this.els && this.getCurrentBook()) this.refreshRightPanel();
       },
+      onEdit: (before, after, origin) =>
+        this.writingTracker.edit(kind, id, chapterId, before, after, origin),
       onChange: (html) => {
         this.applyEditorHtml(kind, id, chapterId, html);
       },
@@ -756,6 +760,7 @@ export class App {
 
   refresh() {
     if (!this.els || !this.workspace) return;
+    this.writingTracker.sync(this.getCurrentBook());
     renderSidebar(this);
     renderMain(this);
     renderRightPanel(this);
@@ -873,6 +878,7 @@ export class App {
       danger: true,
     });
     if (!ok) return;
+    this.writingTracker.remove(ch);
     archive(this.workspace,book,ch);
     if (this.state.chapterId === chapterId) {
       this.state.chapterId = null;
@@ -1075,6 +1081,7 @@ export class App {
       danger: true,
     });
     if (!ok) return;
+    this.writingTracker.remove(ch, scene);
     archive(this.workspace, book, ch, scene);
     if (this.state.sceneId === sceneId) this.state.sceneId = null;
     this.persist();

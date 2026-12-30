@@ -1,0 +1,147 @@
+import { uuid, wordCountFromHtml } from '../core/utils.js';
+import { localDay, planOf } from '../domain/writing-plan.js';
+import { wordDelta } from '../domain/word-delta.js';
+
+const minute = 60000;
+export function createWritingTracker(persist, now = Date.now) {
+  let book,
+    key,
+    last,
+    tickAt,
+    timer,
+    paused = false;
+  const active = () => key ? book?.writingPlan?.sessions.find((s) => s.id === key) : undefined;
+  function finish() {
+    clearInterval(timer);
+    key = null;
+    paused = false;
+  }
+  function begin(type = 'Escritura', chapter = '', source = 'clock', time = now()) {
+    const row = {
+      id: uuid(),
+      date: localDay(new Date(time)),
+      ms: 0,
+      started: time,
+      type,
+      chapter,
+      source,
+      typed: 0,
+      pasted: 0,
+      deleted: 0,
+    };
+    book.writingPlan = planOf(book);
+    book.writingPlan.sessions.push(row);
+    key = row.id;
+    last = tickAt = time;
+    clearInterval(timer);
+    timer = setInterval(() => tick(), 15000);
+    persist();
+  }
+  function tick(time = now()) {
+    let row = active();
+    if (!row) {
+      finish();
+      return;
+    }
+    const auto = row.source === 'auto';
+    const end = auto ? Math.min(last + 5 * minute, time) : time;
+    if (!paused && end > tickAt) {
+      while (row.date !== localDay(new Date(end))) {
+        const midnight = new Date(tickAt);
+        midnight.setHours(24, 0, 0, 0);
+        if (midnight.getTime() > end) break;
+        row.ms += midnight.getTime() - tickAt;
+        const previous = last;
+        begin(row.type, row.chapter, row.source, midnight.getTime());
+        last = previous;
+        row = active();
+      }
+      row.ms += end - tickAt;
+      tickAt = end;
+      persist();
+    }
+    if (auto && time - last >= 30 * minute) finish();
+    else if (auto && time - last >= 5 * minute) paused = true;
+  }
+  function stop() {
+    tick();
+    finish();
+  }
+  function sync(next) {
+    if (book === next) return;
+    stop();
+    book = next;
+  }
+  function pause() {
+    tick();
+    if (active()) paused = true;
+  }
+  function resume() {
+    tick();
+    const row = active();
+    if (!row || !paused) return;
+    paused = false;
+    const time = now();
+    if (row.date !== localDay(new Date(time))) begin(row.type, row.chapter, row.source, time);
+    last = tickAt = time;
+  }
+  function record(delta, chapter) {
+    if (!book || (!active() && book.writingPlan?.auto === false)) return;
+    const time = now();
+    tick(time);
+    if (active()?.source === 'auto' && active().chapter !== chapter) finish();
+    if (!active()) {
+      if (book.writingPlan?.auto === false) return;
+      begin('Escritura', chapter, 'auto', time);
+    }
+    if (paused) {
+      if (active().source === 'clock') return;
+      resume();
+    }
+    last = time;
+    const id = key,
+      owner = book;
+    // El editor persiste el ajuste junto al texto, también al deshacer o rehacer.
+    function adjust(sign) {
+      const row = owner.writingPlan.sessions.find((s) => s.id === id);
+      if (row)
+        for (const field of ['typed', 'pasted', 'deleted'])
+          row[field] = Math.max(0, row[field] + delta[field] * sign);
+    }
+    adjust(1);
+    return adjust;
+  }
+  return {
+    sync,
+    active,
+    pause,
+    resume,
+    stop,
+    tick,
+    get paused() {
+      return paused;
+    },
+    start(type, chapter) {
+      stop();
+      begin(type, chapter);
+    },
+    edit(kind, id, chapterId, before, after, origin) {
+      if (!['chapter', 'scene', 'prologue', 'epilogue'].includes(kind)) return;
+      if (!active() && book?.writingPlan?.auto === false) return;
+      const delta = wordDelta(before, after, origin);
+      if (
+        !delta.typed &&
+        !delta.pasted &&
+        !delta.deleted &&
+        !origin?.match(/^(insertText|delete|insertComposition)/)
+      )
+        return;
+      return record(delta, kind === 'chapter' ? id : chapterId || '');
+    },
+    remove(chapter, scene) {
+      const rows = scene ? [scene] : [chapter, ...(chapter.scenes || [])];
+      const deleted = rows.reduce((n, row) => n + wordCountFromHtml(row.content), 0);
+      if (deleted) record({ typed: 0, pasted: 0, deleted }, chapter.id);
+    },
+  };
+}

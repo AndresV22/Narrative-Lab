@@ -7,9 +7,13 @@ export function bindWorkspaceControls(app) {
   const badge = app.els.saveStatus;
   const save = () => app.autosave.background();
   badge.onclick = save;
-  window.addEventListener('pagehide', save);
+  function suspend() {
+    app.writingTracker.pause();
+    save();
+  }
+  window.addEventListener('pagehide', suspend);
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) save();
+    if (document.hidden) suspend();
   });
   window.addEventListener('beforeunload', (event) => {
     if (!app.autosave.dirty) return;
