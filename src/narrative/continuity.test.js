@@ -128,3 +128,40 @@ it('contrasta el conocimiento por personaje y conserva la prioridad de las fecha
   entries[1].personId = 'other';
   expect(warning()).toBeUndefined();
 });
+
+it('un objeto perdido o destruido necesita recuperarse o repararse antes del uso', () => {
+  const b = story();
+  const entries = [
+    { action: 'use', sceneId: 't', personId: 'p' },
+    { action: 'destroyed', sceneId: 's' },
+  ];
+  b.storyObjects = [{ id: 'key', title: 'Llave', entries }];
+  expect(codes(b)).toContain('object');
+  entries.splice(1, 0, { action: 'repair', sceneId: 't' });
+  expect(codes(b)).toContain('object');
+  entries[1].sceneId = 's';
+  entries.reverse();
+  expect(codes(b)).not.toContain('object');
+  entries[0].action = 'lost';
+  entries[1].action = 'recover';
+  expect(codes(b)).not.toContain('object');
+  entries.splice(1, 1);
+  b.chapters[0].scenes[0].storyDate = '';
+  expect(continuity(b).find((i) => i.code === 'object').level).toBe('Informativa');
+});
+it('una transferencia cambia el portador y las reglas pueden silenciar el aviso', () => {
+  const b = story();
+  b.storyObjects = [
+    {
+      id: 'i',
+      title: 'Mapa',
+      entries: [
+        { action: 'transfer', personId: 'otro', sceneId: 's' },
+        { action: 'use', sceneId: 't', personId: 'p' },
+      ],
+    },
+  ];
+  expect(codes(b)).toContain('object');
+  b.continuityRules = { disabled: ['object'] };
+  expect(codes(b)).not.toContain('object');
+});

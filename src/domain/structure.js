@@ -259,7 +259,7 @@ export function mergeNext(book, id) {
   joinText(book, item, other);
   transferLinks(book, other, item, false);
   if (scene) {
-    for (const record of book.knowledgeFacts || [])
+    for (const record of [...(book.knowledgeFacts || []), ...(book.storyObjects || [])])
       for (const entry of record.entries)
         if (entry.sceneId === other.id) entry.sceneId = item.id;
   }

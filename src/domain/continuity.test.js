@@ -67,3 +67,22 @@ it('conserva el historial de conocimiento al reexportar el esquema 7', () => {
   ];
   expect(roundTrip({ ...b, knowledgeFacts })).toMatchObject({ name: 'Antes', knowledgeFacts });
 });
+
+it('conserva objetos y transferencias sin traer imágenes remotas del respaldo', () => {
+  const item = {
+    id: 'i',
+    title: 'Llave',
+    description: 'Hierro',
+    state: 'intact',
+    ownerId: 'a',
+    placeId: 'l',
+    imageDataUrl: 'data:image/png;base64,AAAA',
+    entries: [{ id: 'r', sceneId: 's', action: 'transfer', personId: 'p', placeId: 'x' }],
+  };
+  const b = roundTrip({
+    storyObjects: [item, { ...item, id: 'j', imageDataUrl: 'https://example.org/img.png' }],
+  });
+  expect(b.storyObjects[0]).toEqual(item);
+  expect(b.storyObjects[1].imageDataUrl).toBe('');
+  expect(roundTrip({}).storyObjects).toBeUndefined();
+});

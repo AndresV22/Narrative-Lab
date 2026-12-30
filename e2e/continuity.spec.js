@@ -228,3 +228,35 @@ test('conocimiento desde continuidad y edición desde la ficha sin perder el bor
   await expect(p.locator('[data-records=knowledgeFacts]')).toContainText('1');
   await expect(p.locator('[data-issue]').filter({ hasText: 'El mapa' })).toHaveCount(0);
 });
+
+test('objeto con imagen e historial advierte del uso tras su destrucción y acepta reparación', async ({
+  page: p,
+}) => {
+  await open(p);
+  await p.click('[data-records=storyObjects]');
+  await p.fill('[data-record-title]', 'Brújula de cobre');
+  await p
+    .locator('[data-picture]')
+    .setInputFiles({
+      name: 'foto.png',
+      mimeType: 'image/png',
+      buffer: Buffer.from(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
+        'base64'
+      ),
+    });
+  await expect(p.locator('[data-preview]')).toBeVisible();
+  await addEntry(p, 's', 'destroyed');
+  await addEntry(p, 't', 'use');
+  await p.click('[data-save-record]');
+  await expect(p.locator('[data-issue]').filter({ hasText: 'destruido' })).toHaveCount(1);
+  await p.click('[data-records=storyObjects]');
+  await expect(p.locator('[data-record]')).toContainText('Destruido');
+  await p.click('[data-record]');
+  await expect(p.locator('[data-preview]')).toBeVisible();
+  await addEntry(p, 's', 'repair');
+  await p.click('[data-save-record]');
+  await expect(p.locator('[data-issue]').filter({ hasText: 'destruido' })).toHaveCount(0);
+  await p.click('[data-records=storyObjects]');
+  await expect(p.locator('[data-record]')).toContainText('Intacto · Ana');
+});

@@ -1,5 +1,6 @@
 // Una regla nueva queda activa por defecto, también en libros anteriores.
 export const checks = {
+  object: 'Uso o entrega de objetos no disponibles',
   knowledge: 'Uso de información antes de descubrirla',
   overlap: 'Presencia simultánea en lugares distintos',
   travel: 'Trayectos rápidos entre lugares',

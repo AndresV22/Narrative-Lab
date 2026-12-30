@@ -74,7 +74,7 @@ export function sceneCard(app, book, chapter, scene, host) {
    ],
    scene.temporalType
  )}</select></label>
- <div class="wide"><button data-records="knowledgeFacts">Conocimiento</button> <small data-draft-status></small></div>
+ <div class="wide"><button data-records="knowledgeFacts">Conocimiento</button> <button data-records="storyObjects">Objetos</button> <small data-draft-status></small></div>
  <label>Tensión (1–10)<input name="tension" type="number" min="1" max="10" value="${esc(scene.tension)}"></label>
  <label>Emoción<input name="emotion" value="${esc(scene.emotion)}"></label>
  <label class="wide">Etiquetas<input name="tags" value="${esc(scene.tags)}"></label>
