@@ -565,6 +565,14 @@ export function renderMain(app) {
     });
     return;
   }
+  if (v === 'styleReview') {
+    main.innerHTML = '<p class="nl-view" role="status">Preparando revisión…</p>';
+    const loading = main.firstElementChild;
+    import('./style-review.js').then(({ showStyleReview }) => {
+      if (main.contains(loading)) showStyleReview(app, book, main);
+    });
+    return;
+  }
   if (v === 'continuity') {
     main.innerHTML = '<p class="nl-view" role="status">Revisando continuidad…</p>';
     const loading = main.firstElementChild;
