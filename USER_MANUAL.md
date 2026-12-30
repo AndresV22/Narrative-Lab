@@ -1,0 +1,665 @@
+# Manual de usuario de Rinconcito narrativo
+
+Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de tu obra, consulta **Importar y fusionar JSON** antes de cargarla. En la aplicación encontrarás este mismo manual en la barra lateral.
+
+## Índice
+
+**Primeros pasos**
+
+- [Tu primer libro](#tu-primer-libro)
+- [Paneles y navegación](#paneles-y-navegación)
+- [Biblioteca y actividad](#biblioteca-y-actividad)
+- [Perfil de autor](#perfil-de-autor)
+- [Libros nuevos y plantillas](#libros-nuevos-y-plantillas)
+- [Metadatos del libro](#metadatos-del-libro)
+- [Ajustes y apariencia](#ajustes-y-apariencia)
+- [Progreso y métricas](#progreso-y-métricas)
+- [Búsqueda global y reemplazo](#búsqueda-global-y-reemplazo)
+
+**Plan y estructura**
+
+- [Prólogo y epílogo](#prólogo-y-epílogo)
+- [Capítulos y escenas](#capítulos-y-escenas)
+- [Actos](#actos)
+- [Explorador](#explorador)
+- [Escaleta y CSV](#escaleta-y-csv)
+- [Estados de escritura](#estados-de-escritura)
+- [Ficha de escena](#ficha-de-escena)
+- [Reorganizar el manuscrito](#reorganizar-el-manuscrito)
+- [Banco de escenas](#banco-de-escenas)
+
+**Escritura y lectura**
+
+- [Editor de texto](#editor-de-texto)
+- [Copiar y pegar con formato](#copiar-y-pegar-con-formato)
+- [Vista de página y concentración](#vista-de-página-y-concentración)
+- [Consultar fichas y diccionario](#consultar-fichas-y-diccionario)
+- [Comentarios del editor](#comentarios-del-editor)
+- [Frases destacadas](#frases-destacadas)
+- [Marcadores y posiciones](#marcadores-y-posiciones)
+- [Modo lectura](#modo-lectura)
+- [Revisión durante la lectura](#revisión-durante-la-lectura)
+- [Atajos de teclado](#atajos-de-teclado)
+
+**Notas del autor**
+
+- [Sinopsis](#sinopsis)
+- [Contexto histórico](#contexto-histórico)
+- [Reglas del mundo](#reglas-del-mundo)
+- [Personajes y fichas](#personajes-y-fichas)
+- [Apariciones de un personaje](#apariciones-de-un-personaje)
+- [Tramas e hitos](#tramas-e-hitos)
+- [Lugares](#lugares)
+- [Objetos](#objetos)
+- [Línea de tiempo](#línea-de-tiempo)
+- [Cronología visual](#cronología-visual)
+- [Tableros Kanban](#tableros-kanban)
+- [Extras](#extras)
+- [Notas](#notas)
+
+**Continuidad y análisis**
+
+- [Continuidad narrativa](#continuidad-narrativa)
+- [Fechas y calendario ficticio](#fechas-y-calendario-ficticio)
+- [Qué sabe cada personaje](#qué-sabe-cada-personaje)
+- [Reglas de continuidad](#reglas-de-continuidad)
+- [Informe de continuidad](#informe-de-continuidad)
+- [Análisis del libro](#análisis-del-libro)
+- [Relaciones](#relaciones)
+- [Mapa y árbol de relaciones](#mapa-y-árbol-de-relaciones)
+
+**Guardar, recuperar y compartir**
+
+- [Autoguardado y conflictos](#autoguardado-y-conflictos)
+- [Historial de una escena](#historial-de-una-escena)
+- [Historial y snapshots del libro](#historial-y-snapshots-del-libro)
+- [Papelera](#papelera)
+- [Exportar la biblioteca en JSON](#exportar-la-biblioteca-en-json)
+- [Importar y fusionar JSON](#importar-y-fusionar-json)
+- [Recuperación local y borrado](#recuperación-local-y-borrado)
+- [Exportar manuscrito y planificación](#exportar-manuscrito-y-planificación)
+
+**Ayuda**
+
+- [Guía de escritura](#guía-de-escritura)
+- [Manual de usuario](#manual-de-usuario)
+
+## Primeros pasos
+
+### Tu primer libro
+
+Si quieres probar la aplicación sin tocar una obra en curso, crea un libro llamado **La llave del faro**. A lo largo del manual seguiremos a Ana mientras investiga por qué se apagó la luz.
+
+1. En **Mi biblioteca**, pulsa **+ Nuevo libro**. Escribe el nombre, elige una meta de palabras y pulsa **Guardar cambios**.
+2. En **Capítulos y escenas**, crea un capítulo llamado «La tormenta». Ábrelo y añade la escena «La puerta cerrada».
+3. Escribe «Ana perdió la llave». Pulsa **Enter** para empezar otro párrafo. Guarda con **Ctrl + S** o **⌘ + S** y espera a que el indicador diga **Al día**.
+4. Abre **Modo lectura** para comprobar el resultado. Después elige **Exportar libro → Texto** para leer la obra fuera de la aplicación.
+5. Vuelve a **Biblioteca → Exportar workspace (JSON)**. Conserva ese archivo para recuperar el proyecto con sus fichas, comentarios y demás libros.
+
+**Dónde se guarda.** Trabajas en el navegador actual. Usa siempre la misma dirección, dispositivo y perfil. Si pasas de un puerto local a otro, de la web publicada al servidor local o de un navegador a otro, verás bibliotecas independientes. Evita el modo privado para trabajar a largo plazo.
+
+La versión publicada puede funcionar sin conexión tras la primera carga. Ábrela con internet antes de viajar y prueba a recargarla sin conexión. Si tu navegador ofrece instalarla, puedes abrirla desde su icono. La instalación por sí sola no crea una copia externa.
+
+### Paneles y navegación
+
+La barra izquierda cambia según estés en la biblioteca o dentro de un libro. **Biblioteca** vuelve al conjunto de obras. En un libro, **Plan** agrupa el manuscrito, **Notas del autor** reúne la planificación y **Herramientas** contiene las revisiones, exportaciones y metadatos.
+
+- **Cabecera.** Busca contenido, cambia de tema, abre acciones rápidas, comprueba el guardado o entra en Ajustes y Autor. Con un libro abierto también puedes guardar una versión del libro.
+- **Centro.** Aquí se abre la sección elegida. Si un formulario ofrece **Guardar**, úsalo antes de cambiar de vista. Guardar el espacio de trabajo no confirma un formulario pendiente.
+- **Laterales.** Contrae la barra izquierda para ver solo iconos. En escritorio, arrastra el separador o enfócalo y usa las flechas. Un doble clic recupera el ancho inicial. El panel derecho depende del espacio y del libro abierto.
+- **Teclado.** Tab y Mayús + Tab recorren los controles. En los diálogos usa el botón de cierre o Esc. Si quieres conservar una edición, confírmala antes de cerrar.
+
+Si no encuentras una herramienta, abre las acciones rápidas con **Ctrl o ⌘ + K**, escribe parte del nombre, recorre las opciones con las flechas y confirma con Enter. Puedes guardar, descargar el respaldo actual o la versión anterior, buscar en la biblioteca y abrir Ajustes. Con un libro abierto también aparecen sus secciones y, al escribir, los modos del editor.
+
+### Biblioteca y actividad
+
+Cada portada abre **Capítulos y escenas**. También puedes elegir el libro en la barra lateral. **Continuar escribiendo** recupera el último capítulo o escena de este navegador. **Continuar leyendo** retoma la lectura guardada. Estos accesos aparecen cuando hay una posición que recuperar.
+
+En **Actividad de la biblioteca**, compara todos los libros o selecciona un subconjunto con las casillas. Prueba a marcar solo los volúmenes de una saga. El filtro cambia las estadísticas y mantiene el resto de las obras en la biblioteca.
+
+- Consulta el total de libros, palabras, páginas estimadas, capítulos, escenas, personajes y eventos.
+- El gráfico circular reparte las palabras entre las obras. Las barras permiten comparar estados, categorías principales y palabras por libro. Las páginas reales dependerán del formato de impresión.
+
+Para retirar una obra, ábrela y pulsa **Eliminar libro** al pie de la barra. Confirma el título y consulta **Papelera** si quieres recuperarla.
+
+### Perfil de autor
+
+Abre **Autor** en la cabecera. Elige una foto y escribe tu nombre o seudónimo, fecha de nacimiento y biografía. Comprueba la edad que se obtiene de la fecha y pulsa **Guardar perfil**.
+
+El perfil pertenece al conjunto de libros. Rellénalo antes de crear uno nuevo para que figure el nombre correcto en sus metadatos. Cambiar el perfil no reescribe la autoría de obras anteriores. El respaldo de la biblioteca incluye estos datos personales.
+
+### Libros nuevos y plantillas
+
+Para empezar en blanco, pulsa **+ Nuevo libro**. Para trabajar sobre una estructura preparada, elige **Desde plantilla…** en la biblioteca. Desplázate por el listado y selecciona una propuesta. Usa **Cancelar** si aún estás comparando opciones.
+
+Hay plantillas de novela, cuento corto, guión, ciencia ficción, fantasía, camino del héroe, thriller, romance, misterio, novela histórica y memorias o ensayo narrativo.
+
+Al elegir una se crea un libro independiente. Revisa el título provisional y la meta. Según la plantilla encontrarás una categoría, una propuesta de sinopsis y capítulos con objetivos y escenas. Cambia los textos y reorganiza la estructura como en cualquier otro libro. Para probar otra plantilla crea otra obra.
+
+### Metadatos del libro
+
+Abre **Herramientas → Metadatos del libro** para cambiar la ficha que identifica la obra.
+
+1. Completa nombre, categoría y tipo de narrador. Si falta tu categoría, selecciona la opción personalizada y descríbela. Consulta el autor y la fecha de creación, que se asignan al crear el libro.
+2. Elige **Borrador**, **En revisión** o **Publicado**. Esta etiqueta clasifica la obra en la biblioteca. Marcarla como publicada no la envía a ningún sitio.
+3. Define la meta de palabras del manuscrito. Por ejemplo, con una meta de 60 000, al llegar a 30 000 habrás cubierto la mitad.
+4. Elige una imagen de carátula, compruébala con **Ver en grande** y pulsa **Guardar cambios**. Vuelve a la biblioteca para verificar la portada.
+
+### Ajustes y apariencia
+
+Abre el engranaje de la cabecera o **Ajustes** en la biblioteca. Revisa las opciones y pulsa **Guardar ajustes**. Al pie se muestra la versión de la aplicación. Anótala si necesitas comunicar un problema.
+
+- **Apariencia.** Prueba Lino para un fondo claro, Grafito para uno oscuro, Brasas para tonos rojizos y Salvia para tonos verdes. También puedes cambiar de tema desde la paleta de la cabecera. La elección queda en este navegador.
+- **Corrector ortográfico del navegador.** Activa el subrayado de posibles errores. Si el idioma es incorrecto, revisa los idiomas del navegador. Para nombres inventados usa el diccionario del editor.
+- **Guardado automático.** Selecciona una pausa de 2, 4, 8 o 12 segundos. Una pausa breve reduce el tiempo que un cambio pasa pendiente.
+- **Snapshots automáticos.** Guarda versiones del libro abierto cada 5, 15, 30, 60 o 120 minutos, o desactívalos. Elige intervalos más largos para acumular menos versiones.
+- **Panel de progreso.** Actualiza el conteo mientras escribes o al pulsar espacio o punto. El cambio se aplica al abrir o cambiar de editor.
+- **Descargar respaldos JSON automáticamente.** Elige desactivado, 15 minutos, una hora o un día. Comprueba que las descargas estén permitidas.
+- **Recuperación local** descarga el guardado anterior. **Copia de seguridad** muestra el último respaldo registrado y permite exportar el actual. **Zona de peligro** elimina los datos locales. Lee el apartado de recuperación antes de usarla.
+
+### Progreso y métricas
+
+En una pantalla amplia, abre un libro y pulsa **Panel de progreso** en la cabecera. Vuelve a pulsarlo para ganar espacio. En la biblioteca y los ajustes globales este panel permanece oculto.
+
+Consulta el avance respecto a la meta de palabras y el desglose por capítulo. Se cuentan prólogo, capítulos, escenas y epílogo. Escribir una sinopsis o una nota no acerca el manuscrito a su meta. El porcentaje de escenas terminadas mide otra cosa y depende de los estados de escritura.
+
+Durante la edición, revisa las palabras, los párrafos, la proporción de diálogo y las repeticiones frecuentes del fragmento. Los párrafos se estiman a partir de los bloques del texto. En fragmentos muy largos se pueden suspender métricas para mantener la fluidez. Desde el panel también puedes revisar relaciones recientes y abrir **Análisis**.
+
+### Búsqueda global y reemplazo
+
+Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva y pulsa un resultado para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
+
+La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas, tramas, lugares, capítulos y escenas. Para recorrer el manuscrito como lector usa **Buscar** en Modo lectura. Para encontrar un comando usa las acciones rápidas.
+
+**Cambiar una expresión dentro del libro abierto**
+
+1. En **Capítulos y escenas → Buscar y reemplazar**, escribe el texto original y su sustitución. Por ejemplo, cambia «Puerto Gris» por «Puerto Norte».
+2. Pulsa **Revisar coincidencias** y desmarca los campos que quieras conservar. Se distinguen mayúsculas y una palabra repartida entre estilos puede quedar fuera.
+3. Pulsa **Aplicar y guardar snapshot**. Revisa el resultado. Si necesitas volver atrás, consulta **Historial / snapshots**. Restaurar una versión afecta al libro completo.
+
+## Plan y estructura
+
+### Prólogo y epílogo
+
+En **Plan**, abre **Prólogo** para escribir el texto que precede a los capítulos o **Epílogo** para el cierre. Escribe directamente con el editor y espera la confirmación de guardado. Deja vacío lo que no necesites.
+
+Ambos forman parte del manuscrito y cuentan para la meta. Para describir el argumento de forma privada usa **Sinopsis**. Comprueba el principio y el final en **Modo lectura** antes de exportar.
+
+### Capítulos y escenas
+
+En **Plan → Capítulos y escenas**, pulsa **+ Capítulo**. Abre su título para ver el objetivo, la lista de escenas y la opción de escribir de corrido. Anota en **Objetivo del capítulo** qué debe cambiar, por ejemplo «Ana decide entrar al faro».
+
+- **Con escenas.** Pulsa **+ Escena** o abre una existente. Escribe su título y contenido. Usa **← Escenas** para volver al capítulo. Las flechas del editor permiten pasar al fragmento vecino.
+- **Sin escenas.** Pulsa **Escribir el capítulo completo**. Cuando ya tenga contenido, vuelve con **Editar texto del capítulo**.
+- **Combinando ambos.** El texto propio del capítulo va primero y luego sus escenas en orden. Evita copiar la misma introducción en ambos sitios.
+- **Lista.** Arrastra una fila a su nueva posición. Usa la cruz para eliminar un capítulo o escena y revisa la confirmación. La papelera permite recuperarlos.
+- **Exportar capítulo completo.** Selecciona las opciones de títulos y objetivos y elige un formato. Para compartir una sola escena usa **Exportar** dentro del editor.
+
+Alterna **Lista**, **Explorador** y **Escaleta** para trabajar sobre los mismos contenidos. El navegador recuerda la vista elegida.
+
+### Actos
+
+Los actos reúnen capítulos en grandes etapas. En **Plan → Actos**, pulsa **+ Acto**, dale un título y describe para qué sirve en la historia. Marca los capítulos correspondientes y pulsa **Guardar**.
+
+Cada capítulo solo puede pertenecer a un acto a la vez. Si lo asignas a otro, revisa la agrupación en el Explorador. El orden general de capítulos sigue determinando la lectura. Puedes dejar capítulos sin acto o eliminar un acto cuando ya no necesites esa agrupación.
+
+### Explorador
+
+En **Capítulos y escenas → Explorador**, despliega un acto y luego un capítulo para ver las escenas. Pliega las ramas con las que no estés trabajando. Activa la numeración visual para comprobar posiciones sin modificar títulos.
+
+Pulsa un título para abrirlo. Arrastra una escena sobre otro capítulo para moverla o colócala junto a una escena concreta para decidir su posición. También puedes mover capítulos entre actos. Comprueba el nuevo orden en la lista y en lectura. Para mover una escena sin arrastrar, abre **••• → Mover escena a…**.
+
+### Escaleta y CSV
+
+Usa **Capítulos y escenas → Escaleta** para comparar filas sin abrir cada ficha.
+
+1. Elige las columnas. Empieza por capítulo, escena, estado, POV (punto de vista), lugar y palabras. En **Columnas** también puedes activar fecha, resumen, objetivo, conflicto, resultado, tensión, emoción, etiquetas y notas. El navegador recuerda la selección por libro.
+2. Filtra por texto y estado. Pulsa un encabezado para ordenar la tabla. Este orden de consulta es independiente del orden del manuscrito.
+3. Edita las celdas disponibles o usa **Abrir** para volver al texto. Añade una escena desde la fila del capítulo.
+4. Marca filas o selecciona las visibles. Asigna un estado al grupo. Si seleccionas exclusivamente escenas también puedes moverlas juntas a otro capítulo.
+5. **Exportar CSV** descarga las filas filtradas con las columnas visibles. Revisa los filtros y oculta notas privadas antes de compartirlo. Abre el CSV en una hoja de cálculo.
+
+### Estados de escritura
+
+Pulsa **Estados** en Capítulos y escenas. Añade un estado, ponle nombre y color, cambia la posición con las flechas o retira los que ya no necesites. El primero es el predeterminado. Pulsa **Guardar estados**.
+
+Marca **Final** en cada estado que cuente como terminado. Por ejemplo, si «Revisada» es final y «Borrador» no, una de dos escenas revisada representa un 50 % aunque sea la más corta. Para capítulos con escenas se cuentan las escenas. Un capítulo sin escenas cuenta como una unidad.
+
+Asigna estados en la lista, la ficha, el menú de acciones o la escaleta. La configuración pertenece al libro y es independiente de la etiqueta de publicación de sus metadatos.
+
+### Ficha de escena
+
+Abre **Ficha** junto a la escena o desde su editor. Aquí se planifica lo que ocurre. El contenido de la ficha queda en el proyecto y fuera de la prosa exportada.
+
+- **Título y estado** identifican el fragmento. En el resumen explica qué sucede. Completa objetivo, conflicto y resultado para comprobar si la escena cambia algo.
+- **Punto de vista** identifica desde quién se cuenta. Marca como presentes solo a quienes están físicamente allí. Selecciona el lugar y las tramas relacionadas.
+- **Tiempo.** Elige presente, flashback (pasado), flashforward (anticipación), sueño o recuerdo. Indica fecha narrativa y horas de inicio y fin. Si cruza medianoche, indica también la fecha final. Vincula eventos para comparar sus fechas.
+- **Tensión (1 a 10), emoción, etiquetas y notas privadas** permiten revisar el ritmo y recordar tareas sin interrumpir la narración.
+- **Qué sabe cada personaje** y **Objetos** abren historiales del libro. Al añadir un registro queda elegida la escena actual. Pulsa **Aplicar a la ficha** y después **Guardar ficha**. Cerrar la ficha sin guardarla descarta esos cambios pendientes.
+
+### Reorganizar el manuscrito
+
+Abre **•••** o el menú contextual de una fila. Las opciones dependen del fragmento y de su posición. Las operaciones de reestructuración guardan una versión previa en Historial. Comprueba el resultado antes de seguir escribiendo.
+
+- **Duplicar** crea una copia para probar otra versión. Comprueba si quieres que ambas figuren en la obra.
+- **Dividir en el cursor** aparece en el editor. Coloca el cursor donde empezará la segunda parte. Al dividir el texto de un capítulo, sus escenas pasan a la segunda parte.
+- **Fusionar con…** une el fragmento al siguiente del mismo nivel y conserva el primer título. Revisa el nombre del destino y confirma.
+- **Mover escena a…** cambia su capítulo. **Nuevo capítulo desde esta escena** abre una división a partir de esa posición. **Convertir en capítulo** da a la escena su propio capítulo.
+- **Convertir texto en escena** permite pasar de un capítulo escrito de corrido a una estructura por escenas.
+- **Excluir de la exportación** conserva el contenido. En un capítulo se aplica al libro completo. En una escena se aplica al capítulo y al libro. Desmarca la opción para volver a incluirlo.
+
+### Banco de escenas
+
+Si una escena aún puede servirte, elige **••• → Enviar al banco**. Sale del manuscrito y del recuento de palabras, pero se conserva en el libro y en el JSON.
+
+En **Capítulos y escenas → Banco**, busca la escena, elige el capítulo de destino y pulsa **Recuperar**. Ajusta su orden y revisa sus vínculos. Si querías conservarla en su posición y omitirla solo al exportar, utiliza la exclusión del menú de acciones.
+
+## Escritura y lectura
+
+### Editor de texto
+
+Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento.
+
+**Letra y énfasis**
+
+- Elige la fuente. Para el tamaño, escribe un número en píxeles y confirma con Enter o usa **−** y **+**. Sin selección, el nuevo tamaño se aplica al texto que escribas después.
+- Alterna negrita, cursiva, subrayado y tachado. Usa superíndice para «m²» y subíndice para «H₂O». Abre el selector de color y elige un tono. Esc cierra la paleta.
+- **Deshacer** y **Rehacer** corrigen acciones recientes. Para recuperar una sesión anterior consulta el historial.
+
+**Párrafos, citas y listas**
+
+1. Elige **Párrafo**, **Título**, **Subtítulo** o **Cita** en Estructura. Pulsa Enter para comenzar otro párrafo. En una cita, Enter continúa dentro del mismo bloque. Pulsa Enter en la última línea vacía para salir.
+2. Elige viñetas para ideas sin orden o lista numerada para una secuencia. Enter crea otro elemento. Tab aumenta el nivel y Mayús + Tab lo reduce dentro de la lista. Usa el botón de lista para alternar el formato.
+3. Ajusta el interlineado a Compacto, Cómodo o Amplio. Este control cambia la distancia entre líneas. Elige alineación izquierda, centrada, derecha o justificada y aumenta o reduce la sangría para desplazar el bloque.
+4. Inserta una raya con **—** para iniciar un diálogo. Para volver al texto base, selecciona los bloques y pulsa **Borrar formato**. Con el cursor solo afecta al bloque actual. Convierte títulos, citas y listas en párrafos y limpia estilos, sangría, alineación e interlineado. Conserva los comentarios y destacados.
+
+### Copiar y pegar con formato
+
+Selecciona el pasaje y utiliza **Ctrl o ⌘ + C**. Abre otra escena o capítulo, sitúa el cursor en el destino y pulsa **Ctrl o ⌘ + V**. Para trasladar una lista o una cita completa, incluye todos sus párrafos en la selección.
+
+Entre editores de la aplicación se conservan fuente, tamaño, color, énfasis, títulos, citas, listas, alineación, interlineado y sangrías. Puedes pasar de vista continua a hojas. Los cortes visuales de página se reúnen al copiar.
+
+Las anotaciones siguen en el original. Para señalar la copia vuelve a seleccionarla y elige **Comentar** o **Destacar**. Si pasas por una aplicación de texto plano o copias desde la lectura, puede perderse el formato. Para descartar los estilos tras pegar utiliza **Borrar formato**.
+
+### Vista de página y concentración
+
+Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas.
+
+- **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Espera a que cargue la fuente antes de valorar los cortes.
+- **Zoom.** Acerca o aleja la vista para trabajar con comodidad. El zoom cambia la representación en pantalla. Para cambiar el tamaño real de las letras utiliza el control de fuente.
+- **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene centrada la línea activa. El navegador recuerda estas preferencias.
+- **Concentración** esconde paneles y herramientas. Usa Esc o vuelve a pulsar el control para recuperarlos. **Pantalla completa** amplía el editor y permite volver con el mismo botón.
+
+Las líneas se redistribuyen al modificar la fuente, el tamaño de hoja o los márgenes. Evita insertar párrafos vacíos para forzar un corte. Comprueba el resultado final en la vista de impresión.
+
+### Consultar fichas y diccionario
+
+Mientras escribes, pulsa **Consultar** para ver personajes, lugares y notas del libro. Elige una categoría y una entrada. Con **Manuscrito** o Esc vuelves al cursor y a la posición anterior. También puedes escribir **@Ana** y pulsar la sugerencia si coincide con una ficha. La mención permanece como texto.
+
+En **Consultar → Diccionario**, introduce una palabra por línea. Por ejemplo, añade «Brumaria» para evitar que el corrector señale ese nombre inventado. Para retirar una excepción borra su línea. El diccionario se comparte entre los libros de este navegador y queda fuera del JSON.
+
+### Comentarios del editor
+
+Selecciona el pasaje que quieres revisar, pulsa **Comentar**, escribe una observación concreta y confirma. Por ejemplo, junto a «Ana abrió la puerta» escribe «¿Ya recuperó la llave?».
+
+**Mostrar comentarios** abre las observaciones del fragmento en el panel derecho. Localiza la anotación para volver al pasaje, editar el mensaje o eliminarlo. La eliminación retira también su marca del texto. Usa el control del panel para volver al progreso.
+
+Desde **Modo lectura → Revisión** puedes resolver una observación sin perderla y reabrirla más tarde. Si quieres dejar una señal sin explicar una tarea pendiente, usa un marcador.
+
+### Frases destacadas
+
+Selecciona una frase en el editor y pulsa **Destacar**. En **Herramientas → Frases destacadas** abre la entrada. Añade una descripción o nota, asigna opcionalmente un personaje y guarda. Úsalo, por ejemplo, para reunir las frases características de Ana.
+
+Pulsa **Ir al origen** para recuperar el contexto. Si el fragmento original cambió o ya no está, revisa la referencia antes de eliminar el destacado. También puedes quitar la marca desde la lectura seleccionando parte del texto resaltado y eligiendo **Quitar destacado**. Si abarca varios, revisa la confirmación.
+
+### Marcadores y posiciones
+
+- **Mientras escribes.** Coloca el cursor, abre **Marcadores**, escribe un nombre como «Retomar diálogo» y pulsa **Marcar posición**. Abre el nombre para volver o elimina la entrada que ya no necesites.
+- **Mientras lees.** Selecciona un pasaje y pulsa **Marcar**. Añade un nombre o nota. Al volver a él se recupera la selección. **Marcadores → Marcar aquí** guarda la posición sin resaltar texto.
+- **Al volver otro día.** Usa los accesos para continuar de la biblioteca. Las posiciones automáticas dependen del navegador. Los marcadores explícitos se conservan en el respaldo.
+
+### Modo lectura
+
+Abre **Plan → Modo lectura** o **Lectura continua** desde Capítulos. El índice agrupa las escenas debajo de cada capítulo. Pulsa el destino, vuelve con **↑ Índice** o usa **Desde el inicio**. Al cerrar puedes retomar la posición en ese navegador.
+
+**Configurar la lectura con Aa**
+
+- Cambia entre lectura continua, página y doble página. La vista continua se desplaza verticalmente. Las hojas tienen proporción vertical A5. En pantallas estrechas la doble página muestra una sola hoja.
+- Avanza y retrocede con los controles inferiores, las flechas, Av Pág y Re Pág o deslizando el dedo. Prueba **Pantalla completa** para aprovechar el ancho y sal con el control superior.
+- Elige papel del tema, blanco, crema, sepia o nocturno. Cambia entre Crimson Pro, Georgia y la fuente del sistema. Ajusta tamaño, interlineado y ancho de la columna continua.
+- Ajusta el espacio entre párrafos y la sangría de primera línea. El texto comienza justificado y puedes alinearlo a la izquierda. Oculta o muestra títulos de escenas, anotaciones e indicadores.
+- Los indicadores estiman avance y tiempo restante del capítulo y del libro. En **Palabras por minuto** elige 150, 200, 250 o 300. Para otro ritmo pulsa **Personalizar** y escribe un valor positivo. Si tardas tres minutos en leer 300 palabras, indica 100.
+- **Restablecer** recupera los valores de lectura. Estas preferencias locales no cambian el manuscrito ni su maquetación de exportación.
+
+### Revisión durante la lectura
+
+Abre **Buscar** para recorrer coincidencias. Activa la distinción entre mayúsculas y minúsculas cuando busques un nombre propio. Usa las flechas del buscador para pasar al resultado anterior o siguiente.
+
+Selecciona texto dentro de un capítulo o escena. **Copiar** permite llevarte el pasaje. **Destacar** lo añade a tus frases. **Comentar** registra una observación. **Marcar** facilita volver. Con **Editar** puedes corregir el original y pulsar **Volver a la lectura**.
+
+Abre **Revisión** para ver los comentarios sin resolver, los resueltos, las frases destacadas y los marcadores. Filtra por capítulo o escena y tipo de observación. Pulsa una entrada para visitar su pasaje. Elige **Resolver** al terminar la corrección o **Reabrir** para retomarla. El contador muestra los comentarios pendientes.
+
+Usa **Cerrar panel** para seguir leyendo o **Exportar** para elegir una salida del manuscrito desde el lector.
+
+### Atajos de teclado
+
+En Windows y Linux usa **Ctrl**. En macOS sustituye Ctrl por **⌘**. Para aplicar formato, coloca primero el foco dentro del editor.
+
+- **Ctrl + K** abre acciones rápidas. **Ctrl + S** solicita el guardado de los cambios pendientes.
+- **Ctrl + B**, **Ctrl + I** y **Ctrl + U** alternan negrita, cursiva y subrayado.
+- **Ctrl + Z** deshace y **Ctrl + Mayús + Z** rehace.
+- **Ctrl + C** copia y **Ctrl + V** pega.
+- **Ctrl + Mayús + -** inserta una raya. También funcionan **Alt + M** u **Opción + M**.
+- **Ctrl + signo más**, **Ctrl + signo menos** y **Ctrl + 0** acercan, alejan y restablecen el zoom del editor.
+- **Enter** inicia párrafos. **Tab** y **Mayús + Tab** cambian el nivel de una lista. **Esc** cierra el control activo o sale del modo de concentración.
+
+## Notas del autor
+
+### Sinopsis
+
+Abre **Notas del autor → Sinopsis** y resume la historia completa con el editor. Empieza por quién protagoniza la obra, qué desea, qué se lo impide y cómo termina. Si partiste de una plantilla, adapta su propuesta inicial.
+
+La sinopsis es material de planificación. Queda fuera de la meta de palabras y de la exportación de la obra. Para compartirla junto a otras fichas utiliza **Exportar libro → Material de planificación**.
+
+### Contexto histórico
+
+En **Contexto** describe la época, las costumbres y los antecedentes que afectan a toda la obra. Por ejemplo, documenta cómo se iluminaban los faros en el año de la historia.
+
+Usa títulos para separar periodos y la búsqueda global para volver a una referencia. Si un hecho tiene una fecha propia y participantes, crea además un evento en Línea de tiempo. El texto de contexto se comparte con el material de planificación.
+
+### Reglas del mundo
+
+En **Notas del autor → Reglas**, pulsa **+ Nueva regla**. Asigna un título localizable, explica la norma en el editor y guarda. Añade una excepción y un ejemplo. «La luz solo revela mensajes con marea baja» sirve para comprobar las escenas del faro.
+
+Vuelve a la lista para abrir, modificar o eliminar una regla. Estas fichas documentan decisiones creativas. Las comprobaciones automáticas se configuran aparte en **Continuidad → Reglas de continuidad**.
+
+### Personajes y fichas
+
+Pulsa **Personajes → + Personaje**. Crea primero a quienes participarán en las escenas para poder elegirlos en los demás formularios.
+
+1. Añade foto, nombre, apellidos y apodos separados por comas. Elige su papel en la historia. Registra edad, lugar de nacimiento y fechas de nacimiento y defunción si las conoces.
+2. Completa gustos, cosas que le desagradan, descripción, personalidad, objetivos, conflictos y arco narrativo. Guarda la ficha.
+3. En **Relaciones con otros personajes**, elige la otra persona, el tipo y una nota opcional. La persona de la ficha ocupa el primer rol. Añade el vínculo y comprueba el mapa. Usa **Quitar** para retirar una conexión.
+4. Si cambias datos de identidad y aparece **Cambios en el libro**, revisa cada sustitución propuesta. Desmarca coincidencias ajenas, aplica las seleccionadas o usa **Guardar sin reemplazar** para cambiar únicamente la ficha. Cancela si necesitas revisar antes.
+5. Pulsa **PDF — esta ficha** o, desde la lista, **PDF — todos los personajes**. Revisa la impresión y elige guardar como PDF.
+
+Abre la imagen para verla ampliada. Antes de eliminar un personaje revisa sus relaciones y guarda una copia del libro.
+
+### Apariciones de un personaje
+
+En **Personajes**, abre una ficha y selecciona **Continuidad**. Comprueba primera y última aparición, ausencias consecutivas, lugares y escenas. Revisa la edad y el estado vital en el momento narrativo cuando haya fechas suficientes.
+
+Si falta una aparición, comprueba que la escena tenga al personaje entre los presentes. Si falta la edad, revisa el nacimiento y el año de la escena. Una fecha relativa como «Día 8» sin año de referencia no permite deducir una edad civil.
+
+### Tramas e hitos
+
+En **Tramas → + Nueva trama**, escribe un título y elige Principal, Secundaria o Subtrama. Define el objetivo, el conflicto principal y una descripción. Indica el estado y el porcentaje de progreso para que la lista refleje tu valoración.
+
+Pulsa **+ Hito**, describe un paso y marca los hitos completados. Usa **Quitar** para retirar un hito. Por ejemplo, separa «Encontrar la llave» de «Abrir la puerta». Revisa el porcentaje al actualizar la trama.
+
+En Relaciones, selecciona personajes, eventos y capítulos y pulsa **Vincular**. Puedes quitar vínculos desde la misma ficha. Pulsa **Guardar trama**. Para asociarla a escenas concretas márcala en sus fichas.
+
+### Lugares
+
+Elige **Lugares → + Nuevo lugar**, escribe un nombre y clasifícalo como Ciudad, Pueblo, País, Región u Otro. Describe los detalles útiles para la historia. Usa un nombre estable como «Faro del Norte» para reconocerlo en los selectores.
+
+Vincula personajes, tramas y eventos desde la ficha. Quita las asociaciones incorrectas y pulsa **Guardar lugar**. En cada ficha de escena selecciona dónde sucede la acción. Una relación general entre Ana y el faro no implica que esté presente allí en una escena concreta.
+
+### Objetos
+
+Abre **Notas del autor → Objetos** o **Continuidad → Objetos**. Ambas rutas muestran el mismo inventario. Sirve para responder quién tiene un objeto, dónde está y si puede usarse.
+
+1. Pulsa **+ Nuevo objeto**. Escribe su nombre, descripción y, si quieres, añade una imagen PNG, JPEG, GIF o WebP. **Quitar imagen** retira la vista previa.
+2. Define su situación inicial antes de la primera escena. Elige Intacto, Perdido o Destruido e indica portador y lugar si los conoces.
+3. En **Historial → Añadir registro**, elige escena, acción, personaje y lugar. Si no hay escenas, crea una primero. Usa **Entrega a** con el personaje que lo recibe, **Traslado** para cambiarlo de lugar y **Uso** para comprobar disponibilidad. Puedes utilizar el lugar de la escena.
+4. Registra **Pérdida** y **Recuperación** o **Destrucción** y **Reparación**. Una recuperación por sí sola no repara un objeto destruido. Pulsa **Guardar** y revisa el estado resultante en la lista.
+
+Si Ana pierde la llave el lunes y la utiliza el martes, verás un aviso. Si realmente la recuperó, añade ese registro antes del uso. También se comprueba si figura en manos de otra persona. Se comparan las fechas disponibles y se recurre al orden del manuscrito cuando faltan datos.
+
+Desde una ficha de escena puedes abrir un objeto existente sin registrar un uso. Pulsa **Añadir registro** cuando corresponda y guarda también la ficha. **Quitar registro** retira un movimiento. **Eliminar** en el objeto elimina su historial completo.
+
+### Línea de tiempo
+
+En **Línea de tiempo → + Evento**, pon un título, describe lo sucedido y asigna un número de **Orden** para situarlo en la lista. Dejar huecos entre números, por ejemplo 10, 20 y 30, facilita insertar un evento intermedio.
+
+Elige una fecha civil o escribe la **Fecha narrativa libre** de tu mundo. Si un respaldo conserva una etiqueta como «Invierno», puedes mantenerla, sustituirla o usar **Quitar fecha** cuando aparezca. Un texto libre puede conservarse aunque el sistema no sepa situarlo en un día concreto.
+
+Selecciona un personaje y pulsa **Vincular**. Quita los vínculos incorrectos y pulsa **Guardar evento**. Para contrastar el evento con una escena selecciónalo también en la ficha de esa escena. Para eliminarlo abre el evento y revisa la confirmación.
+
+### Cronología visual
+
+Abre **Línea de tiempo → Cronología visual**. Usa **Orden narrativo** para seguir el relato y **Orden cronológico** para reconstruir cuándo sucede cada cosa. Es útil para comprobar un recuerdo contado varios capítulos después.
+
+Cambia la escala entre meses, días y horas. En la escala mensual los días relativos se agrupan en intervalos de 30 días. Examina las apariciones por personaje, filtra por personaje, lugar o trama y pulsa una tarjeta para abrirla. Si faltan elementos, quita los filtros y verifica fechas y vínculos. **← Eventos** vuelve al listado.
+
+### Tableros Kanban
+
+Un tablero organiza tareas de trabajo. Cada libro puede tener varios, por ejemplo «Investigación» y «Revisión final».
+
+1. Abre **Kanban → + Nuevo tablero**. Ponle nombre y ábrelo. Puedes modificar el título desde la lista o dentro del tablero.
+2. Usa **+ Columna** y nombra las etapas, por ejemplo «Pendiente», «En curso» y «Hecho». Arrastra el asa de una columna al espacio entre otras para reordenarlas.
+3. Añade una **+ Tarea** en la columna inicial. Abre la tarjeta y completa título, descripción, inicio, fin estimado y color de fondo. Puedes quitar el color. Guarda o cancela la edición.
+4. Arrastra las tareas entre columnas o dentro de una misma columna. Desplázate horizontalmente si el tablero es ancho. **← Tableros** vuelve a la lista.
+
+Mover una tarea a «Hecho» es independiente del estado de una escena. Antes de eliminar una columna mueve las tarjetas que quieras conservar. Eliminar la columna también borra sus tareas. Revisa igualmente el nombre antes de eliminar un tablero.
+
+### Extras
+
+En **Extras → + Nuevo extra** crea un texto complementario, por ejemplo un glosario o una carta que quizá incorpores al relato. Dale un título, escribe con el editor y pulsa **Guardar extra**. Vuelve a la lista para abrir otro o eliminar uno que ya no necesites.
+
+Los extras se pueden localizar desde la búsqueda global. Aparecen en Material de planificación. Si una carta debe leerse entre dos capítulos, copia su contenido al manuscrito.
+
+### Notas
+
+En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala de forma que puedas buscarla, por ejemplo «Revisar mareas». Escribe el contenido, pulsa **Guardar nota** y vuelve a la lista. Abre la entrada para actualizarla o usa la cruz para eliminarla.
+
+Las notas también están disponibles en **Consultar** mientras escribes. Para una observación que deba permanecer anclada a una frase, crea un comentario. Revisa las notas antes de compartir una exportación de planificación.
+
+## Continuidad y análisis
+
+### Continuidad narrativa
+
+En **Herramientas → Continuidad** se comparan datos que has registrado en fichas e historiales. La aplicación no deduce hechos a partir de la prosa. Un panel vacío también puede significar que faltan fechas, personas o registros.
+
+**Probar una contradicción**
+
+1. Crea a Ana y dos lugares, Puerto y Faro. Abre dos fichas de escena del mismo día y marca a Ana como presente en ambas.
+2. En la primera indica Puerto de 09:00 a 11:00 y en la segunda Faro de 10:00 a 10:30. Guarda las fichas. Abre Continuidad y filtra por Ana.
+3. Pulsa el título de una escena para leerla o **Ficha** para corregirla sin salir del panel. Si la segunda ocurre al mediodía, cambia su horario completo y guarda. El solapamiento debería desaparecer.
+
+**Interpretar el panel**
+
+- Filtra por prioridad, capítulo o personaje. Usa **Mostrar más avisos** para recorrer una lista larga. Si el aviso enlaza un evento, pulsa **Ver evento** para comprobarlo.
+- **Alta** señala, entre otros casos, coincidencias en lugares distintos, intervalos invertidos, apariciones antes del nacimiento o después de la muerte y contradicciones fechadas de conocimiento o disponibilidad.
+- **Media** incluye eventos fuera de la fecha de su escena, desplazamientos rápidos y usos con otro portador registrado.
+- **Informativa** ayuda a revisar retrocesos temporales del presente o posibles conflictos estimados por orden de manuscrito. Los saltos al pasado y las anticipaciones se sitúan en su fecha narrativa. Sueños y recuerdos quedan fuera de los controles de presencia y eventos.
+
+En **Descartar o marcar como intencional**, anota por qué aceptas la diferencia. Elige **Descartar** si no procede o **Es intencional** si es una decisión narrativa. Desde **Decisiones anteriores** pulsa **Restaurar aviso** para revisarlo de nuevo. Si cambian los datos de origen, una decisión puede dejar de aplicarse.
+
+Activa **Mostrar avisos en el editor** para consultar el contador y los detalles desde capítulos y escenas. Esta preferencia se guarda en el navegador.
+
+### Fechas y calendario ficticio
+
+Usa un sistema coherente en escenas, personajes y eventos para que se puedan comparar.
+
+- **Civil.** Escribe 24/05/2026 o 2026-05-24.
+- **Relativo.** Si importa cuánto tiempo ha pasado, utiliza Día 1, Día 2 y así sucesivamente.
+- **Ficticio.** En **Continuidad → Calendario ficticio**, escribe un nombre, pulsa **+ Mes** y registra en orden cada nombre y duración en días. Evita nombres repetidos. Quita filas incorrectas y pulsa **Guardar calendario**. Si el primer mes es Bruma, escribe **3 Bruma 12** para el tercer día de ese mes en el año 12.
+
+La duración de cada mes se repite cada año. Revisa las etiquetas anteriores si cambias los nombres o la duración de los meses. La fecha escrita se conserva como texto. Dos sistemas distintos no tienen una equivalencia automática.
+
+Para ordenar descubrimientos y movimientos se comparan primero las fechas compatibles y, en el mismo día, las horas conocidas. Cuando no bastan esos datos se utiliza el orden del manuscrito y los avisos afectados son orientativos.
+
+### Qué sabe cada personaje
+
+Sirve para detectar que alguien utiliza una pista antes de descubrirla. Crea al personaje y las escenas antes de registrar su conocimiento.
+
+1. En **Continuidad → Qué sabe cada personaje**, crea un dato con un nombre preciso como «Código de la caja» y una descripción.
+2. Añade un registro con la escena del descubrimiento, **Descubre** y Ana. Añade otro con la escena de apertura, **Usa la información** y la misma persona.
+3. Guarda el dato. Si Ana abre la caja el lunes y descubre la combinación el martes, el aviso enlazará el uso y el primer descubrimiento. Comprueba si falta una escena previa o si debes cambiar las fechas.
+4. Vuelve a abrir el dato para añadir, corregir o quitar registros. Puedes registrar en la misma ficha cuándo lo supo cada personaje. El descubrimiento de otra persona no cuenta como el de Ana.
+
+Para trabajar desde **Ficha de escena**, añade el registro, comprueba la escena propuesta, pulsa **Aplicar a la ficha** y guarda la ficha. Sin un descubrimiento y un uso registrados para la misma persona no hay una secuencia que contrastar.
+
+### Reglas de continuidad
+
+En **Continuidad → Reglas de continuidad** elige qué contradicciones comprobar en el libro actual. Desactivar una regla oculta sus avisos y conserva los datos. Para una sola excepción usa la decisión de la tarjeta correspondiente.
+
+- **Objetos y conocimiento.** Controla el uso o entrega de objetos no disponibles y el uso de información antes del descubrimiento.
+- **Presencia y trayectos.** Revisa coincidencias en lugares distintos y desplazamientos demasiado rápidos. El mínimo inicial es 15 minutos. Con ese valor, salir a las 10:00 y llegar a otro lugar a las 10:10 genera un aviso. Se necesitan horarios conocidos. El cálculo no utiliza distancias.
+- **Vida del personaje.** Activa por separado las apariciones antes de nacer y después de morir. Si son habituales las resurrecciones, puedes desactivar la segunda.
+- **Cronología.** Controla retrocesos narrativos, intervalos que terminan antes de comenzar y eventos fuera de fecha.
+
+Define un número entero positivo de minutos y pulsa **Guardar reglas**. Si existen teletransportes, puedes desactivar el control de trayectos. **Restablecer** vuelve a marcar todas las reglas y recupera los 15 minutos. Guarda para confirmar.
+
+### Informe de continuidad
+
+Despliega **Continuidad → Exportar informe**. El informe reúne todos los avisos del libro y las decisiones anteriores, incluidas las que ya no se aplican. Los filtros visibles no limitan el informe. Revisa las justificaciones antes de enviarlo a otras personas.
+
+Elige **Imprimir / PDF** para imprimir o guardar una copia, **Word (DOCX)** para editar el informe o **CSV** para filtrar filas por estado y prioridad en una hoja de cálculo. Consulta las escenas de cada fila para localizar el problema en la aplicación.
+
+### Análisis del libro
+
+Abre **Herramientas → Análisis** o accede desde el panel de progreso. La **Salud narrativa** es un indicador sobre 100 acompañado de fortalezas. Úsalo para localizar información que falta. La calidad literaria queda a tu criterio.
+
+- **Resumen** cuenta palabras, capítulos, escenas, personajes y personajes con vínculos. Estima el tiempo de lectura a 200 palabras por minuto, aunque uses otro ritmo en el lector.
+- **Detalle** señala capítulos sin objetivo, escenas vacías y personajes o eventos sin vínculos. El contador del menú destaca los avisos y deja fuera las sugerencias informativas.
+- **Línea de tiempo** ayuda a localizar órdenes duplicados, eventos sin posición clara y posibles contradicciones entre fechas y orden.
+
+Completa los datos en la sección de origen y vuelve a abrir el análisis. Para investigar si el personaje podía estar allí o conocer un secreto, abre Continuidad.
+
+### Relaciones
+
+Crea primero los dos elementos. Abre **Herramientas → Relaciones → + Nueva relación**. Elige el tipo, selecciona ambos extremos, añade una descripción cuando corresponda y pulsa **Vincular**. Para una escena, elige primero su capítulo.
+
+- Puedes unir personaje con capítulo, escena, evento u otro personaje. En un vínculo familiar, la persona A cumple el rol indicado respecto a B. Si A es la madre de B, elige a la madre primero.
+- También puedes unir dos eventos, vincular una trama con un personaje, evento o capítulo, y relacionar un lugar con un personaje, trama o evento.
+- **Vínculos rápidos** ofrece los cuatro casos frecuentes de personaje con capítulo, personaje con escena, evento con evento y personaje con personaje.
+
+Busca por nombre, descripción o varias palabras, con o sin tildes. Combina tipo y visibilidad. Recorre las páginas de 20, empezando por las conexiones recientes. **Limpiar** restablece los filtros.
+
+Despliega una fila para editar la descripción, ocultar o mostrar el vínculo en el mapa o eliminarlo. Ocultar conserva la relación para los análisis. Eliminar retira la conexión.
+
+### Mapa y árbol de relaciones
+
+Abre **Mapa / grafo** para explorar cómo se conectan las fichas. Cada nodo representa un elemento y cada línea una relación visible.
+
+1. En **Solo personajes**, selecciona una raíz. La red muestra las personas conectadas a ella. Consulta la leyenda de colores para distinguir parentescos y otros vínculos. Para construir un árbol familiar, registra antes los roles en Relaciones.
+2. Arrastra el fondo para recorrer la red. Usa la rueda o los botones de zoom para acercarte. **Raíz** centra el personaje inicial y **⊙** ajusta toda la red.
+3. Prueba **Personajes + capítulos** para ver su participación o **Todo** para ampliar el conjunto y consultar la representación por anillos.
+
+Si falta una persona, comprueba la raíz, el tipo de vista, los vínculos y su visibilidad en Relaciones.
+
+## Guardar, recuperar y compartir
+
+### Autoguardado y conflictos
+
+El espacio de trabajo o **workspace** es el conjunto de tus libros y tu perfil. Se guarda en el almacenamiento local del navegador. Comprueba el indicador de la cabecera antes de cerrar.
+
+El autoguardado espera la pausa indicada en Ajustes. Si escribes sin parar, intenta guardar cada 10 segundos o al cumplirse el intervalo configurado si es mayor. También lo intenta al ocultar la pestaña. Para solicitarlo ahora pulsa **Ctrl o ⌘ + S**. Un cierre brusco puede perder cambios pendientes.
+
+**Si hay un conflicto entre pestañas**, evita seguir editando en las dos. La aplicación bloquea la sobrescritura de una versión más reciente. Descarga el respaldo de los cambios pendientes antes de recargar. Después importa con nuevos identificadores para comparar ambas copias.
+
+Si el guardado falla, mantén abierta la sesión, intenta descargar el JSON y comprueba el espacio disponible. Evita borrar los datos del sitio para solucionar un error de guardado.
+
+### Historial de una escena
+
+Abre una escena y elige **Historial → Guardar versión** antes de probar otro final. Al empezar a modificar una escena con contenido ya guardado también se conserva el estado anterior.
+
+Selecciona una versión por fecha y título. Compara **Versión elegida** con **Actual** y pulsa **Restaurar versión** si quieres recuperar el título y el texto. El estado sustituido se guarda también. Se conservan hasta 20 versiones por escena y viajan en el JSON. Para recuperar varios capítulos juntos consulta las versiones del libro.
+
+### Historial y snapshots del libro
+
+Un **snapshot** es una copia de un libro en un momento concreto. Úsalo antes de una reescritura amplia. Con el libro abierto pulsa **Guardar snapshot** en la cabecera o entra en **Historial / snapshots**, escribe un nombre reconocible y guarda. En Ajustes puedes programar versiones automáticas del libro abierto.
+
+1. En **Comparar snapshots** selecciona dos versiones distintas como A y B. Pulsa **Comparar** para revisar diferencias de palabras, estructura y capítulos modificados.
+2. Guarda el trabajo actual y elige **Restaurar…** en la versión que buscas. La confirmación sustituye el libro actual y conserva una versión **Antes de restaurar**.
+3. Elimina versiones antiguas solo si ya no las necesitas. Eliminar un snapshot es definitivo.
+
+Los snapshots permanecen en el mismo espacio de trabajo. Para conservarlos fuera del dispositivo descarga un respaldo JSON.
+
+### Papelera
+
+Abre **Papelera** desde la biblioteca o desde Capítulos. Busca el libro, capítulo o escena eliminado y pulsa **Restaurar**. Si también se borró el contenedor, recupera primero el libro, después el capítulo y por último la escena.
+
+**Eliminar definitivamente** borra la entrada sin posibilidad de restaurarla desde la papelera. Otros elementos como notas o tareas no tienen esta vía de recuperación. Antes de una limpieza importante, guarda una versión del libro.
+
+La papelera pertenece al navegador y queda fuera del JSON. Recupera cualquier fragmento que quieras trasladar antes de exportar la biblioteca.
+
+### Exportar la biblioteca en JSON
+
+Elige este archivo para mudarte a otro equipo, proteger tu trabajo o recuperar el proyecto con su estructura editable.
+
+1. Confirma los formularios abiertos y espera **Al día**. Vuelve a la biblioteca y pulsa **Exportar workspace (JSON)** o usa el botón equivalente en Ajustes.
+2. Busca el archivo descargado, normalmente **narrative-lab-workspace.json**. Comprueba que tenga contenido. Renómbralo con la fecha sin cambiar la extensión y guarda otra copia en una ubicación segura.
+3. Para verificar una copia sin alterar tu biblioteca, impórtala en un perfil vacío del navegador. Comprueba títulos, texto, imágenes y relaciones.
+
+Incluye el perfil y todos los libros con sus textos, fichas, imágenes guardadas, relaciones, tableros, anotaciones, marcadores, banco, historiales y datos de continuidad. Puede contener información privada de varias obras. Para enviar solo el relato elige **Exportar libro**.
+
+Quedan fuera las preferencias del navegador, el diccionario, las posiciones locales, la papelera y el guardado anterior de recuperación. El recordatorio de copia aparece si no hay registro o han pasado al menos 14 días. Verifica el archivo real en Descargas.
+
+En **Ajustes → Descargar respaldos JSON automáticamente**, activar un intervalo solicita la primera descarga. La siguiente se solicita al guardar cambios una vez transcurrido el intervalo. Si no aparece, revisa los permisos de descargas automáticas del sitio.
+
+### Importar y fusionar JSON
+
+Primero exporta tu biblioteca actual, incluso si vas a fusionar. Vuelve a **Biblioteca → Importar workspace…**, selecciona el archivo JSON de la aplicación y elige cómo tratar los libros entrantes. Los conflictos se deciden por el identificador interno de cada libro, aunque hayas cambiado el título.
+
+- **Fusionar (nuevos ids si hay conflicto)** conserva los libros locales y agrega los importados. Si uno coincide, crea otra copia. Elige esta opción si quieres comparar dos versiones sin perder ninguna.
+- **Fusionar (por id)** conserva los libros que solo estaban en tu biblioteca, añade los nuevos y sustituye íntegramente cada libro coincidente por el del archivo. No combina párrafos ni decide cuál versión es más reciente.
+- **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo.
+
+**Atención al perfil.** Las fusiones también cargan el perfil del respaldo. Comprueba Autor después de importar, especialmente si la copia es antigua. La papelera local se mantiene aparte.
+
+Por ejemplo, si tu biblioteca contiene A y B y el respaldo contiene otra versión de B y un libro C, conservar ambas copias deja A, B, B importado y C. Fusionar por identificador deja A, B importado y C. Reemplazar deja solo B importado y C.
+
+La aplicación admite respaldos anteriores y mantiene el esquema 7. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
+
+### Recuperación local y borrado
+
+Si acabas de guardar por error, evita más cambios. En **Ajustes → Recuperación local**, pulsa **Descargar versión anterior (JSON)** si hay una disponible. Cada nuevo guardado reemplaza esa copia. Descarga también el estado actual e importa el anterior conservando ambos libros si quieres compararlos.
+
+**Antes de eliminar todos los datos**
+
+1. Recupera de la papelera lo que necesites. Descarga y comprueba una copia JSON fuera del navegador.
+2. Abre **Ajustes → Zona de peligro → Eliminar datos del navegador…**. Puedes cancelar, solicitar la descarga de una copia antes de borrar o continuar sin descargar nada. Esta última opción pide otra confirmación.
+3. El borrado elimina la biblioteca local, el perfil, los historiales locales, la papelera, la recuperación y las preferencias. Para reconstruir el trabajo necesitarás un respaldo externo.
+
+Si aparece una biblioteca vacía inesperadamente, comprueba primero dirección, puerto, navegador y perfil. Evita reemplazar datos hasta saber dónde está la biblioteca que buscas.
+
+### Exportar manuscrito y planificación
+
+**Elige qué vas a entregar**
+
+- **Herramientas → Exportar libro** reúne prólogo, capítulos con sus escenas y epílogo. Revisa qué capítulos y escenas excluiste. Los textos de planificación se exportan por separado.
+- **Exportar capítulo completo** incluye primero su texto propio y después las escenas incluidas, en orden.
+- **Exportar** en la barra del editor permite elegir el fragmento actual, el capítulo completo cuando corresponda o el libro. En una escena elige **Solo esta escena**. En el texto de capítulo elige **Solo el texto del capítulo** para omitir sus escenas. Otros fragmentos individuales se imprimen como PDF.
+- **Exportar** desde el lector abre las opciones del manuscrito.
+- **Material de planificación** reúne sinopsis, contexto, reglas, personajes, extras y notas. Elige PDF, DOCX, TXT o EPUB. Para una ficha individual usa Personajes. Para todos los datos de trabajo usa JSON.
+
+Activa **Mostrar títulos de escenas** o **Mostrar objetivos del capítulo** cuando quieras que aparezcan en la salida correspondiente. Ambas opciones están desmarcadas por defecto. Si falta texto, comprueba el alcance elegido, las exclusiones y el banco de escenas.
+
+**Elige el formato**
+
+- **Markdown (.md)** sirve para continuar trabajando con texto y marcas de estructura.
+- **Texto (.txt)** prioriza las palabras y los saltos de párrafo. Pierde estilos como negrita o fuente.
+- **PDF (imprimir)** abre la impresión del navegador. Revisa la vista previa, selecciona una impresora o **Guardar como PDF** y confirma el destino. Si aparecen URL o fechas del navegador, revisa los encabezados y pies de impresión.
+- **Word (.docx)** crea un documento editable. Revisa las fuentes disponibles en el equipo receptor.
+- **EPUB** produce un libro electrónico básico. Pruébalo en el lector de destino porque puede redistribuir párrafos y cambiar la tipografía.
+
+Para ajustar la salida paginada revisa la hoja y los márgenes del editor. El zoom de pantalla y las preferencias del lector no determinan el tamaño de impresión. Abre el archivo descargado y revisa el principio, un cambio de capítulo y el final antes de compartirlo.
+
+## Ayuda
+
+### Guía de escritura
+
+Abre **Guía de escritura** en la biblioteca o en la sección Guía de un libro. Explora las categorías y pulsa un artículo para leerlo. **← Índice de la guía** vuelve a la selección.
+
+Para trabajar la motivación de Ana, busca los artículos de personajes. Si estás decidiendo dónde cortar un capítulo, revisa los de estructura. La guía también trata fundamentos, géneros y ambientación. Para aprender a utilizar un botón o recuperar datos, abre el Manual de usuario.
+
+### Manual de usuario
+
+Abre **Guía → Manual de usuario** dentro del libro o pulsa **Manual de usuario** en la biblioteca. Si la barra está contraída, busca el icono de libro con marcador.
+
+En el índice, escribe una palabra como «llave», «JSON» o «márgenes» para buscar en títulos y explicaciones. Pulsa un tema para leerlo. Usa **Anterior** y **Siguiente** para continuar en el orden del manual o **Volver al índice** para elegir otro tema. Borra la búsqueda para recuperar el índice completo.
+
+Las consultas de ayuda no cambian los datos del libro. Guarda primero los formularios pendientes y vuelve a la sección que necesites desde la barra lateral.

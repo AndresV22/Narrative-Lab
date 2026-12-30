@@ -37,12 +37,19 @@ Esta regla también se aplica a `git commit --amend` y a cualquier herramienta, 
 
 ## 5. Diseño y experiencia de usuario
 
+- Diseña cada herramienta para quien abre la aplicación por primera vez. La interfaz debe dejar claro para qué sirve, cómo empezar y qué resultado esperar sin tener que consultar el manual.
+- Usa nombres descriptivos y lenguaje sencillo. Cuando una función requiera explicación, incluye un ejemplo narrativo breve junto a los controles. En las vistas vacías, indica el primer paso y facilita la acción correspondiente.
+- Durante las pruebas, recorre el flujo desde cero y comprueba que se entiendan los datos necesarios, el efecto de cada acción y cómo aprovechar las opciones disponibles sin saturar la pantalla.
+
 - Mantén la coherencia visual en los cuatro temas y respeta las preferencias de accesibilidad.
 - Prioriza una experiencia de escritura cómoda y libre de distracciones.
 - Solicita autorización antes de eliminar funcionalidades existentes.
 
 ## 6. Documentación y versiones
 
+- Al añadir una funcionalidad, crea un `README.md` en su carpeta. Si su implementación se reparte entre varias capas y no tiene carpeta propia, usa `docs/features/<nombre>/README.md`. Enlázalo desde `docs/features/README.md` e indica qué hace, cómo acceder, cómo usarla, qué resultado esperar y qué módulos la implementan.
+- Cada vez que añadas o cambies una funcionalidad, actualiza su README y el `USER_MANUAL.md` de la raíz, incluido su índice clickeable. Escribe para principiantes, con los nombres reales de la interfaz, ejemplos y advertencias sobre cambios de datos cuando proceda.
+- La aplicación carga el mismo `USER_MANUAL.md`. Usa `##` para bloques y `###` para temas, con párrafos, negritas y listas simples separadas por líneas en blanco. Comprueba los enlaces y verifica el índice, la búsqueda y la lectura en **Guía → Manual de usuario**.
 - Actualiza `README.md` y `CHANGELOG.md` cuando corresponda. Respeta el formato existente del historial de cambios.
 - Si el usuario aún no ha indicado la versión, pregúntale antes de asignarla.
 - En cada cambio de versión actualiza también la versión visible en **Ajustes**. Sincroniza `package.json`, las dos entradas raíz de `package-lock.json` y `CHANGELOG.md`. Mantén `__APP_VERSION__` conectado a `package.json` mediante Vite y verifica en Chrome que Ajustes muestre la versión correcta.

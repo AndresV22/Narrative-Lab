@@ -328,6 +328,17 @@ export function renderMain(app) {
   const { main } = app.els;
   app.disposeEditor();
 
+  if (app.state.view === 'userManual') {
+    main.innerHTML = '<p class="nl-view" role="status">Abriendo el manual…</p>';
+    const loading = main.firstElementChild;
+    import('./views/user-manual.js').then(({ showManual }) => {
+      if (main.contains(loading)) showManual(main);
+    }).catch(() => {
+      if (main.contains(loading)) loading.textContent = 'No se pudo abrir el manual. Recarga la aplicación e inténtalo de nuevo.';
+    });
+    return;
+  }
+
   if (app.state.view === 'writingGuide') {
     main.innerHTML = renderWritingGuide(app);
     return;
@@ -539,6 +550,27 @@ export function renderMain(app) {
       return;
     }
     main.innerHTML = renderHighlightsList(book);
+    return;
+  }
+  if (v === 'objects') {
+    main.innerHTML = '<div class="nl-view nl-organize nl-continuity"><h2>Objetos</h2><section></section></div>';
+    const list = main.querySelector('section');
+    import('./story-records.js').then(({ manageRecords }) => {
+      if (!main.contains(list)) return;
+      manageRecords(book, 'storyObjects', (key, items) => {
+        book[key] = items;
+        app.persist();
+        app.refresh();
+      }, null, list);
+    });
+    return;
+  }
+  if (v === 'continuity') {
+    main.innerHTML = '<p class="nl-view" role="status">Revisando continuidad…</p>';
+    const loading = main.firstElementChild;
+    import('./continuity.js').then(({ showContinuity }) => {
+      if (main.contains(loading)) showContinuity(app, book, main);
+    });
     return;
   }
   if (v === 'analysis') {

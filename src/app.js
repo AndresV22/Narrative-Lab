@@ -927,6 +927,14 @@ export class App {
     });
     if (!ok) return;
     book.events = (book.events || []).filter((e) => e.id !== eventId);
+    const unlink = (item) => {
+      if (item.eventIds) item.eventIds = item.eventIds.filter((id) => id !== eventId);
+    };
+    for (const chapter of book.chapters) {
+      unlink(chapter);
+      chapter.scenes.forEach(unlink);
+    }
+    for (const entry of book.sceneBank || []) unlink(entry.scene);
     if (this.state.timelineEventId === eventId) this.state.timelineEventId = null;
     book.relationships = (book.relationships || []).filter((r) => {
       if (r.from.kind === 'event' && r.from.id === eventId) return false;

@@ -2,6 +2,27 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.4.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.4.0) — 2026-12-30
+
+### Ayuda y documentación
+
+- La biblioteca y la sección Guía de cada libro permiten abrir el manual de usuario, buscar por título o contenido y recorrer los temas desde un índice interactivo.
+- El [manual](USER_MANUAL.md) y los [README por funcionalidad](docs/features/README.md) incluyen pasos, ejemplos y orientación sobre respaldos y recuperación.
+
+### Continuidad narrativa · Etapa 2
+
+- **Qué sabe cada personaje** compara cuándo descubre y cuándo usa un dato cada personaje. Objetos muestra el historial de portadores, lugares y estados, y avisa de usos o entregas incompatibles.
+- Ambas herramientas están disponibles en Continuidad y en la ficha de escena. Objetos también tiene una sección propia en Notas del autor. Los registros usan fechas y horas comparables o, cuando faltan, el orden del manuscrito con un aviso orientativo.
+- Cada libro permite elegir qué comprobar y ajustar el tiempo mínimo de desplazamiento. El informe completo de avisos y decisiones se puede imprimir, guardar como PDF o descargar en DOCX y CSV.
+- Los nuevos datos son opcionales y se conservan al importar y volver a exportar respaldos del esquema 7.
+
+### Continuidad narrativa · Etapa 1
+
+- Las fichas de escena incorporan horarios, fecha final, tipo temporal y eventos relacionados. Cada libro puede definir su calendario ficticio y usar también fechas civiles y días relativos.
+- Continuidad permite revisar conflictos de presencia, desplazamientos y fechas, abrir ambas escenas y justificar o restaurar excepciones. El editor ofrece avisos opcionales.
+- Línea de tiempo incorpora una cronología visual con filtros, zoom y orden narrativo o cronológico. La ficha de personaje muestra apariciones, ausencias, lugares, edad y estado vital.
+- Se conservan el esquema de los respaldos y las fechas libres de libros anteriores. Las nuevas propiedades son opcionales.
+
 ## [1.3.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.3.0) — 2026-12-30
 
 ### Lectura y revisión
