@@ -19,7 +19,11 @@ export function manageRecords(book, key, onSave, scene, listHost) {
   const records = book[key] || [];
   const isObject = key === 'storyObjects';
   const actions = isObject ? objectActions : knowledgeActions;
-  const title = isObject ? 'Objetos' : 'Conocimiento';
+  const title = isObject ? 'Objetos' : 'Qué sabe cada personaje';
+  const guide = isObject ? '' : `<div class="text-sm space-y-2 mb-3">
+    <p>¿Un personaje usa una pista antes de descubrirla? Añade dos registros para el mismo personaje y dato. Elige <strong>Descubre</strong> en una escena y <strong>Usa la información</strong> en la otra.</p>
+    <p>Por ejemplo, si Ana abre la caja con el código el lunes y lo descubre el martes, Continuidad te avisará. Solo se comparan los registros que añades.</p>
+  </div>`;
   const singular = isObject ? 'objeto' : 'dato';
   let dialog = listHost ? null : panel(title, '');
   const characters = people(book);
@@ -57,7 +61,7 @@ export function manageRecords(book, key, onSave, scene, listHost) {
   }
   function list() {
     const body = listHost || dialog.querySelector('section');
-    body.innerHTML = `<p class="text-sm text-nl-muted">${isObject ? 'Estado, portador y lugar tras el último cambio registrado.' : 'Registra qué descubre o usa cada personaje y en qué escena.'}</p>
+    body.innerHTML = `${isObject ? '<p class="text-sm text-nl-muted">Estado, portador y lugar tras el último cambio registrado.</p>' : guide}
   ${scene ? `<p>Escena actual · ${esc(scene.title)}</p>` : ''}
   <button data-create-record>+ Nuevo ${singular}</button>
   <div class="nl-record-list">${records
@@ -77,7 +81,7 @@ export function manageRecords(book, key, onSave, scene, listHost) {
     const body = dialog.querySelector('section');
     const draft = record ? structuredClone(record) : { id: uuid(), entries: [] };
     dialog.scrollTop = 0;
-    body.innerHTML = `<div class="nl-fields">
+    body.innerHTML = `${guide}<div class="nl-fields">
     <label class="wide">${isObject ? 'Nombre del objeto' : 'Información o secreto'}<input data-record-title required value="${esc(draft.title)}"></label>
     <label class="wide">Descripción<textarea data-description rows="2">${esc(draft.description)}</textarea></label>
    ${

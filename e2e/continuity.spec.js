@@ -213,7 +213,8 @@ test('conocimiento desde continuidad y edición desde la ficha sin perder el bor
   page: p,
 }) => {
   await open(p);
-  await p.click('[data-records=knowledgeFacts]');
+  await p.getByRole('button', { name: /Qué sabe cada personaje/ }).click();
+  await expect(p.getByText(/si Ana abre la caja/)).toBeVisible();
   await p.fill('[data-record-title]', 'El mapa');
   await addEntry(p, 's', 'use');
   await addEntry(p, 't', 'learn');

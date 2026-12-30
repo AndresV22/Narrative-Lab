@@ -279,7 +279,7 @@ En **Personajes → Ficha del personaje → Continuidad** puedes consultar la pr
 
 #### Conocimiento y objetos
 
-- En **Continuidad → Conocimiento**, crea un dato o secreto. Añade un registro para la escena en que un personaje lo descubre y otro para la escena en que lo usa. Si lo utiliza antes de descubrirlo, el aviso enlaza las dos escenas. Solo se contrastan registros del mismo personaje.
+- En **Continuidad → Qué sabe cada personaje**, crea un dato o secreto. Añade un registro para la escena en que un personaje lo descubre y otro para la escena en que lo usa. Si lo utiliza antes de descubrirlo, el aviso enlaza las dos escenas. Solo se contrastan registros del mismo personaje.
 - En **Notas del autor → Objetos** o **Continuidad → Objetos**, añade una descripción, una imagen opcional y el estado, portador y lugar iniciales. Registra entregas, traslados, usos, pérdidas, recuperaciones, destrucciones y reparaciones. El historial permite detectar, por ejemplo, que alguien usa una llave perdida o que la lleva otro personaje.
 
 También puedes abrir ambas herramientas desde **Ficha de escena**. Al añadir un registro se preselecciona esa escena. Pulsa **Aplicar a la ficha** y luego **Guardar ficha**. Si cierras la ficha sin guardarla, se descartan los cambios.

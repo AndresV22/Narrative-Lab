@@ -40,7 +40,7 @@ export function showContinuity(app, book, main) {
  <h2>Continuidad narrativa</h2>
  <p>Contrasta las fichas de escena con los personajes y los eventos del libro.</p>
  <div class="nl-actions">
- <button data-records="knowledgeFacts">Conocimiento · ${book.knowledgeFacts?.length || 0}</button>
+ <button data-records="knowledgeFacts">Qué sabe cada personaje · ${book.knowledgeFacts?.length || 0}</button>
  <button data-records="storyObjects">Objetos · ${book.storyObjects?.length || 0}</button>
  <button data-rules>Reglas de continuidad${book.continuityRules?.disabled.length ? ' · ' + book.continuityRules.disabled.length + (book.continuityRules.disabled.length === 1 ? ' inactiva' : ' inactivas') : ''}</button>
  <button data-calendar>Calendario ficticio${book.storyCalendar ? ' · ' + esc(book.storyCalendar.name) : ''}</button>
