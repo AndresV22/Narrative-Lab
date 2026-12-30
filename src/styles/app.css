@@ -841,3 +841,57 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
   ::highlight(nl-advice) {text-decoration:underline dotted #c98818}
   ::highlight(nl-info) {text-decoration:underline dashed #538dd7}
 }
+
+/* Planificación de la escritura */
+.nl-writing { max-width: 62rem; margin-inline: auto; }
+.nl-writing h3 { font-weight: 600; }
+.nl-writing article { border-left-color: rgb(var(--nl-accent)); }
+.nl-writing article > :is(p, button, label), .nl-writing details { display:block; margin-block:.6rem; }
+.nl-writing :is(label,summary) { font-size:.87rem; }
+.nl-writing .nl-tabs { justify-content:flex-start; margin-block:1rem; }
+.nl-writing .nl-tabs button[aria-pressed=true], .nl-writing button.nl-primary {
+  color:rgb(var(--nl-accent)); background:rgb(var(--nl-accent)/.1); border-color:currentColor;
+}
+.nl-writing .nl-plan-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.65rem; margin:1rem 0; }
+.nl-writing .nl-plan-grid section { background:rgb(var(--nl-surface)); padding:1rem; border-radius:.8rem; }
+.nl-writing strong { font:600 1.8rem 'Crimson Pro',serif; }
+.nl-writing progress { display:block; width:100%; height:.65rem; margin-block:.5rem; accent-color:rgb(var(--nl-accent)); }
+.nl-writing :is(label,fieldset) { min-width:0; }
+.nl-writing [data-breaks] > div { align-items:end; margin-bottom:.7rem; }
+.nl-writing [data-breaks] label { flex:1 1 9rem; }
+.nl-writing input { accent-color:rgb(var(--nl-accent)); }
+@media(max-width:760px){.nl-writing .nl-fields{grid-template-columns:minmax(0,1fr)}}
+.nl-manuscript form.nl-fields {display:grid; position:static; align-items:end;}
+.nl-writing textarea { background:rgb(var(--nl-raised)); border:1px solid rgb(var(--nl-border)); border-radius:.55rem; padding:.65rem; resize:vertical; color:inherit }
+
+.nl-writing [data-calendar] { margin:1rem auto; max-width:42rem; }
+.nl-writing .nl-month { display:grid; grid-template-columns:repeat(7,minmax(0,1fr));gap:.22rem;text-align:center; }
+.nl-writing .nl-month button { padding:.2rem 0; font-variant-numeric:tabular-nums; }
+.nl-month small { display:block; font-size:.73rem; overflow:hidden; text-overflow:ellipsis; }
+.nl-month [data-shade="1"] { --shade:.12 }
+.nl-month [data-shade="2"] { --shade:.24 }
+.nl-month [data-shade="3"] { --shade:.36 }
+.nl-month [data-shade="4"] { --shade:.5 }
+.nl-writing .nl-month button[data-day] {background:rgb(var(--nl-accent)/var(--shade,.025));}
+.nl-writing .nl-month small {color:inherit;}
+.nl-month [aria-current=date] {font-weight:800;text-decoration:underline;}
+.nl-month [aria-pressed=true] {outline:2px solid rgb(var(--nl-accent));}
+.nl-writing [data-period][aria-pressed=true] {border-color:rgb(var(--nl-accent));color:rgb(var(--nl-accent));}
+.nl-year { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:1rem; }
+.nl-year .nl-month button {aspect-ratio:1; border-radius:.25rem;}
+.nl-year h4,.nl-writing [data-caption] {text-transform:capitalize;}
+.nl-writing [data-detail] {border-top:1px solid rgb(var(--nl-border));padding-top:1rem;font-size:.85rem}
+.nl-writing [data-detail] button {margin-top:.65rem}
+
+.nl-bar {display:grid; grid-template-columns:minmax(5rem,31%) 1fr minmax(3rem,auto); align-items:center; gap:.6rem; margin:.55rem 0; font-size:.83rem}
+.nl-bar i {display:block; height:.65rem; background:rgb(var(--nl-accent)); border-radius:.3rem}
+.nl-bar i.negative {background:repeating-linear-gradient(45deg,rgb(var(--nl-accent)) 0 3px,transparent 3px 5px)}
+.nl-bar b {text-align:right;font-variant-numeric:tabular-nums}
+.nl-writing [data-trends] h3 {margin-top:1.3rem}
+
+[data-session-timer]:not(:empty) { background:rgb(var(--nl-raised)); padding:.55rem; font-size:.77rem; text-align:center; font-variant-numeric:tabular-nums; }
+[data-session-timer] div { display:flex; flex-wrap:wrap; gap:.35rem; justify-content:center; margin-top:.4rem; }
+[data-session-timer] button { border:1px solid rgb(var(--nl-border)); background:rgb(var(--nl-surface)); padding:.25rem .45rem; border-radius:.4rem; }
+[data-session-timer] button:hover { color:rgb(var(--nl-accent)); }
+[data-session-timer] output { color:rgb(var(--nl-accent)); }
+.nl-sidebar-collapsed [data-session-timer] {display:none}

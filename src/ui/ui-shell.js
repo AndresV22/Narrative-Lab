@@ -1,3 +1,4 @@
+import { progress as writingProgress } from '../domain/writing-plan.js';
 import { continuousReading } from './manuscript-tools.js';
 /**
  * Shell, barra lateral y panel derecho — Narrative Lab
@@ -352,12 +353,14 @@ export function renderSidebar(app) {
 
   sidebar.innerHTML = `
     ${bookHeader}
+    <div data-session-timer></div>
     ${!collapsed ? exportReminderBanner() : ''}
     <div class="p-2 space-y-0.5 nl-scroll overflow-y-auto flex-1 min-h-0" data-sidebar-nav>
       <p class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Plan</p>
       ${nav('prologue', 'Prólogo', 'fa-book-open')}
       ${nav('chapters', 'Capítulos y escenas', 'fa-list-ol')}
       ${nav('reader', 'Modo lectura', 'fa-book-open')}
+      ${nav('writingPlan', 'Planificación', 'fa-calendar-days')}
       ${nav('acts', 'Actos', 'fa-layer-group')}
       ${nav('epilogue', 'Epílogo', 'fa-book-bookmark')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Notas del autor</p>
@@ -474,6 +477,8 @@ export function renderRightPanel(app) {
   const rels = listRelationships(book).slice(0, 12);
 
   const warnN = countWarningIssues(book);
+  const plan = book.writingPlan;
+  const [day, week] = plan ? writingProgress(plan) : [];
   const analysisLink = `
     <button type="button" data-go-analysis class="w-full mt-3 py-2 px-3 rounded-lg border border-nl-border text-xs text-left hover:bg-nl-raised text-slate-200 flex items-center justify-between gap-2">
       <span>Ver análisis del libro</span>
@@ -536,6 +541,7 @@ export function renderRightPanel(app) {
         <div><dt class="text-nl-muted">Personajes (activos)</dt><dd class="text-slate-200 tabular-nums">${bstats.activeCharacters}/${bstats.characterCount}</dd></div>
         <div><dt class="text-nl-muted">Lectura (~200 p/min)</dt><dd class="text-slate-200 tabular-nums">~${readingMinutesProgress} min</dd></div>
       </dl>
+      ${plan ? `<button data-writing-progress class="mt-3 text-left text-xs text-nl-muted">Hoy ${day.credit}${plan.daily ? ' / ' + plan.daily : ''} · Semana ${week.credit}${plan.weekly ? ' / ' + plan.weekly : ''} palabras →</button>` : ''}
       ${analysisLink}
       ${editorBlock}
       <div class="mt-4 space-y-2 max-h-40 overflow-y-auto nl-scroll text-xs">
@@ -556,6 +562,7 @@ export function renderRightPanel(app) {
     </div>
   `;
 
+  right.querySelector('[data-writing-progress]')?.addEventListener('click', () => app.setView('writingPlan'));
   right.querySelector('[data-go-analysis]')?.addEventListener('click', () => {
     app.setView('analysis');
   });

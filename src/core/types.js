@@ -217,6 +217,7 @@
  * @property {ExtraBlock[]} extraBlocks
  * @property {Act[]} acts
  * @property {number} wordGoal
+ * @property {ReturnType<typeof import('../domain/writing-plan.js').normalizePlan>} [writingPlan]
  * @property {Chapter[]} chapters
  * @property {Character[]} characters
  * @property {BookEvent[]} events

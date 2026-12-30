@@ -1,0 +1,110 @@
+import { afterEach, expect, it, vi } from 'vitest';
+import { createWritingTracker } from './writing-tracker.js';
+import { normalizePlan } from '../domain/writing-plan.js';
+afterEach(() => vi.useRealTimers());
+function setup() {
+  vi.useFakeTimers();
+  const book = {};
+  const t = createWritingTracker(vi.fn());
+  t.sync(book);
+  const write = () => t.edit('scene', 'a', 'b', '', 'uno dos', 'insertText');
+  return { book, t, write };
+}
+it('solo registra manuscrito, permite deshacer incluso tras cerrar una sesión', () => {
+  const { book, t, write } = setup();
+  t.edit('synopsis', '', '', '', 'texto');
+  t.edit('chapter', 'b', '', 'uno', '<b>uno</b>');
+  expect(book.writingPlan).toBeUndefined();
+  const change = write();
+  t.edit('scene', 'a', 'b', 'uno dos', 'uno dos tres', 'insertFromPaste');
+  t.remove({ id: 'b', content: 'uno', scenes: [{ content: 'dos tres' }] });
+  t.sync({});
+  change(-1);
+  const [s] = book.writingPlan.sessions;
+  expect(s).toMatchObject({ typed: 0, pasted: 1, deleted: 3, chapter: 'b' });
+  change(1);
+  expect(s.typed).toBe(2);
+});
+it('pausa por inactividad y al ocultar y cierra tras media hora', () => {
+  const { t, write } = setup();
+  vi.setSystemTime(new Date(2027, 1, 5, 12));
+  write();
+  vi.advanceTimersByTime(6 * 60000);
+  expect(t.paused).toBe(true);
+  expect(t.active().ms).toBe(300000);
+  write();
+  t.pause();
+  vi.advanceTimersByTime(60000);
+  write();
+  expect(t.active().ms).toBe(300000);
+  vi.advanceTimersByTime(30 * 60000);
+  expect(t.active()).toBeUndefined();
+});
+it('respeta el registro desactivado y separa una sesión manual a medianoche', () => {
+  const { t, book, write } = setup();
+  vi.setSystemTime(new Date(2027, 1, 5, 23, 59));
+  book.writingPlan = normalizePlan({ auto: false });
+  write();
+  expect(t.active()).toBeUndefined();
+  t.start('Revisión', 'b');
+  vi.advanceTimersByTime(120000);
+  t.pause();
+  write();
+  expect(book.writingPlan.sessions.map((s) => s.ms)).toEqual([60000, 60000]);
+  expect(t.active().typed).toBe(0);
+  t.resume();
+  write();
+  expect(t.active().typed).toBe(2);
+});
+
+it('la cuenta atrás respeta la pausa y termina exactamente en el límite', () => {
+  const { t, book } = setup();
+  t.start('Lectura', '', 1);
+  vi.advanceTimersByTime(25000);
+  t.pause();
+  vi.advanceTimersByTime(90000);
+  expect(t.countdown.remaining).toBe(35000);
+  t.resume();
+  vi.advanceTimersByTime(35000);
+  expect(t.active()).toBeUndefined();
+  expect(book.writingPlan.sessions[0].ms).toBe(60000);
+});
+it('Pomodoro descuenta el descanso y espera el inicio del siguiente bloque', () => {
+  const { t, write, book } = setup();
+  t.start('Escritura', '', 1, 1);
+  write();
+  vi.advanceTimersByTime(61000);
+  expect(t.countdown.phase).toBe('rest');
+  write();
+  t.pause();
+  vi.advanceTimersByTime(90000);
+  expect(t.countdown.remaining).toBe(59000);
+  t.resume();
+  vi.advanceTimersByTime(60000);
+  expect(t.countdown.phase).toBe('ready');
+  expect(t.active()).toMatchObject({ typed: 2, ms: 60000 });
+  t.nextBlock();
+  vi.advanceTimersByTime(60000);
+  t.nextBlock();
+  vi.advanceTimersByTime(20000);
+  t.sync({});
+  expect(book.writingPlan.sessions[0].ms).toBe(140000);
+  expect(t.countdown).toBeNull();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it('usa el mismo instante al pausar el registro y el reloj aunque transcurra un milisegundo', () => {
+  vi.useFakeTimers();
+  let time = 100000;
+  const book = {};
+  const tracker = createWritingTracker(vi.fn(), () => time++);
+  tracker.sync(book);
+  tracker.start('Escritura', '', 1);
+  time += 15000;
+  tracker.pause();
+  time += 2000;
+  tracker.resume();
+  time += 60000;
+  tracker.tick();
+  expect(book.writingPlan.sessions[0].ms).toBe(60000);
+});
