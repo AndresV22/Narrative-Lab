@@ -591,7 +591,7 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 [data-open-ch],[data-open-sc]{min-width:5rem;overflow-wrap:anywhere}
 
 /* Reservar espacio para el desplegable en los cuatro temas. */
-:is(select.nl-state[data-state], .nl-reader-options select) {
+:is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select) {
   appearance: none;
   padding-right: 2rem;
   max-width: 10.5rem;
@@ -602,7 +602,7 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
   background-repeat: no-repeat;
 }
 @media (forced-colors: active) {
-  :is(select.nl-state[data-state], .nl-reader-options select) { appearance: auto; background-image: none; }
+  :is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select) { appearance: auto; background-image: none; }
 }
 
 .nl-manuscript .nl-reading { display: block; margin: .25rem 0 1.5rem; }
@@ -644,3 +644,23 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
   .nl-reader form { gap: .3rem; padding: .5rem; justify-content: center; }
   .nl-reader form button { padding: .5rem; }
 }
+
+/* Gestión de relaciones */
+.nl-links { font-size: .875rem; }
+.nl-links-filters, .nl-links-nav { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; }
+.nl-links-filters input { flex: 1 1 15rem; min-width: 0; }
+.nl-links :is(button,textarea,select,input[type=search]) {
+  max-width:100%; padding:.5rem .75rem; border:1px solid rgb(var(--nl-border));
+  border-radius:.5rem; background-color:rgb(var(--nl-raised)); color:rgb(var(--nl-ink));
+}
+.nl-links-nav { margin:.75rem 0; color:rgb(var(--nl-muted)); }
+.nl-links-nav > :first-child { margin-right:auto; }
+.nl-links button:disabled { opacity:.55; cursor:default; }
+.nl-links button:enabled:hover, .nl-links summary:hover { color:rgb(var(--nl-accent)); }
+.nl-links details { padding:0 .85rem; background:rgb(var(--nl-surface)); border-bottom:1px solid rgb(var(--nl-border)); }
+.nl-links summary { cursor:pointer; padding:.8rem 0; overflow-wrap:anywhere; }
+.nl-links summary::marker, .nl-links small { color:rgb(var(--nl-accent)); }
+.nl-links summary span { color:rgb(var(--nl-muted)); margin-left:.6rem; font-size:.8rem; }
+.nl-links textarea { display:block; width:100%; margin-top:.3rem; }
+.nl-links details[open] { padding-bottom:.25rem; }
+.nl-quick-links select, [data-rel-modal-panel] select { max-width:100%; min-width:0; }

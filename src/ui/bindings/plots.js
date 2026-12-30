@@ -82,16 +82,26 @@ export function bindPlotsView({ app, book, main, redraw }) {
   if (app.state.view === 'plot' && app.state.plotId) {
     const plot = book.plots?.find((p) => p.id === app.state.plotId);
     if (plot) {
-      main.querySelector('[data-back-plots]')?.addEventListener('click', () => {
+      const syncDraft = () => {
         syncPlotFieldsFromDom(plot, main);
-        app.applyEditorHtml('plot', plot.id, null, app.editor?.getHtml() || plot.description);
+        app.applyEditorHtml('plot', plot.id, null, app.editor?.getHtml() ?? plot.description);
+      };
+      for (const field of main.querySelectorAll(
+        '[data-plot-title],[data-plot-kind],[data-plot-status],[data-plot-goal],[data-plot-conflict],[data-plot-progress],[data-mile-title],[data-mile-done]'
+      )) {
+        field.addEventListener('input', () => {
+          syncPlotFieldsFromDom(plot, main);
+          app.persist();
+        });
+      }
+      main.querySelector('[data-back-plots]')?.addEventListener('click', () => {
+        syncDraft();
         app.persist();
         app.state.plotId = null;
         app.setView('plots');
       });
       main.querySelector('[data-save-plot]')?.addEventListener('click', () => {
-        syncPlotFieldsFromDom(plot, main);
-        app.applyEditorHtml('plot', plot.id, null, app.editor?.getHtml() || plot.description);
+        syncDraft();
         app.persist();
         app.state.plotId = null;
         app.setView('plots');
@@ -100,8 +110,7 @@ export function bindPlotsView({ app, book, main, redraw }) {
         app.deletePlotById(plot.id);
       });
       main.querySelector('[data-plot-add-char]')?.addEventListener('click', () => {
-        syncPlotFieldsFromDom(plot, main);
-        app.applyEditorHtml('plot', plot.id, null, app.editor?.getHtml() || plot.description);
+        syncDraft();
         const sel = /** @type {HTMLSelectElement | null} */ (
           main.querySelector('[data-plot-sel-char]')
         );
@@ -116,8 +125,7 @@ export function bindPlotsView({ app, book, main, redraw }) {
         redraw();
       });
       main.querySelector('[data-plot-add-ev]')?.addEventListener('click', () => {
-        syncPlotFieldsFromDom(plot, main);
-        app.applyEditorHtml('plot', plot.id, null, app.editor?.getHtml() || plot.description);
+        syncDraft();
         const sel = /** @type {HTMLSelectElement | null} */ (
           main.querySelector('[data-plot-sel-ev]')
         );
@@ -132,8 +140,7 @@ export function bindPlotsView({ app, book, main, redraw }) {
         redraw();
       });
       main.querySelector('[data-plot-add-ch]')?.addEventListener('click', () => {
-        syncPlotFieldsFromDom(plot, main);
-        app.applyEditorHtml('plot', plot.id, null, app.editor?.getHtml() || plot.description);
+        syncDraft();
         const sel = /** @type {HTMLSelectElement | null} */ (
           main.querySelector('[data-plot-sel-ch]')
         );
@@ -158,15 +165,14 @@ export function bindPlotsView({ app, book, main, redraw }) {
             danger: true,
           });
           if (!ok) return;
-          syncPlotFieldsFromDom(plot, main);
-          app.applyEditorHtml('plot', plot.id, null, app.editor?.getHtml() || plot.description);
+          syncDraft();
           removeRelationship(book, rid);
           app.persist();
           redraw();
         });
       });
       main.querySelector('[data-plot-add-milestone]')?.addEventListener('click', () => {
-        if (!plot.milestones) plot.milestones = [];
+        syncDraft();
         plot.milestones.push(createPlotMilestone({ title: 'Hito', order: plot.milestones.length }));
         app.persist();
         redraw();
@@ -175,6 +181,7 @@ export function bindPlotsView({ app, book, main, redraw }) {
         btn.addEventListener('click', () => {
           const id = btn.getAttribute('data-mile-del');
           if (!id || !plot.milestones) return;
+          syncDraft();
           plot.milestones = plot.milestones.filter((m) => m.id !== id);
           app.persist();
           redraw();

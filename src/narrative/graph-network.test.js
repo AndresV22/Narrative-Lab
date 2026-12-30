@@ -150,3 +150,28 @@ describe('roleEdgeLabel', () => {
     ).toBe('');
   });
 });
+
+it('separa hermanos, parejas y otras familias de la misma generación', () => {
+  const book = createEmptyBook();
+  book.characters = ['Clara', 'Tomás', 'Inés', 'Daniel', 'Elena', 'Mateo', 'Lucía', 'Bruno'].map(
+    (name, i) => createCharacter({ name, id: 'p' + i })
+  );
+  for (const [a, b, role] of [
+    [1, 0, 'padre'],
+    [2, 0, 'madre'],
+    [1, 3, 'padre'],
+    [2, 3, 'madre'],
+    [3, 4, 'casados'],
+    [5, 2, 'padre'],
+    [6, 2, 'madre'],
+    [4, 7, 'madre'],
+  ]) {
+    linkCharacterToCharacter(book, 'p' + a, 'p' + b, { role });
+  }
+  const { nodes } = buildCharacterNetworkLayout(book, 'p0');
+  expect(nodes.size).toBe(8);
+  for (const a of nodes.values())
+    for (const b of nodes.values()) {
+      if (a !== b && a.y === b.y) expect(Math.abs(a.x - b.x)).toBeGreaterThan(88);
+    }
+});

@@ -1,7 +1,6 @@
 import { createNote, createAct, createExtraBlock, createWorldRule } from '../../domain/models.js';
 import { sortByOrder } from '../../core/utils.js';
 import { showConfirmModal } from '../ui-modals.js';
-import { renderSidebar } from '../ui-shell.js';
 
 /**
  * Aplica al acto el título, descripción y asignación de capítulos desde el formulario.
@@ -62,10 +61,9 @@ export function bindSectionsView({ app, book, main }) {
         app.state.extraId = null;
         app.refresh();
       });
-      main.querySelector('[data-extra-title]')?.addEventListener('change', (e) => {
+      main.querySelector('[data-extra-title]')?.addEventListener('input', (e) => {
         eb.title = /** @type {HTMLInputElement} */ (e.target).value;
         app.persist();
-        renderSidebar(app);
       });
       main.querySelector('[data-save-extra]')?.addEventListener('click', () => {
         app.persist();
@@ -107,10 +105,9 @@ export function bindSectionsView({ app, book, main }) {
         app.state.worldRuleId = null;
         app.refresh();
       });
-      main.querySelector('[data-world-rule-title]')?.addEventListener('change', (e) => {
+      main.querySelector('[data-world-rule-title]')?.addEventListener('input', (e) => {
         rule.title = /** @type {HTMLInputElement} */ (e.target).value;
         app.persist();
-        renderSidebar(app);
       });
       main.querySelector('[data-save-world-rule]')?.addEventListener('click', () => {
         app.persist();
@@ -243,7 +240,7 @@ export function bindSectionsView({ app, book, main }) {
         app.state.noteId = null;
         app.setView('notes');
       });
-      main.querySelector('[data-note-title]')?.addEventListener('change', (e) => {
+      main.querySelector('[data-note-title]')?.addEventListener('input', (e) => {
         note.title = /** @type {HTMLInputElement} */ (e.target).value;
         app.persist();
       });

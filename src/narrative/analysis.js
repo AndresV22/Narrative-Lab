@@ -4,7 +4,7 @@
 
 import { computeWordStats } from './export.js';
 import { formatCharacterDisplayName } from '../domain/character-display.js';
-import { displayDateToIso, normalizeDateLabelIfNumeric } from '../core/date-format.js';
+import { displayDateToIso, isoDateToDisplay } from '../core/date-format.js';
 import { listRelationships } from './relations.js';
 import { sortByOrder, wordCountFromHtml } from '../core/utils.js';
 
@@ -16,8 +16,7 @@ import { sortByOrder, wordCountFromHtml } from '../core/utils.js';
 function parseComparableEventDateLabel(label) {
   const s = String(label || '').trim();
   if (!s) return null;
-  const normalized = normalizeDateLabelIfNumeric(s);
-  return displayDateToIso(normalized);
+  return displayDateToIso(isoDateToDisplay(s) || s);
 }
 
 /** Palabras por minuto para tiempo de lectura estimado */
@@ -113,14 +112,11 @@ export function detectNarrativeIssues(book) {
   const rels = listRelationships(book);
 
   const charLinked = new Set();
-  for (const r of rels) {
-    if (r.type === 'character_character') {
-      if (r.from.kind === 'character') charLinked.add(r.from.id);
-      if (r.to.kind === 'character') charLinked.add(r.to.id);
-      continue;
-    }
-    if ((r.type === 'character_chapter' || r.type === 'character_scene') && r.from.kind === 'character') {
-      charLinked.add(r.from.id);
+  const eventConnected = new Set();
+  for (const { from, to } of rels) {
+    for (const endpoint of [from, to]) {
+      if (endpoint.kind === 'character') charLinked.add(endpoint.id);
+      if (endpoint.kind === 'event') eventConnected.add(endpoint.id);
     }
   }
 
@@ -159,25 +155,6 @@ export function detectNarrativeIssues(book) {
   }
 
   const eventIds = new Set((book.events || []).map((e) => e.id));
-  const eventConnected = new Set();
-  for (const r of rels) {
-    if (r.type === 'event_event') {
-      if (r.from.kind === 'event') eventConnected.add(r.from.id);
-      if (r.to.kind === 'event') eventConnected.add(r.to.id);
-      continue;
-    }
-    if (r.type === 'character_event' && r.to.kind === 'event') {
-      eventConnected.add(r.to.id);
-      continue;
-    }
-    if (r.type === 'plot_event' && r.to.kind === 'event') {
-      eventConnected.add(r.to.id);
-      continue;
-    }
-    if (r.type === 'place_event' && r.to.kind === 'event') {
-      eventConnected.add(r.to.id);
-    }
-  }
   for (const id of eventIds) {
     if (!eventConnected.has(id)) {
       const ev = book.events.find((e) => e.id === id);
@@ -209,12 +186,9 @@ export function getPlotHealthIssues(book) {
     const plotChapters = rels.filter(
       (r) => r.type === 'plot_chapter' && r.from.kind === 'plot' && r.from.id === plot.id
     ).length;
-    const plotEvents = rels.filter(
-      (r) => r.type === 'plot_event' && r.from.kind === 'plot' && r.from.id === plot.id
-    ).length;
-    const plotChars = rels.filter(
-      (r) => r.type === 'plot_character' && r.from.kind === 'plot' && r.from.id === plot.id
-    ).length;
+    const linked = rels.some(({ from, to }) =>
+      [from, to].some(endpoint => endpoint.kind === 'plot' && endpoint.id === plot.id)
+    );
     const hasGoal = String(plot.narrativeGoal || '').trim().length > 0;
     const hasConflict = String(plot.mainConflict || '').trim().length > 0;
     const milestonesDone = (plot.milestones || []).filter((m) => m.completed).length;
@@ -244,7 +218,7 @@ export function getPlotHealthIssues(book) {
         plotId: plot.id,
       });
     }
-    if (plot.status === 'no_iniciada' && (plotChars > 0 || plotEvents > 0 || plotChapters > 0)) {
+    if (plot.status === 'no_iniciada' && linked) {
       out.push({
         severity: 'info',
         code: 'plot_status_mismatch',
@@ -252,7 +226,7 @@ export function getPlotHealthIssues(book) {
         plotId: plot.id,
       });
     }
-    if (!hasGoal && !hasConflict && plotChapters === 0 && plotEvents === 0 && plotChars === 0) {
+    if (!hasGoal && !hasConflict && !linked) {
       out.push({
         severity: 'info',
         code: 'plot_unlinked',
@@ -329,7 +303,7 @@ export function getTimelineConflicts(book) {
     }
   }
 
-  const sortedByLine = sortByOrder(events.slice(), 'sortKey');
+  const sortedByLine = sortByOrder(events.filter(ev => parseComparableEventDateLabel(ev.dateLabel)), 'sortKey');
   for (let i = 0; i < sortedByLine.length - 1; i++) {
     const prevEv = sortedByLine[i];
     const nextEv = sortedByLine[i + 1];

@@ -231,7 +231,8 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 ### Personajes, tiempo y relaciones
 
 - Fichas de personajes con imagen (data URL).
-- **Línea de tiempo** unificada con eventos (crear, editar, ordenar, eliminar) y vista cronológica.
+- **Línea de tiempo** permite editar, vincular y ordenar eventos. Si un respaldo contiene una fecha textual como «Invierno», se conserva hasta que elijas otra fecha o pulses **Quitar fecha**. El análisis contrasta las fechas que puede interpretar en el orden de la línea.
+- En **Relaciones**, busca por nombres, descripción o palabras combinadas, con o sin tildes. Usa los filtros de tipo y visibilidad para acotar los resultados. Las relaciones más recientes aparecen primero, en páginas de 20. Despliega una fila para editar la descripción, ocultar el vínculo en el grafo o eliminarlo. Ocultarlo conserva el vínculo para el análisis. **Vínculos rápidos** reúne los cuatro formularios directos y **Nueva relación** abre el asistente completo.
 - **Relaciones** entre personajes, capítulos, escenas y entre eventos; gestión en vista dedicada. Las **tramas** y los **lugares** también participan en el modelo de relaciones y puedes gestionar sus vínculos principales **desde su propio editor** (sin depender de abrir solo la vista Relaciones).
 
 ### Tramas y lugares
@@ -239,7 +240,7 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 - **Tramas** (sección *Notas del autor*): listado donde cada fila muestra de forma clara el **tipo** (principal, secundaria, subtrama), el **porcentaje de completado** y el **estado** (no iniciada, en desarrollo, resuelta). El editor de una trama está **centrado** en el panel (ancho máximo coherente con el resto de formularios) e incluye objetivo narrativo, conflicto, progreso, **hitos**, descripción enriquecida y un bloque de **relaciones**: puedes **vincular o quitar** personajes, eventos y capítulos con selectores y botones en la misma pantalla.
 - **Lugares**: listado por nombre y tipo; el editor también está **centrado** y permite describir el lugar y **vincular o quitar** personajes, tramas y eventos **en contexto**, sin tener que ir primero a la vista Relaciones para crear esos vínculos básicos.
 - **Mapa / grafo de relaciones**:
-  - **Solo personajes**: elige un **personaje raíz** para ver su **subred conexa** con trazado **ortogonal** (solo líneas horizontales/verticales) y **leyenda por tipo de vínculo** (p. ej. familiar, pareja), útil para visualizar redes y lecturas tipo **árbol genealógico** según los vínculos que definas.
+  - **Solo personajes**: elige un **personaje raíz** para ver su **subred conexa** con trazado **ortogonal** (solo líneas horizontales/verticales) y **leyenda por tipo de vínculo** (p. ej. familiar, pareja), útil para visualizar redes y lecturas tipo **árbol genealógico** según los vínculos que definas. Pulsa **Raíz** para centrar el personaje elegido o **⊙** para volver a ver toda la red.
   - **Personajes + capítulos** y **Todo**: vistas más amplias; el modo «Todo» incluye la **vista clásica por anillos** además de la red cuando aplica.
 
 ### Kanban (por libro)
