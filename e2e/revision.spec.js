@@ -145,3 +145,18 @@ for (const [view, key] of [
     await expect(page.locator('[data-open-' + key + ']')).toContainText('La señal');
   });
 }
+for (const [view, key, source] of [
+  ['worldRules', 'world-rule', 'worldRule'],
+  ['extras', 'extra', 'extra'],
+  ['notes', 'note', 'note'],
+]) {
+  test('Frases sin origen en ' + view, async ({ page }) => {
+    await open(page, view);
+    await page.click('[data-del-' + key + ']');
+    await page.click('[data-cf-ok]');
+    await page.click('[data-nav=highlights]');
+    await page.click('[data-open-hl=h' + source + ']');
+    await expect(page.locator('[data-go-hl]')).toBeDisabled();
+    await expect(page.locator('main')).toContainText('Origen no disponible');
+  });
+}
