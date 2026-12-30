@@ -1,32 +1,107 @@
 # Rinconcito narrativo
 
-Aplicación web **offline-first** para planificar, estructurar y escribir libros en el navegador. Usa **HTML**, **JavaScript (ES modules)**, **Vite**, **Tailwind CSS** (compilado) y **PWA** (service worker), sin frameworks de UI ni backend.
+Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito completo desde el navegador. Puedes trabajar sin conexión después de la primera carga. Los libros se guardan en este dispositivo. Para llevarlos a otro equipo, descarga un respaldo JSON.
 
-[Hoja de ruta](ROADMAP.md) · [Historial de cambios](CHANGELOG.md)
+[Recorrido visual](#recorrido-visual) · [Más herramientas](#más-herramientas) · [Instalación](#requisitos) · [Hoja de ruta](ROADMAP.md) · [Historial de cambios](CHANGELOG.md)
 
-## Recorrido por el manuscrito
+## Recorrido visual
 
-En **Capítulos y escenas**, usa el **Explorador** para ver la estructura del libro, mover escenas entre capítulos y consultar el avance de cada capítulo.
+### Biblioteca
+
+Cada libro tiene su propia portada. **Continuar escribiendo** te devuelve al último capítulo o escena que editaste. Debajo de las portadas puedes comparar la actividad de todos tus libros o elegir solo algunos.
+
+![Biblioteca con cuatro portadas y un acceso para retomar Marea baja](docs/biblioteca.png)
+
+### Editor de texto
+
+Escribe en una hoja con márgenes o en una vista continua. Al mover un fragmento entre escenas, puedes conservar su formato, incluidas las citas, las listas y las sangrías.
+
+![Editor de la escena Marea baja con la barra de formato y la vista de página](docs/editor.png)
+
+### Explorador
+
+Despliega los capítulos para ver sus escenas, arrástralas a otro capítulo y consulta el avance de cada uno. La numeración es opcional y no modifica los títulos.
 
 ![Explorador de La memoria del faro con tres capítulos, seis escenas y sus estados](docs/explorador.png)
 
+### Personajes y fichas
+
+Consulta el reparto y distingue de un vistazo a los protagonistas, antagonistas y personajes secundarios. Puedes descargar las fichas en PDF, juntas o por separado.
+
+![Reparto de La memoria del faro con nombres, roles y descripciones](docs/personajes.png)
+
 <details>
-<summary><strong>Escaleta</strong> · Planificar y comparar escenas</summary>
+<summary><strong>Ver la ficha de Clara Vidal Ríos</strong></summary>
 
-Filtra las escenas por estado, elige las columnas que te interesan y edita varias filas sin abrir cada capítulo. Puedes descargar la selección de columnas en CSV.
+Registra sus apodos, procedencia y gustos. Más abajo puedes desarrollar su personalidad, sus objetivos, sus conflictos y cómo cambia a lo largo de la historia.
 
-![Escaleta con títulos, estados de escritura y recuentos de palabras](docs/escaleta.png)
+![Ficha de Clara con su papel en la historia, lugar de nacimiento y preferencias](docs/ficha.png)
 
 </details>
 
-<details>
-<summary><strong>Lectura continua</strong> · Revisar el ritmo del libro</summary>
+### Árbol de relaciones
 
-Salta desde el índice a cualquier escena o lee el manuscrito seguido. Abre **Aa** para ajustar la tipografía y el espaciado sin alterar el original.
+Elige un personaje en **Mapa / grafo → Solo personajes** para explorar sus vínculos. En este ejemplo, Clara aparece debajo de sus padres y abuelos. La leyenda permite identificar cada tipo de relación por color.
 
-![Lectura continua con el tema Lino y dos escenas del primer capítulo](docs/lectura.png)
+![Árbol familiar de Clara Vidal Ríos con tres generaciones](docs/relaciones.png)
 
-</details>
+### Tablero Kanban
+
+Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Cada libro admite varios tableros y cada tarea puede tener descripción, fechas y color.
+
+![Tablero de revisión con tareas por hacer, en curso y terminadas](docs/kanban.png)
+
+## Más herramientas
+
+### Planificar la historia
+
+| Función | Qué puedes hacer |
+| --- | --- |
+| Plantillas | Empezar un proyecto con una estructura predefinida. |
+| Metadatos y perfil de autor | Definir la categoría, el narrador y la meta de cada libro, y mantener los datos de autor por separado. |
+| Sinopsis, prólogo y epílogo | Resumir la obra y escribir su apertura y cierre fuera de los capítulos. |
+| Actos | Agrupar capítulos por etapas de la historia sin alterar su orden de lectura. |
+| Escaleta | Filtrar escenas, editar varias filas y descargar las columnas visibles en CSV. |
+| Estados y progreso | Elegir nombres y colores e indicar qué estados cuentan como terminados. |
+| Fichas de escena | Anotar el punto de vista, el conflicto, la tensión y el resultado sin incluirlos en el texto exportado. |
+| Banco de escenas | Apartar un pasaje sin perderlo ni sumarlo al recuento de palabras. |
+| Tramas | Seguir los hitos y el progreso de la trama principal y las subtramas. |
+| Lugares | Vincular cada escenario con sus personajes, eventos y tramas. |
+| Contexto histórico y reglas del mundo | Separar los antecedentes de la historia de las reglas que debe respetar. |
+| Línea de tiempo | Ordenar los acontecimientos por fecha para contrastarlos con el orden narrativo. |
+| Relaciones | Conectar personajes con capítulos, escenas y eventos, y explorar la red completa. |
+| Notas y extras | Conservar ideas y materiales complementarios fuera del manuscrito. |
+
+### Escribir y revisar
+
+| Función | Qué puedes hacer |
+| --- | --- |
+| Concentración y máquina de escribir | Ocultar los paneles o mantener centrada la línea activa mientras escribes. |
+| Apariencia | Alternar entre Lino, Grafito, Brasas y Salvia, con papel cálido opcional. |
+| Reorganización | Dividir en el cursor, duplicar, fusionar o convertir capítulos y escenas con una copia previa en el historial. |
+| Marcadores | Guardar posiciones con nombre para regresar a pasajes concretos. |
+| Consulta y diccionario | Consultar fichas con `@Nombre` y guardar términos propios en el diccionario local. |
+| Comentarios y destacados | Anotar fragmentos de varios párrafos y volver al texto desde una frase destacada. |
+| Búsqueda global y acciones rápidas | Localizar contenido desde la cabecera o abrir una acción con Ctrl/⌘ + K. |
+| Buscar y reemplazar | Revisar coincidencias por campo y excluir las que quieras conservar. |
+| Lectura continua | Saltar a una escena desde el índice y ajustar la fuente, el interlineado y el ancho en pantalla completa. |
+| Panel de progreso | Comparar las palabras escritas con la meta y consultar métricas del fragmento activo. |
+| Análisis narrativo | Revisar avisos sobre la historia y posibles conflictos cronológicos. |
+| Guía de escritura | Consultar la guía desde la barra lateral sin salir de la aplicación. |
+
+### Proteger y compartir el trabajo
+
+| Función | Qué puedes hacer |
+| --- | --- |
+| Autoguardado | Comprobar cuándo se guardó el texto y recuperar la copia local anterior si hace falta. |
+| Historial | Comparar hasta 20 versiones por escena y guardar copias del libro completo. |
+| Papelera | Recuperar libros, capítulos y escenas eliminados en ese navegador. |
+| Respaldos JSON | Descargar la biblioteca manualmente o a intervalos e importar respaldos anteriores. |
+| Exportación | Preparar un capítulo o un libro en TXT, Markdown, DOCX, EPUB o PDF mediante impresión, con títulos de escena y objetivos opcionales. |
+
+## Desarrollo
+
+La aplicación usa HTML, módulos de JavaScript, Vite y Tailwind CSS. Funciona como PWA mediante un service worker, sin servidor de aplicación ni framework de interfaz.
 
 ## Requisitos
 
