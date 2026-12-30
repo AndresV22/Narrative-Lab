@@ -59,6 +59,7 @@ export function sceneCard(app, book, chapter, scene, host) {
  <label>Estado${statusField(book, scene)}</label>
  <label>Punto de vista<select name="povId">${options(chars, scene.povId, 'Sin definir')}</select></label>
  <label>Lugar<select name="placeId">${options(book.places, scene.placeId, 'Sin definir')}</select></label>
+ ${book.storyCalendar ? `<small class="wide">${esc(book.storyCalendar.name)} · Ejemplo: 1 ${esc(book.storyCalendar.months[0].name)} 12</small>` : ''}
  <label>Fecha narrativa<input name="storyDate" placeholder="DD/MM/AAAA o Día 1" value="${esc(scene.storyDate)}"></label>
  <label>Hora inicial<input type="time" name="storyTime" value="${esc(scene.storyTime)}"></label>
  <label>Fecha final<input name="endDate" placeholder="Mismo día" value="${esc(scene.endDate)}"></label>

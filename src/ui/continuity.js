@@ -1,3 +1,4 @@
+import { editCalendar } from './calendar.js';
 import { esc, options, people, sceneCard } from './planning.js';
 import { continuity, sceneRows } from '../narrative/continuity.js';
 
@@ -39,6 +40,7 @@ export function showContinuity(app, book, main) {
   main.innerHTML = `<div class="nl-view nl-organize nl-continuity">
  <h2>Continuidad narrativa</h2>
  <p>Contrasta las fichas de escena con los personajes y los eventos del libro.</p>
+ <div class="nl-actions"><button data-calendar>Calendario ficticio${book.storyCalendar ? ' · ' + esc(book.storyCalendar.name) : ''}</button></div>
  <div class="nl-actions nl-tabs" data-counts></div>
  <div class="nl-actions">
  <select aria-label="Personaje">${options(people(book), '', 'Todos los personajes')}</select>
@@ -49,6 +51,7 @@ export function showContinuity(app, book, main) {
  </div>`;
   const root = main.querySelector('.nl-continuity');
   const [person, chapter] = root.querySelectorAll('select');
+  root.querySelector('[data-calendar]').onclick = () => editCalendar(app, book);
   const list = root.querySelector('[data-results]');
   let level = '';
   function refresh() {

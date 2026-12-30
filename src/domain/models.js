@@ -1,3 +1,4 @@
+import { validCalendar } from './story-calendar.js';
 import { planFields, normalizeStates } from './planning.js';
 /**
  * Esquema de datos y validación — Narrative Lab
@@ -447,6 +448,7 @@ export function normalizeBook(raw) {
     })(),
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
     ...normalizeStates(b.writingStates),
+    ...(validCalendar(b.storyCalendar) ? { storyCalendar: b.storyCalendar } : {}),
     ...(Array.isArray(b.continuityDecisions) ? {
       continuityDecisions: b.continuityDecisions.filter(d =>
         typeof d?.key === 'string' && typeof d.signature === 'string' &&

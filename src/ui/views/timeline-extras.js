@@ -84,6 +84,9 @@ export function renderTimelineMerged(book, app) {
           <input data-ev-sort="${selected.id}" type="number" class="w-16 bg-nl-raised border border-nl-border rounded px-1 py-1" value="${selected.sortKey}" />
         </label>
       </div>
+      <label class="text-sm">Fecha narrativa libre
+        <input data-story-label class="bg-nl-raised border border-nl-border rounded p-2" placeholder="Día 1 o fecha ficticia">
+      </label>
       <p hidden data-ev-label class="text-sm text-nl-muted">Fecha original: <span></span>.
         Se conserva hasta que elijas otra fecha.
         <button type="button" class="underline">Quitar fecha</button>

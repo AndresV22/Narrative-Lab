@@ -39,3 +39,11 @@ it('conserva fechas libres, texto y relaciones anteriores junto con los nuevos c
   expect(copy.chapters[0].scenes[0]).toMatchObject({ ...scene, ...fields });
   expect(copy.relationships).toEqual(book.relationships);
 });
+
+it('conserva el calendario ficticio y descarta meses inválidos sin tocar la fecha original', () => {
+  const storyCalendar = { name: 'Era', months: [{ name: 'Bruma', days: 40 }] };
+  expect(roundTrip({ storyCalendar }).storyCalendar).toEqual(storyCalendar);
+  expect(
+    roundTrip({ storyCalendar: { name: 'Era', months: [null] } }).storyCalendar
+  ).toBeUndefined();
+});

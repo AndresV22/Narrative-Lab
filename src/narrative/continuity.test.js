@@ -87,3 +87,17 @@ it('solo avisa de trayectos inferiores a 15 minutos con salida y llegada conocid
   s.endTime = '';
   expect(codes(b)).toEqual([]);
 });
+it('compara días y edades en años ficticios sin mezclarlos con días relativos', () => {
+  const calendar = {
+    name: 'Mar',
+    months: [
+      { name: 'Luz', days: 10 },
+      { name: 'Mar alto', days: 50 },
+    ],
+  };
+  const day = (t) => storyDay(t, calendar);
+  expect(day('1 Luz 12').day - day('50 Mar alto 11').day).toBe(1);
+  expect(day('11 Luz 12')).toBeNull();
+  expect(lifeAt({ birthDate: '3 Luz 4' }, day('2 Luz 12'), calendar).age).toBe(7);
+  expect(lifeAt({ birthDate: 'Día 5000' }, day('2 Luz 12'), calendar).code).toBeUndefined();
+});

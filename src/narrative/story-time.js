@@ -1,12 +1,13 @@
+import { fictionalDay } from '../domain/story-calendar.js';
 import { displayDateToIso, isoDateToDisplay } from '../core/date-format.js';
 
 // Los días relativos no tienen un origen común con las fechas de calendario.
-export function storyDay(value) {
+export function storyDay(value, calendar) {
   const text = String(value || '').trim();
   const relative = /^d[ií]a\s+(\d{1,8})$/iu.exec(text);
   if (relative) return { scale: 'relative', day: Number(relative[1]) };
   const iso = displayDateToIso(isoDateToDisplay(text) || text);
-  if (!iso) return null;
+  if (!iso) return fictionalDay(text, calendar);
   const [year, month, date] = iso.split('-').map(Number);
   return { scale: 'civil', year, month, date, day: Date.parse(iso) / 86400000 };
 }

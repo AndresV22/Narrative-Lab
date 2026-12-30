@@ -82,3 +82,21 @@ test('justifica, conserva y restaura una excepción', async ({ page: p }) => {
   await p.click('[data-restore]');
   await expect(p.locator('[data-issue]')).toHaveCount(1);
 });
+test('crea un calendario y contrasta fechas ficticias y eventos', async ({ page: p }) => {
+  await open(p);
+  await p.click('[data-calendar]');
+  await p.fill('[data-calendar-name]', 'Mareas');
+  await p.fill('[data-month]', 'Bruma');
+  await p.fill('[data-days]', '40');
+  await p.click('[data-calendar-save]');
+  await p.click('[data-nav=timeline]');
+  await p.click('[data-timeline-ev=e]');
+  await p.fill('[data-story-label]', '40 Bruma 10');
+  await p.click('[data-save-ev]');
+  await p.click('[data-nav=continuity]');
+  await p.click('[data-edit-card="0"]');
+  await p.fill('[name=storyDate]', '39 Bruma 10');
+  await p.check('[name=events]');
+  await p.click('[data-save-card]');
+  await expect(p.locator('[data-issue]')).toContainText('40 Bruma 10');
+});
