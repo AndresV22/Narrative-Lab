@@ -152,7 +152,7 @@ function mergeInlineStylesFromElement(el, styles) {
  * HTML de fragmento listo para export (sin marcas de comentario del editor).
  * @param {string} [html]
  */
-function cleanExportHtml(html) {
+export function cleanExportHtml(html) {
   const root = document.createElement('div');
   root.innerHTML = stripNlHighlightMarks(stripNlCommentMarks(html || '')).replace(/\u200b/g, '');
   // El editor antiguo podía dejar texto directo antes del primer párrafo.
@@ -724,7 +724,7 @@ export async function exportReferenceBundleDocx(book) {
  * @param {string} bookId
  * @param {string} downloadFilename
  */
-async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename) {
+export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename) {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const mimetype = 'application/epub+zip';
