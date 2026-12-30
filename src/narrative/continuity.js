@@ -1,3 +1,4 @@
+import { recordIssues } from './story-records.js';
 import { continuitySettings } from '../domain/continuity-settings.js';
 import { sortByOrder } from '../core/utils.js';
 import { formatCharacterDisplayName } from '../domain/character-display.js';
@@ -39,9 +40,15 @@ export function continuity(book, rows = sceneRows(book)) {
     byPerson = new Map();
   const events = new Map(book.events.map((e) => [e.id, e]));
   const chars = new Map(book.characters.map((c) => [c.id, c]));
-  function report(code, level, message, refs, person, event) {
+  function report(code, level, message, refs, person, event, record = []) {
     if (rules.disabled.includes(code)) return;
-    const key = JSON.stringify([code, person?.id, event?.id, refs.map((r) => r.scene.id)]);
+    const key = JSON.stringify([
+      code,
+      person?.id,
+      event?.id,
+      refs.map((r) => r.scene.id),
+      ...record.slice(0, 2),
+    ]);
     const signature = JSON.stringify([
       refs.map((r) => [
         r.start,
@@ -51,6 +58,7 @@ export function continuity(book, rows = sceneRows(book)) {
         r.scene.placeId,
         r.scene.temporalType || 'present',
       ]),
+      ...record.slice(2),
       event?.dateLabel,
       code === 'birth' ? person.birthDate : code === 'death' ? person.deathDate : null,
     ]);
@@ -165,5 +173,6 @@ export function continuity(book, rows = sceneRows(book)) {
       active.push(r);
     }
   }
+  recordIssues(book, rows, chars, report);
   return issues;
 }

@@ -74,6 +74,7 @@ export function sceneCard(app, book, chapter, scene, host) {
    ],
    scene.temporalType
  )}</select></label>
+ <div class="wide"><button data-records="knowledgeFacts">Conocimiento</button> <small data-draft-status></small></div>
  <label>Tensión (1–10)<input name="tension" type="number" min="1" max="10" value="${esc(scene.tension)}"></label>
  <label>Emoción<input name="emotion" value="${esc(scene.emotion)}"></label>
  <label class="wide">Etiquetas<input name="tags" value="${esc(scene.tags)}"></label>
@@ -95,9 +96,28 @@ export function sceneCard(app, book, chapter, scene, host) {
     host
   );
   dialog.classList.add('nl-drawer');
+  const pending = {};
+  dialog.querySelectorAll('[data-records]').forEach(
+    (button) =>
+      (button.onclick = async () => {
+        const { manageRecords } = await import('./story-records.js');
+        if (dialog.open)
+          manageRecords(
+            { ...book, ...pending },
+            button.dataset.records,
+            (key, items) => {
+              pending[key] = items;
+              dialog.querySelector('[data-draft-status]').textContent =
+                'Cambios pendientes de guardar en la ficha.';
+            },
+            scene
+          );
+      })
+  );
   dialog.querySelector('[data-save-card]').onclick = () => {
     const tension = dialog.querySelector('[name=tension]');
     if (!tension.reportValidity()) return;
+    Object.assign(book, pending);
     for (const field of dialog.querySelectorAll('[name]:not([type=checkbox])'))
       scene[field.name] = field.value.trim();
     if (tension.value) scene.tension = Number(tension.value);

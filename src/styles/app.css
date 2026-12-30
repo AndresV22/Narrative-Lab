@@ -790,3 +790,9 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-alerts { flex:1 0 100%; max-height:9rem; overflow:auto; padding:.6rem; border-radius:.6rem; background:rgb(var(--nl-surface)); font-size:.85rem; }
 .nl-alerts button { margin:.5rem .5rem 0 0; }
 .nl-alerts p { margin-bottom:.35rem; overflow-wrap:anywhere; }
+.nl-record-list {display:grid;gap:.65rem;margin-top:1rem}
+.nl-record-list button {display:grid;text-align:left;overflow-wrap:anywhere}
+.nl-record-list small {color:rgb(var(--nl-muted))}
+.nl-record-row {background:rgb(var(--nl-raised));padding:.8rem;border-radius:.7rem;margin-bottom:.8rem}
+.nl-record-row button {justify-self:end}
+.nl-record-row label {min-width:0}

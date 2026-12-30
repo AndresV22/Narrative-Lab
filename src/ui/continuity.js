@@ -43,6 +43,7 @@ export function showContinuity(app, book, main) {
  <h2>Continuidad narrativa</h2>
  <p>Contrasta las fichas de escena con los personajes y los eventos del libro.</p>
  <div class="nl-actions">
+ <button data-records="knowledgeFacts">Conocimiento · ${book.knowledgeFacts?.length || 0}</button>
  <button data-rules>Reglas de continuidad${book.continuityRules?.disabled.length ? ' · ' + book.continuityRules.disabled.length + (book.continuityRules.disabled.length === 1 ? ' inactiva' : ' inactivas') : ''}</button>
  <button data-calendar>Calendario ficticio${book.storyCalendar ? ' · ' + esc(book.storyCalendar.name) : ''}</button>
  <label class="text-sm"><input type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label></div>
@@ -56,6 +57,18 @@ export function showContinuity(app, book, main) {
  </div>`;
   const root = main.querySelector('.nl-continuity');
   const [person, chapter] = root.querySelectorAll('select');
+  root.querySelectorAll('[data-records]').forEach(
+    (button) =>
+      (button.onclick = async () => {
+        const { manageRecords } = await import('./story-records.js');
+        if (button.isConnected)
+          manageRecords(book, button.dataset.records, (key, items) => {
+            book[key] = items;
+            app.persist();
+            app.refresh();
+          });
+      })
+  );
   root.querySelector('[data-rules]').onclick = () => editRules(app, book);
   root.querySelector('[data-calendar]').onclick = () => editCalendar(app, book);
   root.querySelector('[data-enable-alerts]').onchange = (e) => toggleAlerts(e.target.checked);

@@ -53,3 +53,17 @@ it('las reglas son opcionales y se conservan por libro', () => {
   const continuityRules = { disabled: ['death', 'travel'], minutes: 30 };
   expect(roundTrip({ continuityRules }).continuityRules).toEqual(continuityRules);
 });
+
+it('conserva el historial de conocimiento al reexportar el esquema 7', () => {
+  const b = roundTrip({ name: 'Antes', chapters: [{ title: 'Isla' }] });
+  expect(b.knowledgeFacts).toBeUndefined();
+  const knowledgeFacts = [
+    {
+      id: 'k',
+      title: 'El mapa',
+      description: 'Norte',
+      entries: [{ id: 'e', action: 'learn', personId: 'p', sceneId: 's' }],
+    },
+  ];
+  expect(roundTrip({ ...b, knowledgeFacts })).toMatchObject({ name: 'Antes', knowledgeFacts });
+});

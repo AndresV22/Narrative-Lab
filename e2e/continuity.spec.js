@@ -198,3 +198,33 @@ test('configura y restablece reglas de continuidad', async ({ page: p }) => {
   await p.click('dialog [data-apply]');
   await expect(p.locator('[data-issue]')).toHaveCount(1);
 });
+
+async function addEntry(p, scene, action, person = 'p') {
+  await p.click('[data-add-entry]');
+  const row = p.locator('.nl-record-row').last();
+  await row.locator('[data-scene-ref]').selectOption(scene);
+  await row.locator('[data-action-ref]').selectOption(action);
+  await row.locator('[data-person-ref]').selectOption(person);
+}
+
+test('conocimiento desde continuidad y edición desde la ficha sin perder el borrador', async ({
+  page: p,
+}) => {
+  await open(p);
+  await p.click('[data-records=knowledgeFacts]');
+  await p.fill('[data-record-title]', 'El mapa');
+  await addEntry(p, 's', 'use');
+  await addEntry(p, 't', 'learn');
+  await p.click('[data-save-record]');
+  await expect(p.locator('[data-issue]').filter({ hasText: 'El mapa' })).toHaveCount(1);
+  await p.locator('[data-edit-card]').first().click();
+  await p.fill('[name=summary]', 'Pista');
+  await p.click('dialog [data-records=knowledgeFacts]');
+  await p.click('[data-record]');
+  await p.locator('[data-action-ref]').first().selectOption('learn');
+  await p.click('[data-save-record]');
+  await expect(p.locator('[name=summary]')).toHaveValue('Pista');
+  await p.click('[data-save-card]');
+  await expect(p.locator('[data-records=knowledgeFacts]')).toContainText('1');
+  await expect(p.locator('[data-issue]').filter({ hasText: 'El mapa' })).toHaveCount(0);
+});

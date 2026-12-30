@@ -110,3 +110,21 @@ it('aplica las reglas y el umbral solo al libro configurado', () => {
   expect(codes(b)).toEqual(['travel']);
   expect(codes(story())).toEqual(['overlap']);
 });
+
+it('contrasta el conocimiento por personaje y conserva la prioridad de las fechas', () => {
+  const b = story();
+  const [s, t] = b.chapters[0].scenes;
+  const entries = [
+    { id: 'a', action: 'use', personId: 'p', sceneId: 's' },
+    { id: 'b', action: 'learn', personId: 'p', sceneId: 't' },
+  ];
+  b.knowledgeFacts = [{ id: 'k', title: 'El mapa', entries }];
+  const warning = () => continuity(b).find((i) => i.code === 'knowledge');
+  expect(warning().level).toBe('Alta');
+  t.storyDate = '30/12/2025';
+  expect(warning()).toBeUndefined();
+  s.storyDate = '';
+  expect(warning().level).toBe('Informativa');
+  entries[1].personId = 'other';
+  expect(warning()).toBeUndefined();
+});

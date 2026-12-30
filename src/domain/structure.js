@@ -258,6 +258,11 @@ export function mergeNext(book, id) {
   }
   joinText(book, item, other);
   transferLinks(book, other, item, false);
+  if (scene) {
+    for (const record of book.knowledgeFacts || [])
+      for (const entry of record.entries)
+        if (entry.sceneId === other.id) entry.sceneId = item.id;
+  }
   for (const key of ['summary', 'objective', 'conflict', 'outcome', 'privateNotes', 'tags']) {
     if (other[key] && item[key] !== other[key])
       item[key] = [item[key], other[key]].filter(Boolean).join(key === 'tags' ? ', ' : '\n');
