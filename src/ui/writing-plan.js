@@ -1,3 +1,4 @@
+import { milestones, upcoming } from './writing-milestones.js';
 import { journal, nextStep } from './writing-journal.js';
 import { weekSummary, showWeek } from './writing-week.js';
 import { dayLabel, numberInput, chooseDays } from './writing-controls.js';
@@ -33,6 +34,7 @@ function summary(book, p) {
  ${f.planned ? `<p>${p.mode === 'deadline' ? 'Fecha objetivo' : 'Final al ritmo elegido'} · ${dayLabel(f.planned)} ${f.workdays ? ' · ' + n(f.workdays) + ' días de escritura disponibles' : ''}</p>` : ''}
  ${f.remaining ? `<p>${f.estimated ? `Al ritmo reciente terminarías el ${dayLabel(f.estimated)} (${n(Math.round(f.pace))} palabras netas al día).` : 'La previsión aparecerá cuando haya avance neto positivo.'} Se consideran hasta 28 días, incluidos los descansos.</p>` : ''}
  <button data-open="Configuración">Ajustar metas</button></article>
+ ${upcoming(p, total)}
  <h3>Actividad de escritura</h3>
  <p>${p.includePaste ? 'Incluye las palabras pegadas.' : 'Solo cuentan las palabras escritas para las metas.'} Borrar texto reduce la extensión del libro, sin restar trabajo a tus metas.</p>
  <div class="nl-plan-grid">${meter('Hoy', day.credit, p.daily)}${meter('Esta semana', week.credit, p.weekly)}${meter('Este mes', month.credit, p.monthly)}</div>
@@ -133,7 +135,7 @@ export function showPlan(app, book, root) {
       go();
     };
     root.innerHTML = `<h2>Planificación</h2><p>Organiza tu escritura y consulta el avance de este libro. Puedes empezar a escribir sin definir metas.</p>
- <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Semana', 'Sesiones', 'Diario', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
+ <nav class="nl-actions nl-tabs" aria-label="Planificación">${['Resumen', 'Semana', 'Sesiones', 'Diario', 'Hitos', 'Configuración'].map((label) => `<button data-open="${label}" aria-pressed="${tab === label}">${label}</button>`).join('')}</nav>
  <div data-content></div>`;
     const body = root.querySelector('[data-content]');
     if (tab === 'Resumen') {
@@ -146,11 +148,12 @@ export function showPlan(app, book, root) {
           })
       );
     }
-    if (tab === 'Diario')
-      journal(body, p, date, () => {
-        book.writingPlan = p;
-        app.persist();
-      });
+    function persist() {
+      book.writingPlan = p;
+      app.persist();
+    }
+    if (tab === 'Diario') journal(body, p, date, persist);
+    if (tab === 'Hitos') milestones(body, p, computeProgressWordStats(book).total, persist);
     if (tab === 'Semana') showWeek(body, book, p, save);
     if (tab === 'Sesiones') sessions(body, app, book);
     if (tab === 'Configuración') settings(body, book, p, save);

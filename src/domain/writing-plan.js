@@ -36,6 +36,14 @@ export function normalizePlan(p = {}) {
   return {
     ...targets(p),
     auto: p.auto !== false,
+    milestones: array(p.milestones)
+      .filter((m) => id(m?.title).trim())
+      .map((m) => ({
+        title: id(m.title),
+        date: dateOK(m.date) ? m.date : '',
+        words: amount(m.words),
+        done: m.done === true,
+      })),
     journal: array(p.journal)
       .filter((entry) => dateOK(entry?.date))
       .map((entry) => ({

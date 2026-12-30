@@ -46,3 +46,13 @@ it('conserva entradas de diario y abre planes previos sin diario', () => {
     entry,
   ]);
 });
+
+it('conserva hitos manuales y por extensión en un respaldo', () => {
+  const milestones = [
+    { title: 'Releer', words: 0, date: '', done: true },
+    { title: 'Inicio', words: 25, date: '2027-01-01', done: false },
+  ];
+  expect(
+    copy({ ...createEmptyBook(), writingPlan: { milestones } }).writingPlan.milestones
+  ).toEqual(milestones);
+});

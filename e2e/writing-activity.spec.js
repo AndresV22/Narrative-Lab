@@ -22,3 +22,26 @@ test('el diario permite retomar, corregir y eliminar una nota', async ({ page: p
   await p.click('[data-remove-entry]');
   await expect(p.locator('[data-entry]')).toHaveCount(0);
 });
+
+test('hitos manuales y por extensión en el resumen', async ({ page: p }) => {
+  await tab(p, 'Hitos');
+  await p.click('[data-new-milestone]');
+  await p.fill('dialog [name=title]', 'Primer acto');
+  await p.click('dialog .nl-fields button');
+  await p.click('[data-complete]');
+  await expect(p.locator('[data-milestone]')).toContainText('Completado');
+  await p.click('[data-new-milestone]');
+  await p.fill('dialog [name=title]', 'Comienzo');
+  await p.fill('dialog [name=words]', '2');
+  await p.click('dialog .nl-fields button');
+  await tab(p, 'Resumen');
+  await expect(p.locator('.nl-writing')).toContainText('Comienzo');
+  await p.click('[data-nav=prologue]');
+  await p.locator('[contenteditable=true] p').first().click();
+  await p.keyboard.type('Un faro');
+  await p.click('[data-nav=writingPlan]');
+  await tab(p, 'Hitos');
+  await expect(p.locator('[data-milestone]').filter({ hasText: 'Comienzo' })).toContainText(
+    'Completado'
+  );
+});
