@@ -968,7 +968,10 @@ export class App {
       if (r.to.kind === 'plot' && r.to.id === plotId) return false;
       return true;
     });
-    if (this.state.plotId === plotId) this.state.plotId = null;
+    if (this.state.plotId === plotId) {
+      this.state.plotId = null;
+      if (this.state.view === 'plot') this.state.view = 'plots';
+    }
     this.persist();
     this.refresh();
   }

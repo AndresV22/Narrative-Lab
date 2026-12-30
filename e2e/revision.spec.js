@@ -250,3 +250,12 @@ test('Análisis y mapa con personajes vinculados a eventos y varias generaciones
     for (const b of boxes)
       if (a !== b && a.y === b.y) expect(a.right <= b.left || b.right <= a.left).toBeTruthy();
 });
+
+test('Eliminar una trama desde el editor devuelve al listado', async ({ page }) => {
+  await open(page, 'plots');
+  await page.click('[data-open-plot]');
+  await page.click('[data-del-plot-editor]');
+  await page.click('[data-cf-ok]');
+  await expect(page.locator('[data-add-plot]')).toBeVisible();
+  await expect(page.locator('[data-open-plot]')).toHaveCount(0);
+});
