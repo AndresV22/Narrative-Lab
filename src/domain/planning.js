@@ -38,6 +38,10 @@ export function planFields(raw) {
     'povId',
     'placeId',
     'storyDate',
+    'storyTime',
+    'endDate',
+    'endTime',
+    'temporalType',
     'emotion',
     'tags',
     'privateNotes',
@@ -47,6 +51,8 @@ export function planFields(raw) {
   if (raw.excluded === true) fields.excluded = true;
   if (Number.isInteger(raw.tension) && raw.tension >= 1 && raw.tension <= 10)
     fields.tension = raw.tension;
+  if (Array.isArray(raw.eventIds))
+    fields.eventIds = raw.eventIds.filter((id) => typeof id === 'string');
   if (Array.isArray(raw.plotIds))
     fields.plotIds = raw.plotIds.filter((id) => typeof id === 'string');
   if (Array.isArray(raw.bookmarks))

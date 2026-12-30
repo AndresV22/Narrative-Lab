@@ -5,6 +5,11 @@ import { isoDateToDisplay, displayDateToIso } from '../../core/date-format.js';
 import { rerenderRightPanelChrome } from './shared.js';
 
 export function bindTimelineView({ app, book, main, redraw }) {
+  const chronology = main.querySelector('[data-chronology]');
+  chronology.onclick = async () => {
+    const { showChronology } = await import('../chronology.js');
+    if (chronology.isConnected) showChronology(app, book, main, redraw);
+  };
   if (!book.events) book.events = [];
   main.querySelector('[data-add-ev]')?.addEventListener('click', () => {
     const last = book.events.reduce((max, event) => Math.max(max, event.sortKey), -1);
@@ -64,11 +69,20 @@ export function bindTimelineView({ app, book, main, redraw }) {
       const label = ev.dateLabel || '';
       dateIn.value = displayDateToIso(label) || (/^\d{4}-\d{2}-\d{2}$/.test(label) ? label : '');
       const legacy = main.querySelector('[data-ev-label]');
+      const freeDate = main.querySelector('[data-story-label]');
+      freeDate.value = dateIn.value ? '' : label;
+      freeDate.oninput = () => {
+        ev.dateLabel = freeDate.value.trim();
+        dateIn.value = '';
+        legacy.hidden = true;
+        app.persist();
+      };
       if (label && !dateIn.value) {
         legacy.hidden = false;
         legacy.querySelector('span').textContent = label;
         legacy.querySelector('button').onclick = () => {
           ev.dateLabel = '';
+          freeDate.value = '';
           legacy.hidden = true;
           app.persist();
         };
@@ -87,6 +101,7 @@ export function bindTimelineView({ app, book, main, redraw }) {
             if (!Number.isNaN(order)) ev.sortKey = order;
           } else if (key === 'date') {
             ev.dateLabel = isoDateToDisplay(field.value);
+            freeDate.value = '';
             legacy.hidden = true;
           } else {
             ev[property] = field.value;

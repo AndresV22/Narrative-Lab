@@ -361,7 +361,7 @@ export function allCharactersPrintableHtml(book) {
   return `<article class="nl-book-export nl-char-print-all">${parts.join('\n')}</article>`;
 }
 
-function injectPrintRoot(innerArticleHtml) {
+export function injectPrintRoot(innerArticleHtml) {
   let root = document.getElementById('nl-print-root');
   if (!root) {
     root = document.createElement('div');
@@ -647,7 +647,7 @@ function processBlockForDocx(node, out, docx) {
  * @param {string} html
  * @param {string} filenameStem
  */
-async function exportDocxFromHtml(html, filenameStem) {
+export async function exportDocxFromHtml(html, filenameStem) {
   let docx;
   try {
     docx = await import('docx');
@@ -811,7 +811,7 @@ export async function exportReferenceBundleEpub(book) {
  * @param {string} text
  * @param {string} mime
  */
-function downloadText(name, text, mime) {
+export function downloadText(name, text, mime) {
   const blob = new Blob([text], { type: mime });
   downloadBlob(name, blob, mime);
 }
@@ -836,7 +836,7 @@ function downloadBlob(filename, blob, _mime) {
 /**
  * @param {string} name
  */
-function sanitizeFilename(name) {
+export function sanitizeFilename(name) {
   return String(name || 'libro').replace(/[/\\?%*:|"<>]/g, '-').slice(0, 80);
 }
 

@@ -258,12 +258,22 @@ export function mergeNext(book, id) {
   }
   joinText(book, item, other);
   transferLinks(book, other, item, false);
+  if (scene) {
+    for (const record of [...(book.knowledgeFacts || []), ...(book.storyObjects || [])])
+      for (const entry of record.entries)
+        if (entry.sceneId === other.id) entry.sceneId = item.id;
+  }
   for (const key of ['summary', 'objective', 'conflict', 'outcome', 'privateNotes', 'tags']) {
     if (other[key] && item[key] !== other[key])
       item[key] = [item[key], other[key]].filter(Boolean).join(key === 'tags' ? ', ' : '\n');
   }
   if (other.plotIds) item.plotIds = [...new Set([...(item.plotIds || []), ...other.plotIds])];
-  for (const key of ['povId', 'placeId', 'storyDate', 'emotion', 'tension'])
+  if (other.eventIds) item.eventIds = [...new Set([...(item.eventIds || []), ...other.eventIds])];
+  if (!item.storyDate && other.storyDate) {
+    for (const key of ['storyDate', 'storyTime', 'endDate', 'endTime', 'temporalType'])
+      if (other[key]) item[key] = other[key];
+  }
+  for (const key of ['povId', 'placeId', 'emotion', 'tension'])
     if (!item[key] && other[key]) item[key] = other[key];
   if (scene && other.versions)
     item.versions = [...(item.versions || []), ...other.versions]

@@ -1,3 +1,6 @@
+import { storyRecords } from './story-records.js';
+import { continuitySettings } from './continuity-settings.js';
+import { validCalendar } from './story-calendar.js';
 import { planFields, normalizeStates } from './planning.js';
 /**
  * Esquema de datos y validación — Narrative Lab
@@ -447,6 +450,15 @@ export function normalizeBook(raw) {
     })(),
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
     ...normalizeStates(b.writingStates),
+    ...storyRecords(b),
+    ...(b.continuityRules ? { continuityRules: continuitySettings(b.continuityRules) } : {}),
+    ...(validCalendar(b.storyCalendar) ? { storyCalendar: b.storyCalendar } : {}),
+    ...(Array.isArray(b.continuityDecisions) ? {
+      continuityDecisions: b.continuityDecisions.filter(d =>
+        typeof d?.key === 'string' && typeof d.signature === 'string' &&
+        typeof d.reason === 'string' && typeof d.message === 'string'
+      )
+    } : {}),
     ...(Array.isArray(b.sceneBank) ? { sceneBank: b.sceneBank.filter(entry => entry?.scene?.id).map(entry => ({
       scene: normalizeScene(entry.scene), chapterId: String(entry.chapterId || ''),
       links: Array.isArray(entry.links) ? entry.links.map(normalizeRelationship) : [],

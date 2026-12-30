@@ -91,6 +91,12 @@ export function renderCharacterForm(book, ch, _app) {
   return `
     <div class="nl-view space-y-3">
       <button type="button" data-back-char class="flex items-center gap-1.5 text-sm text-indigo-400 w-fit"><i class="fa-solid fa-arrow-left text-xs" aria-hidden="true"></i> Personajes</button>
+      <div class="nl-plan-bar nl-tabs">
+        <button data-bio aria-pressed="true">Ficha</button>
+        <button data-history-tab aria-pressed="false">Continuidad</button>
+      </div>
+      <div hidden data-trajectory class="nl-continuity"></div>
+      <div class="space-y-3" data-bio-fields>
       <div class="flex gap-4">
         <div class="shrink-0 flex flex-col gap-2 w-full max-w-[200px] sm:w-40">
           <div class="w-24 h-24 rounded-xl border border-nl-border bg-nl-raised overflow-hidden">
@@ -164,6 +170,7 @@ export function renderCharacterForm(book, ch, _app) {
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" data-char-pdf class="px-4 py-2 rounded-lg border border-nl-border text-sm text-slate-200 hover:bg-nl-raised">PDF — esta ficha</button>
         <button type="button" data-save-char class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm">Guardar</button>
+      </div>
       </div>
     </div>
   `;

@@ -4,6 +4,12 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 [Recorrido visual](#recorrido-visual) · [Más herramientas](#más-herramientas) · [Instalación](#requisitos) · [Hoja de ruta](ROADMAP.md) · [Historial de cambios](CHANGELOG.md)
 
+## Ayuda
+
+El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. También puedes abrirlo en la biblioteca o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
+
+El [índice de funcionalidades](docs/features/README.md) enlaza cada README con sus instrucciones y módulos de implementación.
+
 ## Recorrido visual
 
 ### Biblioteca
@@ -86,6 +92,7 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | Buscar y reemplazar | Revisar coincidencias por campo y excluir las que quieras conservar. |
 | Modo lectura | Retomar un pasaje, buscar en el manuscrito y revisar comentarios, destacados y marcadores sin perder el lugar. |
 | Panel de progreso | Comparar las palabras escritas con la meta y consultar métricas del fragmento activo. |
+| Continuidad | Detectar contradicciones entre escenas, revisar fechas y justificar excepciones. |
 | Análisis narrativo | Revisar avisos sobre la historia y posibles conflictos cronológicos. |
 | Guía de escritura | Consultar la guía desde la barra lateral sin salir de la aplicación. |
 
@@ -164,10 +171,10 @@ Agrupada en secciones:
 
 | Sección | Contenido |
 |--------|-----------|
-| **Plan** | Prólogo, capítulos y escenas, actos, epílogo |
-| **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, línea de tiempo, **Kanban**, extras, notas |
-| **Herramientas** | Frases destacadas, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
-| **Guía** | Guía de escritura integrada |
+| **Plan** | Prólogo, capítulos y escenas, modo lectura, actos, epílogo |
+| **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, objetos, línea de tiempo, **Kanban**, extras, notas |
+| **Herramientas** | Frases destacadas, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
+| **Guía** | Guía de escritura y manual de usuario |
 
 ## Funciones destacadas por área
 
@@ -253,7 +260,43 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 
 - Uno o varios **tableros** por libro; cada tablero tiene **columnas** y **tareas**.
 - **Arrastrar y soltar** tareas entre columnas y para reordenar; **reordenar columnas** por arrastre.
-- Color de fondo por tablero para diferenciarlos visualmente.
+- Cada tarea puede tener fechas de inicio y fin estimado, descripción y color de fondo.
+
+### Continuidad narrativa
+
+1. En **Capítulos y escenas → Ficha**, indica la fecha narrativa, las horas de inicio y fin, el lugar y los personajes presentes. Si la escena cruza medianoche, indica la fecha final. El punto de vista no implica presencia física. Vincula los eventos y las tramas que correspondan.
+2. Abre **Herramientas → Continuidad**. Filtra por prioridad, capítulo o personaje. Pulsa el nombre de una escena para leerla en el editor o **Ficha** para corregir los datos sin salir del panel.
+3. Si una contradicción es deliberada, elige **Descartar o marcar como intencional**. Puedes guardar una justificación y restaurar la alerta en **Decisiones anteriores**. Si cambian los datos que originaron el aviso, la decisión deja de aplicarse.
+4. Desde el editor de capítulos o escenas, pulsa **Continuidad** para desplegar el contador y los detalles. Puedes desactivarlo y volver a habilitarlo en la sección Continuidad. Esta preferencia se guarda en el navegador.
+
+#### Fechas y calendarios
+
+Puedes escribir fechas civiles como `24/05/2026` o `2026-05-24`, días relativos como `Día 15` o fechas de tu mundo. En **Continuidad → Calendario ficticio**, define el nombre, el orden de los meses y cuántos días dura cada uno. Si creas un mes llamado Bruma, escribe `3 Bruma 12` para el tercer día de ese mes en el año 12. La duración de los meses se repite cada año. Usa el mismo formato en personajes y en **Línea de tiempo → Fecha narrativa libre**. Los nombres de meses se guardan como texto. Si los renombras, revisa las fechas que usaban el nombre anterior.
+
+Solo se comparan fechas de un mismo sistema. El texto libre anterior se conserva. La comprobación es local y se basa en las fichas, sin interpretar la prosa.
+
+- **Prioridad alta**. Presencia simultánea en lugares distintos, aparición anterior al nacimiento o posterior a la muerte, o un intervalo invertido.
+- **Prioridad media**. Evento vinculado fuera de las fechas de la escena o cambio de lugar en menos tiempo del configurado (15 minutos por defecto) entre una salida y una llegada conocidas. Este último aviso es orientativo y no calcula distancias.
+- **Informativa**. Retroceso temporal entre escenas del presente. Los flashbacks y anticipaciones se contrastan en su fecha narrativa. Los sueños y recuerdos se excluyen de las comprobaciones de presencia y eventos.
+
+En **Línea de tiempo → Cronología visual**, alterna entre el manuscrito y el orden cronológico. Cada fila agrupa las apariciones de un personaje. Cambia el zoom entre meses, días y horas, filtra por personaje, lugar o trama y pulsa una tarjeta para abrirla. Los días relativos se agrupan en periodos de 30 días en el zoom mensual.
+
+En **Personajes → Ficha del personaje → Continuidad** puedes consultar la primera y la última aparición, las ausencias consecutivas, los lugares y las escenas. La edad se calcula cuando la fecha de nacimiento y la escena tienen años comparables.
+
+#### Conocimiento y objetos
+
+- En **Continuidad → Qué sabe cada personaje**, crea un dato o secreto. Añade un registro para la escena en que un personaje lo descubre y otro para la escena en que lo usa. Si lo utiliza antes de descubrirlo, el aviso enlaza las dos escenas. Solo se contrastan registros del mismo personaje.
+- En **Notas del autor → Objetos** o **Continuidad → Objetos**, añade una descripción, una imagen opcional y el estado, portador y lugar iniciales. Registra entregas, traslados, usos, pérdidas, recuperaciones, destrucciones y reparaciones. El historial permite detectar, por ejemplo, que alguien usa una llave perdida o que la lleva otro personaje.
+
+También puedes abrir ambas herramientas desde **Ficha de escena**. Al añadir un registro se preselecciona esa escena. Pulsa **Aplicar a la ficha** y luego **Guardar ficha**. Si cierras la ficha sin guardarla, se descartan los cambios.
+
+Se usan las fechas comparables y, dentro de un mismo día, las horas conocidas. Si faltan datos para ordenar dos escenas, se toma como referencia el orden del manuscrito y el aviso es orientativo.
+
+#### Reglas e informes
+
+En **Continuidad → Reglas de continuidad**, activa o desactiva comprobaciones por libro y ajusta el tiempo mínimo entre lugares. Por ejemplo, puedes desactivar los avisos por apariciones después de la muerte si tu historia permite resurrecciones.
+
+**Exportar informe** incluye todos los avisos del libro y las decisiones anteriores, incluso si hay filtros activos. Descarga el informe en Word (DOCX) o CSV, o elige **Imprimir / PDF** y selecciona **Guardar como PDF** en el navegador.
 
 ### Análisis y calidad
 
