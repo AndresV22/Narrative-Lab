@@ -54,4 +54,4 @@ La búsqueda y edición de relaciones se comprobaron en Chrome con Lino, Grafito
 
 Las regresiones de interfaz están en [revision.spec.js](../e2e/revision.spec.js). Las de lógica y carga del mapa están en [analysis.test.js](../src/narrative/analysis.test.js), [graph-network.test.js](../src/narrative/graph-network.test.js) y [graph.test.js](../src/ui/bindings/graph.test.js).
 
-Resultado final en la rama local: 182 pruebas unitarias y de integración, 51 pruebas de Chrome, lint y compilación correctos. La compilación conserva el aviso de datos desactualizados de Browserslist.
+Resultado final en la rama local: 182 pruebas unitarias y de integración, 51 pruebas de Chrome, lint y compilación correctos. Tras actualizar caniuse-lite y baseline-browser-mapping, la compilación ya no muestra el aviso de Browserslist.
