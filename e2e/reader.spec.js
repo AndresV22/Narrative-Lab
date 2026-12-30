@@ -45,3 +45,8 @@ await expect(p.locator('dialog article')).toContainText('Nueva');
 test('resolver comentarios de lectura',async({page:p})=>{
 await read(p);await choose(p,'Comentar');await p.fill('dialog aside textarea','Verificar');await p.click('text=Guardar comentario');await p.getByText('Revisión · 1').click();await p.click('text=Resolver');await expect(p.locator('dialog aside')).toContainText('Reabrir');
 });
+test('búsqueda literal y mayúsculas',async({page:p})=>{
+await read(p);await p.locator('dialog').getByText('Buscar',{exact:true}).click();await p.fill('.nl-find input[type=search]','FARO');
+await expect(p.locator('.nl-find')).toContainText('1 de 14');await p.click('.nl-find button');await expect(p.locator('.nl-find')).toContainText('14 de 14');
+await p.check('.nl-find input[type=checkbox]');await expect(p.locator('.nl-find')).toContainText('0 resultados');
+});

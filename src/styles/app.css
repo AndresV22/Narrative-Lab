@@ -683,3 +683,7 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-reader>aside>*{flex-shrink:0;overflow-wrap:anywhere}
 .nl-reader>aside button{text-align:left}
 .nl-read-selection:not([hidden]){position:absolute;inset:auto 0 3rem;margin:auto;width:fit-content;max-width:95%;display:flex;justify-content:center;flex-wrap:wrap;padding:.45rem;background:rgb(var(--nl-surface));border:1px solid rgb(var(--nl-border));border-radius:.7rem;box-shadow:0 5px 25px #0004}
+.nl-find:not([hidden]){display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap;padding:.4rem;font-size:.85rem}
+.nl-reader .nl-find input[type=search]{width:min(15rem,100%);margin:0}
+::highlight(nl-results){background:#eac568;color:#322513}
+::highlight(nl-current){background:#a0340f;color:white}
