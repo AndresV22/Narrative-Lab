@@ -1,4 +1,4 @@
-import { normalizePublication } from './publication.js';
+import { normalizePublication, normalizeExportHistory } from './publication.js';
 import { normalizePlan } from './writing-plan.js';
 import { reviewSettings } from './style-review.js';
 import { storyRecords } from './story-records.js';
@@ -242,7 +242,7 @@ export function createSnapshot(label, bookPayload, overrides = {}) {
     id: uuid(),
     label: label || 'Snapshot',
     createdAt: new Date().toISOString(),
-    payload: deepClone(Object.fromEntries(Object.entries(bookPayload).filter(([key]) => key !== 'writingPlan'))),
+    payload: deepClone(Object.fromEntries(Object.entries(bookPayload).filter(([key]) => key !== 'writingPlan' && key !== 'exportHistory'))),
     ...overrides,
   };
 }
@@ -454,6 +454,7 @@ export function normalizeBook(raw) {
     acts: Array.isArray(b.acts) ? b.acts.map(normalizeAct) : [],
     ...normalizeStates(b.writingStates),
     ...storyRecords(b),
+    ...(b.exportHistory ? { exportHistory: normalizeExportHistory(b.exportHistory) } : {}),
     ...(b.publication ? { publication: normalizePublication(b.publication,b) } : {}),
     ...(b.writingPlan ? { writingPlan: normalizePlan(b.writingPlan) } : {}),
     ...(b.styleReview ? { styleReview: reviewSettings(b.styleReview) } : {}),

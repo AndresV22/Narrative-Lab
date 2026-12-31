@@ -1,3 +1,5 @@
+import { logExport } from './bindings/export-history.js';
+import { wordCountFromHtml } from '../core/utils.js';
 import { renderManuscriptOptions } from './views/manuscript-options.js';
 import { bindExportView } from './bindings/export.js';
 import { exportEditorFragmentPdfPrint } from '../narrative/export.js';
@@ -35,7 +37,14 @@ export function openEditorExport({ app, book, kind, id, chapterId, html }) {
         '<button class="mt-4 w-full py-3 rounded-lg border border-nl-border text-sm">PDF (imprimir)</button>';
       main.querySelector('button').onclick = () => {
         dialog.close();
-        exportEditorFragmentPdfPrint(book, resolveFragment(book, kind, id, chapterId).title, html);
+        const { title } = resolveFragment(book, kind, id, chapterId);
+        exportEditorFragmentPdfPrint(book, title, html);
+        logExport(app, book, {
+          format: 'pdf',
+          scope: title,
+          profile: 'Sin perfil',
+          words: wordCountFromHtml(html),
+        });
       };
       return;
     }
@@ -51,7 +60,18 @@ export function openEditorExport({ app, book, kind, id, chapterId, html }) {
       source = { ...book, chapters: [{ ...chapter, content: isScene ? '' : html, scenes }] };
       if (!isScene) main.querySelector('[data-scene-titles]').closest('label').remove();
     }
-    bindExportView({ app, main, book: source, chapter: scope.value === 'book' ? null : chapter });
+    bindExportView({
+      app,
+      main,
+      book: source,
+      owner: book,
+      chapter: scope.value === 'book' ? null : chapter,
+      scope: fragment
+        ? isScene
+          ? 'Escena · ' + source.chapters[0].scenes[0]?.title
+          : 'Texto · ' + chapter.title
+        : undefined,
+    });
   }
   scope.onchange = render;
   dialog.addEventListener(

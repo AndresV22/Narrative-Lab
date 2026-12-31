@@ -1,5 +1,6 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import * as exporters from '../../narrative/export.js';
+import { manuscriptRecord } from './export-history.js';
 import { bindExportView } from './export.js';
 
 vi.mock('../../narrative/export.js', () => ({
@@ -44,7 +45,34 @@ it('informa de un fallo asíncrono al exportar', async () => {
   exporters.exportDocx.mockRejectedValueOnce(new Error('No se pudo generar el archivo'));
   const main = document.createElement('main');
   main.innerHTML = '<button data-exp="docx"></button>';
-  bindExportView({ main, book: {} });
+  const book = {};
+  const app = { persist: vi.fn() };
+  bindExportView({ main, book, app });
   main.querySelector('button').click();
   await vi.waitFor(() => expect(alert).toHaveBeenCalledWith('No se pudo generar el archivo'));
+  expect(book).not.toHaveProperty('exportHistory');
+  expect(app.persist).not.toHaveBeenCalled();
+});
+
+it('cuenta solo el texto narrativo seleccionado en cada exportación', () => {
+  const chapter = {
+    id: 'a',
+    title: 'Sol',
+    content: '<p>Al despertar</p>',
+    scenes: [
+      { id: 's', content: 'La mañana' },
+      { id: 'oculta', excluded: true, content: 'Borrador' },
+    ],
+  };
+  const book = {
+    prologue: 'Antes',
+    epilogue: 'Después',
+    chapters: [chapter, { excluded: true, content: 'Fin' }],
+  };
+  expect(manuscriptRecord(book, 'txt').words).toBe(6);
+  expect(manuscriptRecord(book, 'docx', { omit: ['s'], prologue: false }).words).toBe(3);
+  expect(manuscriptRecord(book, 'direct', null, chapter)).toMatchObject({
+    scope: 'Capítulo · Sol',
+    words: 4,
+  });
 });

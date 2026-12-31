@@ -15,7 +15,7 @@ export function replacementPlan(book, query, replacement) {
     if (!item || typeof item !== 'object') return;
     const location = [label, item.title || item.name].filter(Boolean).join(' / ');
     for (const [key, value] of Object.entries(item)) {
-      if (['snapshots', 'versions', 'trash', 'writingPlan', 'publication'].includes(key)) continue;
+      if (['snapshots', 'versions', 'trash', 'writingPlan', 'publication', 'exportHistory'].includes(key)) continue;
       if (Array.isArray(value)) {
         for (const child of value) visit(child, location, key === 'scenes' ? child : null);
         continue;

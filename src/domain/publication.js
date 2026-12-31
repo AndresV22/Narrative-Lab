@@ -186,3 +186,20 @@ export function normalizePublication(data, book) {
     active: Number.isInteger(data.active) && profiles[data.active] ? data.active : 0,
   };
 }
+
+export function normalizeExportHistory(entries) {
+  if (!Array.isArray(entries)) return [];
+  return entries
+    .filter(
+      (entry) =>
+        entry &&
+        typeof entry.date === 'string' &&
+        Number.isFinite(Date.parse(entry.date)) &&
+        typeof entry.format === 'string' &&
+        typeof entry.profile === 'string' &&
+        typeof entry.scope === 'string' &&
+        Number.isSafeInteger(entry.words) &&
+        entry.words >= 0
+    )
+    .map(({ date, format, profile, scope, words }) => ({ date, format, profile, scope, words }));
+}

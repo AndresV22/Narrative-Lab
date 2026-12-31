@@ -1,4 +1,6 @@
-import { profile, preset } from '../domain/publication.js';
+import { panel } from './manuscript-tools.js';
+import { logExport, manuscriptRecord } from './bindings/export-history.js';
+import { profile, preset, formats } from '../domain/publication.js';
 import { trims, hardcovers } from '../domain/kdp.js';
 import { readFileAsDataUrl } from '../core/utils.js';
 import { metadataText } from '../narrative/publication.js';
@@ -36,7 +38,7 @@ export function showPublication(app, book, main) {
     timer;
   const conflicts = continuity(book).filter((i) => !i.decision).length;
   main.innerHTML = `<div class="nl-pub nl-organize">
- <header><h2>Publicación</h2><button class="pub-primary" data-publish disabled>Exportar edición</button></header>
+ <header><h2>Publicación</h2><div class="pub-actions"><button data-export-history>Historial de exportaciones</button><button class="pub-primary" data-publish disabled>Exportar edición</button></div></header>
  <div class="pub-body"><aside class="pub-settings nl-fields nl-scroll"></aside>
  <section class="pub-work"><div class="pub-actions">
  <button data-prev aria-label="Página anterior">←</button>
@@ -208,7 +210,8 @@ export function showPublication(app, book, main) {
     for (const id of opened) find(`[data-group="${id}"]`).open = true;
     side.scrollTop = scroll;
     find('[data-format-hint]').textContent = {
-      direct: 'PDF interior con texto seleccionable. Se incrusta Crimson Pro para fuentes con serifas e Inter para las demás. La portada se entrega aparte.',
+      direct:
+        'PDF interior con texto seleccionable. Se incrusta Crimson Pro para fuentes con serifas e Inter para las demás. La portada se entrega aparte.',
       pdf: 'La vista previa corresponde al interior impreso. Usa escala 100 % y desactiva los encabezados del navegador.',
       epub: 'EPUB 3 adapta el texto al lector e incluye la portada elegida, los metadatos y la navegación.',
       docx: 'Word recibe títulos, estilos, índice, márgenes y secciones editables. Los saltos pueden variar según las fuentes instaladas.',
@@ -322,8 +325,14 @@ export function showPublication(app, book, main) {
       page = -1;
       render();
     }
-    if (b.hasAttribute('data-jpg') && layout?.cover && status.textContent !== 'Preparando páginas…')
+    if (
+      b.hasAttribute('data-jpg') &&
+      layout?.cover &&
+      status.textContent !== 'Preparando páginas…'
+    ) {
       downloadCover(layout.cover, p);
+      logExport(app, book, { format: 'jpg', scope: 'Portada', profile: p.name, words: 0 });
+    }
     if (
       b.hasAttribute('data-legal') &&
       (!p.legal || confirm('¿Reemplazar la página legal actual?'))
@@ -333,16 +342,36 @@ export function showPublication(app, book, main) {
       jump('extra');
     }
   };
+  find('[data-export-history]').onclick = () => {
+    const entries = book.exportHistory || [];
+    const labels = { ...formats, pdf: 'Impresión solicitada', jpg: 'JPG' };
+    const rows = entries
+      .map(
+        ({ date, format, profile, scope, words }) =>
+          `<li class="py-3 border-b border-nl-border"><strong>${esc(Object.hasOwn(labels, format) ? labels[format] : format)} · ${esc(scope)}</strong>
+       <p>${esc(profile)}${format === 'jpg' ? '' : ' · ' + words.toLocaleString('es') + ' palabras'}</p>
+       <time>${new Date(date).toLocaleString('es')}</time></li>`
+      )
+      .join('');
+    panel(
+      'Historial de exportaciones',
+      rows
+        ? `<p>De más reciente a más antigua. Se cuentan las palabras del manuscrito. Las solicitudes de impresión incluyen las canceladas. Los archivos no se guardan aquí.</p><ol>${rows}</ol>`
+        : '<p>Aún no hay exportaciones. Elige un formato y pulsa <strong>Exportar edición</strong> para registrar la primera.</p>'
+    );
+  };
   publish.onclick = async () => {
     try {
-      publish.disabled=true;
-      publish.textContent='Generando…';
-      await exportEdition(book, {...p}, layout);
+      publish.disabled = true;
+      publish.textContent = 'Generando…';
+      const record = manuscriptRecord(book, p.format, p);
+      await exportEdition(book, { ...p }, layout);
+      logExport(app, book, record);
     } catch (error) {
       showToast(error.message, 'error');
     } finally {
-      publish.disabled=layout.issues.some(i=>i.blocking);
-      publish.textContent='Exportar edición';
+      publish.disabled = layout.issues.some((i) => i.blocking);
+      publish.textContent = 'Exportar edición';
     }
   };
   page = p.cover === 'none' ? 0 : -1;

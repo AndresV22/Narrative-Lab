@@ -199,3 +199,30 @@ test('EPUB 3 incluye portada, metadatos escapados, fecha, manifiesto y navegaci�
     ).toBe('');
   }
 });
+
+test('historial de libro y PDF directo de escena guardados tras recargar', async ({ page: p }) => {
+  await open(p);
+  const history = p.getByRole('dialog', { name: 'Historial de exportaciones' });
+  await p.click('[data-export-history]');
+  await expect(history).toContainText('Aún no hay exportaciones');
+  await history.getByRole('button', { name: 'Cerrar' }).click();
+  await p.selectOption('[data-field=format]', 'txt');
+  await download(p);
+  await p.click('[data-nav=chapters]');
+  await p.click('[data-open-ch]');
+  await p.click('[data-open-sc]');
+  await p.click('[data-export-fragment]');
+  const pdf = await download(p, 'dialog [data-exp=direct]');
+  expect(pdf.toString('ascii', 0, 4)).toBe('%PDF');
+  await p.keyboard.press('ControlOrMeta+s');
+  await expect(p.locator('[data-save-status]')).toHaveAttribute('data-state', 'saved');
+  await p.reload();
+  await p.click('[data-lib-open]');
+  await p.click('[data-nav=publication]');
+  await p.click('[data-export-history]');
+  await expect(history.locator('li')).toHaveCount(2);
+  await expect(history.locator('li').first()).toContainText('Escena · La señal');
+  await expect(history.locator('li').first()).toContainText('Sin perfil · 18 palabras');
+  await expect(history.locator('li').last()).toContainText('Texto · Libro completo');
+  await expect(history.locator('li').last()).toContainText('Mi edición · 18 palabras');
+});
