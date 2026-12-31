@@ -3,7 +3,7 @@
  */
 
 import { copySelection, pasteFormatted } from './clipboard.js';
-import { selectedRuns, rememberSelection } from './selection.js';
+import { selectedRuns, rememberSelection, historyPosition } from './selection.js';
 import { bindWritingModes } from './writing-modes.js';
 import { handleQuoteBreak } from './quote-break.js';
 import { debounce, stripHtml } from '../core/utils.js';
@@ -283,9 +283,9 @@ export class RichEditor {
         this.options.onRealtimeMetrics(m);
       }
     }, REALTIME_DEBOUNCE_MS);
-    /** @type {{html: string, adjust?: Function}[]} */
+    /** @type {{html: string, adjustments: Function[], restore?: Function}[]} */
     this._undoStack = [];
-    /** @type {{html: string, adjust?: Function}[]} */
+    /** @type {{html: string, adjustments: Function[], restore?: Function}[]} */
     this._redoStack = [];
     this._lastKnownHtml = '';
     /** Evita registrar un paso extra al aplicar deshacer/rehacer. */
@@ -359,7 +359,19 @@ export class RichEditor {
         this._pasting = false;
       }
     };
-    this._onBreakBound = (event) => handleQuoteBreak(event, this.host);
+    this._onBreakBound = (event) => {
+      const sel = window.getSelection();
+      const last = this._typing;
+      const typing = !this._pasting && !event.isComposing && event.inputType === 'insertText';
+      const join = typing && last && sel?.isCollapsed && last.node === sel.anchorNode &&
+        last.offset === sel.anchorOffset && performance.now() - last.time < 1000;
+      this._pendingEdit = {
+        join,
+        restore: join ? undefined : historyPosition(this.host),
+        continues: typing && !!event.data && !/[\s—]$/u.test(event.data),
+      };
+      handleQuoteBreak(event, this.host);
+    };
     this.host.addEventListener('input', this._onInput);
     this.host.addEventListener('beforeinput', this._onBreakBound);
     this.host.addEventListener('paste', this._onPasteBound);
@@ -391,6 +403,7 @@ export class RichEditor {
     }
     this._undoStack = [];
     this._redoStack = [];
+    this._typing = this._pendingEdit = null;
     this.host.contentEditable = 'false';
   }
 
@@ -398,9 +411,19 @@ export class RichEditor {
    * @param {string} html
    */
   _recordHtmlHistoryIfChanged(html, origin) {
+    const edit = this._pendingEdit;
+    this._pendingEdit = null;
     if (html === this._lastKnownHtml) return;
     const adjust = this.options.onEdit?.(this._lastKnownHtml, html, origin);
-    this._undoStack.push({ html: this._lastKnownHtml, adjust });
+    // Hay un único paso por palabra, pero cada cambio conserva su ajuste de sesión.
+    if (!edit?.join || !this._undoStack.length || origin !== 'insertText') {
+      this._undoStack.push({ html: this._lastKnownHtml, adjustments: [], restore: edit?.restore });
+    }
+    if (adjust) this._undoStack.at(-1).adjustments.push(adjust);
+    const sel = window.getSelection();
+    this._typing = edit?.continues && origin === 'insertText' && sel?.isCollapsed
+      ? { node: sel.anchorNode, offset: sel.anchorOffset, time: performance.now() }
+      : null;
     this._lastKnownHtml = html;
     this._redoStack = [];
     while (this._undoStack.length > MAX_UNDO_HISTORY) {
@@ -428,7 +451,8 @@ export class RichEditor {
    * si el navegador normaliza el marcado al asignar innerHTML.
    * @param {string} html
    */
-  _applyHistoryHtml(html) {
+  _applyHistoryHtml(html, restore) {
+    this._typing = this._pendingEdit = null;
     this._ignoreHistoryForUndoRedo = true;
     try {
       this.host.innerHTML = html || '';
@@ -436,6 +460,7 @@ export class RichEditor {
       this._lastKnownHtml = this.getHtml();
       this._syncEmptyState();
       this._collapseSelectionToEnd();
+      restore?.();
       if (this.host.classList.contains('nl-editor-page-layout')) {
         layoutEditorPages(this.host);
       }
@@ -445,20 +470,21 @@ export class RichEditor {
     }
   }
 
+  _moveHistory(from, to, direction) {
+    if (!from.length) return;
+    const { html, adjustments, restore } = from.pop();
+    to.push({ html: this.getHtml(), adjustments, restore: historyPosition(this.host) });
+    const steps = direction < 0 ? [...adjustments].reverse() : adjustments;
+    for (const adjust of steps) adjust(direction);
+    this._applyHistoryHtml(html, restore);
+  }
+
   _editorUndo() {
-    if (this._undoStack.length === 0) return;
-    const { html, adjust } = this._undoStack.pop();
-    this._redoStack.push({ html: this.getHtml(), adjust });
-    adjust?.(-1);
-    this._applyHistoryHtml(html);
+    this._moveHistory(this._undoStack, this._redoStack, -1);
   }
 
   _editorRedo() {
-    if (this._redoStack.length === 0) return;
-    const { html, adjust } = this._redoStack.pop();
-    this._undoStack.push({ html: this.getHtml(), adjust });
-    adjust?.(1);
-    this._applyHistoryHtml(html);
+    this._moveHistory(this._redoStack, this._undoStack, 1);
   }
 
   _syncEmptyState() {
@@ -516,6 +542,7 @@ export class RichEditor {
   _bindShortcuts() {
     this._keyHandler = (/** @type {KeyboardEvent} */ e) => {
       const mod = e.metaKey || e.ctrlKey;
+      if (mod || e.altKey || /^(Arrow|Home|End|Page|Tab)/.test(e.key)) this._typing = null;
       const host = this.host;
 
       if (e.key === 'Tab' && !e.altKey && !mod && getCurrentLi(host)) {
@@ -621,6 +648,7 @@ export class RichEditor {
    * @param {string} html
    */
   setHtml(html) {
+    this._typing = this._pendingEdit = null;
     this.host.innerHTML = html || '';
     normalizeEditorHostContent(this.host);
     this._lastKnownHtml = this.getHtml();

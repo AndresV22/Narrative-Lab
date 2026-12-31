@@ -5,6 +5,8 @@ import { createEmptyWorkspace } from './domain/models.js';
 let app;
 beforeEach(async () => {
   vi.useFakeTimers();
+  // jsdom no implementa la consulta de ancho de la ventana del editor.
+  vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: vi.fn() }));
   document.body.innerHTML = '<div id="app-root"></div>';
   app = new App({ load: async () => createEmptyWorkspace(), save: vi.fn() });
   await app.init();
@@ -15,6 +17,7 @@ afterEach(() => {
   app.disposeEditor();
   vi.clearAllTimers();
   vi.useRealTimers();
+  vi.unstubAllGlobals();
   document.body.replaceChildren();
 });
 

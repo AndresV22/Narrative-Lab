@@ -144,3 +144,42 @@ test('a 480 px el texto tiene espacio y se conserva la preferencia de escritorio
   await expect(page.locator('[data-sidebar-collapse]')).toBeVisible();
   await expect(host).toHaveText('El bosque');
 });
+
+for (const hojas of [false, true]) {
+  test('Deshacer agrupa palabras, respeta pausas y recupera selecciones · ' + (hojas ? 'hojas' : 'continua'), async ({ page }) => {
+    const host = await escena(page, hojas);
+    const k = page.keyboard;
+    const undo = () => k.press('ControlOrMeta+z');
+    await k.type('El faro entre olas');
+    for (let i = 0; i < 5; i++) await k.press('ArrowLeft');
+    for (let i = 0; i < 5; i++) await k.press('Shift+ArrowLeft');
+    await k.type('sobre');
+    await expect(host).toHaveText('El faro sobre olas');
+    await undo();
+    await expect(host).toHaveText('El faro entre olas');
+    await expect.poll(() => page.evaluate(() => getSelection().toString())).toBe('entre');
+    await k.press('ControlOrMeta+Shift+z');
+    await expect(host).toHaveText('El faro sobre olas');
+    await k.type('vino');
+    await expect(host).toHaveText('El faro sobrevino olas');
+    await undo();
+    await k.press('ControlOrMeta+a');
+    await k.press('ArrowRight');
+    await k.press('Enter');
+    await k.type('Mar');
+    await page.waitForTimeout(1100);
+    await k.type('es');
+    await page.click('[data-undo]');
+    await expect(host.locator('p')).toHaveText(['El faro sobre olas', 'Mar']);
+    await undo();
+    await expect(host.locator('p')).toHaveText(['El faro sobre olas', '']);
+    await k.press('ControlOrMeta+y');
+    await expect(host.locator('p')).toHaveText(['El faro sobre olas', 'Mar']);
+    await k.type(' azul');
+    await undo();
+    await expect(host.locator('p').last()).toHaveText('Mar');
+    await k.type(' gris');
+    await page.click('[data-redo]');
+    await expect(host.locator('p').last()).toHaveText('Mar gris');
+  });
+}

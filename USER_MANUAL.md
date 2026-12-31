@@ -406,7 +406,7 @@ Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracter
 
 - Elige la fuente. Para el tamaño, escribe un número en píxeles y confirma con Enter o usa **−** y **+**. Sin selección, el nuevo tamaño se aplica al texto que escribas después.
 - Alterna negrita, cursiva, subrayado y tachado. Usa superíndice para «m²» y subíndice para «H₂O». Abre el selector de color y elige un tono. Esc cierra la paleta.
-- **Deshacer** y **Rehacer** corrigen acciones recientes. Para recuperar una sesión anterior consulta el historial.
+- **Deshacer** y **Rehacer** agrupan las letras que escribes seguidas en una palabra. Si sustituyes «entre» por «sobre», puedes recuperar «entre» con una sola acción. Una pausa de un segundo, un salto de párrafo o mover el cursor inicia otro paso. Para recuperar una sesión anterior consulta el historial.
 
 **Párrafos, citas y listas**
 
