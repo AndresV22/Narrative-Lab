@@ -502,7 +502,7 @@ export function exportPdfPrint(book, options) {
  * @param {any} docx — módulo docx (TextRun, UnderlineType)
  * @param {Record<string, unknown>} [baseStyles]
  */
-function inlineRunsFromElement(el, docx, baseStyles = {}) {
+export function inlineRunsFromElement(el, docx, baseStyles = {}, images) {
   const { TextRun, UnderlineType } = docx;
   const base = { ...docxDefaultRunStyleProps(), ...baseStyles };
   const runs = [];
@@ -526,15 +526,16 @@ function inlineRunsFromElement(el, docx, baseStyles = {}) {
       if (t) runs.push(new TextRun(textRunOpts({ ...styles, text: t })));
     } else if (n.nodeType === Node.ELEMENT_NODE) {
       const el2 = /** @type {HTMLElement} */ (n);
+      if (images?.has(el2)) return runs.push(images.get(el2));
       const tag = el2.tagName.toLowerCase();
       if (tag === 'br') {
         runs.push(new TextRun({ break: 1 }));
         return;
       }
       let next = { ...styles };
-      if (tag === 'strong' || tag === 'b') next = { ...next, bold: true };
-      if (tag === 'em' || tag === 'i') next = { ...next, italics: true };
-      if (tag === 'u' && UnderlineType) next = { ...next, underline: { type: UnderlineType.SINGLE } };
+      if (tag === 'strong' || tag === 'b' || el2.style.fontWeight === 'bold') next = { ...next, bold: true };
+      if (tag === 'em' || tag === 'i' || el2.style.fontStyle === 'italic') next = { ...next, italics: true };
+      if ((tag === 'u' || el2.style.textDecoration.includes('underline')) && UnderlineType) next = { ...next, underline: { type: UnderlineType.SINGLE } };
       next = mergeInlineStylesFromElement(el2, next);
       el2.childNodes.forEach((c) => walk(c, next));
     }

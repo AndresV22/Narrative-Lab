@@ -1,7 +1,6 @@
 import { buildEdition, editionHtml } from '../narrative/publication.js';
 import {
   exportEpubFromHtml,
-  exportDocxFromHtml,
   htmlToMarkdown,
   htmlToPlainText,
   sanitizeFilename,
@@ -52,8 +51,10 @@ export async function exportEdition(book, p, layout) {
     }
     case 'pdf':
       return printPages(layout, p);
-    case 'docx':
-      return exportDocxFromHtml(html, name, { ...p, ...layout.d, outer: p.outer });
+    case 'docx': {
+      const { wordDocument } = await import('../narrative/publication-docx.js');
+      return downloadBlob(name + '.docx', await wordDocument(layout.edition, p, layout.d));
+    }
     case 'epub':
       return exportEpubFromHtml(html, p.title, book.id, name + '.epub', digital(p, layout.edition));
     case 'md':

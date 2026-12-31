@@ -149,3 +149,18 @@ test('PDF directo con páginas KDP, índice navegable y fuentes incrustadas', as
     pdf.context.enumerateIndirectObjects().some(([, obj]) => obj.has?.(PDFName.of('FontFile2')))
   ).toBe(true);
 });
+
+test('Word aplica estilos nativos, capítulos en impar, enlaces y folios', async ({ page: p }) => {
+  await open(p);
+  await p.selectOption('[data-field=format]', 'docx');
+  const zip = await JSZip.loadAsync(await download(p));
+  const xml = await zip.file('word/document.xml').async('string');
+  expect(xml).toContain('w:val="Heading1"');
+  expect(xml).toContain('w:val="oddPage"');
+  expect(xml).toContain('w:anchor="pub_');
+  expect(xml).toContain('w:bookmarkStart');
+  expect(await zip.file('word/settings.xml').async('string')).toContain('w:mirrorMargins');
+  expect(xml).toContain('w:val="Cuerpo"');
+  expect(await zip.file('word/styles.xml').async('string')).toContain('Cita del libro');
+  expect(await zip.file('word/footer1.xml').async('string')).toContain('PAGE');
+});

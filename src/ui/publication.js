@@ -211,7 +211,7 @@ export function showPublication(app, book, main) {
       direct: 'PDF interior con texto seleccionable. Se incrusta Crimson Pro para fuentes con serifas e Inter para las demás. La portada se entrega aparte.',
       pdf: 'La vista previa corresponde al interior impreso. Usa escala 100 % y desactiva los encabezados del navegador.',
       epub: 'El lector adapta las páginas. La portada frontal se descarga por separado.',
-      docx: 'Word ajusta los saltos. Se exportan contenido, tamaño y márgenes básicos.',
+      docx: 'Word recibe títulos, estilos, índice, márgenes y secciones editables. Los saltos pueden variar según las fuentes instaladas.',
       md: 'Markdown conserva los títulos y el énfasis.',
       txt: 'Texto plano con el contenido seleccionado.',
     }[p.format];
