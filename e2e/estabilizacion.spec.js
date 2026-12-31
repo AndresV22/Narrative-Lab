@@ -100,3 +100,33 @@ test('escribir al final conserva las hojas iniciales y permite buscar el cierre'
   await page.keyboard.type('cristal');
   await expect(page.locator('[data-hit]').first()).toContainText('El puerto de Cristal.');
 });
+
+test('libro largo · lectura del último capítulo y vista previa con el último perfil', async ({ page }) => {
+  await page.goto('/');
+  const chapters = Array.from({ length: 32 }, (_, i) => ({
+    id: 'c' + i, title: 'Viaje ' + i, order: i,
+    content: '<p>Una tarde en el muelle con el capitán.</p>'.repeat(180) + '<p>Cierre ' + i + '</p>',
+  }));
+  const chooser = page.waitForEvent('filechooser');
+  await page.click('[data-act=import-ws]');
+  await (await chooser).setFiles({
+    name: 'viaje.json', mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify({ schemaVersion: 6, books: [{ id: 'v', name: 'Viaje', chapters }] })),
+  });
+  await page.click('[data-imp=replace]');
+  await page.click('[data-cf-ok]');
+  await page.click('[data-lib-open]');
+  await page.click('[data-nav=reader]');
+  await page.locator('dialog nav button').last().click();
+  await expect(page.locator('dialog article h2').last()).toBeInViewport();
+  await expect(page.locator('dialog article p').last()).toHaveText('Cierre 31');
+  await page.click('dialog [aria-label=Cerrar]');
+  await page.click('[data-nav=publication]');
+  await page.click('[data-group=paper] summary');
+  const margin = page.locator('[data-field=outer]');
+  await margin.fill('3');
+  await margin.fill('15');
+  await expect(page.locator('[data-publish]')).toBeEnabled();
+  expect(Number(await page.locator('[data-page]').getAttribute('max'))).toBeGreaterThan(32);
+  await expect(margin).toHaveValue('15');
+});

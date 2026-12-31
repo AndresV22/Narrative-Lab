@@ -1,3 +1,4 @@
+import { yieldToBrowser } from '../core/utils.js';
 import { dimensions, paperErrors } from '../domain/kdp.js';
 import paper from '../styles/publication-paper.css?inline';
 import '../styles/publication-paper.css';
@@ -20,9 +21,10 @@ export function running(key, p, section, n) {
     both: p.title + ' · ' + n,
   }[key];
 }
-function measure(probe, sections, p, d) {
+async function measure(probe, sections, p, d, check, reuse = false) {
   const { width, height } = box(d, p);
-  const flows = sections.map((section) => {
+  // Si solo se actualizaron los folios o las imágenes, los flujos siguen medidos.
+  const flows = reuse ? [...probe.children] : sections.map((section) => {
     const flow = document.createElement('div');
     flow.className = 'pub-flow';
     flow.dataset.kind = section.kind;
@@ -30,10 +32,19 @@ function measure(probe, sections, p, d) {
     flow.innerHTML = section.html;
     return flow;
   });
-  probe.replaceChildren(...flows);
+  if (!reuse) probe.replaceChildren();
+  // Medir por lotes acotados para dejar que Chrome procese navegación y cambios de perfil.
+  let end = 0;
   const pages = [],
     index = new Map();
   for (const [i, section] of sections.entries()) {
+    if (!reuse && i === end) {
+      if (i) await yieldToBrowser();
+      check();
+      let size = 0;
+      while (end < sections.length && size < 65000) size += sections[end++].html.length;
+      probe.append(...flows.slice(i, end));
+    }
     if (p.right && section.kind === 'chapter' && pages.length % 2) pages.push({ blank: true });
     const flow = flows[i];
     const count = Math.max(1, Math.round(flow.scrollWidth / width));
@@ -47,7 +58,7 @@ function measure(probe, sections, p, d) {
   return { pages, index, width, height };
 }
 
-export async function paginate(edition, p) {
+export async function paginate(edition, p, check = () => {}) {
   const issues = [...edition.issues];
   const probe = document.createElement('div');
   probe.style.cssText =
@@ -61,7 +72,9 @@ export async function paginate(edition, p) {
     if (errors().length) return { issues: issues.concat(errors()), pages: [], d };
     probe.style.cssText += ';' + face(p);
     await document.fonts.load('12pt "' + p.font + '"');
-    result = measure(probe, edition.sections, p, d);
+    await yieldToBrowser();
+    check();
+    result = await measure(probe, edition.sections, p, d, check);
     const images = [...probe.querySelectorAll('img')];
     if (images.length) {
       await Promise.all(
@@ -89,7 +102,7 @@ export async function paginate(edition, p) {
       )
         break;
       const previous = result;
-      result = measure(probe, edition.sections, p, d);
+      result = await measure(probe, edition.sections, p, d, check, stable);
       if (stable && previous.pages.length === result.pages.length) break;
     }
     for (const link of probe.querySelectorAll('.toc-row a')) {
@@ -107,7 +120,13 @@ export async function paginate(edition, p) {
         target: 'paper',
         message: `KDP admite de ${d.min} a ${d.max} páginas con este papel. El interior suma ${d.count} al redondear a par.`,
       });
+    let lastPause = performance.now();
     for (const [i, page] of result.pages.entries()) {
+      if (performance.now() - lastPause > 16) {
+        await yieldToBrowser();
+        check();
+        lastPause = performance.now();
+      }
       if (page.blank) continue;
       const { flow, section, col } = page;
       if (col === 0) {

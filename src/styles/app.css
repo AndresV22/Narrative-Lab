@@ -926,3 +926,12 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 [data-session-timer] button:hover { color:rgb(var(--nl-accent)); }
 [data-session-timer] output { color:rgb(var(--nl-accent)); }
 .nl-sidebar-collapsed [data-session-timer] {display:none}
+
+/* En lectura continua Chrome puede diferir el trazado de capítulos lejanos. */
+.nl-reader section:not(.paged) .nl-long-prose {
+  content-visibility: auto;
+  contain-intrinsic-block-size: auto var(--estimated-height);
+}
+.nl-reader section:not(.paged) :is(h2,h3):focus + .nl-prose {
+  content-visibility: visible;
+}

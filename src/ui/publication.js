@@ -193,13 +193,16 @@ export function showPublication(app, book, main) {
         return;
       }
       try {
-        const next = await prepare(book, { ...p });
+        const next = await prepare(book, { ...p }, undefined, () => {
+          if (token !== generation || !root.isConnected)
+            throw new DOMException('Vista previa sustituida', 'AbortError');
+        });
         if (token !== generation || !root.isConnected) return;
         layout = next;
         report();
         draw();
       } catch (error) {
-        if (token === generation) status.textContent = 'Error de maquetación · ' + error.message;
+        if (token === generation && root.isConnected) status.textContent = 'Error de maquetación · ' + error.message;
       }
     }, 150);
   }
