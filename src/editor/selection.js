@@ -58,3 +58,43 @@ export function rememberSelection(host) {
     }
   };
 }
+
+// El historial restaura el HTML lógico antes de volver a distribuirlo en hojas.
+// Guardar índices y texto permite recuperar también el inicio de un párrafo vacío.
+export function historyPosition(host) {
+  const selection = window.getSelection();
+  if (!selection?.rangeCount || !host.contains(selection.anchorNode)) return;
+  if (!selection.isCollapsed) return rememberSelection(host);
+  const range = selection.getRangeAt(0);
+  let block = range.startContainer;
+  while (block && block.parentNode !== host && !block.parentElement?.matches('.nl-page'))
+    block = block.parentNode;
+  if (!block || block.nodeType !== Node.ELEMENT_NODE) return;
+  const blocks = host.querySelectorAll(':scope > :not(.nl-page),:scope > .nl-page > *');
+  let index = -1;
+  let offset = 0;
+  for (const item of blocks) {
+    if (!item.hasAttribute('data-nl-page-cont')) {
+      index++;
+      offset = 0;
+    }
+    if (item === block) break;
+    offset += item.textContent.length;
+  }
+  const prefix = range.cloneRange();
+  prefix.selectNodeContents(block);
+  prefix.setEnd(range.startContainer, range.startOffset);
+  offset += prefix.toString().length;
+  return () => {
+    const target = host.children[index];
+    if (!target) return;
+    const walker = document.createTreeWalker(target, NodeFilter.SHOW_TEXT);
+    let pos = offset;
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (pos <= node.length) return selection.collapse(node, pos);
+      pos -= node.length;
+    }
+    selection.collapse(target, 0);
+  };
+}

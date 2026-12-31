@@ -4,7 +4,7 @@
 
 Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edición independiente. Elige una plantilla y un formato. Los cambios se guardan en el perfil del libro y viajan en el JSON.
 
-En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
+En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Si cambias un ajuste durante la preparación, la vista previa se recalcula con el ajuste más reciente. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
 
 En **Páginas iniciales y finales**, escribe los **Agradecimientos**. Aparecen después del relato y antes de la biografía en el libro completo. Si activas **Índice enlazado**, pulsa su título en el índice para revisar la página.
 

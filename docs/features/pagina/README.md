@@ -9,7 +9,7 @@ Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para e
 - **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene la línea del cursor en el centro al escribir, al pulsar Enter y al hacer una pausa. Funciona en vista continua y en modo página, incluso si cambias el zoom. El navegador recuerda estas preferencias.
 - **Concentración** esconde paneles y herramientas. Usa Esc o vuelve a pulsar el control para recuperarlos. **Pantalla completa** amplía el editor y permite volver con el mismo botón.
 
-Las líneas se redistribuyen al modificar la fuente, el tamaño de hoja o los márgenes. Evita insertar párrafos vacíos para forzar un corte. Comprueba el resultado final en la vista de impresión.
+Al escribir en capítulos largos, el editor reutiliza las hojas anteriores al cambio. Las líneas se redistribuyen al modificar la fuente, el tamaño de hoja o los márgenes. Evita insertar párrafos vacíos para forzar un corte. Comprueba el resultado final en la vista de impresión.
 
 ## Implementación
 

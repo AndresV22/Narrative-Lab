@@ -250,7 +250,7 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 - Selecciona texto, escribe el tamaño en píxeles y pulsa **Enter** o usa los botones **−** y **+**. Con el cursor solo, el tamaño se aplica a lo que escribas a continuación. Puedes ajustar el interlineado y la sangría de varios párrafos a la vez.
 - Usa **Ctrl/⌘ + C** y **Ctrl/⌘ + V** para copiar entre capítulos y escenas en ambas vistas. Se conservan citas, títulos, párrafos, listas, sangrías, alineación, interlineado, fuente, tamaño, color y estilos de letra. Los cortes visuales entre hojas se vuelven a unir.
 - Las anotaciones quedan en el texto original. Para asociar una nueva a la copia, selecciona el fragmento y pulsa **Comentar** o **Destacar**. La selección puede abarcar varios párrafos.
-- La barra incluye **Deshacer**, **Rehacer**, **Tachado**, **Superíndice** y **Subíndice**. También puedes deshacer con **Ctrl/⌘ + Z** y rehacer con **Ctrl/⌘ + Mayús + Z**.
+- La barra incluye **Deshacer**, **Rehacer**, **Tachado**, **Superíndice** y **Subíndice**. Puedes deshacer una palabra escrita de corrido o una sustitución completa con **Ctrl/⌘ + Z** y rehacer con **Ctrl/⌘ + Mayús + Z**.
 
 #### Otras herramientas
 

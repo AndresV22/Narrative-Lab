@@ -26,3 +26,11 @@ it('no multiplica palabras por pulsación y reconoce recortes y pegado', () => {
   });
   expect(wordDelta('Un faro', 'Un mar')).toEqual({ typed: 1, deleted: 1, pasted: 0 });
 });
+
+it('conserva los recuentos al escribir después de muchos párrafos', () => {
+  const inicio = '<p>Brilla el faro.</p>'.repeat(500);
+  const antes = '<p>El <b>mar</b></p>';
+  for (const fin of ['<p>El mar azul</p>', '<p>El</p>', '<p>El mar</p><p>Sol</p>']) {
+    expect(wordDelta(inicio + antes, inicio + fin)).toEqual(wordDelta(antes, fin));
+  }
+});

@@ -243,3 +243,34 @@ it('copia una sola vez y libera el portapapeles al desmontar el editor', () => {
   expect(setData).toHaveBeenCalledTimes(2);
   host.remove();
 });
+
+it('ajusta la actividad de la palabra completa al deshacer y rehacer', () => {
+  const host = document.createElement('div');
+  document.body.append(host);
+  const changes = [];
+  const editor = new RichEditor(host, {
+    onEdit: (_, after) => (sign) => changes.push([after, sign]),
+  });
+  try {
+    editor.mount('<p>M</p>');
+    const node = host.querySelector('p').firstChild;
+    window.getSelection().collapse(node, 1);
+    for (const data of ['a', 'r']) {
+      const init = { data, inputType: 'insertText' };
+      host.dispatchEvent(new InputEvent('beforeinput', init));
+      node.appendData(data);
+      window.getSelection().collapse(node, node.length);
+      host.dispatchEvent(new InputEvent('input', init));
+    }
+    editor._editorUndo();
+    expect(host.textContent).toBe('M');
+    editor._editorRedo();
+    expect(changes).toEqual([
+      ['<p>Mar</p>', -1], ['<p>Ma</p>', -1],
+      ['<p>Ma</p>', 1], ['<p>Mar</p>', 1],
+    ]);
+  } finally {
+    editor.destroy();
+    host.remove();
+  }
+});
