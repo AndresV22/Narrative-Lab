@@ -193,7 +193,7 @@ Durante la edición, revisa las palabras, los párrafos, la proporción de diál
 
 ### Búsqueda global y reemplazo
 
-Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva y pulsa un resultado para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
+Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva. Cada resultado muestra unas palabras alrededor de la coincidencia. Púlsalo para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
 
 La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas, tramas, lugares, capítulos y escenas. Para recorrer el manuscrito como lector usa **Buscar** en Modo lectura. Para encontrar un comando usa las acciones rápidas.
 

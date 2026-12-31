@@ -2,7 +2,7 @@
  * Búsqueda global en capítulos, escenas, notas, prólogo, eventos y extras — Narrative Lab
  */
 
-import { normalizeSearch, snippet, stripHtml } from '../core/utils.js';
+import { normalizeSearch, stripHtml } from '../core/utils.js';
 
 /**
  * @typedef {Object} SearchHit
@@ -21,12 +21,24 @@ import { normalizeSearch, snippet, stripHtml } from '../core/utils.js';
  * @returns {SearchHit[]}
  */
 export function searchInBook(book, query) {
-  const q = normalizeSearch(query).trim();
+  const q = normalizeSearch(query).trim().replace(/\s+/g, ' ');
   if (!q) return [];
   /** @type {SearchHit[]} */
   const hits = [];
 
-  const match = (text) => normalizeSearch(stripHtml(text)).includes(q);
+  // Conservar el contexto del campo que coincidió, incluso si fue una fecha o un título.
+  let excerpt;
+  function match(html) {
+    if (!html) return false;
+    const text = stripHtml(html).normalize('NFC').replace(/\s+/g, ' ').trim();
+    const pos = normalizeSearch(text).indexOf(q);
+    if (pos < 0) return false;
+    const size = Math.max(120, q.length + 40);
+    const start = Math.max(0, Math.min(pos - 45, text.length - size));
+    excerpt = (start ? '…' : '') + text.slice(start, start + size) +
+      (start + size < text.length ? '…' : '');
+    return true;
+  }
 
   if (match(book.synopsis)) {
     hits.push({
@@ -35,7 +47,7 @@ export function searchInBook(book, query) {
       bookName: book.name,
       id: 'synopsis',
       label: 'Sinopsis',
-      excerpt: snippet(stripHtml(book.synopsis)),
+      excerpt,
     });
   }
 
@@ -46,7 +58,7 @@ export function searchInBook(book, query) {
       bookName: book.name,
       id: 'prologue',
       label: 'Prólogo',
-      excerpt: snippet(stripHtml(book.prologue)),
+      excerpt,
     });
   }
 
@@ -57,7 +69,7 @@ export function searchInBook(book, query) {
       bookName: book.name,
       id: 'historicalContext',
       label: 'Contexto',
-      excerpt: snippet(stripHtml(book.historicalContext)),
+      excerpt,
     });
   }
 
@@ -68,7 +80,7 @@ export function searchInBook(book, query) {
       bookName: book.name,
       id: 'worldRules',
       label: 'Reglas del mundo (legacy)',
-      excerpt: snippet(stripHtml(book.worldRules)),
+      excerpt,
     });
   }
 
@@ -80,7 +92,7 @@ export function searchInBook(book, query) {
         bookName: book.name,
         id: wr.id,
         label: `Regla: ${wr.title || '(sin título)'}`,
-        excerpt: snippet(stripHtml(wr.title + ' ' + wr.content)),
+        excerpt,
       });
     }
   }
@@ -93,7 +105,7 @@ export function searchInBook(book, query) {
         bookName: book.name,
         id: eb.id,
         label: `Extra: ${eb.title}`,
-        excerpt: snippet(stripHtml(eb.title + ' ' + eb.content)),
+        excerpt,
       });
     }
   }
@@ -106,7 +118,7 @@ export function searchInBook(book, query) {
         bookName: book.name,
         id: ev.id,
         label: `Evento: ${ev.title || '(sin título)'}`,
-        excerpt: snippet(stripHtml(ev.title + ' ' + ev.content)),
+        excerpt,
       });
     }
   }
@@ -119,7 +131,7 @@ export function searchInBook(book, query) {
         bookName: book.name,
         id: note.id,
         label: `Nota: ${note.title}`,
-        excerpt: snippet(stripHtml(note.title + ' ' + note.content)),
+        excerpt,
       });
     }
   }
@@ -133,7 +145,7 @@ export function searchInBook(book, query) {
         bookName: book.name,
         id: p.id,
         label: `Trama: ${p.title || '(sin título)'}`,
-        excerpt: snippet(stripHtml(blob)),
+        excerpt,
       });
     }
   }
@@ -147,7 +159,7 @@ export function searchInBook(book, query) {
         bookName: book.name,
         id: pl.id,
         label: `Lugar: ${pl.name || '(sin nombre)'}`,
-        excerpt: snippet(stripHtml(blob)),
+        excerpt,
       });
     }
   }
@@ -161,7 +173,7 @@ export function searchInBook(book, query) {
         id: ch.id,
         label: `Capítulo: ${ch.title}`,
         chapterId: ch.id,
-        excerpt: snippet(stripHtml(ch.title + ' ' + ch.content)),
+        excerpt,
       });
     }
     for (const sc of ch.scenes || []) {
@@ -173,7 +185,7 @@ export function searchInBook(book, query) {
           id: sc.id,
           label: `Escena: ${sc.title} (${ch.title})`,
           chapterId: ch.id,
-          excerpt: snippet(stripHtml(sc.title + ' ' + sc.content)),
+          excerpt,
         });
       }
     }
