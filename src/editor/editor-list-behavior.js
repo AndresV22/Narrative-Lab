@@ -191,6 +191,22 @@ function insertListFallback(host, cmd) {
  */
 export function execInsertList(host, cmd) {
   host.focus();
+  // Chrome puede envolver la lista en el propio párrafo y reiniciar el cursor.
+  const selection = window.getSelection();
+  const node = selection?.anchorNode;
+  const block = node && blockContainerForNode(node, host);
+  if (selection?.isCollapsed && block?.tagName === 'P' && !block.closest('li')) {
+    const offset = selection.anchorOffset;
+    const list = document.createElement(cmd === 'insertOrderedList' ? 'ol' : 'ul');
+    const item = document.createElement('li');
+    for (const attr of block.attributes) item.setAttribute(attr.name, attr.value);
+    item.append(...block.childNodes);
+    list.append(item);
+    block.replaceWith(list);
+    selection.collapse(node === block ? item : node, offset);
+    host.dispatchEvent(new Event('input'));
+    return;
+  }
   try {
     document.execCommand('styleWithCSS', false, 'true');
   } catch {
