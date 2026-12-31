@@ -81,14 +81,13 @@ function bindRightPanelCollapse(right, app) {
  * @param {import('../app.js').App} app
  */
 function bindSidebarCollapseToggle(sidebar, app) {
-  sidebar.querySelector('[data-sidebar-collapse]')?.addEventListener('click', () => {
-    setSidebarCollapsed(true);
+  function toggle(collapse) {
+    if (app.els.narrow.matches) sidebar.toggleAttribute('data-expanded', !collapse);
+    else setSidebarCollapsed(collapse);
     app.refreshSidebar();
-  });
-  sidebar.querySelector('[data-sidebar-expand]')?.addEventListener('click', () => {
-    setSidebarCollapsed(false);
-    app.refreshSidebar();
-  });
+  }
+  sidebar.querySelector('[data-sidebar-collapse]')?.addEventListener('click', () => toggle(true));
+  sidebar.querySelector('[data-sidebar-expand]')?.addEventListener('click', () => toggle(false));
 }
 
 function exportReminderBanner() {
@@ -129,7 +128,12 @@ export function mountShell(root, app) {
     applyRightPanelLayout(app);
   });
 
-  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn };
+  const narrow = window.matchMedia('(max-width: 640px)');
+  narrow.addEventListener('change', () => {
+    sidebar.removeAttribute('data-expanded');
+    app.refreshSidebar();
+  });
+  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow };
 }
 
 /**
@@ -194,7 +198,9 @@ export function renderSidebar(app) {
     });
   };
 
-  const collapsed = getSidebarCollapsed();
+  const collapsed = app.els.narrow.matches
+    ? !sidebar.hasAttribute('data-expanded')
+    : getSidebarCollapsed();
   applySidebarCollapseLayout(sidebar, collapsed);
 
   const nav = (id, label, iconClass) =>

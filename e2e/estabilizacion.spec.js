@@ -130,3 +130,17 @@ test('libro largo · lectura del último capítulo y vista previa con el último
   expect(Number(await page.locator('[data-page]').getAttribute('max'))).toBeGreaterThan(32);
   await expect(margin).toHaveValue('15');
 });
+
+test('a 480 px el texto tiene espacio y se conserva la preferencia de escritorio', async ({ page }) => {
+  const host = await escena(page, true);
+  await page.keyboard.type('El bosque');
+  await page.setViewportSize({ width: 480, height: 760 });
+  await expect(page.locator('[data-sidebar-expand]')).toBeVisible();
+  await expect.poll(() => host.locator('p').first().evaluate((el) => el.clientWidth)).toBeGreaterThan(200);
+  await page.click('[data-sidebar-expand]');
+  await expect(page.locator('[data-sidebar-collapse]')).toBeVisible();
+  await page.click('[data-sidebar-collapse]');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(page.locator('[data-sidebar-collapse]')).toBeVisible();
+  await expect(host).toHaveText('El bosque');
+});
