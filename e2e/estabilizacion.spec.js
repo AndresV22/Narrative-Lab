@@ -51,4 +51,26 @@ for (const hojas of [false, true]) {
       await expect(host).not.toBeFocused();
     });
   }
+
+  test(vista + ' · limpiar negrita y conservar comentario', async ({ page }) => {
+    const host = await escena(page, hojas);
+    const select = async () => {
+      await host.focus();
+      await page.keyboard.press('ControlOrMeta+a');
+    };
+    await page.keyboard.type('Mar de invierno');
+    await select();
+    await page.click('[data-new-comment-btn]');
+    await page.locator('[data-ec-ta]').pressSequentially('Revisar');
+    await page.click('[data-ec-ok]');
+    await select();
+    await page.click('[data-cmd=bold]');
+    await select();
+    await page.click('[data-clear-format]');
+    const mark = host.locator('.nl-comment-mark');
+    await expect(mark).toHaveText('Mar de invierno');
+    await expect(mark).toHaveCSS('font-weight', '400');
+    await page.click('[data-undo]');
+    await expect(mark).toHaveCSS('font-weight', '700');
+  });
 }

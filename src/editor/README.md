@@ -15,7 +15,7 @@ Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracter
 1. Elige **Párrafo**, **Título**, **Subtítulo** o **Cita** en Estructura. Pulsa Enter para comenzar otro párrafo. En una cita, Enter continúa dentro del mismo bloque. Pulsa Enter en la última línea vacía para salir.
 2. Elige viñetas para ideas sin orden o lista numerada para una secuencia. Si ya escribiste el primer elemento, deja el cursor al final y activa la lista. Enter crea otro elemento y Enter en uno vacío termina la lista. Desde el segundo elemento, pulsa Tab para anidarlo bajo el anterior y Mayús + Tab para devolverlo al nivel inicial. Usa el botón de lista para alternar el formato.
 3. Ajusta el interlineado a Compacto, Cómodo o Amplio. Este control cambia la distancia entre líneas. Elige alineación izquierda, centrada, derecha o justificada y aumenta o reduce la sangría para desplazar el bloque.
-4. Inserta una raya con **—** para iniciar un diálogo. Para volver al texto base, selecciona los bloques y pulsa **Borrar formato**. Con el cursor solo afecta al bloque actual. Convierte títulos, citas y listas en párrafos y limpia estilos, sangría, alineación e interlineado. Conserva los comentarios y destacados.
+4. Inserta una raya con **—** para iniciar un diálogo. Para volver al texto base, selecciona los bloques y pulsa **Borrar formato**. Con el cursor solo afecta al bloque actual. Convierte títulos, citas y listas en párrafos y limpia estilos, sangría, alineación e interlineado. También limpia el formato de las palabras comentadas o destacadas sin eliminar sus anotaciones.
 
 ## Implementación
 
