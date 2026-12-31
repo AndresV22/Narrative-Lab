@@ -1,6 +1,7 @@
 export const fonts = ['Crimson Pro', 'Georgia', 'Times New Roman', 'Inter', 'Arial'];
 export const formats = {
   pdf: 'Imprimir / PDF',
+  direct: 'PDF directo (.pdf)',
   docx: 'Word',
   epub: 'EPUB',
   txt: 'Texto',

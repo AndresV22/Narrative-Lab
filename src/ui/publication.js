@@ -208,6 +208,7 @@ export function showPublication(app, book, main) {
     for (const id of opened) find(`[data-group="${id}"]`).open = true;
     side.scrollTop = scroll;
     find('[data-format-hint]').textContent = {
+      direct: 'PDF interior con texto seleccionable. Se incrusta Crimson Pro para fuentes con serifas e Inter para las demás. La portada se entrega aparte.',
       pdf: 'La vista previa corresponde al interior impreso. Usa escala 100 % y desactiva los encabezados del navegador.',
       epub: 'El lector adapta las páginas. La portada frontal se descarga por separado.',
       docx: 'Word ajusta los saltos. Se exportan contenido, tamaño y márgenes básicos.',
@@ -334,9 +335,14 @@ export function showPublication(app, book, main) {
   };
   publish.onclick = async () => {
     try {
-      await exportEdition(book, p, layout);
+      publish.disabled=true;
+      publish.textContent='Generando…';
+      await exportEdition(book, {...p}, layout);
     } catch (error) {
       showToast(error.message, 'error');
+    } finally {
+      publish.disabled=layout.issues.some(i=>i.blocking);
+      publish.textContent='Exportar edición';
     }
   };
   page = p.cover === 'none' ? 0 : -1;

@@ -6,6 +6,7 @@ import {
   htmlToPlainText,
   sanitizeFilename,
   downloadText,
+  downloadBlob,
 } from '../narrative/export.js';
 import { escapeHtml } from '../core/utils.js';
 import { paginate, printPages } from './publication-layout.js';
@@ -44,6 +45,11 @@ export async function exportEdition(book, p, layout) {
   const name = sanitizeFilename(p.title || book.name);
   const html = editionHtml(layout.edition);
   switch (p.format) {
+    case 'direct': {
+      const { pdfBytes } = await import('./publication-pdf.js');
+      const bytes = await pdfBytes(layout, p);
+      return downloadBlob(name + '.pdf', new Blob([bytes], { type: 'application/pdf' }));
+    }
     case 'pdf':
       return printPages(layout, p);
     case 'docx':

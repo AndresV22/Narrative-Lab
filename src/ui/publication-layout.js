@@ -10,7 +10,7 @@ function box(d, p) {
   const height = Math.floor(((d.height - p.top - p.bottom) * 96) / 25.4);
   return { width, height };
 }
-function running(key, p, section, n) {
+export function running(key, p, section, n) {
   return {
     none: '',
     title: p.title,

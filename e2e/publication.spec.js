@@ -129,3 +129,23 @@ test('una copia guardada se reutiliza al exportar desde el editor', async ({ pag
   await p.selectOption('dialog [aria-label="Perfil de publicación"]', '0');
   expect((await download(p, 'dialog [data-exp=txt]')).toString()).toContain('La señal');
 });
+
+test('PDF directo con páginas KDP, índice navegable y fuentes incrustadas', async ({ page: p }) => {
+  const { PDFDocument, PDFName } = await import('pdf-lib');
+  await open(p, true);
+  await p.selectOption('[data-field=template]', 'kdp');
+  await p.selectOption('[data-field=format]', 'direct');
+  await expect(p.locator('[data-publish]')).toBeEnabled();
+  const count = Number(await p.locator('[data-page]').getAttribute('max'));
+  const bytes = await download(p);
+  const pdf = await PDFDocument.load(bytes);
+  expect(pdf.getPageCount()).toBe(count);
+  expect(pdf.getPage(0).getWidth()).toBeCloseTo(432, 5);
+  expect(pdf.getPage(0).getHeight()).toBeCloseTo(648, 5);
+  expect(pdf.getPage(1).node.Annots().size()).toBeGreaterThan(0);
+  const resources = pdf.getPage(2).node.Resources();
+  expect(resources.lookup(PDFName.of('Font')).keys().length).toBeGreaterThan(0);
+  expect(
+    pdf.context.enumerateIndirectObjects().some(([, obj]) => obj.has?.(PDFName.of('FontFile2')))
+  ).toBe(true);
+});

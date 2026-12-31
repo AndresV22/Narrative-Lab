@@ -825,7 +825,7 @@ export function downloadText(name, text, mime) {
  * @param {Blob} blob
  * @param {string} [mime]
  */
-function downloadBlob(filename, blob, _mime) {
+export function downloadBlob(filename, blob, _mime) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
