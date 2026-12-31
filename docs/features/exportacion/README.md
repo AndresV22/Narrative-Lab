@@ -12,15 +12,18 @@
 
 Activa **Mostrar títulos de escenas** o **Mostrar objetivos del capítulo** cuando quieras que aparezcan en la salida correspondiente. Ambas opciones están desmarcadas por defecto. Si falta texto, comprueba el alcance elegido, las exclusiones y el banco de escenas.
 
+El selector **Perfil de publicación** reutiliza la configuración guardada en **Publicación**. El formato lo eliges con el botón de descarga. Con **Sin perfil** puedes cambiar los títulos y objetivos aquí mismo.
+
 **Elige el formato**
 
 - **Markdown (.md)** sirve para continuar trabajando con texto y marcas de estructura.
 - **Texto (.txt)** prioriza las palabras y los saltos de párrafo. Pierde estilos como negrita o fuente.
+- **PDF directo (.pdf)** descarga el interior de la edición. Si eliges **Sin perfil** usa la plantilla Novela clásica.
 - **PDF (imprimir)** abre la impresión del navegador. Revisa la vista previa, selecciona una impresora o **Guardar como PDF** y confirma el destino. Si aparecen URL o fechas del navegador, revisa los encabezados y pies de impresión.
 - **Word (.docx)** crea un documento editable. Revisa las fuentes disponibles en el equipo receptor.
-- **EPUB** produce un libro electrónico básico. Pruébalo en el lector de destino porque puede redistribuir párrafos y cambiar la tipografía.
+- **EPUB** produce un libro electrónico EPUB 3. Pruébalo en el lector de destino porque puede redistribuir párrafos y cambiar la tipografía.
 
-Para ajustar la salida paginada revisa la hoja y los márgenes del editor. El zoom de pantalla y las preferencias del lector no determinan el tamaño de impresión. Abre el archivo descargado y revisa el principio, un cambio de capítulo y el final antes de compartirlo.
+Para ajustar la impresión sin perfil revisa la hoja y los márgenes del editor. Con perfil, ajusta el papel y los márgenes en Publicación. El zoom de pantalla y las preferencias del lector no determinan el tamaño de impresión. Abre el archivo descargado y revisa el principio, un cambio de capítulo y el final antes de compartirlo.
 
 ## Implementación
 

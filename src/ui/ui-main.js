@@ -462,7 +462,7 @@ export function renderMain(app) {
     main.innerHTML = renderChapterOverview(ch);
     bindOrganization(main, app, book, ch);
     main.querySelector('[data-ch-text]').addEventListener('click', () => app.setView('chapterText'));
-    bindExportView({ book, main, chapter: ch });
+    bindExportView({ app, book, main, chapter: ch });
     bindChapterSceneDnD(main, book, ch, app);
     return;
   }
@@ -572,10 +572,11 @@ export function renderMain(app) {
     });
     return;
   }
-  if (['styleReview', 'continuity', 'analysis'].includes(v)) {
+  if (['publication','styleReview', 'continuity', 'analysis'].includes(v)) {
     main.innerHTML = '<p class="nl-view" role="status">Preparando revisión…</p>';
     const loading = main.firstElementChild;
     const view = {
+      publication: () => import('./publication.js').then(m => m.showPublication),
       styleReview: () => import('./style-review.js').then(m => m.showStyleReview),
       continuity: () => import('./continuity.js').then(m => m.showContinuity),
       analysis: () => import('./views/analysis.js').then(m => () => {

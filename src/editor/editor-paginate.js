@@ -69,7 +69,17 @@ function removeCaretMarker(host) {
   const m = host.querySelector('[data-nl-caret-marker]');
   if (!m?.parentNode) return false;
   const r = document.createRange();
-  r.setStartAfter(m);
+  // Entre nodos Chrome puede devolver un rectángulo vacío para el cursor.
+  // Anclarlo al texto conserva la línea exacta incluso en párrafos largos.
+  const before = m.previousSibling;
+  const after = m.nextSibling;
+  if (before?.nodeType === Node.TEXT_NODE && before.length) {
+    r.setStart(before, before.length);
+  } else if (after?.nodeType === Node.TEXT_NODE && after.length) {
+    r.setStart(after, 0);
+  } else {
+    r.setStartAfter(m);
+  }
   r.collapse(true);
   const sel = window.getSelection();
   sel.removeAllRanges();
@@ -415,14 +425,18 @@ function mergeContinuationBlockList(blocks) {
 }
 
 /**
- * Quita cromo de paginación (hojas y cortes visuales) y deja el HTML narrativo.
+ * Quita hojas y cortes visuales y deja el HTML narrativo.
  * @param {HTMLElement} host
+ * @param {{preserveCaret?: boolean}} [options]
  */
-export function normalizeEditorHostContent(host) {
+export function normalizeEditorHostContent(host, { preserveCaret = false } = {}) {
   host.querySelectorAll('[data-nl-caret-marker]').forEach((marker) => marker.remove());
+  // Al sacar los párrafos de la hoja, Chrome desplaza el cursor al inicio del editor.
+  const marked = preserveCaret && insertCaretMarker(host);
   flattenPageLayout(host);
   const blocks = [...host.children].filter((node) => node.nodeType === Node.ELEMENT_NODE);
   mergeContinuationBlockList(/** @type {HTMLElement[]} */ (blocks));
+  if (marked && removeCaretMarker(host)) revealEditorCaret(host);
 }
 
 /**
@@ -486,6 +500,14 @@ export function revealEditorCaret(host) {
     const element = next?.nodeName === 'BR' ? next :
       node.nodeType === Node.ELEMENT_NODE ? node : node.parentElement;
     rect = element?.getBoundingClientRect();
+    // Un cursor entre bloques está en el borde del bloque, no al pie de toda la hoja.
+    if (element === host || element?.classList.contains('nl-page')) {
+      const adjacent = next || node.lastChild;
+      const bounds = adjacent?.getBoundingClientRect?.() || rect;
+      if (!bounds) return;
+      const top = next ? bounds.top : bounds.bottom - 1;
+      rect = { top, bottom: top + 1, height: 1 };
+    }
   }
   if (!rect?.height) return;
   const viewport = desk.getBoundingClientRect();

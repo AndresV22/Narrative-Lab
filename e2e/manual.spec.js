@@ -82,3 +82,13 @@ test('consulta el temporizador desde el índice del manual', async ({ page }) =>
   await page.getByRole('button', { name: 'Temporizador de escritura' }).click();
   await expect(page.locator('.nl-manual article')).toContainText('Siguiente bloque');
 });
+
+test('el índice y la búsqueda del manual explican las salidas de Publicación', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'Manual de usuario' }).click();
+  await page.getByRole('searchbox').fill('historial de exportaciones');
+  await page.getByRole('button', { name: 'Historial de exportaciones' }).click();
+  await expect(page.locator('.nl-manual article')).toContainText('Impresión solicitada');
+  await page.locator('[data-prev]').click();
+  await expect(page.locator('.nl-manual article h1')).toHaveText('Preparar un documento de Word');
+});

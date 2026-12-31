@@ -152,7 +152,7 @@ function mergeInlineStylesFromElement(el, styles) {
  * HTML de fragmento listo para export (sin marcas de comentario del editor).
  * @param {string} [html]
  */
-function cleanExportHtml(html) {
+export function cleanExportHtml(html) {
   const root = document.createElement('div');
   root.innerHTML = stripNlHighlightMarks(stripNlCommentMarks(html || '')).replace(/\u200b/g, '');
   // El editor antiguo podía dejar texto directo antes del primer párrafo.
@@ -502,7 +502,7 @@ export function exportPdfPrint(book, options) {
  * @param {any} docx — módulo docx (TextRun, UnderlineType)
  * @param {Record<string, unknown>} [baseStyles]
  */
-function inlineRunsFromElement(el, docx, baseStyles = {}) {
+export function inlineRunsFromElement(el, docx, baseStyles = {}, images) {
   const { TextRun, UnderlineType } = docx;
   const base = { ...docxDefaultRunStyleProps(), ...baseStyles };
   const runs = [];
@@ -526,15 +526,16 @@ function inlineRunsFromElement(el, docx, baseStyles = {}) {
       if (t) runs.push(new TextRun(textRunOpts({ ...styles, text: t })));
     } else if (n.nodeType === Node.ELEMENT_NODE) {
       const el2 = /** @type {HTMLElement} */ (n);
+      if (images?.has(el2)) return runs.push(images.get(el2));
       const tag = el2.tagName.toLowerCase();
       if (tag === 'br') {
         runs.push(new TextRun({ break: 1 }));
         return;
       }
       let next = { ...styles };
-      if (tag === 'strong' || tag === 'b') next = { ...next, bold: true };
-      if (tag === 'em' || tag === 'i') next = { ...next, italics: true };
-      if (tag === 'u' && UnderlineType) next = { ...next, underline: { type: UnderlineType.SINGLE } };
+      if (tag === 'strong' || tag === 'b' || el2.style.fontWeight === 'bold') next = { ...next, bold: true };
+      if (tag === 'em' || tag === 'i' || el2.style.fontStyle === 'italic') next = { ...next, italics: true };
+      if ((tag === 'u' || el2.style.textDecoration.includes('underline')) && UnderlineType) next = { ...next, underline: { type: UnderlineType.SINGLE } };
       next = mergeInlineStylesFromElement(el2, next);
       el2.childNodes.forEach((c) => walk(c, next));
     }
@@ -647,7 +648,7 @@ function processBlockForDocx(node, out, docx) {
  * @param {string} html
  * @param {string} filenameStem
  */
-export async function exportDocxFromHtml(html, filenameStem) {
+export async function exportDocxFromHtml(html, filenameStem, page) {
   let docx;
   try {
     docx = await import('docx');
@@ -673,7 +674,7 @@ export async function exportDocxFromHtml(html, filenameStem) {
     children.push(new Paragraph({ children: [new TextRun({ text: '', ...docxDefaultRunStyleProps() })] }));
   }
   const pageId = getEditorPageSize();
-  const dims = editorPageSizeToDocxTwips(pageId);
+  const dims = page ? {width:cmToPageTwip(page.width/10),height:cmToPageTwip(page.height/10)} : editorPageSizeToDocxTwips(pageId);
   const mt = cmToPageTwip(getEditorMarginVerticalCm());
   const ms = cmToPageTwip(getEditorMarginHorizontalCm());
   const doc = new Document({
@@ -686,7 +687,10 @@ export async function exportDocxFromHtml(html, filenameStem) {
               height: dims.height,
               orientation: PageOrientation.PORTRAIT,
             },
-            margin: {
+            margin: page ? {
+              top:cmToPageTwip(page.top/10),bottom:cmToPageTwip(page.bottom/10),
+              left:cmToPageTwip(page.inner/10),right:cmToPageTwip(page.outer/10)
+            } : {
               top: mt,
               right: ms,
               bottom: mt,
@@ -724,77 +728,21 @@ export async function exportReferenceBundleDocx(book) {
  * @param {string} bookId
  * @param {string} downloadFilename
  */
-async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename) {
-  const { default: JSZip } = await import('jszip');
-  const zip = new JSZip();
-  const mimetype = 'application/epub+zip';
-  zip.file('mimetype', mimetype, { compression: 'STORE' });
-
-  const container = `<?xml version="1.0" encoding="UTF-8"?>
-<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
-  <rootfiles>
-    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>
-  </rootfiles>
-</container>`;
-  zip.folder('META-INF')?.file('container.xml', container);
-
-  const escapedTitle = title.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c] || c));
-  const opf = `<?xml version="1.0" encoding="UTF-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0">
-  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:title>${escapedTitle}</dc:title>
-    <dc:language>es</dc:language>
-    <dc:identifier id="bookid">urn:uuid:${bookId}</dc:identifier>
-  </metadata>
-  <manifest>
-    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
-    <item id="c1" href="chapter.xhtml" media-type="application/xhtml+xml"/>
-  </manifest>
-  <spine>
-    <itemref idref="c1"/>
-  </spine>
-</package>`;
-
-  const mx = getEditorMarginHorizontalCm();
-  const my = getEditorMarginVerticalCm();
-  const baseSizePt = (EDITOR_DEFAULT_FONT_SIZE_PX * 72) / 96;
-  const epubCss = `body{font-family:${cssFontStackForExport(
-    EDITOR_DEFAULT_FONT_STACK
-  )};font-size:${baseSizePt}pt;line-height:1.65;margin:${my}cm ${mx}cm;}`;
-  const xhtml = new DOMParser().parseFromString(htmlContent, 'text/html');
-  const articleXml = new XMLSerializer().serializeToString(xhtml.body.firstElementChild);
-  const chapterXhtml = `<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
-<head><title>${escapedTitle}</title><style type="text/css">${epubCss}</style></head>
-<body>${articleXml}</body>
-</html>`;
-
-  const navXhtml = `<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
-<head><title>Nav</title></head>
-<body>
-  <nav epub:type="toc"><ol><li><a href="chapter.xhtml">${escapedTitle}</a></li></ol></nav>
-</body>
-</html>`;
-
-  const oebps = zip.folder('OEBPS');
-  oebps?.file('content.opf', opf);
-  oebps?.file('chapter.xhtml', chapterXhtml);
-  oebps?.file('nav.xhtml', navXhtml);
-
-  const blob = await zip.generateAsync({ type: 'blob', mimeType: mimetype });
-  downloadBlob(downloadFilename, blob, mimetype);
+export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename, publication) {
+  const { epubBlob } = await import('./publication-epub.js');
+  const blob = await epubBlob(htmlContent, title, bookId, publication);
+  downloadBlob(downloadFilename, blob);
 }
 
 /**
- * EPUB mínimo con JSZip.
+ * EPUB 3 con navegación y metadatos.
  * @param {import('../core/types.js').Book} book
  * @param {ManuscriptOptions} [options]
  */
 export async function exportEpub(book, options) {
   const title = manuscriptTitle(book, options) || 'Libro';
   const htmlContent = assembleBookHtml(book, options);
-  await exportEpubFromHtml(htmlContent, title, book.id, `${sanitizeFilename(book.name)}.epub`);
+  await exportEpubFromHtml(htmlContent, title, book.id, `${sanitizeFilename(book.name)}.epub`, {profile:{author:book.author}});
 }
 
 /**
@@ -821,7 +769,7 @@ export function downloadText(name, text, mime) {
  * @param {Blob} blob
  * @param {string} [mime]
  */
-function downloadBlob(filename, blob, _mime) {
+export function downloadBlob(filename, blob, _mime) {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

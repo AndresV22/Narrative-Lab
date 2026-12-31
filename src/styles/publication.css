@@ -1,0 +1,153 @@
+.nl-pub > header h2 {
+  font:
+    600 1.8rem 'Crimson Pro',
+    serif;
+}
+.nl-pub {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 480px;
+  color: rgb(var(--nl-ink));
+  padding: 1rem;
+  gap: 0.7rem;
+}
+.nl-pub > header,
+.pub-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.nl-pub > header {
+  justify-content: space-between;
+}
+.pub-body {
+  display: grid;
+  grid-template-columns: minmax(235px, 28%) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
+  gap: 1rem;
+}
+.pub-settings.nl-fields {
+  display: block;
+  padding-right: 0.75rem;
+  overflow: auto;
+}
+.pub-settings > label,
+.pub-settings details label,
+.pub-settings small {
+  display: block;
+  margin: 0.6rem 0;
+}
+.pub-settings small,
+.pub-status {
+  font-size: 0.78rem;
+  color: rgb(var(--nl-muted));
+}
+.pub-settings details,
+.pub-report {
+  border-top: 1px solid rgb(var(--nl-border));
+  padding: 0.75rem 0;
+}
+.pub-settings summary,
+.pub-report summary {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.pub-settings summary:hover,
+.pub-settings a {
+  color: rgb(var(--nl-accent));
+}
+.pub-settings .pub-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.pub-chapter > div {
+  padding-left: 1.2rem;
+}
+.pub-check input {
+  accent-color: rgb(var(--nl-accent));
+}
+.nl-pub textarea {
+  background: rgb(var(--nl-surface));
+  border: 1px solid rgb(var(--nl-border));
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+}
+.pub-work {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 0.6rem;
+}
+.pub-work > .pub-actions {
+  justify-content: center;
+}
+.nl-pub [data-page] {
+  width: 4rem;
+}
+.nl-pub button.pub-primary {
+  background: rgb(var(--nl-accent));
+  color: rgb(var(--nl-bg));
+  font-weight: bold;
+  padding: 0.55rem 1rem;
+}
+.nl-pub button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.pub-stage {
+  flex: 1;
+  overflow: auto;
+  background: rgb(var(--nl-raised));
+  border-radius: 0.8rem;
+  padding: 16px;
+  min-height: 150px;
+}
+.pub-scale {
+  margin: auto;
+  box-shadow: 0 3px 12px #0003;
+}
+.pub-scale > * {
+  transform-origin: top left;
+  max-width: none;
+}
+.pub-report {
+  max-height: 22vh;
+  overflow: auto;
+}
+.pub-report button {
+  display: block;
+  margin-top: 0.4rem;
+  text-align: left;
+}
+.nl-pub.pub-expanded {
+  position: fixed;
+  inset: 0;
+  background: rgb(var(--nl-surface));
+  z-index: 1000;
+}
+.pub-expanded .pub-settings,
+.pub-expanded > header {
+  display: none;
+}
+.pub-expanded .pub-body {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 800px) {
+  .nl-pub:not(.pub-expanded) .pub-body {
+    display: flex;
+    flex-direction: column;
+  }
+  .pub-settings {
+    max-height: 32vh;
+  }
+  .pub-work {
+    flex: 1;
+  }
+  .nl-pub {
+    padding: 0.5rem;
+  }
+}

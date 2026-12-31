@@ -192,11 +192,13 @@ export function renderNotesList(book, _app) {
 
 export function renderNoteEditor(note, _app) {
   return `
-    <div class="nl-view-editor space-y-4">
-      <button type="button" data-back-notes class="text-sm text-indigo-400 hover:text-indigo-300">← Notas</button>
+    <div class="nl-view-editor nl-view-grow gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" data-back-notes class="text-sm text-indigo-400 hover:text-indigo-300">← Notas</button>
+        <button type="button" data-save-note class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-500">Guardar nota</button>
+      </div>
       <input data-note-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white" value="${escapeHtml(note.title)}" />
       ${editorCardWithHost('data-ed-note class="nl-editor min-h-[200px]"')}
-      <button type="button" data-save-note class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-500">Guardar nota</button>
     </div>
   `;
 }

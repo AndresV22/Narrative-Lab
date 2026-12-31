@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../USER_MANUAL.md#editor-de-texto) · [Todas las funciones](../../docs/features/README.md)
 
-Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento.
+Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Si la ventana es estrecha, desplázate dentro de la barra de formato para ver más controles. En la fila superior puedes desplazarte hacia los lados.
 
 **Letra y énfasis**
 

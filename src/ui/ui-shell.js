@@ -387,6 +387,7 @@ export function renderSidebar(app) {
       ${nav('graph', 'Mapa / grafo', 'fa-diagram-project')}
       ${nav('snapshots', 'Historial / snapshots', 'fa-clock-rotate-left')}
       ${nav('relations', 'Relaciones', 'fa-link')}
+      ${nav('publication', 'Publicación', 'fa-book')}
       ${nav('export', 'Exportar libro', 'fa-file-export')}
       ${nav('settings', 'Metadatos del libro', 'fa-sliders')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Guía</p>

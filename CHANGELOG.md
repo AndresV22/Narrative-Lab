@@ -2,6 +2,28 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.7.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.0) — 2026-12-30
+
+### Preparación para publicar · Etapa 2
+
+- PDF directo del interior con texto seleccionable, fuentes incrustadas e índice enlazado.
+- EPUB 3 con portada frontal, navegación y metadatos. DOCX con estilos, secciones, encabezados, pies e índice navegable.
+- Historial de exportaciones por libro con fecha, formato, perfil, contenido y recuento de palabras. Se conserva en los respaldos JSON y admite libros anteriores.
+
+### Preparación para publicar · Etapa 1
+
+- Perfiles por libro, plantillas KDP, selección de contenido, diseño de portada frontal y metadatos.
+- Vista previa con índice, márgenes, numeración y comprobaciones antes de exportar.
+
+### Correcciones
+
+- Los agradecimientos del libro completo aparecen en el índice enlazado.
+- En modo Máquina de escribir, la línea del cursor se mantiene centrada al iniciar un párrafo, cambiar el zoom y repaginar tras una pausa.
+- Al confirmar un margen con Enter se recupera el punto de escritura. Insertar una raya a continuación respeta el párrafo activo.
+- El editor de Notas, Extras, Lugares y Tramas reserva espacio para el texto en vista normal y modo página. Guardar nota y Guardar extra quedan arriba, junto al acceso a la lista.
+- En ventanas pequeñas, las barras de herramientas se desplazan de forma independiente para conservar espacio de escritura en todos los editores.
+- Al alternar entre modo página y vista continua, el cursor conserva su posición y evita el desplazamiento a una zona vacía.
+
 ## [1.6.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.6.0) — 2026-12-30
 
 ### Planificación de la escritura · Etapa 2

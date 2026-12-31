@@ -57,6 +57,7 @@ export function bindSnapshotsView({ app, book, main, redraw }) {
       const idx = app.workspace.books.findIndex((b) => b.id === book.id);
       if (idx >= 0) {
         const restored = deepCloneBook(s.payload);
+        if (book.exportHistory) restored.exportHistory = book.exportHistory;
         if (book.writingPlan) {
           restored.writingPlan = book.writingPlan;
           restored.wordGoal = book.wordGoal;
