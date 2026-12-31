@@ -8,6 +8,7 @@ export function renderManuscriptOptions() {
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
         <button type="button" data-exp="md" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">Markdown (.md)</button>
         <button type="button" data-exp="txt" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">Texto (.txt)</button>
+        <button type="button" data-exp="direct" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">PDF directo (.pdf)</button>
         <button type="button" data-exp="pdf" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">PDF (imprimir)</button>
         <button type="button" data-exp="docx" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">Word (.docx)</button>
         <button type="button" data-exp="epub" class="py-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm">EPUB</button>

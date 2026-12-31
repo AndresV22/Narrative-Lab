@@ -158,14 +158,16 @@ export function renderExtrasList(book) {
  */
 export function renderExtraEditor(book, eb) {
   return `
-    <div class="nl-view-editor space-y-4">
-      <button type="button" data-back-extras class="text-sm text-indigo-400 hover:text-indigo-300">← Lista de extras</button>
+    <div class="nl-view-editor nl-view-grow gap-2">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <button type="button" data-back-extras class="text-sm text-indigo-400 hover:text-indigo-300">← Lista de extras</button>
+        <div class="flex flex-wrap gap-3">
+          <button type="button" data-save-extra class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm">Guardar extra</button>
+          <button type="button" data-del-extra-editor class="px-4 py-2 rounded-lg border border-red-500/30 text-red-300 text-sm hover:bg-red-500/10">Eliminar extra</button>
+        </div>
+      </div>
       <input data-extra-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white py-2 focus:outline-none focus:border-indigo-500" value="${escapeHtml(eb.title)}" />
       ${editorCardWithHost('data-ed-extra class="nl-editor min-h-[240px]"')}
-      <div class="flex flex-wrap gap-3">
-        <button type="button" data-save-extra class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm">Guardar extra</button>
-        <button type="button" data-del-extra-editor class="px-4 py-2 rounded-lg border border-red-500/30 text-red-300 text-sm hover:bg-red-500/10">Eliminar extra</button>
-      </div>
     </div>
   `;
 }

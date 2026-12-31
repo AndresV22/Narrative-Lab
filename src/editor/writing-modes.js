@@ -9,9 +9,11 @@ export function bindWritingModes(host, toolbar) {
   const options = { signal: abort.signal };
   let frame;
   function center() {
-    if (!desk.classList.contains('nl-typewriter')) return;
-    cancelAnimationFrame(frame);
-    frame = requestAnimationFrame(() => revealEditorCaret(host));
+    if (!desk.classList.contains('nl-typewriter') || frame) return;
+    frame = requestAnimationFrame(() => {
+      frame = null;
+      if (desk.classList.contains('nl-typewriter')) revealEditorCaret(host);
+    });
   }
   function apply(mode, enabled) {
     controls

@@ -98,6 +98,11 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Exportar la biblioteca en JSON](#exportar-la-biblioteca-en-json)
 - [Importar y fusionar JSON](#importar-y-fusionar-json)
 - [Recuperación local y borrado](#recuperación-local-y-borrado)
+- [Preparar una edición](#preparar-una-edición)
+- [Descargar un PDF directo](#descargar-un-pdf-directo)
+- [Crear un libro EPUB](#crear-un-libro-epub)
+- [Preparar un documento de Word](#preparar-un-documento-de-word)
+- [Historial de exportaciones](#historial-de-exportaciones)
 - [Exportar manuscrito y planificación](#exportar-manuscrito-y-planificación)
 
 **Ayuda**
@@ -395,7 +400,7 @@ En **Capítulos y escenas → Banco**, busca la escena, elige el capítulo de de
 
 ### Editor de texto
 
-Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento.
+Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Si la ventana es estrecha, desplázate dentro de la barra de formato para ver más controles. En la fila superior puedes desplazarte hacia los lados.
 
 **Letra y énfasis**
 
@@ -420,11 +425,11 @@ Las anotaciones siguen en el original. Para señalar la copia vuelve a seleccion
 
 ### Vista de página y concentración
 
-Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas.
+Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas. Puedes cambiar de vista y seguir escribiendo donde dejaste el cursor.
 
-- **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Espera a que cargue la fuente antes de valorar los cortes.
+- **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Pulsa Enter en un campo de margen para volver al punto donde escribías. Espera a que cargue la fuente antes de valorar los cortes.
 - **Zoom.** Acerca o aleja la vista para trabajar con comodidad. El zoom cambia la representación en pantalla. Para cambiar el tamaño real de las letras utiliza el control de fuente.
-- **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene centrada la línea activa. El navegador recuerda estas preferencias.
+- **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene la línea del cursor en el centro al escribir, al pulsar Enter y al hacer una pausa. Funciona en vista continua y en modo página, incluso si cambias el zoom. El navegador recuerda estas preferencias.
 - **Concentración** esconde paneles y herramientas. Usa Esc o vuelve a pulsar el control para recuperarlos. **Pantalla completa** amplía el editor y permite volver con el mismo botón.
 
 Las líneas se redistribuyen al modificar la fuente, el tamaño de hoja o los márgenes. Evita insertar párrafos vacíos para forzar un corte. Comprueba el resultado final en la vista de impresión.
@@ -530,7 +535,7 @@ Si falta una aparición, comprueba que la escena tenga al personaje entre los pr
 
 ### Tramas e hitos
 
-En **Tramas → + Nueva trama**, escribe un título y elige Principal, Secundaria o Subtrama. Define el objetivo, el conflicto principal y una descripción. Indica el estado y el porcentaje de progreso para que la lista refleje tu valoración.
+En **Tramas → + Nueva trama**, escribe un título y elige Principal, Secundaria o Subtrama. Define el objetivo y el conflicto principal. En **Descripción** desplázate dentro del editor para leer textos largos. Debajo encontrarás los hitos y las relaciones. Indica el estado y el porcentaje de progreso para que la lista refleje tu valoración.
 
 Pulsa **+ Hito**, describe un paso y marca los hitos completados. Usa **Quitar** para retirar un hito. Por ejemplo, separa «Encontrar la llave» de «Abrir la puerta». Revisa el porcentaje al actualizar la trama.
 
@@ -538,7 +543,7 @@ En Relaciones, selecciona personajes, eventos y capítulos y pulsa **Vincular**.
 
 ### Lugares
 
-Elige **Lugares → + Nuevo lugar**, escribe un nombre y clasifícalo como Ciudad, Pueblo, País, Región u Otro. Describe los detalles útiles para la historia. Usa un nombre estable como «Faro del Norte» para reconocerlo en los selectores.
+Elige **Lugares → + Nuevo lugar**, escribe un nombre y clasifícalo como Ciudad, Pueblo, País, Región u Otro. Escribe los detalles útiles para la historia en **Descripción**. El texto se desplaza dentro del editor y los vínculos quedan debajo. Usa un nombre estable como «Faro del Norte» para reconocerlo en los selectores.
 
 Vincula personajes, tramas y eventos desde la ficha. Quita las asociaciones incorrectas y pulsa **Guardar lugar**. En cada ficha de escena selecciona dónde sucede la acción. Una relación general entre Ana y el faro no implica que esté presente allí en una escena concreta.
 
@@ -582,7 +587,7 @@ Mover una tarea a «Hecho» es independiente del estado de una escena. Antes de 
 
 ### Extras
 
-En **Extras → + Nuevo extra** crea un texto complementario, por ejemplo un glosario o una carta que quizá incorpores al relato. Dale un título, escribe con el editor y pulsa **Guardar extra**. Vuelve a la lista para abrir otro o eliminar uno que ya no necesites.
+En **Extras → + Nuevo extra** crea un texto complementario, por ejemplo un glosario o una carta que quizá incorpores al relato. Dale un título, escribe con el editor y pulsa **Guardar extra** en la parte superior. Vuelve a la lista para abrir otro o eliminar uno que ya no necesites.
 
 Los extras se pueden localizar desde la búsqueda global. Aparecen en Material de planificación. Si una carta debe leerse entre dos capítulos, copia su contenido al manuscrito.
 
@@ -590,7 +595,7 @@ Los extras se pueden localizar desde la búsqueda global. Aparecen en Material d
 
 También puedes pulsar **Nueva nota** en la barra del editor y guardar una idea sin salir del texto.
 
-En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala de forma que puedas buscarla, por ejemplo «Revisar mareas». Escribe el contenido, pulsa **Guardar nota** y vuelve a la lista. Abre la entrada para actualizarla o usa la cruz para eliminarla.
+En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala de forma que puedas buscarla, por ejemplo «Revisar mareas». Escribe el contenido, pulsa **Guardar nota** junto a **← Notas** para volver a la lista. Abre la entrada para actualizarla o usa la cruz para eliminarla.
 
 Las notas también están disponibles en **Consultar** mientras escribes. Para una observación que deba permanecer anclada a una frase, crea un comentario. Revisa las notas antes de compartir una exportación de planificación.
 
@@ -829,6 +834,46 @@ Si acabas de guardar por error, evita más cambios. En **Ajustes → Recuperaci�
 
 Si aparece una biblioteca vacía inesperadamente, comprueba primero dirección, puerto, navegador y perfil. Evita reemplazar datos hasta saber dónde está la biblioteca que buscas.
 
+### Preparar una edición
+
+Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edición independiente. Elige una plantilla y un formato. Los cambios se guardan en el perfil del libro y viajan en el JSON.
+
+En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
+
+En **Páginas iniciales y finales**, escribe los **Agradecimientos**. Aparecen después del relato y antes de la biografía en el libro completo. Si activas **Índice enlazado**, pulsa su título en el índice para revisar la página.
+
+Por ejemplo, llama «Lectores» a un perfil EPUB con portada y «Imprenta» a uno PDF. Puedes elegir el perfil desde el editor o el lector. Las ediciones y su historial se guardan con el libro. Un cambio de perfil no modifica el texto original.
+
+Para Amazon KDP elige tapa blanda o dura y confirma el tamaño y el papel. El margen interior automático considera la extensión. Para imprimir usa escala 100 % y desactiva los encabezados del navegador. Word y EPUB pueden redistribuir el contenido. En **Portada** puedes descargar un JPG frontal. Para impresión prepara la cubierta completa por separado con la calculadora oficial de KDP.
+
+### Descargar un PDF directo
+
+En **Herramientas → Publicación** elige la plantilla y después **Formato → PDF directo (.pdf)**. Revisa las medidas en **Papel y encuadernación** y los avisos en **Comprobaciones**. Pulsa **Exportar edición** para descargar el interior sin abrir el diálogo de impresión.
+
+- Si activaste **Índice enlazado**, pulsa un título en el PDF para ir al capítulo. Comprueba la primera y última página y los comienzos de capítulo. Una página en blanco puede servir para iniciar el siguiente capítulo a la derecha.
+- El PDF incrusta Crimson Pro para las fuentes con serifas e Inter para las demás. Los símbolos que faltan se dibujan como imágenes. Para usar otra fuente del equipo, prueba **Imprimir / PDF**.
+- Para el frontal usa **Portada → Descargar frontal JPG** después de elegir un diseño. La cubierta completa de impresión se prepara por separado. Comprueba el PDF con el visor de la plataforma antes de publicar.
+
+### Crear un libro EPUB
+
+En **Herramientas → Publicación**, completa **Datos de publicación** con el autor, el idioma (por ejemplo, es) y los datos editoriales disponibles. En **Portada** elige **Imagen completa** o **Fondo, título y autor** si quieres incluirla. Selecciona **EPUB** y pulsa **Exportar edición**.
+
+Abre el archivo EPUB 3 en tu lector y usa su índice de navegación. La opción **Índice enlazado** añade además una página de índice al texto. Cambia el tamaño de letra para comprobar la lectura. El texto se adapta a la pantalla, por lo que las páginas pueden diferir de la vista previa impresa.
+
+### Preparar un documento de Word
+
+Para enviar una copia editable, abre **Herramientas → Publicación** y prueba la plantilla **Manuscrito editorial**. Selecciona **Word** en **Formato**, revisa los títulos y el índice y pulsa **Exportar edición**.
+
+El DOCX contiene estilos, secciones, márgenes simétricos y los encabezados y pies elegidos. Con **Índice enlazado** puedes saltar a cada capítulo desde el documento. Comprueba las fuentes y la paginación en el equipo de destino. Las correcciones realizadas en Word quedan en ese archivo y no se sincronizan con tu libro.
+
+### Historial de exportaciones
+
+Abre **Herramientas → Publicación → Historial de exportaciones** para saber cuándo preparaste la última copia de este libro. Cada fila indica la fecha, el formato, el perfil y qué parte exportaste. Por ejemplo, compara cuántas palabras tenía el manuscrito enviado a tus lectores con las de una edición posterior.
+
+- Se registran las salidas del manuscrito desde Publicación, Exportar libro, capítulos, editor y modo lectura, además del frontal JPG. El recuento excluye títulos añadidos, objetivos y páginas de presentación.
+- **Impresión solicitada** también aparece si cancelaste el diálogo del navegador. Comprueba la carpeta de descargas para localizar cada archivo.
+- El historial viaja en el respaldo JSON. Solo conserva los datos de cada salida. Para recuperar un texto anterior usa el historial de versiones o una copia de seguridad.
+
 ### Exportar manuscrito y planificación
 
 **Elige qué vas a entregar**
@@ -841,15 +886,18 @@ Si aparece una biblioteca vacía inesperadamente, comprueba primero dirección, 
 
 Activa **Mostrar títulos de escenas** o **Mostrar objetivos del capítulo** cuando quieras que aparezcan en la salida correspondiente. Ambas opciones están desmarcadas por defecto. Si falta texto, comprueba el alcance elegido, las exclusiones y el banco de escenas.
 
+El selector **Perfil de publicación** reutiliza la configuración guardada en **Publicación**. El formato lo eliges con el botón de descarga. Con **Sin perfil** puedes cambiar los títulos y objetivos aquí mismo.
+
 **Elige el formato**
 
 - **Markdown (.md)** sirve para continuar trabajando con texto y marcas de estructura.
 - **Texto (.txt)** prioriza las palabras y los saltos de párrafo. Pierde estilos como negrita o fuente.
+- **PDF directo (.pdf)** descarga el interior de la edición. Si eliges **Sin perfil** usa la plantilla Novela clásica.
 - **PDF (imprimir)** abre la impresión del navegador. Revisa la vista previa, selecciona una impresora o **Guardar como PDF** y confirma el destino. Si aparecen URL o fechas del navegador, revisa los encabezados y pies de impresión.
 - **Word (.docx)** crea un documento editable. Revisa las fuentes disponibles en el equipo receptor.
-- **EPUB** produce un libro electrónico básico. Pruébalo en el lector de destino porque puede redistribuir párrafos y cambiar la tipografía.
+- **EPUB** produce un libro electrónico EPUB 3. Pruébalo en el lector de destino porque puede redistribuir párrafos y cambiar la tipografía.
 
-Para ajustar la salida paginada revisa la hoja y los márgenes del editor. El zoom de pantalla y las preferencias del lector no determinan el tamaño de impresión. Abre el archivo descargado y revisa el principio, un cambio de capítulo y el final antes de compartirlo.
+Para ajustar la impresión sin perfil revisa la hoja y los márgenes del editor. Con perfil, ajusta el papel y los márgenes en Publicación. El zoom de pantalla y las preferencias del lector no determinan el tamaño de impresión. Abre el archivo descargado y revisa el principio, un cambio de capítulo y el final antes de compartirlo.
 
 ## Ayuda
 

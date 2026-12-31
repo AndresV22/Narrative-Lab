@@ -175,7 +175,7 @@ Agrupada en secciones:
 |--------|-----------|
 | **Plan** | Prólogo, capítulos y escenas, modo lectura, planificación, actos, epílogo |
 | **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, objetos, línea de tiempo, **Kanban**, extras, notas |
-| **Herramientas** | Frases destacadas, revisión de estilo, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
+| **Herramientas** | Frases destacadas, revisión de estilo, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, publicación, exportar libro, metadatos del libro |
 | **Guía** | Guía de escritura y manual de usuario |
 
 ## Funciones destacadas por área
@@ -187,7 +187,7 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 ### Espacio de escritura
 
 - **Continuar escribiendo** abre la última escena o el último texto de capítulo de este navegador. Abrir la portada sigue llevando al índice de capítulos.
-- **Papel cálido** cambia el fondo del documento y **Máquina de escribir** centra la línea activa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
+- **Papel cálido** cambia el fondo del documento y **Máquina de escribir** mantiene la línea activa centrada al cambiar de párrafo, ajustar el zoom y hacer una pausa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
 - **Ctrl/⌘ K** busca acciones y secciones. **Ctrl/⌘ S** guarda los cambios pendientes. En escritorio se puede arrastrar el borde de los paneles o usar las flechas al enfocarlo. Un doble clic recupera el ancho inicial.
 
 ### Consulta y revisión del manuscrito
@@ -202,6 +202,15 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 - **Revisión** reúne comentarios, destacados y marcadores. Filtra por tipo y fragmento, salta al pasaje y resuelve o reabre comentarios. Los marcadores y el estado de los comentarios viajan en el respaldo JSON. Los respaldos anteriores siguen siendo compatibles.
 - **Buscar** recorre coincidencias con la opción de distinguir mayúsculas. **Exportar** abre las opciones del manuscrito sin salir del lector.
 - En **Buscar y reemplazar** revisa la vista previa, desmarca los campos que quieras conservar y aplica los cambios. Se guarda una copia del libro en el historial antes del reemplazo. La búsqueda distingue mayúsculas y trabaja dentro de cada fragmento de texto, sin atravesar etiquetas de formato.
+
+### Publicación
+
+En **Herramientas → Publicación** puedes duplicar un perfil, preparar una edición de lectura o impresión y revisar la maquetación antes de exportar. Consulta [la guía](USER_MANUAL.md#preparar-una-edición) y las [medidas oficiales de KDP](https://kdp.amazon.com/es_ES/help/topic/GVBQ3CMEQW3W2VL6).
+
+- [PDF directo](USER_MANUAL.md#descargar-un-pdf-directo) para el interior con fuentes incrustadas e índice navegable. El frontal se descarga por separado.
+- [EPUB 3](USER_MANUAL.md#crear-un-libro-epub) con portada, navegación y metadatos para lectores digitales.
+- [Word](USER_MANUAL.md#preparar-un-documento-de-word) con estilos, secciones y márgenes simétricos para corrección.
+- [Historial por libro](USER_MANUAL.md#historial-de-exportaciones) para consultar fecha, formato, perfil y extensión de cada salida.
 
 ### Planificación de la escritura
 
@@ -257,6 +266,10 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 - **Línea de tiempo** permite editar, vincular y ordenar eventos. Si un respaldo contiene una fecha textual como «Invierno», se conserva hasta que elijas otra fecha o pulses **Quitar fecha**. El análisis contrasta las fechas que puede interpretar en el orden de la línea.
 - En **Relaciones**, busca por nombres, descripción o palabras combinadas, con o sin tildes. Usa los filtros de tipo y visibilidad para acotar los resultados. Las relaciones más recientes aparecen primero, en páginas de 20. Despliega una fila para editar la descripción, ocultar el vínculo en el grafo o eliminarlo. Ocultarlo conserva el vínculo para el análisis. **Vínculos rápidos** reúne los cuatro formularios directos y **Nueva relación** abre el asistente completo.
 - **Relaciones** entre personajes, capítulos, escenas y entre eventos; gestión en vista dedicada. Las **tramas** y los **lugares** también participan en el modelo de relaciones y puedes gestionar sus vínculos principales **desde su propio editor** (sin depender de abrir solo la vista Relaciones).
+
+### Notas y extras
+
+En **Notas del autor**, el área de escritura aprovecha la altura de la ventana. Usa **Guardar nota** o **Guardar extra** en la parte superior para volver a la lista. Si la barra de formato ocupa varias filas y falta espacio, puedes desplazarte dentro de ella.
 
 ### Tramas y lugares
 
@@ -325,7 +338,7 @@ El **Historial** de una escena permite guardar, comparar y restaurar hasta 20 ve
 En **Exportar capítulo completo** se incluye el texto del capítulo seguido de sus escenas en orden. Tanto ahí como en **Exportar libro** puedes activar los títulos de escenas y los objetivos del capítulo. Ambos se ocultan por defecto. Estas opciones no cambian el JSON de respaldo.
 
 - **Snapshots** del libro (historial); creación manual desde la cabecera y **snapshots automáticos** configurables en **Ajustes** (intervalo en minutos o desactivado).
-- Exportación del libro: Markdown, TXT, PDF (vía impresión del navegador), DOCX, EPUB mínimo (JSZip). La **impresión / PDF** y la exportación **DOCX / EPUB** tienen en cuenta el **tamaño de página** y los **márgenes en centímetros** guardados en preferencias (modo página del editor), además de la tipografía por defecto del editor donde aplica la conversión.
+- Exporta el manuscrito en Markdown, TXT, PDF directo, impresión, DOCX o EPUB. Puedes aplicar un perfil de Publicación desde el editor, el lector, el capítulo o el libro. El respaldo JSON conserva los perfiles y el historial sin exigir esos datos a libros anteriores.
 
 ## Datos, copias de seguridad y ajustes
 
