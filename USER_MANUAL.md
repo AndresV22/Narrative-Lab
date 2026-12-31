@@ -99,6 +99,10 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Importar y fusionar JSON](#importar-y-fusionar-json)
 - [Recuperación local y borrado](#recuperación-local-y-borrado)
 - [Preparar una edición](#preparar-una-edición)
+- [Descargar un PDF directo](#descargar-un-pdf-directo)
+- [Crear un libro EPUB](#crear-un-libro-epub)
+- [Preparar un documento de Word](#preparar-un-documento-de-word)
+- [Historial de exportaciones](#historial-de-exportaciones)
 - [Exportar manuscrito y planificación](#exportar-manuscrito-y-planificación)
 
 **Ayuda**
@@ -836,7 +840,37 @@ Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edici
 
 En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
 
+Por ejemplo, llama «Lectores» a un perfil EPUB con portada y «Imprenta» a uno PDF. Puedes elegir el perfil desde el editor o el lector. Las ediciones y su historial se guardan con el libro. Un cambio de perfil no modifica el texto original.
+
 Para Amazon KDP elige tapa blanda o dura y confirma el tamaño y el papel. El margen interior automático considera la extensión. Para imprimir usa escala 100 % y desactiva los encabezados del navegador. Word y EPUB pueden redistribuir el contenido. En **Portada** puedes descargar un JPG frontal. Para impresión prepara la cubierta completa por separado con la calculadora oficial de KDP.
+
+### Descargar un PDF directo
+
+En **Herramientas → Publicación** elige la plantilla y después **Formato → PDF directo (.pdf)**. Revisa las medidas en **Papel y encuadernación** y los avisos en **Comprobaciones**. Pulsa **Exportar edición** para descargar el interior sin abrir el diálogo de impresión.
+
+- Si activaste **Índice enlazado**, pulsa un título en el PDF para ir al capítulo. Comprueba la primera y última página y los comienzos de capítulo. Una página en blanco puede servir para iniciar el siguiente capítulo a la derecha.
+- El PDF incrusta Crimson Pro para las fuentes con serifas e Inter para las demás. Los símbolos que faltan se dibujan como imágenes. Para usar otra fuente del equipo, prueba **Imprimir / PDF**.
+- Para el frontal usa **Portada → Descargar frontal JPG** después de elegir un diseño. La cubierta completa de impresión se prepara por separado. Comprueba el PDF con el visor de la plataforma antes de publicar.
+
+### Crear un libro EPUB
+
+En **Herramientas → Publicación**, completa **Datos de publicación** con el autor, el idioma (por ejemplo, es) y los datos editoriales disponibles. En **Portada** elige **Imagen completa** o **Fondo, título y autor** si quieres incluirla. Selecciona **EPUB** y pulsa **Exportar edición**.
+
+Abre el archivo EPUB 3 en tu lector y usa su índice de navegación. La opción **Índice enlazado** añade además una página de índice al texto. Cambia el tamaño de letra para comprobar la lectura. El texto se adapta a la pantalla, por lo que las páginas pueden diferir de la vista previa impresa.
+
+### Preparar un documento de Word
+
+Para enviar una copia editable, abre **Herramientas → Publicación** y prueba la plantilla **Manuscrito editorial**. Selecciona **Word** en **Formato**, revisa los títulos y el índice y pulsa **Exportar edición**.
+
+El DOCX contiene estilos, secciones, márgenes simétricos y los encabezados y pies elegidos. Con **Índice enlazado** puedes saltar a cada capítulo desde el documento. Comprueba las fuentes y la paginación en el equipo de destino. Las correcciones realizadas en Word quedan en ese archivo y no se sincronizan con tu libro.
+
+### Historial de exportaciones
+
+Abre **Herramientas → Publicación → Historial de exportaciones** para saber cuándo preparaste la última copia de este libro. Cada fila indica la fecha, el formato, el perfil y qué parte exportaste. Por ejemplo, compara cuántas palabras tenía el manuscrito enviado a tus lectores con las de una edición posterior.
+
+- Se registran las salidas del manuscrito desde Publicación, Exportar libro, capítulos, editor y modo lectura, además del frontal JPG. El recuento excluye títulos añadidos, objetivos y páginas de presentación.
+- **Impresión solicitada** también aparece si cancelaste el diálogo del navegador. Comprueba la carpeta de descargas para localizar cada archivo.
+- El historial viaja en el respaldo JSON. Solo conserva los datos de cada salida. Para recuperar un texto anterior usa el historial de versiones o una copia de seguridad.
 
 ### Exportar manuscrito y planificación
 
@@ -850,15 +884,18 @@ Para Amazon KDP elige tapa blanda o dura y confirma el tamaño y el papel. El ma
 
 Activa **Mostrar títulos de escenas** o **Mostrar objetivos del capítulo** cuando quieras que aparezcan en la salida correspondiente. Ambas opciones están desmarcadas por defecto. Si falta texto, comprueba el alcance elegido, las exclusiones y el banco de escenas.
 
+El selector **Perfil de publicación** reutiliza la configuración guardada en **Publicación**. El formato lo eliges con el botón de descarga. Con **Sin perfil** puedes cambiar los títulos y objetivos aquí mismo.
+
 **Elige el formato**
 
 - **Markdown (.md)** sirve para continuar trabajando con texto y marcas de estructura.
 - **Texto (.txt)** prioriza las palabras y los saltos de párrafo. Pierde estilos como negrita o fuente.
+- **PDF directo (.pdf)** descarga el interior de la edición. Si eliges **Sin perfil** usa la plantilla Novela clásica.
 - **PDF (imprimir)** abre la impresión del navegador. Revisa la vista previa, selecciona una impresora o **Guardar como PDF** y confirma el destino. Si aparecen URL o fechas del navegador, revisa los encabezados y pies de impresión.
 - **Word (.docx)** crea un documento editable. Revisa las fuentes disponibles en el equipo receptor.
-- **EPUB** produce un libro electrónico básico. Pruébalo en el lector de destino porque puede redistribuir párrafos y cambiar la tipografía.
+- **EPUB** produce un libro electrónico EPUB 3. Pruébalo en el lector de destino porque puede redistribuir párrafos y cambiar la tipografía.
 
-Para ajustar la salida paginada revisa la hoja y los márgenes del editor. El zoom de pantalla y las preferencias del lector no determinan el tamaño de impresión. Abre el archivo descargado y revisa el principio, un cambio de capítulo y el final antes de compartirlo.
+Para ajustar la impresión sin perfil revisa la hoja y los márgenes del editor. Con perfil, ajusta el papel y los márgenes en Publicación. El zoom de pantalla y las preferencias del lector no determinan el tamaño de impresión. Abre el archivo descargado y revisa el principio, un cambio de capítulo y el final antes de compartirlo.
 
 ## Ayuda
 

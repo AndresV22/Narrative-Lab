@@ -4,6 +4,12 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## [1.7.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.0)
 
+### Preparación para publicar · Etapa 2
+
+- PDF directo del interior con texto seleccionable, fuentes incrustadas e índice enlazado.
+- EPUB 3 con portada frontal, navegación y metadatos. DOCX con estilos, secciones, encabezados, pies e índice navegable.
+- Historial de exportaciones por libro con fecha, formato, perfil, contenido y recuento de palabras. Se conserva en los respaldos JSON y admite libros anteriores.
+
 ### Preparación para publicar · Etapa 1
 
 - Perfiles por libro, plantillas KDP, selección de contenido, diseño de portada frontal y metadatos.

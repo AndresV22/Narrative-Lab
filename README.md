@@ -175,7 +175,7 @@ Agrupada en secciones:
 |--------|-----------|
 | **Plan** | Prólogo, capítulos y escenas, modo lectura, planificación, actos, epílogo |
 | **Notas del autor** | Sinopsis, contexto histórico, reglas del mundo, personajes, **tramas**, **lugares**, objetos, línea de tiempo, **Kanban**, extras, notas |
-| **Herramientas** | Frases destacadas, revisión de estilo, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, exportar libro, metadatos del libro |
+| **Herramientas** | Frases destacadas, revisión de estilo, **continuidad**, **análisis** (con contador de avisos en el menú), **mapa / grafo**, historial de snapshots, relaciones, publicación, exportar libro, metadatos del libro |
 | **Guía** | Guía de escritura y manual de usuario |
 
 ## Funciones destacadas por área
@@ -206,6 +206,11 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 ### Publicación
 
 En **Herramientas → Publicación** puedes duplicar un perfil, preparar una edición de lectura o impresión y revisar la maquetación antes de exportar. Consulta [la guía](USER_MANUAL.md#preparar-una-edición) y las [medidas oficiales de KDP](https://kdp.amazon.com/es_ES/help/topic/GVBQ3CMEQW3W2VL6).
+
+- [PDF directo](USER_MANUAL.md#descargar-un-pdf-directo) para el interior con fuentes incrustadas e índice navegable. El frontal se descarga por separado.
+- [EPUB 3](USER_MANUAL.md#crear-un-libro-epub) con portada, navegación y metadatos para lectores digitales.
+- [Word](USER_MANUAL.md#preparar-un-documento-de-word) con estilos, secciones y márgenes simétricos para corrección.
+- [Historial por libro](USER_MANUAL.md#historial-de-exportaciones) para consultar fecha, formato, perfil y extensión de cada salida.
 
 ### Planificación de la escritura
 
@@ -329,7 +334,7 @@ El **Historial** de una escena permite guardar, comparar y restaurar hasta 20 ve
 En **Exportar capítulo completo** se incluye el texto del capítulo seguido de sus escenas en orden. Tanto ahí como en **Exportar libro** puedes activar los títulos de escenas y los objetivos del capítulo. Ambos se ocultan por defecto. Estas opciones no cambian el JSON de respaldo.
 
 - **Snapshots** del libro (historial); creación manual desde la cabecera y **snapshots automáticos** configurables en **Ajustes** (intervalo en minutos o desactivado).
-- Exportación del libro: Markdown, TXT, PDF (vía impresión del navegador), DOCX, EPUB mínimo (JSZip). La **impresión / PDF** y la exportación **DOCX / EPUB** tienen en cuenta el **tamaño de página** y los **márgenes en centímetros** guardados en preferencias (modo página del editor), además de la tipografía por defecto del editor donde aplica la conversión.
+- Exporta el manuscrito en Markdown, TXT, PDF directo, impresión, DOCX o EPUB. Puedes aplicar un perfil de Publicación desde el editor, el lector, el capítulo o el libro. El respaldo JSON conserva los perfiles y el historial sin exigir esos datos a libros anteriores.
 
 ## Datos, copias de seguridad y ajustes
 

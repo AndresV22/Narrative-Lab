@@ -13,16 +13,9 @@ El objetivo es acompañar al escritor desde el primer borrador hasta la publicac
 | 5 · Continuidad narrativa | Publicada en [1.4.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.4.0) | Comparar fichas, calendarios y horarios, explorar la cronología, seguir a personajes y objetos, revisar qué sabe cada personaje, configurar reglas por libro y exportar avisos y decisiones. |
 | 6 · Revisión de estilo | Publicada en [1.5.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.5.0) | Revisar el estilo con perfiles y subrayados opcionales, comparar vocabulario y ritmo, resolver comentarios y exportar informes. |
 | 7 · Planificación de la escritura | Publicada en [1.6.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.6.0) | Metas, plazos, plan semanal, previsiones, sesiones, historial y balance de palabras. Calendario mensual y anual, temporizador, rachas opcionales, gráficos, diario e hitos. |
+| 8 · Preparación para publicar | Implementada para 1.7.0 | Preparar perfiles, maquetar el interior, revisar la portada y el índice, exportar PDF, EPUB o Word y consultar el historial por libro. |
 
 Las fases 1 y 2 se entregaron a lo largo de las versiones 1.1.0 a 1.1.2.
-
-## Próximas fases propuestas
-
-El alcance y el orden están abiertos a revisión. Las propuestas aún no tienen versión ni fecha asignadas.
-
-| Fase | Mejoras propuestas | Cómo comprobar que está resuelta |
-| --- | --- | --- |
-| 8 · Preparación para publicar · 1.7.0 en desarrollo | Crear perfiles de exportación, previsualizar la maquetación y validar el índice, la portada y los saltos en los formatos existentes. | Generar una copia para revisión y otra para publicación desde el mismo libro sin modificar el original. |
 
 ## Criterios comunes
 
