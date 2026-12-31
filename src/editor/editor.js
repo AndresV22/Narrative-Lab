@@ -907,6 +907,8 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
 
   if (pageToggle) {
     pageToggle.addEventListener('click', () => {
+      debouncedPageLayout.cancel();
+      dirtyPage = undefined;
       const next = !getEditorPageMode();
       setEditorPageMode(next);
       desk?.classList.toggle('nl-editor-page-mode', next);
@@ -931,6 +933,13 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
     });
   }
 
+  // Conservar el primer cambio de la ráfaga aunque el cursor se desplace.
+  // Los cambios de formato, fuente o márgenes invalidan el documento completo.
+  let dirtyPage;
+  const reflow = () => {
+    layoutEditorPages(editor.host, dirtyPage);
+    dirtyPage = undefined;
+  };
   const debouncedPageLayout = debounce(() => {
     if (document.querySelector('[data-ec-panel], [data-cf-ok]')) {
       debouncedPageLayout();
@@ -946,12 +955,15 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       return;
     }
     if (getEditorPageMode() && editor.host.classList.contains('nl-editor-page-layout')) {
-      layoutEditorPages(editor.host);
+      reflow();
     }
   }, 450);
   // Las fuentes web pueden cambiar el número de líneas después de la primera medición.
   const schedulePageLayout = () => {
-    if (editor.host?.isConnected && getEditorPageMode()) debouncedPageLayout();
+    if (editor.host?.isConnected && getEditorPageMode()) {
+      dirtyPage = null;
+      debouncedPageLayout();
+    }
   };
   document.fonts?.addEventListener('loadingdone', schedulePageLayout);
   let layoutFrame;
@@ -962,6 +974,14 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       if (event.inputType === 'insertLineBreak') revealEditorCaret(host);
       return;
     }
+    const local = ['insertText', 'insertParagraph', 'insertLineBreak',
+      'deleteContentBackward', 'deleteContentForward'].includes(event.inputType);
+    const page = local && getCurrentBlock(host)?.closest('.nl-page');
+    const first = page?.previousElementSibling || null;
+    if (!first || dirtyPage === undefined ||
+        (dirtyPage?.compareDocumentPosition(first) & Node.DOCUMENT_POSITION_PRECEDING)) {
+      dirtyPage = first;
+    }
     debouncedPageLayout();
     if (layoutFrame) return;
     // Al escribir sin pausas, no esperar al debounce si ya se sale de la hoja.
@@ -970,7 +990,7 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       const page = getCurrentBlock(host)?.closest('.nl-page');
       if (page && page.scrollHeight > page.clientHeight) {
         debouncedPageLayout.cancel();
-        layoutEditorPages(host);
+        reflow();
       }
     });
   };

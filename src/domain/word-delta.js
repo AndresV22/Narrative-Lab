@@ -4,6 +4,17 @@ import { manuscriptWords } from '../core/utils.js';
 export function wordDelta(before, after, origin = '') {
   // Correcciones de formato y sangría no aportan actividad de escritura.
   if (origin.startsWith('format')) return { typed: 0, pasted: 0, deleted: 0 };
+  // Un párrafo cerrado separa palabras. Saltar los párrafos idénticos
+  // anteriores evita volver a tokenizar todo el capítulo con cada letra.
+  if (before?.length > 4096 && after) {
+    let offset = 0;
+    while (before[offset] === after[offset] && offset < before.length) offset++;
+    const boundary = before.lastIndexOf('</p>', offset - 4);
+    if (boundary >= 0 && boundary + 4 <= offset) {
+      before = before.slice(boundary + 4);
+      after = after.slice(boundary + 4);
+    }
+  }
   const a = manuscriptWords(before),
     b = manuscriptWords(after);
   let start = 0,

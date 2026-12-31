@@ -74,3 +74,29 @@ for (const hojas of [false, true]) {
     await expect(mark).toHaveCSS('font-weight', '700');
   });
 }
+
+test('escribir al final conserva las hojas iniciales y permite buscar el cierre', async ({ page }) => {
+  const host = await escena(page, true);
+  await page.selectOption('[data-page-size]', 'a5');
+  const lines = [];
+  for (let i = 0; i < 24; i++) {
+    if (i) await page.keyboard.press('Enter');
+    const line = 'Al otro lado de la ventana brillaban las luces de los barcos. ' +
+      'Una mujer en el muelle doblaba una carta antes de partir. ' + i;
+    await page.keyboard.type(line);
+    lines.push(line);
+  }
+  await page.waitForTimeout(800);
+  const pages = host.locator('.nl-page');
+  expect(await pages.count()).toBeGreaterThan(2);
+  const first = await pages.first().elementHandle();
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('El puerto de Cristal.');
+  await page.waitForTimeout(800);
+  expect(await first.evaluate((el) => el.isConnected)).toBe(true);
+  await page.click('[data-page-mode-toggle]');
+  await expect(host.locator('p')).toHaveText([...lines, 'El puerto de Cristal.']);
+  await page.click('[data-action=search]');
+  await page.keyboard.type('cristal');
+  await expect(page.locator('[data-hit]').first()).toContainText('El puerto de Cristal.');
+});

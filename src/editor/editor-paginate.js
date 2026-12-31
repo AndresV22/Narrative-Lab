@@ -130,10 +130,9 @@ function normalizeTopLevelNode(n) {
  * @param {HTMLElement} host
  * @returns {HTMLElement[]}
  */
-function collectTopLevelBlocks(host) {
+function collectTopLevelBlocks(host, pages = host.querySelectorAll(':scope > .nl-page')) {
   /** @type {HTMLElement[]} */
   const out = [];
-  const pages = host.querySelectorAll(':scope > .nl-page');
   if (pages.length) {
     pages.forEach((p) => {
       Array.from(p.childNodes).forEach((n) => {
@@ -445,6 +444,28 @@ export function normalizeEditorHostContent(host, { preserveCaret = false } = {})
  * @returns {string}
  */
 export function editorContentHtml(host) {
+  // En cada pulsación basta con clonar los párrafos partidos entre hojas.
+  if (!host.querySelector('[data-dictionary],[data-nl-caret-marker]') && !host.textContent.includes('\u200b')) {
+    const pages = host.querySelectorAll(':scope > .nl-page');
+    if (!pages.length && !host.querySelector('[data-nl-page-cont]'))
+      return host.innerHTML;
+    if (pages.length && pages.length === host.childNodes.length &&
+        [...pages].every((page) => page.childElementCount === page.childNodes.length)) {
+      const blocks = collectTopLevelBlocks(host, pages);
+      const parts = [];
+      for (let i = 0; i < blocks.length; i++) {
+        const start = i;
+        while (blocks[i + 1]?.hasAttribute('data-nl-page-cont')) i++;
+        if (start === i && !blocks[i].hasAttribute('data-nl-page-cont')) {
+          parts.push(blocks[i].outerHTML);
+        } else {
+          const copies = blocks.slice(start, i + 1).map((block) => block.cloneNode(true));
+          for (const block of mergeContinuationBlockList(copies)) parts.push(block.outerHTML);
+        }
+      }
+      return parts.join('');
+    }
+  }
   const clone = /** @type {HTMLElement} */ (host.cloneNode(true));
   clone.querySelectorAll("[data-dictionary]").forEach(span=>span.replaceWith(...span.childNodes));
   normalizeEditorHostContent(clone);
@@ -526,14 +547,22 @@ export function revealEditorCaret(host) {
  * Los párrafos largos se parten entre páginas en lugar de mover el bloque entero.
  * @param {HTMLElement} host
  */
-export function layoutEditorPages(host) {
+export function layoutEditorPages(host, fromPage = null) {
   if (!host.classList.contains('nl-editor-page-layout')) return;
 
   const restoreSelection = rememberSelection(host);
   const savedOffset = saveCaretTextOffset(host);
   const markerPlaced = insertCaretMarker(host);
 
-  const blocks = mergeContinuationBlockList(collectTopLevelBlocks(host));
+  // Las hojas anteriores conservan sus nodos, incluso si el primer bloque
+  // recalculado continúa un párrafo que empieza en la hoja anterior.
+  const pages = [...host.querySelectorAll(':scope > .nl-page')];
+  const start = pages.length === host.childNodes.length ? pages.indexOf(fromPage) : -1;
+  const affected = start > 0 ? pages.slice(start) : pages;
+  const source = collectTopLevelBlocks(host, affected);
+  const continued = start > 0 && source[0]?.dataset.nlPageCont === '1';
+  const blocks = mergeContinuationBlockList(source);
+  if (continued) blocks[0].dataset.nlPageCont = '1';
   /** @type {HTMLElement[]} */
   const detached = [];
   for (const b of blocks) {
@@ -541,7 +570,8 @@ export function layoutEditorPages(host) {
     detached.push(b);
   }
 
-  host.innerHTML = '';
+  if (start > 0) affected.forEach((page) => page.remove());
+  else host.replaceChildren();
 
   if (detached.length === 0) {
     const page = createPageElement();
