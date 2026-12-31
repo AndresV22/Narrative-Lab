@@ -30,4 +30,25 @@ for (const hojas of [false, true]) {
       await expect(host.locator('li')).toHaveText(['Mar', 'Luz', 'SoXl']);
     });
   }
+
+  for (const tipo of ['insertOrderedList', 'insertUnorderedList']) {
+    test(vista + ' · niveles con Tab · ' + tipo, async ({ page }) => {
+      const host = await escena(page, hojas);
+      await page.click('[data-cmd=' + tipo + ']');
+      await page.keyboard.type('Mar');
+      await page.keyboard.press('Enter');
+      await page.keyboard.type('Luz');
+      await page.keyboard.press('Tab');
+      await expect(host).toBeFocused();
+      await expect(host.locator(':is(ul,ol) :is(ul,ol) li')).toHaveText('Luz');
+      await page.keyboard.press('Shift+Tab');
+      await expect(host.locator(':is(ul,ol) :is(ul,ol)')).toHaveCount(0);
+      await page.keyboard.type(' azul');
+      await expect(host.locator('li')).toHaveText(['Mar', 'Luz azul']);
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Enter');
+      await page.keyboard.press('Tab');
+      await expect(host).not.toBeFocused();
+    });
+  }
 }

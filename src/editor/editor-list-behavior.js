@@ -10,7 +10,7 @@ import { blockContainerForNode } from './editor-helpers.js';
  * @param {HTMLElement} host
  * @returns {HTMLLIElement|null}
  */
-function getCurrentLi(host) {
+export function getCurrentLi(host) {
   const sel = window.getSelection();
   if (!sel || sel.rangeCount === 0) return null;
   let n = sel.anchorNode;

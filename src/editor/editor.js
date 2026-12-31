@@ -33,7 +33,7 @@ import {
   revealEditorCaret,
   normalizeEditorHostContent,
 } from './editor-paginate.js';
-import { attachListKeyboard, execInsertList } from './editor-list-behavior.js';
+import { attachListKeyboard, execInsertList, getCurrentLi } from './editor-list-behavior.js';
 import {
   clearToolbarPinnedHighlight,
   setToolbarPinnedHighlight,
@@ -518,22 +518,11 @@ export class RichEditor {
       const mod = e.metaKey || e.ctrlKey;
       const host = this.host;
 
-      if (e.key === 'Tab' && !e.altKey) {
-        let node = /** @type {Node|null} */ (e.target instanceof Node ? e.target : null);
-        if (!host.contains(node)) node = null;
-        if (!node) {
-          const sel = window.getSelection();
-          node = sel?.anchorNode || null;
-        }
-        let el = node;
-        if (el && el.nodeType === Node.TEXT_NODE) el = el.parentElement;
-        const inList = el && host.contains(el) && /** @type {Element} */ (el).closest?.('li');
-        if (inList) {
-          e.preventDefault();
-          execEditorCommand(e.shiftKey ? 'outdent' : 'indent');
-          this._afterInsert();
-          return;
-        }
+      if (e.key === 'Tab' && !e.altKey && !mod && getCurrentLi(host)) {
+        e.preventDefault();
+        execEditorCommand(e.shiftKey ? 'outdent' : 'indent');
+        this._afterInsert();
+        return;
       }
 
       if (mod && (e.key === '+' || e.key === '=' || e.code === 'Equal')) {
