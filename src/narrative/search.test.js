@@ -84,3 +84,19 @@ describe('searchWorkspace', () => {
     expect(new Set(hits.map((h) => h.bookId)).size).toBe(2);
   });
 });
+
+it('muestra la coincidencia con su contexto en textos largos, títulos y fechas', () => {
+  const content = '<p>' + 'El mar estaba en calma. '.repeat(80) + 'La <i>brújula</i> roja.</p>';
+  const book = {
+    chapters: [{ title: 'Norte', content, scenes: [{ title: 'Sur', content }] }],
+    events: [{ title: 'Paseo', dateLabel: 'Otoño', content: '' }],
+  };
+  const hits = searchInBook(book, 'BRUJULA roja');
+  expect(hits).toHaveLength(2);
+  for (const hit of hits) {
+    expect(hit.excerpt).toContain('La brújula roja.');
+    expect(hit.excerpt.length).toBeLessThanOrEqual(122);
+  }
+  expect(searchInBook(book, 'sur')[0].excerpt).toBe('Sur');
+  expect(searchInBook(book, 'otono')[0].excerpt).toBe('Otoño');
+});

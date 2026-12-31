@@ -179,3 +179,17 @@ describe('editor-paginate', () => {
     expect(stored.textContent).toBe('Hola mundo fin');
   });
 });
+
+it('mantiene el inicio y reúne el párrafo al repaginar desde una continuación', () => {
+  const host = document.createElement('div');
+  host.className = 'nl-editor-page-layout';
+  host.innerHTML = '<div class="nl-page"><p><i>Mar </i></p></div>' +
+    '<div class="nl-page"><p data-nl-page-cont="1"><i>azul</i></p><p>Sol</p></div>';
+  const first = host.firstChild;
+  const html = '<p><i>Mar azul</i></p><p>Sol</p>';
+  expect(editorContentHtml(host)).toBe(html);
+  layoutEditorPages(host, host.lastChild);
+  expect(host.firstChild).toBe(first);
+  expect(editorContentHtml(host)).toBe(html);
+  expect(first.textContent).toBe('Mar ');
+});

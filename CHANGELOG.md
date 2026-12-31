@@ -2,6 +2,17 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.7.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.1)
+
+### Correcciones y rendimiento
+
+- El cursor conserva su posición al convertir párrafos en listas. Tab y Mayús + Tab cambian el nivel sin abandonar el editor.
+- Borrar formato limpia el texto seleccionado dentro de comentarios y destacados sin eliminar las marcas.
+- La búsqueda global muestra el contexto de la coincidencia.
+- Al escribir en capítulos extensos se reutilizan las hojas anteriores. Lectura y Publicación preparan el contenido por lotes.
+- La barra lateral se contrae en ventanas estrechas y respeta la preferencia de escritorio.
+- Deshacer y Rehacer agrupan las letras de una palabra y permiten recuperar una sustitución en un paso.
+
 ## [1.7.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.0) — 2026-12-30
 
 ### Preparación para publicar · Etapa 2

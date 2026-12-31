@@ -10,9 +10,10 @@ import {
 import { paginate, printPages } from './publication-layout.js';
 import { designCover } from './publication-cover.js';
 
-export async function prepare(book, p, chapterId) {
+export async function prepare(book, p, chapterId, check) {
   const edition = buildEdition(book, p, chapterId);
-  const layout = await paginate(edition, p);
+  const layout = await paginate(edition, p, check);
+  check?.();
   const cover = await designCover(chapterId ? { ...p, cover: 'none' } : p, book, layout.d);
   layout.issues.push(...cover.issues);
   return { ...layout, edition, cover: cover.canvas };

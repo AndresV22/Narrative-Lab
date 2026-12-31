@@ -1,3 +1,4 @@
+import { yieldToBrowser } from '../core/utils.js';
 import { jump } from '../editor/positions.js';
 import { createEditorComment, createHighlight } from '../domain/models.js';
 import { renderManuscriptOptions } from './views/manuscript-options.js';
@@ -6,7 +7,7 @@ import { removeHighlight } from './bindings/highlights.js';
 import { bookmarkRange, fragments, draw, point, textNodes } from './reading-content.js';
 import { bindReadingSearch } from './reading-search.js';
 
-export function setupReader(dialog, app, book) {
+export async function setupReader(dialog, app, book) {
   const section = dialog.querySelector('section'),
     article = dialog.querySelector('article'),
     form = dialog.querySelector('form');
@@ -96,13 +97,31 @@ export function setupReader(dialog, app, book) {
     article.append(by);
   }
   let chapter;
+  let batch = 0;
+  const entries = document.createDocumentFragment();
+  section.setAttribute('aria-busy', 'true');
+  const loading = document.createElement('p');
+  loading.setAttribute('role', 'status');
+  loading.textContent = 'Preparando la lectura…';
+  nav.before(loading);
   for (const item of items) {
+    if (batch >= 65000) {
+      await yieldToBrowser();
+      if (!dialog.open) return;
+      batch = 0;
+    }
     const scene = item.kind === 'scene';
     item.heading = document.createElement(scene ? 'h3' : 'h2');
     item.heading.textContent = item.title || 'Sin título';
     item.body = document.createElement('div');
     item.body.className = 'nl-prose';
     draw(item);
+    const length = item.body.textContent.length;
+    batch += length;
+    if (length > 4000) {
+      item.body.style.setProperty('--estimated-height', Math.ceil(length / 60) * 1.7 + 'em');
+      item.body.classList.add('nl-long-prose');
+    }
     article.append(item.heading, item.body);
     const entry = document.createElement('li');
     button(item.heading.textContent, () => go(item), entry);
@@ -110,10 +129,13 @@ export function setupReader(dialog, app, book) {
       if (!chapter.querySelector('ul')) chapter.append(document.createElement('ul'));
       chapter.querySelector('ul').append(entry);
     } else {
-      index.append(entry);
+      entries.append(entry);
       chapter = entry;
     }
   }
+  index.append(entries);
+  loading.remove();
+  section.removeAttribute('aria-busy');
   if (!items.length) {
     nav.remove();
     article.append('Aún no hay texto para leer.');

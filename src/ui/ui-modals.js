@@ -2,7 +2,7 @@
  * Modales (búsqueda, plantillas, import) — Narrative Lab
  */
 
-import { escapeHtml } from '../core/utils.js';
+import { debounce, escapeHtml } from '../core/utils.js';
 import { searchWorkspace } from '../narrative/search.js';
 
 /**
@@ -40,7 +40,9 @@ export function renderSearchModal(app) {
   const inp = /** @type {HTMLInputElement|null} */ (host.querySelector('[data-q]'));
   const results = /** @type {HTMLElement|null} */ (host.querySelector('[data-results]'));
 
+  const delayedSearch = debounce(run, 80);
   function close() {
+    delayedSearch.cancel();
     removeDismiss();
     host.innerHTML = '';
   }
@@ -117,7 +119,10 @@ export function renderSearchModal(app) {
     });
   }
 
-  inp?.addEventListener('input', run);
+  inp?.addEventListener('input', () => {
+    results?.replaceChildren();
+    delayedSearch();
+  });
   overlay?.addEventListener('click', (e) => {
     if (e.target === overlay) close();
   });

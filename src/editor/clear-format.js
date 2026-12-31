@@ -9,14 +9,17 @@ function clearInline(text, host) {
   let current = text;
   while (current.parentElement !== host && !current.parentElement.matches(blocks)) {
     const parent = current.parentElement;
-    if (parent.matches(annotations)) {
-      current = parent;
-      continue;
-    }
     if (current.nextSibling) {
       const tail = parent.cloneNode(false);
       while (current.nextSibling) tail.append(current.nextSibling);
       parent.after(tail);
+    }
+    // Separar solo el tramo elegido sin quitar el vínculo con la anotación.
+    if (parent.matches(annotations)) {
+      const mark = parent.cloneNode(false);
+      mark.removeAttribute('style');
+      mark.append(current);
+      current = mark;
     }
     parent.after(current);
     if (!parent.firstChild) parent.remove();

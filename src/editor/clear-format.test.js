@@ -38,3 +38,18 @@ it('permite quitar una cita vacía y seguir escribiendo en el párrafo', () => {
   expect(host.innerHTML).toBe('<p><br></p>');
   expect(window.getSelection().anchorNode).toBe(host.firstChild);
 });
+
+it('limpia solo la selección dentro de marcas superpuestas', () => {
+  const host = setup(
+    '<p><span data-nl-highlight-id="h" style="color:red"><span data-nl-comment-id="c" style="font-weight:bold">Mar y sol</span></span></p>'
+  );
+  const node = host.querySelector('[data-nl-comment-id]').firstChild;
+  const range = new Range();
+  range.setStart(node, 4);
+  range.setEnd(node, 5);
+  clearSelectionFormattingToDefaults(host, range);
+  const marks = [...host.querySelectorAll('[data-nl-highlight-id=h] [data-nl-comment-id=c]')];
+  expect(marks.map((el) => el.textContent)).toEqual(['Mar ', 'y', ' sol']);
+  expect(marks.map((el) => el.style.fontWeight)).toEqual(['bold', '', 'bold']);
+  expect(marks.map((el) => el.parentElement.style.color)).toEqual(['red', '', 'red']);
+});

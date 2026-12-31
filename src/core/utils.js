@@ -143,3 +143,8 @@ export function readFileAsDataUrl(file, acceptPrefix = 'image/') {
     r.readAsDataURL(file);
   });
 }
+
+// Ceder el hilo principal entre lotes sin esperar un fotograma en pestañas ocultas.
+export function yieldToBrowser() {
+  return globalThis.scheduler?.yield?.() ?? new Promise((resolve) => setTimeout(resolve, 0));
+}

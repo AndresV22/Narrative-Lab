@@ -132,7 +132,7 @@ La barra izquierda cambia según estés en la biblioteca o dentro de un libro. *
 
 - **Cabecera.** Busca contenido, cambia de tema, abre acciones rápidas, comprueba el guardado o entra en Ajustes y Autor. Con un libro abierto también puedes guardar una versión del libro.
 - **Centro.** Aquí se abre la sección elegida. Si un formulario ofrece **Guardar**, úsalo antes de cambiar de vista. Guardar el espacio de trabajo no confirma un formulario pendiente.
-- **Laterales.** Contrae la barra izquierda para ver solo iconos. En escritorio, arrastra el separador o enfócalo y usa las flechas. Un doble clic recupera el ancho inicial. El panel derecho depende del espacio y del libro abierto.
+- **Laterales.** En ventanas estrechas la barra izquierda se contrae automáticamente. Usa las flechas para desplegarla o volver a los iconos. Al ampliar la ventana se recupera tu preferencia de escritorio. En escritorio, arrastra el separador o enfócalo y usa las flechas. Un doble clic recupera el ancho inicial. El panel derecho depende del espacio y del libro abierto.
 - **Teclado.** Tab y Mayús + Tab recorren los controles. En los diálogos usa el botón de cierre o Esc. Si quieres conservar una edición, confírmala antes de cerrar.
 
 Si no encuentras una herramienta, abre las acciones rápidas con **Ctrl o ⌘ + K**, escribe parte del nombre, recorre las opciones con las flechas y confirma con Enter. Puedes guardar, descargar el respaldo actual o la versión anterior, buscar en la biblioteca y abrir Ajustes. Con un libro abierto también aparecen sus secciones y, al escribir, los modos del editor.
@@ -193,7 +193,7 @@ Durante la edición, revisa las palabras, los párrafos, la proporción de diál
 
 ### Búsqueda global y reemplazo
 
-Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva y pulsa un resultado para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
+Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva. Cada resultado muestra unas palabras alrededor de la coincidencia. Púlsalo para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
 
 La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas, tramas, lugares, capítulos y escenas. Para recorrer el manuscrito como lector usa **Buscar** en Modo lectura. Para encontrar un comando usa las acciones rápidas.
 
@@ -406,14 +406,14 @@ Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracter
 
 - Elige la fuente. Para el tamaño, escribe un número en píxeles y confirma con Enter o usa **−** y **+**. Sin selección, el nuevo tamaño se aplica al texto que escribas después.
 - Alterna negrita, cursiva, subrayado y tachado. Usa superíndice para «m²» y subíndice para «H₂O». Abre el selector de color y elige un tono. Esc cierra la paleta.
-- **Deshacer** y **Rehacer** corrigen acciones recientes. Para recuperar una sesión anterior consulta el historial.
+- **Deshacer** y **Rehacer** agrupan las letras que escribes seguidas en una palabra. Si sustituyes «entre» por «sobre», puedes recuperar «entre» con una sola acción. Una pausa de un segundo, un salto de párrafo o mover el cursor inicia otro paso. Para recuperar una sesión anterior consulta el historial.
 
 **Párrafos, citas y listas**
 
 1. Elige **Párrafo**, **Título**, **Subtítulo** o **Cita** en Estructura. Pulsa Enter para comenzar otro párrafo. En una cita, Enter continúa dentro del mismo bloque. Pulsa Enter en la última línea vacía para salir.
-2. Elige viñetas para ideas sin orden o lista numerada para una secuencia. Enter crea otro elemento. Tab aumenta el nivel y Mayús + Tab lo reduce dentro de la lista. Usa el botón de lista para alternar el formato.
+2. Elige viñetas para ideas sin orden o lista numerada para una secuencia. Si ya escribiste el primer elemento, deja el cursor al final y activa la lista. Enter crea otro elemento y Enter en uno vacío termina la lista. Desde el segundo elemento, pulsa Tab para anidarlo bajo el anterior y Mayús + Tab para devolverlo al nivel inicial. Usa el botón de lista para alternar el formato.
 3. Ajusta el interlineado a Compacto, Cómodo o Amplio. Este control cambia la distancia entre líneas. Elige alineación izquierda, centrada, derecha o justificada y aumenta o reduce la sangría para desplazar el bloque.
-4. Inserta una raya con **—** para iniciar un diálogo. Para volver al texto base, selecciona los bloques y pulsa **Borrar formato**. Con el cursor solo afecta al bloque actual. Convierte títulos, citas y listas en párrafos y limpia estilos, sangría, alineación e interlineado. Conserva los comentarios y destacados.
+4. Inserta una raya con **—** para iniciar un diálogo. Para volver al texto base, selecciona los bloques y pulsa **Borrar formato**. Con el cursor solo afecta al bloque actual. Convierte títulos, citas y listas en párrafos y limpia estilos, sangría, alineación e interlineado. También limpia el formato de las palabras comentadas o destacadas sin eliminar sus anotaciones.
 
 ### Copiar y pegar con formato
 
@@ -432,7 +432,7 @@ Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para e
 - **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene la línea del cursor en el centro al escribir, al pulsar Enter y al hacer una pausa. Funciona en vista continua y en modo página, incluso si cambias el zoom. El navegador recuerda estas preferencias.
 - **Concentración** esconde paneles y herramientas. Usa Esc o vuelve a pulsar el control para recuperarlos. **Pantalla completa** amplía el editor y permite volver con el mismo botón.
 
-Las líneas se redistribuyen al modificar la fuente, el tamaño de hoja o los márgenes. Evita insertar párrafos vacíos para forzar un corte. Comprueba el resultado final en la vista de impresión.
+Al escribir en capítulos largos, el editor reutiliza las hojas anteriores al cambio. Las líneas se redistribuyen al modificar la fuente, el tamaño de hoja o los márgenes. Evita insertar párrafos vacíos para forzar un corte. Comprueba el resultado final en la vista de impresión.
 
 ### Consultar fichas y diccionario
 
@@ -462,7 +462,7 @@ Pulsa **Ir al origen** para recuperar el contexto. Si el fragmento original camb
 
 ### Modo lectura
 
-Abre **Plan → Modo lectura** o **Lectura continua** desde Capítulos. El índice agrupa las escenas debajo de cada capítulo. Pulsa el destino, vuelve con **↑ Índice** o usa **Desde el inicio**. Al cerrar puedes retomar la posición en ese navegador.
+Abre **Plan → Modo lectura** o **Lectura continua** desde Capítulos. El índice agrupa las escenas debajo de cada capítulo. Pulsa el destino, vuelve con **↑ Índice** o usa **Desde el inicio**. Al cerrar puedes retomar la posición en ese navegador. En obras largas, espera a que aparezca el índice o pulsa **Cerrar** para interrumpir la preparación.
 
 **Configurar la lectura con Aa**
 
@@ -838,7 +838,7 @@ Si aparece una biblioteca vacía inesperadamente, comprueba primero dirección, 
 
 Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edición independiente. Elige una plantilla y un formato. Los cambios se guardan en el perfil del libro y viajan en el JSON.
 
-En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
+En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Si cambias un ajuste durante la preparación, la vista previa se recalcula con el ajuste más reciente. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
 
 En **Páginas iniciales y finales**, escribe los **Agradecimientos**. Aparecen después del relato y antes de la biografía en el libro completo. Si activas **Índice enlazado**, pulsa su título en el índice para revisar la página.
 
