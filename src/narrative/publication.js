@@ -147,7 +147,8 @@ export function buildEdition(book, p, chapterId) {
   }
   endPiece('epilogue', 'Epílogo');
   if (!chapterId)
-    for (const k of ['thanks', 'bio']) if (p[k].trim()) add(extras[k], paragraphs(p[k]));
+    for (const k of ['thanks', 'bio'])
+      if (p[k].trim()) add(extras[k], paragraphs(p[k]), k === 'thanks' ? 'part' : 'extra');
   if (!chapterId && skipped)
     issue(skipped + ' capítulos o escenas fuera de la edición.', 'content');
   if (!hasText) issue('Falta texto del manuscrito. Revisa la selección.', 'content', true);

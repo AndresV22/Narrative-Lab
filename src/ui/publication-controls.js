@@ -137,7 +137,7 @@ export function controls(book, p, profiles, active) {
  ${group(
    'extra',
    'Páginas iniciales y finales',
-   '<small>Solo se incluyen las páginas que completes.</small>' +
+   '<small>Solo se incluyen las páginas que completes. Los agradecimientos van después del relato y antes de la biografía. Busca su página en el índice del libro completo.</small>' +
      Object.entries(extras)
        .map(([k, label]) => field(k, label, 'area'))
        .join('')

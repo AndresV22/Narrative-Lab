@@ -195,6 +195,8 @@ export async function printPages(layout, p) {
   doc.head.append(style);
   for (const font of document.fonts) doc.fonts.add(font);
   layout.pages.forEach((_, i) => doc.body.append(sheet(layout, p, i)));
+  // Esperar a que el navegador calcule todas las hojas antes de abrir la impresión.
+  await new Promise((resolve) => frame.contentWindow.requestAnimationFrame(resolve));
   await doc.fonts.ready;
   frame.contentWindow.onafterprint = () => frame.remove();
   frame.contentWindow.focus();

@@ -488,15 +488,46 @@ span.nl-highlight-mark::before {
 .nl-toolbar[hidden] {display:none}
 .nl-editor-card.nl-focus {position:fixed;inset:0;z-index:30;border:none;border-radius:0}
 .nl-focus [data-writing-mode=focus]::after {content:' · Esc'}
+/* La contención de tamaño evita que el texto alargue el formulario. Reservamos
+   espacio para escribir incluso cuando la barra necesita varias filas. */
+.nl-view-editor .nl-editor-desk {
+  contain-intrinsic-height: 12.5rem;
+}
+.nl-view-editor .nl-editor-desk.nl-editor-page-mode {
+  /* En modo página se suman los márgenes verticales del escritorio. */
+  contain-intrinsic-height: 10rem;
+}
+.nl-view-editor.nl-view-grow .nl-editor-fullscreen-root:not(:fullscreen) {
+  min-height: min-content;
+}
+.nl-view-editor:not(.nl-view-grow) .nl-editor-fullscreen-root:not(:fullscreen) {
+  height: clamp(28rem, 78dvh, 58rem);
+}
+.nl-view-editor .nl-toolbar {
+  max-height: clamp(6rem, 24dvh, 16rem);
+  overflow-y: auto;
+}
 .nl-editor-desk {overscroll-behavior:contain;container-type:size;background:rgb(var(--nl-bg))}
 .nl-editor-desk:not(.nl-editor-page-mode) .nl-editor-sheet {max-width:49rem;margin-block:1rem;min-height:calc(100cqh - 3rem);background:rgb(var(--nl-page));border-radius:.5rem}
 .nl-editor-desk.nl-paper :is(.nl-page,.nl-editor-sheet:not(.nl-editor-sheet--page)) {background:#f7efdd;border-color:#d8c9ac;color:#382f26}
 .nl-paper .nl-editor,.nl-paper .nl-editor :is(p,h1,h2,h3,li,blockquote){color:#382f26}
 .nl-paper .nl-editor.nl-editor-empty::before{color:#715f47}
-.nl-typewriter [data-nl-zoom-wrap] {padding-block:46cqh}
+/* El editor centra el cursor. Evitar que el navegador ancle otro párrafo al repaginar. */
+.nl-typewriter {overflow-anchor:none}
+.nl-typewriter [data-nl-zoom-wrap] {
+  padding-block:calc(50cqh / var(--nl-editor-zoom, 1));
+  transition:none;
+}
+/* La ayuda de escritura no debe ocupar una línea que desaparezca al empezar a escribir. */
+.nl-typewriter .nl-editor-empty::before {position:absolute}
+.nl-typewriter .nl-editor-empty.nl-editor-page-layout::before {
+  margin:var(--nl-editor-margin-y) var(--nl-editor-margin-x);
+}
 @media(max-width:900px){
   #app-root header [data-action=author-profile],.nl-command-key kbd {display:none}
   #app-root header > div {gap:.35rem;padding-inline:.5rem}
+  .nl-view-editor [data-writing-controls] {flex-wrap:nowrap;white-space:nowrap;overflow-x:auto}
+  .nl-view-editor .nl-toolbar {max-height:max(6rem,20dvh)}
   [data-writing-controls] button {font-size:.68rem;padding:.25rem}
 }
 

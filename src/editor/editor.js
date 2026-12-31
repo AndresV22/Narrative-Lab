@@ -757,6 +757,7 @@ function syncToolbarToSelection(toolbarEl, editor) {
  */
 function applyZoomVisual(desk, zoomWrap, zoomLabel, pct) {
   const z = clampZoom(pct) / 100;
+  zoomWrap.style.setProperty('--nl-editor-zoom', String(z));
   zoomWrap.style.transform = `scale(${z})`;
   if (zoomLabel) zoomLabel.textContent = `${clampZoom(pct)}%`;
 }
@@ -897,7 +898,10 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
   const setZoom = (pct) => {
     zoomPct = clampZoom(pct);
     setEditorZoomPercent(zoomPct);
-    if (desk && zoomWrap) applyZoomVisual(desk, zoomWrap, zoomLabel, zoomPct);
+    if (desk && zoomWrap) {
+      applyZoomVisual(desk, zoomWrap, zoomLabel, zoomPct);
+      if (desk.classList.contains('nl-typewriter')) revealEditorCaret(editor.host);
+    }
   };
 
   const onZoomIn = () => setZoom(nextZoomStepUp(zoomPct));
@@ -925,7 +929,7 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       } else {
         editor.host.classList.remove('nl-editor-page-layout');
         const restore = rememberSelection(editor.host);
-        normalizeEditorHostContent(editor.host);
+        normalizeEditorHostContent(editor.host, { preserveCaret: true });
         restore?.();
         if (sheet) {
           for (const p of EDITOR_PAGE_SIZE_PRESETS) {
@@ -1010,19 +1014,23 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
     }
     if (!ok) return;
     applyEditorMargins();
-    if (getEditorPageMode() && editor.host.classList.contains('nl-editor-page-layout')) {
-      queueMicrotask(() => layoutEditorPages(editor.host));
-    }
+    // Reconstruir las hojas mientras se escribe en el campo invalida el rango guardado.
+    schedulePageLayout();
   };
-  if (mxIn && 'value' in mxIn) {
-    /** @type {HTMLInputElement} */ (mxIn).value = String(getEditorMarginHorizontalCm());
-    mxIn.addEventListener('change', applyMarginsFromInputs);
-    mxIn.addEventListener('input', applyMarginsFromInputs);
-  }
-  if (myIn && 'value' in myIn) {
-    /** @type {HTMLInputElement} */ (myIn).value = String(getEditorMarginVerticalCm());
-    myIn.addEventListener('change', applyMarginsFromInputs);
-    myIn.addEventListener('input', applyMarginsFromInputs);
+  for (const input of [mxIn, myIn]) {
+    if (!input || !('value' in input)) continue;
+    input.value = String(input === mxIn ? getEditorMarginHorizontalCm() : getEditorMarginVerticalCm());
+    input.addEventListener('change', applyMarginsFromInputs);
+    input.addEventListener('input', applyMarginsFromInputs);
+    input.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || event.isComposing) return;
+      event.preventDefault();
+      editor.host.focus({ preventScroll: true });
+      restoreSelectionFromSaved();
+      debouncedPageLayout.cancel();
+      if (getEditorPageMode()) layoutEditorPages(editor.host);
+      else revealEditorCaret(editor.host);
+    });
   }
 
   editor.host.addEventListener('nl-editor-zoom-in', onZoomIn);

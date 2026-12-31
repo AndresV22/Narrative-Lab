@@ -80,7 +80,15 @@ test('impresión usa hojas medidas y el texto mantiene su cuerpo al cambiar de t
 }) => {
   await open(p);
   await p.selectOption('[data-field=template]', 'kdp');
+  await p.click('[data-group=extra] summary');
+  await p.click('[data-field=thanks]');
+  await p.keyboard.type('Gracias a Clara por leer el borrador.');
+  await p.keyboard.press('Enter');
+  await p.keyboard.type('Y a Mateo por sus comentarios.');
   await expect(p.locator('[data-publish]')).toBeEnabled();
+  await p.click('[data-next]');
+  await p.getByRole('link', { name: /Agradecimientos/ }).click();
+  await expect(p.locator('[data-page]')).toHaveValue('4');
   await p.evaluate(() => {
     const append = document.body.append.bind(document.body);
     document.body.append = (...nodes) => {
@@ -96,6 +104,10 @@ test('impresión usa hojas medidas y el texto mantiene su cuerpo al cambiar de t
   const frame = p.frameLocator('iframe[data-printed]');
   await expect(frame.locator('.pub-sheet')).toHaveCount(4);
   await expect(frame.locator('.pub-sheet').nth(2)).toContainText('Fin del viaje');
+  await expect(frame.locator('.pub-sheet').last().locator('h2')).toHaveText('Agradecimientos');
+  await expect(frame.locator('.pub-sheet').last().locator('p')).toHaveText([
+    'Gracias a Clara por leer el borrador.', 'Y a Mateo por sus comentarios.',
+  ]);
   await expect(frame.locator('.pub-sheet').first()).toHaveCSS('width', /57[56]/);
   const print = await p.context().newPage();
   await print.setContent(await frame.locator('html').evaluate((el) => el.outerHTML));

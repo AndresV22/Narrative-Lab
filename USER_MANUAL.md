@@ -400,7 +400,7 @@ En **Capítulos y escenas → Banco**, busca la escena, elige el capítulo de de
 
 ### Editor de texto
 
-Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento.
+Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Si la ventana es estrecha, desplázate dentro de la barra de formato para ver más controles. En la fila superior puedes desplazarte hacia los lados.
 
 **Letra y énfasis**
 
@@ -425,11 +425,11 @@ Las anotaciones siguen en el original. Para señalar la copia vuelve a seleccion
 
 ### Vista de página y concentración
 
-Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas.
+Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas. Puedes cambiar de vista y seguir escribiendo donde dejaste el cursor.
 
-- **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Espera a que cargue la fuente antes de valorar los cortes.
+- **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Pulsa Enter en un campo de margen para volver al punto donde escribías. Espera a que cargue la fuente antes de valorar los cortes.
 - **Zoom.** Acerca o aleja la vista para trabajar con comodidad. El zoom cambia la representación en pantalla. Para cambiar el tamaño real de las letras utiliza el control de fuente.
-- **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene centrada la línea activa. El navegador recuerda estas preferencias.
+- **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene la línea del cursor en el centro al escribir, al pulsar Enter y al hacer una pausa. Funciona en vista continua y en modo página, incluso si cambias el zoom. El navegador recuerda estas preferencias.
 - **Concentración** esconde paneles y herramientas. Usa Esc o vuelve a pulsar el control para recuperarlos. **Pantalla completa** amplía el editor y permite volver con el mismo botón.
 
 Las líneas se redistribuyen al modificar la fuente, el tamaño de hoja o los márgenes. Evita insertar párrafos vacíos para forzar un corte. Comprueba el resultado final en la vista de impresión.
@@ -535,7 +535,7 @@ Si falta una aparición, comprueba que la escena tenga al personaje entre los pr
 
 ### Tramas e hitos
 
-En **Tramas → + Nueva trama**, escribe un título y elige Principal, Secundaria o Subtrama. Define el objetivo, el conflicto principal y una descripción. Indica el estado y el porcentaje de progreso para que la lista refleje tu valoración.
+En **Tramas → + Nueva trama**, escribe un título y elige Principal, Secundaria o Subtrama. Define el objetivo y el conflicto principal. En **Descripción** desplázate dentro del editor para leer textos largos. Debajo encontrarás los hitos y las relaciones. Indica el estado y el porcentaje de progreso para que la lista refleje tu valoración.
 
 Pulsa **+ Hito**, describe un paso y marca los hitos completados. Usa **Quitar** para retirar un hito. Por ejemplo, separa «Encontrar la llave» de «Abrir la puerta». Revisa el porcentaje al actualizar la trama.
 
@@ -543,7 +543,7 @@ En Relaciones, selecciona personajes, eventos y capítulos y pulsa **Vincular**.
 
 ### Lugares
 
-Elige **Lugares → + Nuevo lugar**, escribe un nombre y clasifícalo como Ciudad, Pueblo, País, Región u Otro. Describe los detalles útiles para la historia. Usa un nombre estable como «Faro del Norte» para reconocerlo en los selectores.
+Elige **Lugares → + Nuevo lugar**, escribe un nombre y clasifícalo como Ciudad, Pueblo, País, Región u Otro. Escribe los detalles útiles para la historia en **Descripción**. El texto se desplaza dentro del editor y los vínculos quedan debajo. Usa un nombre estable como «Faro del Norte» para reconocerlo en los selectores.
 
 Vincula personajes, tramas y eventos desde la ficha. Quita las asociaciones incorrectas y pulsa **Guardar lugar**. En cada ficha de escena selecciona dónde sucede la acción. Una relación general entre Ana y el faro no implica que esté presente allí en una escena concreta.
 
@@ -587,7 +587,7 @@ Mover una tarea a «Hecho» es independiente del estado de una escena. Antes de 
 
 ### Extras
 
-En **Extras → + Nuevo extra** crea un texto complementario, por ejemplo un glosario o una carta que quizá incorpores al relato. Dale un título, escribe con el editor y pulsa **Guardar extra**. Vuelve a la lista para abrir otro o eliminar uno que ya no necesites.
+En **Extras → + Nuevo extra** crea un texto complementario, por ejemplo un glosario o una carta que quizá incorpores al relato. Dale un título, escribe con el editor y pulsa **Guardar extra** en la parte superior. Vuelve a la lista para abrir otro o eliminar uno que ya no necesites.
 
 Los extras se pueden localizar desde la búsqueda global. Aparecen en Material de planificación. Si una carta debe leerse entre dos capítulos, copia su contenido al manuscrito.
 
@@ -595,7 +595,7 @@ Los extras se pueden localizar desde la búsqueda global. Aparecen en Material d
 
 También puedes pulsar **Nueva nota** en la barra del editor y guardar una idea sin salir del texto.
 
-En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala de forma que puedas buscarla, por ejemplo «Revisar mareas». Escribe el contenido, pulsa **Guardar nota** y vuelve a la lista. Abre la entrada para actualizarla o usa la cruz para eliminarla.
+En **Notas → + Nota** crea una entrada por idea, duda o referencia. Titúlala de forma que puedas buscarla, por ejemplo «Revisar mareas». Escribe el contenido, pulsa **Guardar nota** junto a **← Notas** para volver a la lista. Abre la entrada para actualizarla o usa la cruz para eliminarla.
 
 Las notas también están disponibles en **Consultar** mientras escribes. Para una observación que deba permanecer anclada a una frase, crea un comentario. Revisa las notas antes de compartir una exportación de planificación.
 
@@ -839,6 +839,8 @@ Si aparece una biblioteca vacía inesperadamente, comprueba primero dirección, 
 Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edición independiente. Elige una plantilla y un formato. Los cambios se guardan en el perfil del libro y viajan en el JSON.
 
 En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
+
+En **Páginas iniciales y finales**, escribe los **Agradecimientos**. Aparecen después del relato y antes de la biografía en el libro completo. Si activas **Índice enlazado**, pulsa su título en el índice para revisar la página.
 
 Por ejemplo, llama «Lectores» a un perfil EPUB con portada y «Imprenta» a uno PDF. Puedes elegir el perfil desde el editor o el lector. Las ediciones y su historial se guardan con el libro. Un cambio de perfil no modifica el texto original.
 

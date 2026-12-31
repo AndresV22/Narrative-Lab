@@ -187,7 +187,7 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 ### Espacio de escritura
 
 - **Continuar escribiendo** abre la última escena o el último texto de capítulo de este navegador. Abrir la portada sigue llevando al índice de capítulos.
-- **Papel cálido** cambia el fondo del documento y **Máquina de escribir** centra la línea activa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
+- **Papel cálido** cambia el fondo del documento y **Máquina de escribir** mantiene la línea activa centrada al cambiar de párrafo, ajustar el zoom y hacer una pausa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
 - **Ctrl/⌘ K** busca acciones y secciones. **Ctrl/⌘ S** guarda los cambios pendientes. En escritorio se puede arrastrar el borde de los paneles o usar las flechas al enfocarlo. Un doble clic recupera el ancho inicial.
 
 ### Consulta y revisión del manuscrito
@@ -266,6 +266,10 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 - **Línea de tiempo** permite editar, vincular y ordenar eventos. Si un respaldo contiene una fecha textual como «Invierno», se conserva hasta que elijas otra fecha o pulses **Quitar fecha**. El análisis contrasta las fechas que puede interpretar en el orden de la línea.
 - En **Relaciones**, busca por nombres, descripción o palabras combinadas, con o sin tildes. Usa los filtros de tipo y visibilidad para acotar los resultados. Las relaciones más recientes aparecen primero, en páginas de 20. Despliega una fila para editar la descripción, ocultar el vínculo en el grafo o eliminarlo. Ocultarlo conserva el vínculo para el análisis. **Vínculos rápidos** reúne los cuatro formularios directos y **Nueva relación** abre el asistente completo.
 - **Relaciones** entre personajes, capítulos, escenas y entre eventos; gestión en vista dedicada. Las **tramas** y los **lugares** también participan en el modelo de relaciones y puedes gestionar sus vínculos principales **desde su propio editor** (sin depender de abrir solo la vista Relaciones).
+
+### Notas y extras
+
+En **Notas del autor**, el área de escritura aprovecha la altura de la ventana. Usa **Guardar nota** o **Guardar extra** en la parte superior para volver a la lista. Si la barra de formato ocupa varias filas y falta espacio, puedes desplazarte dentro de ella.
 
 ### Tramas y lugares
 

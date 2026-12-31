@@ -6,6 +6,8 @@ Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edici
 
 En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
 
+En **Páginas iniciales y finales**, escribe los **Agradecimientos**. Aparecen después del relato y antes de la biografía en el libro completo. Si activas **Índice enlazado**, pulsa su título en el índice para revisar la página.
+
 Por ejemplo, llama «Lectores» a un perfil EPUB con portada y «Imprenta» a uno PDF. Puedes elegir el perfil desde el editor o el lector. Las ediciones y su historial se guardan con el libro. Un cambio de perfil no modifica el texto original.
 
 Para Amazon KDP elige tapa blanda o dura y confirma el tamaño y el papel. El margen interior automático considera la extensión. Para imprimir usa escala 100 % y desactiva los encabezados del navegador. Word y EPUB pueden redistribuir el contenido. En **Portada** puedes descargar un JPG frontal. Para impresión prepara la cubierta completa por separado con la calculadora oficial de KDP.

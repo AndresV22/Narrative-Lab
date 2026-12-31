@@ -121,6 +121,30 @@ describe('editor-paginate', () => {
       host.remove();
     });
 
+    it.each([0, 5, 12])('restaura el cursor en el texto al repaginar en la posición %i', async (offset) => {
+      const host = document.createElement('div');
+      host.className = 'nl-editor-page-layout';
+      host.innerHTML = '<p><em>El faro azul</em></p>';
+      document.body.appendChild(host);
+      const selection = window.getSelection();
+      try {
+        selection.collapse(host.querySelector('em').firstChild, offset);
+        for (let i = 0; i < 2; i++) {
+          layoutEditorPages(host);
+          await Promise.resolve();
+          expect(selection.anchorNode.nodeType).toBe(Node.TEXT_NODE);
+          const prefix = document.createRange();
+          prefix.selectNodeContents(host);
+          prefix.setEnd(selection.anchorNode, selection.anchorOffset);
+          expect(prefix.toString()).toBe('El faro azul'.slice(0, offset));
+          expect(host.querySelector('[data-nl-caret-marker]')).toBeNull();
+        }
+      } finally {
+        selection.removeAllRanges();
+        host.remove();
+      }
+    });
+
     it('no devuelve el foco si el usuario ya está en otro control', async () => {
       const host = document.createElement('div');
       host.className = 'nl-editor-page-layout';
