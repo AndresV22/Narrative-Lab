@@ -729,77 +729,20 @@ export async function exportReferenceBundleDocx(book) {
  * @param {string} downloadFilename
  */
 export async function exportEpubFromHtml(htmlContent, title, bookId, downloadFilename, publication) {
-  const { default: JSZip } = await import('jszip');
-  const zip = new JSZip();
-  const mimetype = 'application/epub+zip';
-  zip.file('mimetype', mimetype, { compression: 'STORE' });
-
-  const container = `<?xml version="1.0" encoding="UTF-8"?>
-<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
-  <rootfiles>
-    <rootfile full-path="OEBPS/content.opf" media-type="application/oebps-package+xml"/>
-  </rootfiles>
-</container>`;
-  zip.folder('META-INF')?.file('container.xml', container);
-
-  const escapedTitle = title.replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c] || c));
-  const opf = `<?xml version="1.0" encoding="UTF-8"?>
-<package xmlns="http://www.idpf.org/2007/opf" unique-identifier="bookid" version="3.0">
-  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
-    <dc:title>${escapedTitle}</dc:title>
-    <dc:language>${escape(publication?.language || "es")}</dc:language>
-    ${publication?.xml || ""}
-    <dc:identifier id="bookid">urn:uuid:${escape(bookId)}</dc:identifier>
-  </metadata>
-  <manifest>
-    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
-    <item id="c1" href="chapter.xhtml" media-type="application/xhtml+xml"/>
-  </manifest>
-  <spine>
-    <itemref idref="c1"/>
-  </spine>
-</package>`;
-
-  const mx = getEditorMarginHorizontalCm();
-  const my = getEditorMarginVerticalCm();
-  const baseSizePt = (EDITOR_DEFAULT_FONT_SIZE_PX * 72) / 96;
-  const epubCss = `body{font-family:${cssFontStackForExport(
-    EDITOR_DEFAULT_FONT_STACK
-  )};font-size:${baseSizePt}pt;line-height:1.65;margin:${my}cm ${mx}cm;}`;
-  const xhtml = new DOMParser().parseFromString(htmlContent, 'text/html');
-  const articleXml = new XMLSerializer().serializeToString(xhtml.body.firstElementChild);
-  const chapterXhtml = `<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
-<head><title>${escapedTitle}</title><style type="text/css">${publication?.css || epubCss}</style></head>
-<body>${articleXml}</body>
-</html>`;
-
-  const navXhtml = `<?xml version="1.0" encoding="UTF-8"?>
-<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops">
-<head><title>Nav</title></head>
-<body>
-  <nav epub:type="toc"><ol>${publication?.nav || `<li><a href="chapter.xhtml">${escapedTitle}</a></li>`}</ol></nav>
-</body>
-</html>`;
-
-  const oebps = zip.folder('OEBPS');
-  oebps?.file('content.opf', opf);
-  oebps?.file('chapter.xhtml', chapterXhtml);
-  oebps?.file('nav.xhtml', navXhtml);
-
-  const blob = await zip.generateAsync({ type: 'blob', mimeType: mimetype });
-  downloadBlob(downloadFilename, blob, mimetype);
+  const { epubBlob } = await import('./publication-epub.js');
+  const blob = await epubBlob(htmlContent, title, bookId, publication);
+  downloadBlob(downloadFilename, blob);
 }
 
 /**
- * EPUB mínimo con JSZip.
+ * EPUB 3 con navegación y metadatos.
  * @param {import('../core/types.js').Book} book
  * @param {ManuscriptOptions} [options]
  */
 export async function exportEpub(book, options) {
   const title = manuscriptTitle(book, options) || 'Libro';
   const htmlContent = assembleBookHtml(book, options);
-  await exportEpubFromHtml(htmlContent, title, book.id, `${sanitizeFilename(book.name)}.epub`);
+  await exportEpubFromHtml(htmlContent, title, book.id, `${sanitizeFilename(book.name)}.epub`, {profile:{author:book.author}});
 }
 
 /**

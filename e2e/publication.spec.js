@@ -164,3 +164,38 @@ test('Word aplica estilos nativos, capítulos en impar, enlaces y folios', async
   expect(await zip.file('word/styles.xml').async('string')).toContain('Cita del libro');
   expect(await zip.file('word/footer1.xml').async('string')).toContain('PAGE');
 });
+
+test('EPUB 3 incluye portada, metadatos escapados, fecha, manifiesto y navegación', async ({
+  page: p,
+}) => {
+  await open(p);
+  await p.selectOption('[data-field=template]', 'ebook');
+  await p.click('[data-group=metadata] summary');
+  await p.fill('[data-field=author]', 'Clara & Sol');
+  await p.fill('[data-field=isbn]', '9780000000002');
+  await p.click('[data-group=cover] summary');
+  await p.selectOption('[data-field=cover]', 'design');
+  const bytes = await download(p);
+  expect(bytes.subarray(30, 58).toString()).toBe('mimetypeapplication/epub+zip');
+  const zip = await JSZip.loadAsync(bytes);
+  const xml = (path) => zip.file('OEBPS/' + path).async('string');
+  const opf = await xml('content.opf');
+  expect(opf).toContain('Clara &amp; Sol');
+  expect(opf).toContain('9780000000002');
+  expect(opf).toContain('dcterms:modified');
+  expect(opf).toContain('properties="cover-image"');
+  expect((await zip.file('OEBPS/cover.jpg').async('nodebuffer')).length).toBeGreaterThan(5000);
+  const nav = await xml('nav.xhtml');
+  const chapter = await xml('chapter.xhtml');
+  expect(chapter).toContain('id="' + nav.match(/chapter.xhtml#([^"]+)/)[1] + '"');
+  for (const data of [nav, chapter, opf, await xml('cover.xhtml')]) {
+    expect(
+      await p.evaluate(
+        (text) =>
+          new DOMParser().parseFromString(text, 'application/xml').querySelector('parsererror')
+            ?.textContent || '',
+        data
+      )
+    ).toBe('');
+  }
+});
