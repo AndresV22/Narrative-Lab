@@ -58,9 +58,12 @@ export function documentTabs(app, main, bar) {
       remove.onclick = () => close(key);
       strip.append(tab);
     }
-    strip
-      .querySelector('[aria-current=true]')
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (strip.scrollWidth > strip.clientWidth) {
+      strip.querySelector('[aria-current=true]')?.parentElement.scrollIntoView({
+        block: 'nearest',
+        inline: 'nearest',
+      });
+    }
   }
   strip.onkeydown = (e) => {
     const buttons = [...strip.querySelectorAll('[data-document]')];
