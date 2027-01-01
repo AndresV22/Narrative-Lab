@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#riqueza-léxica-y-ritmo) · [Todas las funciones](../README.md)
 
+Sin texto permite abrir el capítulo vacío. Las comparaciones incluyen capítulos con palabras. Una línea de diálogo puede continuar con ».
+
 En **Herramientas → Revisión de estilo → Estadísticas** consulta el vocabulario y el ritmo de los fragmentos incluidos en el manuscrito. Cada capítulo suma su texto y sus escenas. Prólogo y epílogo aparecen por separado cuando tienen contenido.
 
 - **Diversidad** divide las formas distintas entre las palabras totales. «Luz, luz, faro, mar» tiene tres formas en cuatro palabras, es decir, un 75 %. Se ignoran las mayúsculas. Compara pasajes de extensión similar porque los textos largos tienden a repetir más términos.

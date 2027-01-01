@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#revisión-de-estilo) · [Todas las funciones](../README.md)
 
+Despliega los avisos del mismo pasaje para revisar coincidencias superpuestas. Al editar el fragmento o su contexto inmediato pueden reaparecer avisos ya decididos.
+
 Abre **Herramientas → Revisión de estilo** para localizar pasajes que podrías pulir. La revisión se ejecuta en tu navegador. Las ventanas de proximidad siguen el orden del manuscrito incluso al cambiar de capítulo o escena. Comprende el prólogo, el texto propio de cada capítulo, sus escenas y el epílogo. Las sugerencias son orientativas.
 
 1. En **Resumen**, pulsa una categoría para ver sus casos o **Revisar pendientes** para recorrer todos en orden de lectura. Las cifras cuentan avisos. En Revisar puedes filtrar por **Posible error**, **Recomendación** o **Informativa**. Cada aviso explica el motivo, da un ejemplo y señala cuándo podría ser intencional. Pulsa **Ajustar criterio** para abrir su configuración. Un pasaje puede tener varios.

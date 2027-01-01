@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 async function open(p) {
   await p.goto('/');
   await p.click('[data-act=app-settings]');
-  await expect(p.getByText('Versión 1.7.1')).toBeVisible();
+  await expect(p.getByText('Versión 1.7.2')).toBeVisible();
   const files = p.waitForEvent('filechooser');
   await p.click('[data-act=import-ws]');
   const book = {
@@ -121,4 +121,18 @@ test('modelos, orientación y salto a la primera aparición', async ({ page: p }
   await p.click('[data-tab=settings]');
   await expect(p.locator('.nl-style [name=sentence]')).toHaveValue('20');
   await expect(p.locator('[name=families]')).not.toBeChecked();
+});
+
+test('avisos solapados enlazan la aparición elegida entre categorías', async ({ page: p }) => {
+  await open(p);
+  await p.click('[data-tab=settings]');
+  await p.fill('.nl-style [name=name]', 'Ecos');
+  await p.fill('.nl-style [name=custom]', 'ventana');
+  await p.getByText('Guardar como nuevo').click();
+  await p.click('[data-category=custom]');
+  await p.getByText(/Otros avisos en el mismo pasaje/).click();
+  await p.locator('[data-related]').filter({ hasText: /repet/i }).first().click();
+  await expect(p.locator('[data-occurrence]')).toHaveValue('0');
+  await p.selectOption('[data-occurrence]', '1');
+  await expect(p.locator('[data-related]')).toHaveCount(1);
 });

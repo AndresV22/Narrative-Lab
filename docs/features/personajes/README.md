@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#personajes-y-fichas) · [Todas las funciones](../../../docs/features/README.md)
 
+Nombre, papel, descripción y demás campos se guardan al escribir. Pulsa Guardar para revisar posibles sustituciones de nombres en el libro.
+
 Pulsa **Personajes → + Personaje**. Crea primero a quienes participarán en las escenas para poder elegirlos en los demás formularios.
 
 1. Añade foto, nombre, apellidos y apodos separados por comas. Elige su papel en la historia. Registra edad, lugar de nacimiento y fechas de nacimiento y defunción si las conoces.
