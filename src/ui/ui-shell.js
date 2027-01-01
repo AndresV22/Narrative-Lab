@@ -1,3 +1,7 @@
+import { bindTour } from './guided-tour.js';
+import { documentTabs } from './document-tabs.js';
+import {groupNavigation} from './navigation.js';
+import {cover,libraryLinks} from './views/bookshelf.js';
 import { indexLabels, relTypeLabel } from './bindings/relationship-list.js';
 import { characterLinkCanonicalPhrase } from '../narrative/relations.js';
 import { progress as writingProgress } from '../domain/writing-plan.js';
@@ -6,11 +10,13 @@ import { continuousReading } from './manuscript-tools.js';
  * Shell, barra lateral y panel derecho — Narrative Lab
  */
 
+import { updateFavicon } from './themes.js';
 import { shellMarkup } from './components/shell.js';
 import { escapeHtml } from '../core/utils.js';
 import {
   EXPORT_REMINDER_DAYS,
   daysSinceLastExport,
+  dismissExportReminder,
   getSidebarCollapsed,
   setSidebarCollapsed,
   shouldShowExportReminder,
@@ -42,6 +48,7 @@ const RIGHT_PANEL_BASE_CLASS =
 export function applyRightPanelLayout(app) {
   const right = app.els?.right;
   if (!right) return;
+  right.inert = !app.state.rightOpen || !app.state.bookId || app.state.view === "appSettings";
   const disabled = !app.state.bookId || app.state.view === 'appSettings';
   if (disabled) {
     app.state.rightOpen = false;
@@ -73,6 +80,11 @@ export function updateHeaderBookToolsVisibility(app) {
  */
 function bindRightPanelCollapse(right, app) {
   right.querySelector('[data-right-panel-collapse]')?.addEventListener('click', () => {
+    if (app.state.rightPanelMode === 'comments') {
+      setEditorCommentsPanelOpen(false);
+      app.state.rightPanelMode = 'stats';
+      renderRightPanel(app);
+    }
     app.state.rightOpen = false;
     applyRightPanelLayout(app);
   });
@@ -100,10 +112,10 @@ function exportReminderBanner() {
       ? 'Conserva una copia fuera de este navegador.'
       : `Llevas ${d} días sin registrar una exportación (aviso tras ${EXPORT_REMINDER_DAYS} días).`;
   return `
-    <div class="px-3 py-2 mb-2 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-100/90" role="status">
-      <strong class="block text-amber-200 mb-1">Copia de seguridad</strong>
-      <p class="mb-1">${lead}</p>
-      <button type="button" data-download-reminder class="mt-2 block text-indigo-300 hover:text-indigo-200 underline">Descargar respaldo</button>
+    <div class="nl-reminder" role="status">
+      <button type="button" data-dismiss-reminder title="Descartar durante ${EXPORT_REMINDER_DAYS} días" aria-label="Descartar aviso de respaldo durante ${EXPORT_REMINDER_DAYS} días">×</button>
+      <details><summary>Copia de seguridad</summary><p>${lead}</p></details>
+      <button type="button" data-download-reminder class="mt-1 block text-indigo-300 hover:text-indigo-200 underline">Descargar respaldo</button>
     </div>
   `;
 }
@@ -111,6 +123,7 @@ function exportReminderBanner() {
 export function mountShell(root, app) {
   root.className = 'h-full flex flex-col min-h-0';
   root.innerHTML = shellMarkup();
+  updateFavicon();
   const sidebar = /** @type {HTMLElement} */ (root.querySelector('[data-sidebar]'));
   const main = /** @type {HTMLElement} */ (root.querySelector('[data-main]'));
   const right = /** @type {HTMLElement} */ (root.querySelector('[data-right]'));
@@ -126,16 +139,28 @@ export function mountShell(root, app) {
   });
   root.querySelector('[data-action="toggle-right"]')?.addEventListener('click', () => {
     if (!app.state.bookId || app.state.view === 'appSettings') return;
+    if (app.state.rightOpen && app.state.rightPanelMode === 'comments') {
+      right.querySelector('[data-right-panel-collapse]')?.click();
+      return;
+    }
     app.state.rightOpen = !app.state.rightOpen;
     applyRightPanelLayout(app);
   });
 
-  const narrow = window.matchMedia('(max-width: 640px)');
+  sidebar.addEventListener('click', event => {
+    if (!event.target.closest('[data-dismiss-reminder]')) return;
+    dismissExportReminder();
+    sidebar.querySelector('.nl-reminder')?.remove();
+  });
+  const narrow = window.matchMedia('(max-width: 900px)');
   narrow.addEventListener('change', () => {
     sidebar.removeAttribute('data-expanded');
     app.refreshSidebar();
   });
-  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow };
+  bindTour(root,app);
+  const desk = documentTabs(app, main, root.querySelector('[data-desk-bar]'));
+  const reference = root.querySelector('[data-reference]');
+  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow, desk, reference };
 }
 
 /**
@@ -205,8 +230,8 @@ export function renderSidebar(app) {
     : getSidebarCollapsed();
   applySidebarCollapseLayout(sidebar, collapsed);
 
-  const nav = (id, label, iconClass) =>
-    `<button type="button" data-nav="${id}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
+  const nav = (id, label, iconClass, action = null) =>
+    `<button type="button" ${action ? `data-act="${action}"` : `data-nav="${id}"`} title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
       app.state.view === id || (id === 'chapters' && ['chapter', 'chapterText', 'scene'].includes(app.state.view)) ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
     }"><i class="fa-solid ${iconClass} w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">${escapeHtml(
       label
@@ -234,7 +259,7 @@ export function renderSidebar(app) {
         </div>
         <button type="button" data-act="library-home" class="w-full py-2 px-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm text-slate-200 mb-2 ${
           app.state.view === 'library' || app.state.view === 'authorProfile' ? 'bg-nl-raised text-white' : ''
-        }">Inicio</button>
+        }"><i class="fa-solid fa-book-open mr-2"></i>Mi biblioteca</button>
         <button type="button" data-act="new-book" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">+ Nuevo libro</button>
         <button type="button" data-act="template" class="mt-2 w-full py-2 px-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm text-slate-200">Desde plantilla…</button>
       </div>`;
@@ -247,8 +272,8 @@ export function renderSidebar(app) {
         : ws.books
             .map((b) => {
               const cover = b.coverImageDataUrl
-                ? `<span class="w-10 h-14 shrink-0 rounded border border-nl-border overflow-hidden bg-nl-raised"><img src="${b.coverImageDataUrl}" alt="" class="w-full h-full object-cover"/></span>`
-                : '<span class="w-10 h-14 shrink-0 rounded border border-dashed border-nl-border bg-nl-raised/40"></span>';
+                ? `<span class="w-10 h-14 shrink-0 rounded border border-nl-border overflow-hidden bg-nl-raised"><img src="${escapeHtml(b.coverImageDataUrl)}" alt="" class="w-full h-full object-cover"/></span>`
+                : '<i class="fa-solid fa-book text-nl-muted" aria-hidden="true"></i>';
               return `
             <li>
               <button type="button" data-open-book="${escapeHtml(b.id)}" title="${escapeHtml(b.name)}" class="w-full text-left px-3 py-2 rounded-lg hover:bg-nl-raised text-sm text-slate-200 flex items-center gap-2 min-w-0">
@@ -259,37 +284,20 @@ export function renderSidebar(app) {
             })
             .join('');
 
-    const libFooter = collapsed
-      ? `
-      <div class="p-2 border-t border-nl-border space-y-2">
-        <p class="sidebar-section-title text-[10px] uppercase tracking-wider text-nl-muted text-center px-1 leading-tight">Workspace</p>
-        <button type="button" data-act="export-ws" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised" title="Exportar workspace (JSON)" aria-label="Exportar workspace"><i class="fa-solid fa-file-export" aria-hidden="true"></i></button>
-        <button type="button" data-act="import-ws" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised" title="Importar workspace" aria-label="Importar workspace"><i class="fa-solid fa-file-import" aria-hidden="true"></i></button>
-        <button type="button" data-act="writing-guide" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised ${
-          app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }" title="Guía de escritura" aria-label="Guía de escritura"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></button>
-        ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
-        <button type="button" data-act="app-settings" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised ${
-          app.state.view === 'appSettings' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }" title="Ajustes" aria-label="Ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
-      </div>`
-      : `
-      <div class="p-4 border-t border-nl-border space-y-2">
-        <button type="button" data-act="export-ws" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised">Exportar workspace (JSON)</button>
-        <button type="button" data-act="import-ws" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised">Importar workspace…</button>
-        <button type="button" data-act="writing-guide" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised ${
-          app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }">Guía de escritura</button>
-        ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
-        <button type="button" data-act="app-settings" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised ${
-          app.state.view === 'appSettings' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }">Ajustes</button>
+    const libFooter = `
+      <div class="nl-library-footer p-2 border-t border-nl-border">
+        ${nav('exportWorkspace','Exportar workspace (JSON)','fa-file-export','export-ws')}
+        ${nav('importWorkspace','Importar workspace…','fa-file-import','import-ws')}
+        ${nav('writingGuide','Guía de escritura','fa-book-open-reader','writing-guide')}
+        ${nav('userManual','Manual de usuario','fa-book-bookmark')}
+        ${nav('appSettings','Ajustes','fa-gear','app-settings')}
       </div>`;
 
     sidebar.innerHTML = `
       ${libHeader}
       ${!collapsed ? exportReminderBanner() : ''}
       <div class="p-2 flex-1 min-h-0 nl-scroll overflow-y-auto" data-sidebar-nav>
+        ${!collapsed && app.state.view==='library'?libraryLinks(ws.books):''}
         <ul class="space-y-1">
           ${bookRows}
         </ul>
@@ -308,6 +316,14 @@ export function renderSidebar(app) {
     sidebar.querySelector('[data-act="app-settings"]')?.addEventListener('click', () => app.setView('appSettings'));
     sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
       app.exportWorkspace();
+    });
+    sidebar.querySelectorAll('[data-collection]').forEach(button => {
+      button.onclick = () => app.els.main.querySelector('.nl-library')?.dispatchEvent(
+        new CustomEvent('manage-collection', { detail: button.dataset.collection })
+      );
+    });
+    sidebar.querySelectorAll('[data-library-filter]').forEach(button=>{
+      button.onclick=()=>app.els.main.querySelector('.nl-library')?.dispatchEvent(new CustomEvent('filter-books',{detail:button.dataset.libraryFilter}));
     });
     sidebar.querySelectorAll('[data-open-book]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -345,8 +361,8 @@ export function renderSidebar(app) {
         <button type="button" data-back class="flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 min-w-0 flex-1 text-left"><i class="fa-solid fa-arrow-left text-[10px] shrink-0" aria-hidden="true"></i><span class="truncate">Biblioteca</span></button>
         <button type="button" data-sidebar-collapse class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-lg border border-nl-border text-slate-300 hover:bg-nl-raised" title="Contraer barra lateral" aria-label="Contraer barra lateral"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
       </div>
-      <p class="font-medium text-white truncate text-sm">${escapeHtml(book.name)}</p>
-      <p class="text-xs text-nl-muted truncate">${escapeHtml(book.author || 'Sin autor')}</p>
+      <div class="nl-mini-cover">${cover(book)}<div class="min-w-0"><strong title="${escapeHtml(book.name)}">${escapeHtml(book.name)}</strong>
+      <p class="text-xs text-nl-muted truncate">${escapeHtml(book.author || 'Sin autor')}</p></div></div>
     </div>`;
 
   const delBlock = collapsed
@@ -364,14 +380,14 @@ export function renderSidebar(app) {
     <div data-session-timer></div>
     ${!collapsed ? exportReminderBanner() : ''}
     <div class="p-2 space-y-0.5 nl-scroll overflow-y-auto flex-1 min-h-0" data-sidebar-nav>
-      <p class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Plan</p>
+      ${nav('bookHome','Inicio','fa-house')}
+      <p class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Manuscrito</p>
       ${nav('prologue', 'Prólogo', 'fa-book-open')}
       ${nav('chapters', 'Capítulos y escenas', 'fa-list-ol')}
       ${nav('reader', 'Modo lectura', 'fa-book-open')}
-      ${nav('writingPlan', 'Planificación', 'fa-calendar-days')}
       ${nav('acts', 'Actos', 'fa-layer-group')}
       ${nav('epilogue', 'Epílogo', 'fa-book-bookmark')}
-      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Notas del autor</p>
+      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Universo</p>
       ${nav('synopsis', 'Sinopsis', 'fa-file-lines')}
       ${nav('historicalContext', 'Contexto', 'fa-landmark')}
       ${nav('worldRules', 'Reglas', 'fa-gavel')}
@@ -380,25 +396,30 @@ export function renderSidebar(app) {
       ${nav('places', 'Lugares', 'fa-map-location-dot')}
       ${nav('objects', 'Objetos', 'fa-box-open')}
       ${nav('timeline', 'Línea de tiempo', 'fa-clock')}
+      ${nav('graph', 'Mapa / grafo', 'fa-diagram-project')}
+      ${nav('relations', 'Relaciones', 'fa-link')}
+      <p class="sidebar-section-title">Planificación</p>
+      ${nav('writingPlan', 'Planificación', 'fa-calendar-days')}
       <button type="button" data-nav="kanban" title="Kanban" aria-label="Kanban" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'kanban' || app.state.view === 'kanbanBoard' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }"><i class="fa-solid fa-table-columns w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Kanban</span></button>
+      <p class="sidebar-section-title">Recursos</p>
       ${nav('extras', 'Extras', 'fa-puzzle-piece')}
       ${nav('notes', 'Notas', 'fa-note-sticky')}
-      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Herramientas</p>
+      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Revisión</p>
       ${nav('highlights', 'Frases destacadas', 'fa-star')}
       ${nav('styleReview', 'Revisión de estilo', 'fa-spell-check')}
       ${nav('continuity', 'Continuidad', 'fa-code-branch')}
       <button type="button" data-nav="analysis" title="Análisis" aria-label="Análisis" class="nav-item w-full flex items-center gap-2.5 justify-between px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'analysis' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-chart-line w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Análisis</span></span>${analysisBadge}</button>
-      ${nav('graph', 'Mapa / grafo', 'fa-diagram-project')}
       ${nav('snapshots', 'Historial / snapshots', 'fa-clock-rotate-left')}
-      ${nav('relations', 'Relaciones', 'fa-link')}
+      <p class="sidebar-section-title">Publicación</p>
       ${nav('publication', 'Publicación', 'fa-book')}
       ${nav('export', 'Exportar libro', 'fa-file-export')}
       ${nav('settings', 'Metadatos del libro', 'fa-sliders')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Guía</p>
+      <button type="button" data-tour class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm" title="Primeros pasos" aria-label="Recorrido de primeros pasos"><i class="fa-regular fa-compass w-4 shrink-0 text-center" aria-hidden="true"></i><span class="sidebar-nav-label">Primeros pasos</span></button>
       <button type="button" data-act="writing-guide" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }" title="Guía de escritura" aria-label="Guía de escritura"><i class="fa-solid fa-book-open-reader w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Guía de escritura</span></button>
@@ -407,6 +428,7 @@ export function renderSidebar(app) {
     ${delBlock}
   `;
 
+  groupNavigation(sidebar);
   sidebar.querySelector('[data-back]')?.addEventListener('click', () => app.closeBook());
   sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
     app.exportWorkspace();
@@ -414,6 +436,7 @@ export function renderSidebar(app) {
   sidebar.querySelector('[data-act="writing-guide"]')?.addEventListener('click', () => app.openWritingGuide(null));
   sidebar.querySelectorAll('[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (app.els.narrow.matches) sidebar.removeAttribute('data-expanded');
       const v = btn.getAttribute('data-nav');
       if (v === 'reader') {
         continuousReading(app);

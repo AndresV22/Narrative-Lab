@@ -86,6 +86,13 @@ test('todos los editores dejan sitio al texto en ventanas estrechas', async ({ p
         [480, 760],
       ]) {
         await page.setViewportSize({ width, height });
+        // La barra lateral cambia de ancho al cruzar el umbral de la vista compacta.
+        await page.locator('[data-sidebar]').evaluate(async (el) => {
+          el.getBoundingClientRect();
+          await Promise.allSettled(el.getAnimations().map((a) => a.finished));
+        });
+        const pageTools = page.locator('[data-tools-show="3"]');
+        if (await pageTools.isVisible()) await pageTools.click();
         for (const paged of [false, true]) {
           if ((await desk.evaluate((el) => el.classList.contains('nl-editor-page-mode'))) !== paged)
             await page.click('[data-page-mode-toggle]');

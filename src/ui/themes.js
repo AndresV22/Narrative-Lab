@@ -8,7 +8,7 @@ export const themes = {
     raised: '#eae0d2',
     page: '#fffaf2',
     ink: '#342921',
-    muted: '#68574a',
+    muted: '#604c3e',
     border: '#d7c9b7',
     control: '#8c755f',
     accent: '#87401f',
@@ -22,15 +22,15 @@ export const themes = {
     label: 'Grafito',
     scheme: 'dark',
     description: 'Carbón y miel',
-    bg: '#191816',
-    surface: '#22211f',
-    raised: '#302d29',
+    bg: '#171411',
+    surface: '#211c18',
+    raised: '#362c23',
     page: '#292724',
     ink: '#f3e9d9',
-    muted: '#c1b5a5',
+    muted: '#d5c8b8',
     border: '#49433b',
     control: '#958775',
-    accent: '#efc489',
+    accent: '#f5c77d',
     action: '#8a5227',
     hover: '#77431c',
     success: '#9bd5b1',
@@ -46,7 +46,7 @@ export const themes = {
     raised: '#402425',
     page: '#341e1d',
     ink: '#f6ddc8',
-    muted: '#d4aa98',
+    muted: '#e3bda9',
     border: '#593334',
     control: '#ac7566',
     accent: '#ffad84',
@@ -65,7 +65,7 @@ export const themes = {
     raised: '#d7dfcf',
     page: '#faf9eb',
     ink: '#24352b',
-    muted: '#495d4f',
+    muted: '#405649',
     border: '#bdc9b7',
     control: '#6b816e',
     accent: '#2a5943',
@@ -77,11 +77,26 @@ export const themes = {
   },
 };
 
+// La pestaña usa el mismo dibujo que la cabecera, con fondo propio para conservar el contraste.
+export function updateFavicon() {
+  const icon = document.querySelector('link[rel="icon"]');
+  const logo = document.querySelector('.nl-logo svg')?.cloneNode(true);
+  if (!icon || !logo) return;
+  const theme = themes[document.documentElement.dataset.theme] ?? themes.grafito;
+  // La pestaña pequeña no necesita el margen de recorte del icono instalable.
+  logo.setAttribute('viewBox', '-3 -3 70 70');
+  logo.style.setProperty('--paper', theme.surface);
+  logo.style.setProperty('--accent', theme.accent);
+  icon.href = 'data:image/svg+xml,' + encodeURIComponent(logo.outerHTML);
+}
+
 export function applyTheme(id) {
   const key = Object.hasOwn(themes, id) ? id : 'grafito';
   const theme = themes[key];
   const root = document.documentElement;
   root.dataset.theme = key;
+  updateFavicon();
+  document.dispatchEvent(new Event('nl-theme-change'));
   root.style.colorScheme = theme.scheme;
   for (const [role, hex] of Object.entries(theme)) {
     if (!hex.startsWith('#')) continue;

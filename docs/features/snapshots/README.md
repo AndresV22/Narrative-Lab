@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#historial-y-snapshots-del-libro) · [Todas las funciones](../../../docs/features/README.md)
 
+Para activar **Comparar**, guarda al menos dos versiones y selecciona una distinta en cada lista.
+
 Un **snapshot** es una copia de un libro en un momento concreto. Úsalo antes de una reescritura amplia. Con el libro abierto pulsa **Guardar snapshot** en la cabecera o entra en **Historial / snapshots**, escribe un nombre reconocible y guarda. En Ajustes puedes programar versiones automáticas del libro abierto.
 
 1. En **Comparar snapshots** selecciona dos versiones distintas como A y B. Pulsa **Comparar** para revisar diferencias de palabras, estructura y capítulos modificados.

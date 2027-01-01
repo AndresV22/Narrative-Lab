@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 async function open(p) {
   await p.goto('/');
   await p.click('[data-act=app-settings]');
-  await expect(p.getByText('Versión 1.7.2')).toBeVisible();
+  await expect(p.getByText('Versión 1.8.0')).toBeVisible();
   const files = p.waitForEvent('filechooser');
   await p.click('[data-act=import-ws]');
   const book = {

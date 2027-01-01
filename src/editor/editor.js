@@ -3,7 +3,7 @@
  */
 
 import { copySelection, pasteFormatted } from './clipboard.js';
-import { selectedRuns, rememberSelection, historyPosition } from './selection.js';
+import { selectedRuns, rememberSelection, rememberTextRange, historyPosition } from './selection.js';
 import { bindWritingModes } from './writing-modes.js';
 import { handleQuoteBreak } from './quote-break.js';
 import { debounce, stripHtml } from '../core/utils.js';
@@ -775,6 +775,7 @@ function syncToolbarToSelection(toolbarEl, editor) {
 function applyZoomVisual(desk, zoomWrap, zoomLabel, pct) {
   const z = clampZoom(pct) / 100;
   zoomWrap.style.setProperty('--nl-editor-zoom', String(z));
+  zoomWrap.style.setProperty('--nl-zoom-origin', z < 1 ? 'top center' : 'top left');
   zoomWrap.style.transform = `scale(${z})`;
   if (zoomLabel) zoomLabel.textContent = `${clampZoom(pct)}%`;
 }
@@ -973,17 +974,21 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       debouncedPageLayout();
       return;
     }
-    if (toolbarEl.contains(document.activeElement)) {
-      toolbarEl.addEventListener('focusout', schedulePageLayout, { once: true });
-      return;
-    }
     const dialog = document.querySelector('dialog.nl-manuscript[open]');
     if (dialog) {
       dialog.addEventListener('close', schedulePageLayout, { once: true });
       return;
     }
     if (getEditorPageMode() && editor.host.classList.contains('nl-editor-page-layout')) {
+      // Al pasar de márgenes a zoom con Tab, la barra puede conservar el foco
+      // indefinidamente. Repaginar sin perder la selección guardada.
+      const recover = toolbarEl.contains(document.activeElement) &&
+        rememberTextRange(editor.host, savedToolbarRange);
       reflow();
+      if (recover) {
+        savedToolbarRange = recover() ?? null;
+        refreshPinnedHighlight();
+      }
     }
   }, 450);
   // Las fuentes web pueden cambiar el número de líneas después de la primera medición.
@@ -1510,7 +1515,9 @@ export function editorCardWithHost(hostAttrs) {
           <button data-writing-mode="typewriter" title="Mantener la línea activa centrada"><i class="fa-solid fa-align-center"></i> Máquina de escribir</button>
           <button data-writing-mode="focus" title="Pulsa Esc para salir"><i class="fa-solid fa-expand"></i> Concentración</button>
         </div>
-        ${toolbarHtml()}
+        <div class="nl-tool-strip">
+          ${toolbarHtml()}
+        </div>
         <div class="flex flex-1 min-h-0 flex-col min-w-0">
           ${editorFrameHtml(hostAttrs)}
         </div>
@@ -1532,7 +1539,6 @@ export function toolbarHtml() {
     return `<option value="${v}">${f.label}</option>`;
   }).join('');
   const sizeDatalist = FONT_SIZE_PRESETS.map((n) => `<option value="${n}"></option>`).join('');
-  const sep = '<span class="nl-toolbar-sep w-px h-6 bg-nl-border shrink-0" aria-hidden="true"></span>';
   const paletteRows = [
     { v: '#e2e8f0', t: 'Gris claro' },
     { v: '#94a3b8', t: 'Gris' },
@@ -1550,88 +1556,94 @@ export function toolbarHtml() {
     .join('');
 
   return `
-    <div data-nl-toolbar class="nl-toolbar flex flex-wrap items-center gap-1.5 p-2 border-b border-nl-border bg-nl-surface rounded-t-xl">
-      <button type="button" data-undo class="nl-tool-btn p-1.5 rounded" title="Deshacer (Ctrl/⌘ Z)" aria-label="Deshacer"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
-      <button type="button" data-redo class="nl-tool-btn p-1.5 rounded" title="Rehacer (Ctrl/⌘ Shift Z)" aria-label="Rehacer"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
-      <span class="nl-toolbar-label text-[10px] uppercase tracking-wide text-nl-muted hidden sm:inline">Fuente</span>
-      <label class="sr-only" for="nl-font-family">Fuente</label>
-      <select data-font-family id="nl-font-family" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[9.5rem] shrink-0" title="Fuente">${fontFamilyOptions}</select>
-      <label class="sr-only" for="nl-font-size-px">Tamaño (px)</label>
-      <button type="button" data-font-size-step="-1" class="nl-tool-btn w-7 h-7 rounded text-slate-300 hover:bg-nl-raised text-lg leading-none" title="Reducir tamaño de fuente" aria-label="Reducir tamaño de fuente">−</button>
-      <input type="number" data-font-size-px id="nl-font-size-px" min="8" max="96" step="1" value="17" list="nl-font-size-datalist" inputmode="numeric" class="w-[4.25rem] shrink-0 bg-nl-raised border border-nl-border rounded px-1.5 py-1 text-xs text-slate-200 tabular-nums" title="Tamaño en píxeles. Escribe el número y confirma con Enter, o usa los botones." />
-      <button type="button" data-font-size-step="1" class="nl-tool-btn w-7 h-7 rounded text-slate-300 hover:bg-nl-raised text-lg leading-none" title="Aumentar tamaño de fuente" aria-label="Aumentar tamaño de fuente">+</button>
-      <datalist id="nl-font-size-datalist">${sizeDatalist}</datalist>
-      <button type="button" data-cmd="bold" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Negrita (Ctrl/Cmd+B)" aria-label="Negrita">${iconBold}</button>
-      <button type="button" data-cmd="italic" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Cursiva (Ctrl/Cmd+I)" aria-label="Cursiva">${iconItalic}</button>
-      <button type="button" data-cmd="underline" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Subrayado (Ctrl/Cmd+U)" aria-label="Subrayado">${iconUnderline}</button>
-      <button type="button" data-cmd="strikeThrough" class="nl-tool-btn p-1.5 rounded" title="Tachado" aria-label="Tachado"><i class="fa-solid fa-strikethrough" aria-hidden="true"></i></button>
-      <button type="button" data-cmd="superscript" class="nl-tool-btn p-1.5 rounded" title="Superíndice" aria-label="Superíndice"><i class="fa-solid fa-superscript" aria-hidden="true"></i></button>
-      <button type="button" data-cmd="subscript" class="nl-tool-btn p-1.5 rounded" title="Subíndice" aria-label="Subíndice"><i class="fa-solid fa-subscript" aria-hidden="true"></i></button>
-      <div class="relative shrink-0" data-text-color-wrap>
-        <button type="button" data-text-color-toggle class="nl-tool-btn flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-slate-200 hover:bg-nl-raised min-w-[2rem]" title="Color de texto" aria-label="Color de texto" aria-haspopup="menu" aria-expanded="false" id="nl-text-color-toggle">
-          <span class="text-base font-semibold leading-none font-serif" aria-hidden="true">A</span>
-          <span data-text-color-line class="block h-[3px] w-5 rounded-sm mt-0.5" style="background-color:#e2e8f0"></span>
-        </button>
-        <div data-text-color-popover class="hidden fixed z-[100] p-2 rounded-lg border border-nl-border bg-nl-surface shadow-xl flex flex-wrap gap-1.5 w-[11.5rem]" role="menu" aria-labelledby="nl-text-color-popover-label">
-          <span id="nl-text-color-popover-label" class="sr-only">Elegir color de texto</span>
-          ${paletteRows}
+    <div data-nl-toolbar data-active-tools="0" class="nl-toolbar flex flex-wrap items-center gap-1.5 p-2 border-b border-nl-border bg-nl-surface rounded-t-xl">
+      <div class="nl-tool-choices" role="group" aria-label="Herramientas de edición">
+        ${['Texto', 'Párrafo', 'Revisión', 'Página'].map((label, i) =>
+          `<button type="button" data-tools-show="${i}" aria-pressed="${i === 0}">${label}</button>`
+        ).join('')}
+      </div>
+      <div data-tools="0" role="group" aria-label="Edición y fuente">
+        <button type="button" data-undo class="nl-tool-btn p-1.5 rounded" title="Deshacer (Ctrl/⌘ Z)" aria-label="Deshacer"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i></button>
+        <button type="button" data-redo class="nl-tool-btn p-1.5 rounded" title="Rehacer (Ctrl/⌘ Shift Z)" aria-label="Rehacer"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+        <label class="sr-only" for="nl-font-family">Fuente</label>
+        <select data-font-family id="nl-font-family" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[9.5rem] shrink-0" title="Fuente">${fontFamilyOptions}</select>
+        <label class="sr-only" for="nl-font-size-px">Tamaño (px)</label>
+        <button type="button" data-font-size-step="-1" class="nl-tool-btn w-7 h-7 rounded text-slate-300 hover:bg-nl-raised text-lg leading-none" title="Reducir tamaño de fuente" aria-label="Reducir tamaño de fuente">−</button>
+        <input type="number" data-font-size-px id="nl-font-size-px" min="8" max="96" step="1" value="17" list="nl-font-size-datalist" inputmode="numeric" class="w-[4.25rem] shrink-0 bg-nl-raised border border-nl-border rounded px-1.5 py-1 text-xs text-slate-200 tabular-nums" title="Tamaño en píxeles. Escribe el número y confirma con Enter, o usa los botones." />
+        <button type="button" data-font-size-step="1" class="nl-tool-btn w-7 h-7 rounded text-slate-300 hover:bg-nl-raised text-lg leading-none" title="Aumentar tamaño de fuente" aria-label="Aumentar tamaño de fuente">+</button>
+        <datalist id="nl-font-size-datalist">${sizeDatalist}</datalist>
+      </div>
+      <div data-tools="0" role="group" aria-label="Énfasis y color">
+        <button type="button" data-cmd="bold" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Negrita (Ctrl/Cmd+B)" aria-label="Negrita">${iconBold}</button>
+        <button type="button" data-cmd="italic" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Cursiva (Ctrl/Cmd+I)" aria-label="Cursiva">${iconItalic}</button>
+        <button type="button" data-cmd="underline" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Subrayado (Ctrl/Cmd+U)" aria-label="Subrayado">${iconUnderline}</button>
+        <button type="button" data-cmd="strikeThrough" class="nl-tool-btn p-1.5 rounded" title="Tachado" aria-label="Tachado"><i class="fa-solid fa-strikethrough" aria-hidden="true"></i></button>
+        <button type="button" data-cmd="superscript" class="nl-tool-btn p-1.5 rounded" title="Superíndice" aria-label="Superíndice"><i class="fa-solid fa-superscript" aria-hidden="true"></i></button>
+        <button type="button" data-cmd="subscript" class="nl-tool-btn p-1.5 rounded" title="Subíndice" aria-label="Subíndice"><i class="fa-solid fa-subscript" aria-hidden="true"></i></button>
+        <div class="relative shrink-0" data-text-color-wrap>
+          <button type="button" data-text-color-toggle class="nl-tool-btn flex flex-col items-center justify-center px-1.5 py-0.5 rounded text-slate-200 hover:bg-nl-raised min-w-[2rem]" title="Color de texto" aria-label="Color de texto" aria-haspopup="menu" aria-expanded="false" id="nl-text-color-toggle">
+            <span class="text-base font-semibold leading-none font-serif" aria-hidden="true">A</span>
+            <span data-text-color-line class="block h-[3px] w-5 rounded-sm mt-0.5" style="background-color:#e2e8f0"></span>
+          </button>
+          <div data-text-color-popover class="hidden fixed z-[100] p-2 rounded-lg border border-nl-border bg-nl-surface shadow-xl flex flex-wrap gap-1.5 w-[11.5rem]" role="menu" aria-labelledby="nl-text-color-popover-label">
+            <span id="nl-text-color-popover-label" class="sr-only">Elegir color de texto</span>
+            ${paletteRows}
+          </div>
         </div>
       </div>
-      ${sep}
-      <span class="nl-toolbar-label text-[10px] uppercase tracking-wide text-nl-muted hidden md:inline">Estructura</span>
-      <label class="sr-only" for="nl-block">Estilo de párrafo</label>
-      <select data-block-style id="nl-block" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[8rem]">
-        <option value="p">Párrafo</option>
-        <option value="h2">Título</option>
-        <option value="h3">Subtítulo</option>
-        <option value="blockquote">Cita</option>
-      </select>
-      <button type="button" data-cmd="insertUnorderedList" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Lista con viñetas" aria-label="Lista con viñetas">${iconListUl}</button>
-      <button type="button" data-cmd="insertOrderedList" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Lista numerada" aria-label="Lista numerada">${iconListOl}</button>
-      <button type="button" data-cmd="insertText" data-value="—" class="px-2 py-1 rounded text-sm text-slate-400 hover:bg-nl-raised hover:text-slate-200" title="Guión largo —">—</button>
-      ${sep}
-      <span class="nl-toolbar-label text-[10px] uppercase tracking-wide text-nl-muted hidden lg:inline">Formato</span>
-      <label class="sr-only" for="nl-line-height">Interlineado</label>
-      <select data-line-height id="nl-line-height" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[9rem]">
-        <option value="">Interlineado</option>
-        <option value="compact">Compacto</option>
-        <option value="comfort">Cómodo</option>
-        <option value="relaxed">Amplio</option>
-      </select>
-      <button type="button" data-cmd="justifyLeft" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Alinear a la izquierda" aria-label="Alinear a la izquierda">${iconAlignLeft}</button>
-      <button type="button" data-cmd="justifyCenter" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Centrar" aria-label="Centrar">${iconAlignCenter}</button>
-      <button type="button" data-cmd="justifyRight" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Alinear a la derecha" aria-label="Alinear a la derecha">${iconAlignRight}</button>
-      <button type="button" data-cmd="justifyFull" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Justificar" aria-label="Justificar">${iconAlignJustify}</button>
-      <button type="button" data-clear-format class="nl-tool-btn px-2 py-1 rounded text-xs text-slate-200 hover:bg-nl-raised shrink-0" title="Quitar estilos y convertir citas, títulos y listas en párrafos normales" aria-label="Borrar formato">Borrar formato</button>
-      <button type="button" data-cmd="indent" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Aumentar sangría" aria-label="Aumentar sangría">${iconIndent}</button>
-      <button type="button" data-cmd="outdent" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Reducir sangría" aria-label="Reducir sangría">${iconOutdent}</button>
-      ${sep}
-      <span class="nl-toolbar-label text-[10px] uppercase tracking-wide text-nl-muted hidden sm:inline">Comentarios</span>
-      <button type="button" data-new-comment-btn class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised flex items-center gap-1" title="Nuevo comentario sobre el texto seleccionado" aria-label="Nuevo comentario">${iconComment}<span class="text-xs hidden xl:inline">Comentar</span></button>
-      <button type="button" data-comments-panel-toggle class="nl-tool-btn px-2 py-1 rounded text-xs text-slate-300 border border-nl-border hover:bg-nl-raised" title="Mostrar u ocultar panel de comentarios" aria-label="Mostrar comentarios">Mostrar comentarios</button>
-      ${sep}
-      <span class="nl-toolbar-label text-[10px] uppercase tracking-wide text-nl-muted hidden sm:inline">Vista</span>
-      <button type="button" data-page-mode-toggle class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Modo página (hoja de documento)" aria-label="Modo página">${iconPage}</button>
-      <label class="sr-only" for="nl-page-size-sel">Tamaño de página</label>
-      <select data-page-size id="nl-page-size-sel" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[10rem]" title="Tamaño de hoja (Carta, A4, Legal, A5)">${pageSizeOptions}</select>
-      <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 border border-nl-border/70 rounded-md bg-nl-raised/50 px-1.5 py-1 max-w-full" title="Márgenes interiores de la hoja en centímetros (dentro del rectángulo blanco). Solo tienen efecto en modo página.">
-        <span class="text-[10px] text-nl-muted uppercase tracking-wide hidden sm:inline shrink-0">Márgenes (cm)</span>
-        <span class="text-[10px] text-slate-400 shrink-0" aria-hidden="true">↔</span>
-        <label class="sr-only" for="nl-editor-margin-x">Margen interior izquierdo y derecho en la página (centímetros)</label>
-        <input type="number" data-editor-margin-x id="nl-editor-margin-x" min="0" max="5" step="0.05" inputmode="decimal" class="w-[3.75rem] shrink-0 bg-nl-raised border border-nl-border rounded px-1 py-1 text-xs text-slate-200 tabular-nums" title="Izquierda y derecha: espacio dentro del borde de la hoja (cm). Solo modo página." />
-        <span class="text-[10px] text-slate-400 shrink-0" aria-hidden="true">↕</span>
-        <label class="sr-only" for="nl-editor-margin-y">Margen interior arriba y abajo en la página (centímetros)</label>
-        <input type="number" data-editor-margin-y id="nl-editor-margin-y" min="0" max="5" step="0.05" inputmode="decimal" class="w-[3.75rem] shrink-0 bg-nl-raised border border-nl-border rounded px-1 py-1 text-xs text-slate-200 tabular-nums" title="Arriba y abajo: espacio dentro del borde de la hoja (cm). Solo modo página." />
+      <div data-tools="1" role="group" aria-label="Estructura">
+        <label class="sr-only" for="nl-block">Estilo de párrafo</label>
+        <select data-block-style id="nl-block" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[8rem]">
+          <option value="p">Párrafo</option>
+          <option value="h2">Título</option>
+          <option value="h3">Subtítulo</option>
+          <option value="blockquote">Cita</option>
+        </select>
+        <button type="button" data-cmd="insertUnorderedList" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Lista con viñetas" aria-label="Lista con viñetas">${iconListUl}</button>
+        <button type="button" data-cmd="insertOrderedList" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Lista numerada" aria-label="Lista numerada">${iconListOl}</button>
+        <button type="button" data-cmd="insertText" data-value="—" class="px-2 py-1 rounded text-sm text-slate-400 hover:bg-nl-raised hover:text-slate-200" title="Guión largo —">—</button>
+        <label class="sr-only" for="nl-line-height">Interlineado</label>
+        <select data-line-height id="nl-line-height" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[9rem]">
+          <option value="">Interlineado</option>
+          <option value="compact">Compacto</option>
+          <option value="comfort">Cómodo</option>
+          <option value="relaxed">Amplio</option>
+        </select>
       </div>
-      ${sep}
-      <div class="flex flex-wrap items-center gap-1.5">
+      <div data-tools="1" role="group" aria-label="Alineación y sangría">
+        <button type="button" data-cmd="justifyLeft" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Alinear a la izquierda" aria-label="Alinear a la izquierda">${iconAlignLeft}</button>
+        <button type="button" data-cmd="justifyCenter" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Centrar" aria-label="Centrar">${iconAlignCenter}</button>
+        <button type="button" data-cmd="justifyRight" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Alinear a la derecha" aria-label="Alinear a la derecha">${iconAlignRight}</button>
+        <button type="button" data-cmd="justifyFull" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Justificar" aria-label="Justificar">${iconAlignJustify}</button>
+        <button type="button" data-cmd="indent" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Aumentar sangría" aria-label="Aumentar sangría">${iconIndent}</button>
+        <button type="button" data-cmd="outdent" class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Reducir sangría" aria-label="Reducir sangría">${iconOutdent}</button>
+        <button type="button" data-clear-format class="nl-tool-btn px-2 py-1 rounded text-xs text-slate-200 hover:bg-nl-raised shrink-0" title="Quitar estilos y convertir citas, títulos y listas en párrafos normales" aria-label="Borrar formato">Borrar formato</button>
+      </div>
+      <div data-tools="2" role="group" aria-label="Comentarios y frases destacadas">
+        <button type="button" data-new-comment-btn class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised flex items-center gap-1" title="Nuevo comentario sobre el texto seleccionado" aria-label="Nuevo comentario">${iconComment}<span class="text-xs hidden xl:inline">Comentar</span></button>
+        <button type="button" data-comments-panel-toggle class="nl-tool-btn px-2 py-1 rounded text-xs text-slate-300 border border-nl-border hover:bg-nl-raised" title="Mostrar u ocultar panel de comentarios" aria-label="Mostrar comentarios">Mostrar comentarios</button>
+        <button type="button" data-highlight-btn class="px-2 py-1.5 rounded text-xs border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10 shrink-0" title="Añadir a frases destacadas">Guardar en frases destacadas</button>
+      </div>
+      <div data-tools="3" role="group" aria-label="Hoja y márgenes">
+        <button type="button" data-page-mode-toggle class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised" title="Modo página (hoja de documento)" aria-label="Modo página">${iconPage}</button>
+        <label class="sr-only" for="nl-page-size-sel">Tamaño de página</label>
+        <select data-page-size id="nl-page-size-sel" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 max-w-[10rem]" title="Tamaño de hoja (Carta, A4, Legal, A5)">${pageSizeOptions}</select>
+        <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 border border-nl-border/70 rounded-md bg-nl-raised/50 px-1.5 py-1 max-w-full" title="Márgenes interiores de la hoja en centímetros (dentro del rectángulo blanco). Solo tienen efecto en modo página.">
+          <span class="text-[10px] text-nl-muted uppercase tracking-wide hidden sm:inline shrink-0">Márgenes (cm)</span>
+          <span class="text-[10px] text-slate-400 shrink-0" aria-hidden="true">↔</span>
+          <label class="sr-only" for="nl-editor-margin-x">Margen interior izquierdo y derecho en la página (centímetros)</label>
+          <input type="number" data-editor-margin-x id="nl-editor-margin-x" min="0" max="5" step="0.05" inputmode="decimal" class="w-[3.75rem] shrink-0 bg-nl-raised border border-nl-border rounded px-1 py-1 text-xs text-slate-200 tabular-nums" title="Izquierda y derecha: espacio dentro del borde de la hoja (cm). Solo modo página." />
+          <span class="text-[10px] text-slate-400 shrink-0" aria-hidden="true">↕</span>
+          <label class="sr-only" for="nl-editor-margin-y">Margen interior arriba y abajo en la página (centímetros)</label>
+          <input type="number" data-editor-margin-y id="nl-editor-margin-y" min="0" max="5" step="0.05" inputmode="decimal" class="w-[3.75rem] shrink-0 bg-nl-raised border border-nl-border rounded px-1 py-1 text-xs text-slate-200 tabular-nums" title="Arriba y abajo: espacio dentro del borde de la hoja (cm). Solo modo página." />
+        </div>
+      </div>
+      <div data-tools="3" role="group" aria-label="Zoom y exportación">
         <div class="flex items-center gap-0.5 border border-nl-border rounded-md bg-nl-raised/80 px-1 py-0.5" title="Zoom solo visual (Ctrl/Cmd +/−/0)">
           <button type="button" data-zoom-out class="nl-tool-btn w-7 h-7 rounded text-slate-300 hover:bg-nl-bg text-lg leading-none" aria-label="Alejar">−</button>
           <span data-nl-zoom-label class="text-xs text-slate-400 tabular-nums min-w-[2.75rem] text-center">100%</span>
           <button type="button" data-zoom-in class="nl-tool-btn w-7 h-7 rounded text-slate-300 hover:bg-nl-bg text-lg leading-none" aria-label="Acercar">+</button>
         </div>
-        ${sep}
-        <button type="button" data-highlight-btn class="px-2 py-1.5 rounded text-xs border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10 shrink-0" title="Añadir a frases destacadas">Guardar en frases destacadas</button>
         <button type="button" data-export-fragment class="px-2 py-1.5 rounded text-xs border border-emerald-500/35 text-emerald-300/95 hover:bg-emerald-500/10 shrink-0" title="Opciones de exportación" aria-label="Exportar" aria-haspopup="dialog">Exportar</button>
         <button type="button" data-editor-fullscreen class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised border border-nl-border shrink-0" title="Pantalla completa del editor" aria-label="Pantalla completa del editor">${iconMaximize}</button>
         <button type="button" data-editor-fullscreen-exit class="hidden nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised border border-nl-border shrink-0" title="Salir de pantalla completa" aria-label="Salir de pantalla completa">${iconMinimize}</button>

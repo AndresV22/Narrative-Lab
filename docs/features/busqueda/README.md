@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#búsqueda-global-y-reemplazo) · [Todas las funciones](../../../docs/features/README.md)
 
+La búsqueda abre con un ejemplo. Escribe una palabra, por ejemplo «Mara». Las coincidencias se ordenan por libro y el texto coincidente se resalta en el fragmento.
+
 Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva. Cada resultado muestra unas palabras alrededor de la coincidencia. Púlsalo para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
 
 La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas, tramas, lugares, capítulos y escenas. Para recorrer el manuscrito como lector usa **Buscar** en Modo lectura. Para encontrar un comando usa las acciones rápidas.

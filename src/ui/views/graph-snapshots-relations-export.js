@@ -94,7 +94,7 @@ export function renderSnapshots(book, _app) {
       </div>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Comparar snapshots</h3>
-        <p class="text-xs text-nl-muted">Elige dos versiones y revisa diferencias de palabras, estructura y capítulos cambiados (por id).</p>
+        <p data-compare-help aria-live="polite" class="text-xs text-nl-muted">Elige dos versiones y revisa diferencias de palabras, estructura y capítulos cambiados (por id).</p>
         <div class="flex flex-col sm:flex-row sm:items-end gap-2">
           <label class="flex-1 text-xs text-nl-muted">Versión A
             <select name="nl-snap-diff-a" data-snap-diff-a class="mt-1 w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-white">${snapOpts}</select>

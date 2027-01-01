@@ -310,7 +310,7 @@ export function renderPlacesList(book) {
             <button type="button" data-del-place="${p.id}" class="shrink-0 px-3 rounded-lg border border-nl-border text-red-400 hover:bg-red-500/10 text-sm" title="Eliminar">✕</button>
           </li>`
           )
-          .join('') || '<li class="text-sm text-nl-muted">Sin lugares.</li>'}
+          .join('') || '<li class="text-sm text-nl-muted">Pulsa «+ Nuevo lugar» para describir un escenario y vincularlo a sus personajes.</li>'}
       </ul>
     </div>
   `;

@@ -50,13 +50,24 @@ export function renderSearchModal(app) {
 
   function run() {
     const q = inp?.value || '';
-    const hits = searchWorkspace(app.workspace, q);
     if (!results) return;
+    if (!q.trim()) {
+      results.innerHTML = '<li>Busca en todos tus libros. Prueba con el nombre de un personaje, como «Mara».</li>';
+      return;
+    }
+    const hits = searchWorkspace(app.workspace, q);
+    hits.sort((a,b)=>a.bookName.localeCompare(b.bookName,'es'));
+    function marked(value) {
+      const i=value.toLowerCase().indexOf(q.trim().toLowerCase());
+      if(i<0)return escapeHtml(value);
+      const end=i+q.trim().length;
+      return escapeHtml(value.slice(0,i))+'<mark>'+escapeHtml(value.slice(i,end))+'</mark>'+escapeHtml(value.slice(end));
+    }
     results.innerHTML = hits.map((h) => `
       <li>
-        <button type="button" class="w-full text-left p-2 rounded hover:bg-nl-raised" data-hit="${escapeHtml(h.bookId)}" data-kind="${h.kind}" data-id="${escapeHtml(h.id)}" data-ch="${h.chapterId || ''}">
+        <button type="button" class="w-full text-left p-2 rounded hover:bg-nl-raised" data-hit="${escapeHtml(h.bookId)}" data-kind="${h.kind}" data-id="${escapeHtml(h.id)}" data-ch="${escapeHtml(h.chapterId || '')}">
           <div class="text-indigo-300 text-xs">${escapeHtml(h.bookName)} · ${escapeHtml(h.label)}</div>
-          <div class="text-nl-muted text-xs">${escapeHtml(h.excerpt)}</div>
+          <div class="text-nl-muted text-sm">${marked(h.excerpt)}</div>
         </button>
       </li>
     `).join('') || '<li class="text-nl-muted text-sm px-2">Sin resultados.</li>';

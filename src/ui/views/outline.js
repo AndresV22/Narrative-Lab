@@ -50,6 +50,17 @@ export function outline(root, book, app, move) {
  <div class="nl-table-wrap"><table><thead></thead><tbody></tbody></table></div>`;
   const q = (sel) => root.querySelector(sel);
   const bulk = q('[data-bulk]');
+  const wrap = q('.nl-table-wrap');
+  // El desplazamiento nativo no descuenta el espacio ocupado por la columna fija.
+  wrap.addEventListener('focusin', ({ target }) => {
+    const actions = target.closest('tr')?.lastElementChild;
+    if (!actions || actions.contains(target) || getComputedStyle(actions).position !== 'sticky') return;
+    const field = target.getBoundingClientRect();
+    const left = wrap.getBoundingClientRect().left + 5;
+    const right = actions.getBoundingClientRect().left - 5;
+    if (field.right > right) wrap.scrollLeft += field.right - right;
+    else if (field.left < left) wrap.scrollLeft += field.left - left;
+  });
   function value({ ch, item }, k) {
     if (k === 'chapter') return ch.title;
     if (k === 'title' && item === ch) return '';
@@ -100,8 +111,8 @@ export function outline(root, book, app, move) {
         .map((row) => {
           const { ch, item } = row;
           const id = esc(item.id);
-          return `<tr class="${ch === item ? 'nl-ch-row' : ''}" data-row="${id}"><td><input name="nl-pick" type="checkbox" aria-label="Seleccionar ${esc(item.title)}" data-pick="${id}" ${selected.has(item.id) ? 'checked' : ''}></td>${visible.map((k) => '<td>' + cell(row, k) + '</td>').join('')}
-     <td><button data-write="${id}">Abrir</button> ${ch === item ? '<button title="Crear escena" data-new-scene="' + id + '">+ Escena</button>' : '<button data-card="' + id + '">Ficha</button>'} ${more(item)}</td></tr>`;
+          return `<tr class="${ch === item ? 'nl-ch-row' : ''}" data-row="${id}"><td><input name="nl-pick" type="checkbox" aria-label="Seleccionar ${esc(item.title)}" data-pick="${id}" ${selected.has(item.id) ? 'checked' : ''}></td>${visible.map((k) => '<td data-column="' + columns[k] + '">' + cell(row, k) + '</td>').join('')}
+     <td data-column="Acciones"><button data-write="${id}">Abrir</button> ${ch === item ? '<button title="Crear escena" data-new-scene="' + id + '">+ Escena</button>' : '<button data-card="' + id + '">Ficha</button>'} ${more(item)}</td></tr>`;
         })
         .join('') || `<tr><td colspan="${visible.length + 2}">Sin resultados</td></tr>`;
     updateBulk();

@@ -7,6 +7,14 @@ export function bindWritingModes(host, toolbar) {
   const controls = card.querySelector('[data-writing-controls]');
   const abort = new AbortController();
   const options = { signal: abort.signal };
+  const choices = toolbar.querySelectorAll('[data-tools-show]');
+  for (const button of choices) {
+    button.addEventListener('mousedown', (event) => event.preventDefault(), options);
+    button.addEventListener('click', () => {
+      toolbar.dataset.activeTools = button.dataset.toolsShow;
+      for (const item of choices) item.setAttribute('aria-pressed', String(item === button));
+    }, options);
+  }
   let frame;
   function center() {
     if (!desk.classList.contains('nl-typewriter') || frame) return;

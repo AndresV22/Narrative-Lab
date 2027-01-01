@@ -1,3 +1,4 @@
+import {shelf} from './bookshelf.js';
 /**
  * Dashboard de biblioteca — Narrative Lab
  */
@@ -5,6 +6,9 @@
 import { escapeHtml } from '../../core/utils.js';
 import { getDashboardBookFilter, lastWritingPosition } from '../../infrastructure/prefs.js';
 import { aggregateWorkspaceStats } from '../../narrative/workspace-stats.js';
+
+const chartColors = ['accent', 'success', 'danger', 'muted', 'warning', 'control']
+  .map(role => `rgb(var(--nl-${role}))`);
 
 /** @param {number} cx @param {number} cy @param {number} r @param {number} angleRad */
 function polar(cx, cy, r, angleRad) {
@@ -20,11 +24,14 @@ function donutSvg(segments) {
   const cy = 72;
   const rOuter = 56;
   const rInner = 34;
-  const colors = ['accent','success','danger','muted','warning','control'].map(role=>`rgb(var(--nl-${role}))`);
   let angle = -Math.PI / 2;
   const paths = segments.map((seg, i) => {
     const sweep = seg.fraction * Math.PI * 2;
     if (sweep <= 0) return '';
+    // Un arco SVG con inicio y fin coincidentes no dibuja el círculo completo.
+    if (seg.fraction === 1) {
+      return `<circle cx="${cx}" cy="${cy}" r="${(rOuter + rInner) / 2}" fill="none" stroke="${chartColors[i]}" stroke-width="${rOuter - rInner}"/>`;
+    }
     const a0 = angle;
     const a1 = angle + sweep;
     angle = a1;
@@ -33,7 +40,7 @@ function donutSvg(segments) {
     const p3 = polar(cx, cy, rInner, a1);
     const p4 = polar(cx, cy, rInner, a0);
     const large = sweep > Math.PI ? 1 : 0;
-    return `<path d="M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${large} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${large} 0 ${p4.x} ${p4.y} Z" fill="${colors[i % colors.length]}" opacity="0.92"/>`;
+    return `<path d="M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${large} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${large} 0 ${p4.x} ${p4.y} Z" fill="${chartColors[i]}" opacity="0.92"/>`;
   });
   return `<svg viewBox="0 0 144 144" class="w-40 h-40 shrink-0" aria-hidden="true">${paths.join('')}</svg>`;
 }
@@ -114,7 +121,7 @@ export function renderLibraryDashboard(app) {
   let donutSegments = [];
   if (totalW > 0 && agg.perBook.length > 0) {
     const maxSeg = 5;
-    const top = agg.perBook.slice(0, maxSeg);
+    const top = agg.perBook.filter(book => book.words > 0).slice(0, maxSeg);
     const used = top.reduce((s, x) => s + x.words, 0);
     const rest = totalW - used;
     for (const r of top) {
@@ -128,15 +135,16 @@ export function renderLibraryDashboard(app) {
   const donutBlock =
     totalW > 0 && donutSegments.length > 0
       ? `
-        <div class="flex flex-col sm:flex-row gap-6 items-center">
+        <div class="flex flex-wrap justify-center gap-6 items-center">
           ${donutSvg(donutSegments)}
-          <ul class="text-xs space-y-2 text-slate-400 flex-1 min-w-0">
+          <ul class="text-xs space-y-2 text-slate-400 grow basis-60 min-w-0">
             ${donutSegments
               .map(
-                (s) => `
-              <li class="flex justify-between gap-2">
-                <span class="truncate">${escapeHtml(s.label)}</span>
-                <span class="shrink-0 tabular-nums">${s.words.toLocaleString('es-ES')} (${Math.round(s.fraction * 100)}%)</span>
+                (s, i) => `
+              <li class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" aria-hidden="true" style="background-color:${chartColors[i]}"></span>
+                <span class="min-w-0 break-words">${escapeHtml(s.label)}</span>
+                <span class="shrink-0 ml-auto tabular-nums">${s.words.toLocaleString('es-ES')} (${Math.round(s.fraction * 100)}%)</span>
               </li>`
               )
               .join('')}
@@ -183,30 +191,15 @@ export function renderLibraryDashboard(app) {
           .join('')
       : '<p class="text-xs text-nl-muted">Sin categorías asignadas.</p>';
 
-  const cards = ws.books.map((book,i) => {
-    const title=escapeHtml(book.name || 'Sin título');
-    const cover=book.coverImageDataUrl
-      ? `<img src="${escapeHtml(book.coverImageDataUrl)}" alt="" />`
-      : `<span class="nl-cover-type"><small>${escapeHtml(book.author || 'Manuscrito')}</small><strong>${title}</strong><span aria-hidden="true">✦</span></span>`;
-    return `<button type="button" data-lib-open="${escapeHtml(book.id)}" class="nl-book">
-      <span class="nl-cover" data-tint="${i%4}">${cover}</span>
-      <strong class="block truncate">${title}</strong>
-      <span class="text-xs text-nl-muted">${escapeHtml(book.status || 'Borrador')} · ${book.chapters.length} ${book.chapters.length===1?'capítulo':'capítulos'}</span>
-    </button>`;
-  }).join('');
-
   return `
     <div class="nl-view-wide space-y-10 pb-16">
       <section class="nl-library">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
           <h1 class="font-serif text-4xl text-white">Mi biblioteca</h1>
-          <button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
+          <button class="nl-chip ml-auto" data-tour><i class="fa-regular fa-compass" aria-hidden="true"></i> Primeros pasos</button>
+          <button class="nl-chip" data-background><i class="fa-regular fa-image"></i> Fondo</button><button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
         </div>
-        ${last ? `<button data-resume class="block text-left rounded-lg border border-nl-border bg-nl-surface hover:bg-nl-raised w-full p-4 mb-6">
-          <span class="text-xs uppercase tracking-widest text-amber-200">Continuar escribiendo →</span>
-          <span class="block font-serif text-xl mt-1 truncate">${[last.book.name,last.chapter.title,last.scene?.title].filter(Boolean).map(escapeHtml).join(' · ')}</span>
-        </button>` : ''}
-        <div class="nl-shelf">${cards || '<p class="text-slate-300 col-span-full">Crea tu primer libro o importa un respaldo desde la barra lateral.</p>'}</div>
+        ${shelf(bookList,last)}
       </section>
       <div>
         <h2 class="text-2xl font-serif text-white mb-2">Actividad de la biblioteca</h2>
@@ -261,7 +254,7 @@ export function renderLibraryDashboard(app) {
         <h3 class="text-sm font-medium text-slate-200 mb-3">Libros por categoría (top 10)</h3>
         <div class="max-w-xl space-y-2">${categoryBars}</div>
       </div>
-      <div>
+      <div class="nl-tile">
         <h3 class="text-sm font-medium text-slate-200 mb-3">Palabras por libro</h3>
         <div class="max-w-xl space-y-3">${bars}</div>
       </div>

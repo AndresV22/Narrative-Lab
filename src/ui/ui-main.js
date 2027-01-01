@@ -1,3 +1,4 @@
+import {bindShelf,bookHome} from './views/bookshelf.js';
 import { bindOrganization } from './bindings/organization.js';
 import { restructure } from '../domain/structure.js';
 import {automaticBackup} from '../application/backups.js';
@@ -341,6 +342,12 @@ function bindAppSettingsPanel(main, app) {
 }
 
 export function renderMain(app) {
+  app.els.desk?.remember();
+  renderView(app);
+  app.els.desk?.sync();
+}
+
+function renderView(app) {
   const { main } = app.els;
   app.disposeEditor();
 
@@ -377,11 +384,13 @@ export function renderMain(app) {
       return;
     }
     main.innerHTML = renderLibraryDashboard(app);
+    bindShelf(main, app.workspace.books,app);
     bindBookTools(main,app);
     return;
   }
 
   const v = app.state.view;
+  if (v === 'bookHome') return bookHome(main,book,app);
   if (v === 'settings') {
     main.innerHTML = renderBookSettings(book);
     bindBookSettings(main, app);
@@ -671,6 +680,7 @@ const bookBindings = new Map([
 ]);
 
 export function bindMainInteractions(app) {
+  app.els.main.querySelector('[data-go-manuscript]')?.addEventListener('click',()=>app.setView('chapters'));
   const main = app.els.main;
   if (app.state.view === 'writingGuide') {
     main

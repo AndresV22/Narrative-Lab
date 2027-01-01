@@ -4,7 +4,7 @@
 
 **Elige qué vas a entregar**
 
-- **Herramientas → Exportar libro** reúne prólogo, capítulos con sus escenas y epílogo. Revisa qué capítulos y escenas excluiste. Los textos de planificación se exportan por separado.
+- **Publicación → Exportar libro** reúne prólogo, capítulos con sus escenas y epílogo. Revisa qué capítulos y escenas excluiste. Los textos de planificación se exportan por separado.
 - **Exportar capítulo completo** incluye primero su texto propio y después las escenas incluidas, en orden.
 - **Exportar** en la barra del editor permite elegir el fragmento actual, el capítulo completo cuando corresponda o el libro. En una escena elige **Solo esta escena**. En el texto de capítulo elige **Solo el texto del capítulo** para omitir sus escenas. Otros fragmentos individuales se imprimen como PDF.
 - **Exportar** desde el lector abre las opciones del manuscrito.

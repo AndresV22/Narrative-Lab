@@ -6,7 +6,9 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
-En la 1.7.2 puedes [comparar versiones de una escena](docs/features/versiones/README.md) y [vincular varios personajes a un evento](docs/features/linea-tiempo/README.md). Cada evento admite una fecha civil y otra narrativa a la vez. En el [mapa de relaciones](docs/features/mapa/README.md), las líneas entre personajes de una misma generación tienen carriles separados.
+**1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. El fondo de escritura permanece fijo al desplazarte por el texto. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
+
+Puedes [comparar versiones de una escena](docs/features/versiones/README.md) y [vincular varios personajes a un evento](docs/features/linea-tiempo/README.md). Cada evento admite una fecha civil y otra narrativa a la vez. En el [mapa de relaciones](docs/features/mapa/README.md), las líneas entre personajes de una misma generación tienen carriles separados.
 
 El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. También puedes abrirlo en la biblioteca o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
 
@@ -87,6 +89,10 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | Función | Qué puedes hacer |
 | --- | --- |
 | Concentración y máquina de escribir | Ocultar los paneles o mantener centrada la línea activa mientras escribes. |
+| [Pestañas del libro](docs/features/pestanas/README.md) | Pestañas para alternar entre textos y fichas de un libro y retomar la escritura. |
+| [Vista dividida](docs/features/vista-dividida/README.md) | Vista dividida para consultar capítulos, escenas, fichas y notas junto al manuscrito. |
+| [Distribución de paneles](docs/features/paneles/README.md) | Distribución personalizable con navegación a izquierda o derecha, paneles ajustables y opción de restablecer. |
+| [Recorrido de primeros pasos](docs/features/recorrido/README.md) | Recorrido opcional de primeros pasos en la biblioteca y dentro del libro. |
 | Apariencia | Alternar entre Lino, Grafito, Brasas y Salvia, con papel cálido opcional. |
 | Reorganización | Dividir en el cursor, duplicar, fusionar o convertir capítulos y escenas con una copia previa en el historial. |
 | Marcadores | Guardar posiciones con nombre para regresar a pasajes concretos. |
@@ -139,6 +145,8 @@ El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting es
 
 ## Calidad de código
 
+Pruebas manuales del rediseño 1.8.0 · [Primera etapa](docs/pruebas-1.8.0-etapa-1.md) · [Segunda etapa](docs/pruebas-1.8.0-etapa-2.md) · [Verificación de correcciones](docs/retest-1.8.0-etapa-2.md)
+
 - `npm run lint` — ESLint
 - `npm test` — Vitest (una pasada)
 - `npm run test:watch` — Vitest en modo observación
@@ -167,7 +175,8 @@ Los modales usan foco atrapado, `aria-modal`, cierre con Escape y retorno de foc
 
 - **Inicio / biblioteca**: panel de **resumen del workspace** con totales (libros, palabras, páginas estimadas, capítulos, escenas, personajes, eventos), gráfico **donut** del reparto de palabras entre libros, barras por **estado** y por **categoría**, comparativa de **palabras por libro** y rejilla de **tarjetas** con carátula.
 - **Perfil de autor**: datos del workspace (accesible desde la cabecera), independientes de cada libro.
-- **Nuevo libro** abre los metadatos. Al guardarlos o abrir un libro existente se muestra **Capítulos y escenas**.
+- **Nuevo libro** abre los metadatos. Al guardarlos se muestra **Capítulos y escenas**. Los libros existentes se abren en **Inicio**.
+- La estrella de la portada alterna favoritos. El **+** junto a **Colecciones** crea grupos de libros. Pulsa **•••** para editar los miembros de una colección o las colecciones de un libro.
 
 ## Navegación por libro (barra lateral)
 
@@ -184,11 +193,11 @@ Agrupada en secciones:
 
 ### Apariencia
 
-Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar entre Lino, Grafito, Brasas y Salvia. La elección se guarda en este navegador. Consulta las [paletas y sus mediciones de contraste](docs/temas.md).
+Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar entre Lino, Grafito, Brasas y Salvia. El logo de la cabecera y la pestaña adopta el color del tema. En **Fondo** puedes elegir **Según el tema** o fijar una imagen distinta para escribir. La elección se guarda en este navegador. Consulta las [paletas y sus mediciones de contraste](docs/temas.md).
 
 ### Espacio de escritura
 
-- **Continuar escribiendo** abre la última escena o el último texto de capítulo de este navegador. Abrir la portada sigue llevando al índice de capítulos.
+- **Continuar escribiendo** abre la última escena o el último texto de capítulo de este navegador. La portada abre **Inicio**.
 - **Papel cálido** cambia el fondo del documento y **Máquina de escribir** mantiene la línea activa centrada al cambiar de párrafo, ajustar el zoom y hacer una pausa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
 - **Ctrl/⌘ K** busca acciones y secciones. **Ctrl/⌘ S** guarda los cambios pendientes. En escritorio se puede arrastrar el borde de los paneles o usar las flechas al enfocarlo. Un doble clic recupera el ancho inicial.
 
@@ -207,7 +216,7 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 
 ### Publicación
 
-En **Herramientas → Publicación** puedes duplicar un perfil, preparar una edición de lectura o impresión y revisar la maquetación antes de exportar. Consulta [la guía](USER_MANUAL.md#preparar-una-edición) y las [medidas oficiales de KDP](https://kdp.amazon.com/es_ES/help/topic/GVBQ3CMEQW3W2VL6).
+En **Publicación** puedes duplicar un perfil, preparar una edición de lectura o impresión y revisar la maquetación antes de exportar. Consulta [la guía](USER_MANUAL.md#preparar-una-edición) y las [medidas oficiales de KDP](https://kdp.amazon.com/es_ES/help/topic/GVBQ3CMEQW3W2VL6).
 
 - [PDF directo](USER_MANUAL.md#descargar-un-pdf-directo) para el interior con fuentes incrustadas e índice navegable. El frontal se descarga por separado.
 - [EPUB 3](USER_MANUAL.md#crear-un-libro-epub) con portada, navegación y metadatos para lectores digitales.
@@ -216,7 +225,7 @@ En **Herramientas → Publicación** puedes duplicar un perfil, preparar una edi
 
 ### Planificación de la escritura
 
-En **Plan → Planificación** puedes [definir metas](USER_MANUAL.md#metas-de-escritura) por libro, elegir una fecha objetivo o un ritmo flexible, reservar descansos y [planificar la semana](USER_MANUAL.md#plan-semanal-de-escritura) por días, minutos y capítulos. El resumen compara el plan con el ritmo reciente.
+En **Planificación** puedes [definir metas](USER_MANUAL.md#metas-de-escritura) por libro, elegir una fecha objetivo o un ritmo flexible, reservar descansos y [planificar la semana](USER_MANUAL.md#plan-semanal-de-escritura) por días, minutos y capítulos. El resumen compara el plan con el ritmo reciente.
 
 Las [sesiones](USER_MANUAL.md#sesiones-de-escritura) se registran localmente de forma automática o manual. Puedes corregir el historial, distinguir palabras escritas, pegadas y eliminadas y decidir si el pegado cuenta para tus metas. Los respaldos antiguos siguen siendo compatibles.
 
@@ -271,7 +280,7 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 
 ### Notas y extras
 
-En **Notas del autor**, el área de escritura aprovecha la altura de la ventana. Usa **Guardar nota** o **Guardar extra** en la parte superior para volver a la lista. Si la barra de formato ocupa varias filas y falta espacio, puedes desplazarte dentro de ella.
+En **Notas del autor**, el área de escritura aprovecha la altura de la ventana. Usa **Guardar nota** o **Guardar extra** en la parte superior para volver a la lista. Las herramientas se distribuyen en filas. Cuando queda poco ancho, elige **Texto**, **Párrafo**, **Revisión** o **Página**.
 
 ### Tramas y lugares
 
@@ -290,7 +299,7 @@ En **Notas del autor**, el área de escritura aprovecha la altura de la ventana.
 ### Continuidad narrativa
 
 1. En **Capítulos y escenas → Ficha**, indica la fecha narrativa, las horas de inicio y fin, el lugar y los personajes presentes. Si la escena cruza medianoche, indica la fecha final. El punto de vista no implica presencia física. Vincula los eventos y las tramas que correspondan.
-2. Abre **Herramientas → Continuidad**. Filtra por prioridad, capítulo o personaje. Pulsa el nombre de una escena para leerla en el editor o **Ficha** para corregir los datos sin salir del panel.
+2. Abre **Revisión → Continuidad**. Filtra por prioridad, capítulo o personaje. Pulsa el nombre de una escena para leerla en el editor o **Ficha** para corregir los datos sin salir del panel.
 3. Si una contradicción es deliberada, elige **Descartar o marcar como intencional**. Puedes guardar una justificación y restaurar la alerta en **Decisiones anteriores**. Si cambian los datos que originaron el aviso, la decisión deja de aplicarse.
 4. Desde el editor de capítulos o escenas, pulsa **Continuidad** para desplegar el contador y los detalles. Puedes desactivarlo y volver a habilitarlo en la sección Continuidad. Esta preferencia se guarda en el navegador.
 
@@ -311,7 +320,7 @@ En **Personajes → Ficha del personaje → Continuidad** puedes consultar la pr
 #### Conocimiento y objetos
 
 - En **Continuidad → Qué sabe cada personaje**, crea un dato o secreto. Añade un registro para la escena en que un personaje lo descubre y otro para la escena en que lo usa. Si lo utiliza antes de descubrirlo, el aviso enlaza las dos escenas. Solo se contrastan registros del mismo personaje.
-- En **Notas del autor → Objetos** o **Continuidad → Objetos**, añade una descripción, una imagen opcional y el estado, portador y lugar iniciales. Registra entregas, traslados, usos, pérdidas, recuperaciones, destrucciones y reparaciones. El historial permite detectar, por ejemplo, que alguien usa una llave perdida o que la lleva otro personaje.
+- En **Universo → Objetos** o **Continuidad → Objetos**, añade una descripción, una imagen opcional y el estado, portador y lugar iniciales. Registra entregas, traslados, usos, pérdidas, recuperaciones, destrucciones y reparaciones. El historial permite detectar, por ejemplo, que alguien usa una llave perdida o que la lleva otro personaje.
 
 También puedes abrir ambas herramientas desde **Ficha de escena**. Al añadir un registro se preselecciona esa escena. Pulsa **Aplicar a la ficha** y luego **Guardar ficha**. Si cierras la ficha sin guardarla, se descartan los cambios.
 
@@ -327,7 +336,7 @@ En **Continuidad → Reglas de continuidad**, activa o desactiva comprobaciones 
 
 En el editor, pulsa **Estilo** para activar los subrayados opcionales del fragmento. En la revisión del libro, compara vocabulario, diálogo y ritmo por capítulo, resuelve comentarios y descarga el informe como CSV o DOCX, o guárdalo como PDF desde el diálogo de impresión.
 
-En **Herramientas → Revisión de estilo**, elige una categoría para revisar repeticiones, muletillas, adverbios, extensión, inicios similares, diálogos, tipografía y expresiones propias. Puedes abrir el texto, conservar una decisión o corregir espacios con vista previa. Los perfiles y decisiones de cada libro se incluyen en el JSON. Consulta el [manual](USER_MANUAL.md#revisión-de-estilo) y los [criterios de los cinco perfiles](docs/criterios-de-estilo.md).
+En **Revisión → Revisión de estilo**, elige una categoría para revisar repeticiones, muletillas, adverbios, extensión, inicios similares, diálogos, tipografía y expresiones propias. Puedes abrir el texto, conservar una decisión o corregir espacios con vista previa. Los perfiles y decisiones de cada libro se incluyen en el JSON. Consulta el [manual](USER_MANUAL.md#revisión-de-estilo) y los [criterios de los cinco perfiles](docs/criterios-de-estilo.md).
 
 ### Análisis y calidad
 

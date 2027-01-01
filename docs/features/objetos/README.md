@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#objetos) · [Todas las funciones](../../../docs/features/README.md)
 
-Abre **Notas del autor → Objetos** o **Continuidad → Objetos**. Ambas rutas muestran el mismo inventario. Sirve para responder quién tiene un objeto, dónde está y si puede usarse.
+Abre **Universo → Objetos** o **Continuidad → Objetos**. Ambas rutas muestran el mismo inventario. Sirve para responder quién tiene un objeto, dónde está y si puede usarse.
 
 1. Pulsa **+ Nuevo objeto**. Escribe su nombre, descripción y, si quieres, añade una imagen PNG, JPEG, GIF o WebP. **Quitar imagen** retira la vista previa.
 2. Define su situación inicial antes de la primera escena. Elige Intacto, Perdido o Destruido e indica portador y lugar si los conoces.

@@ -155,6 +155,7 @@ test('respaldo anterior, movimientos y restauración sin duplicar actividad', as
   await p.click('[data-imp=replace]');
   await p.click('[data-cf-ok]');
   await p.click('[data-open-book=old]');
+  await p.click('[data-nav=chapters]');
   await p.click('[data-mode=tree]');
   await p.locator('.nl-leaves [data-target]').dragTo(p.locator('summary[data-target]').last());
   await expect(p.locator('.nl-leaves').last()).toContainText('Marea');

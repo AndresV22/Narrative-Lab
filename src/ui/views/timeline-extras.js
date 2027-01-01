@@ -160,7 +160,7 @@ export function renderExtrasList(book) {
             <button type="button" data-open-extra="${eb.id}" class="flex-1 text-left text-white hover:text-indigo-300 text-sm">${escapeHtml(eb.title)}</button>
             <button type="button" data-del-extra="${eb.id}" class="text-xs text-red-400 hover:text-red-300 px-2 shrink-0">Eliminar</button>
           </li>
-        `).join('') || '<li class="text-nl-muted text-sm">No hay extras. Crea uno con «+ Nuevo extra».</li>'}
+        `).join('') || '<li class="text-nl-muted text-sm">Pulsa «+ Nuevo extra» para guardar material complementario, como un glosario.</li>'}
       </ul>
     </div>
   `;
