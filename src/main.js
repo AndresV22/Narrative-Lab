@@ -7,6 +7,7 @@ import { createWorkspaceRepository } from './infrastructure/workspace-repository
 
 import './styles/editorial.css';
 import './styles/editor-space.css';
+import './styles/workspace.css';
 import { bindAppearance } from './ui/appearance.js';
 
 restoreTheme();

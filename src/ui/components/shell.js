@@ -42,9 +42,15 @@ export function shellMarkup() {
       <span></span> <button class="underline mx-2" data-retry>Reintentar</button>
       <button data-save-backup class="underline">Descargar respaldo JSON</button>
     </div>
-    <div class="flex flex-1 min-h-0">
+    <div class="flex flex-1 min-h-0" data-workspace>
       <aside data-sidebar class="w-64 shrink-0 border-r border-nl-border bg-nl-surface flex flex-col nl-scroll overflow-y-auto transition-[width] duration-200 ease-out" aria-label="Navegación del libro"></aside>
-      <main data-main class="flex-1 min-w-0 flex flex-col bg-nl-bg nl-scroll overflow-y-auto" role="main" aria-label="Editor y vistas"></main>
+      <div class="nl-center">
+        <nav data-desk-bar hidden aria-label="Espacio de trabajo">
+          <div data-tabs class="nl-scroll"></div>
+          <button data-open-document aria-label="Abrir en pestaña" title="Abrir en pestaña"><i class="fa-solid fa-plus" aria-hidden="true"></i> Abrir</button>
+        </nav>
+        <main data-main class="flex-1 min-w-0 flex flex-col bg-nl-bg nl-scroll overflow-y-auto" role="main" aria-label="Editor y vistas"></main>
+      </div>
       <aside data-right class="nl-right-panel shrink-0 flex flex-col bg-nl-surface nl-scroll transition-[width] duration-200 ease-out w-0 min-w-0 overflow-hidden border-l-0" aria-label="Panel de información"></aside>
     </div>
     <div data-modal-host></div>

@@ -6,6 +6,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 
 - [Tu primer libro](inicio/README.md)
 - [Paneles y navegación](navegacion/README.md)
+- [Pestañas del libro](pestanas/README.md)
 - [Biblioteca y actividad](biblioteca/README.md)
 - [Inicio del libro](inicio-libro/README.md)
 - [Fondos personalizados](fondos/README.md)

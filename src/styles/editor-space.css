@@ -175,7 +175,7 @@
   }
 }
 @media (max-width: 1099px) {
-  #app-root > div:has(> [data-main]) {
+  #app-root > [data-workspace] {
     position: relative;
   }
   #app-root [data-right]:not(.w-0) {

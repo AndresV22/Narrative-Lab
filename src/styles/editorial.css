@@ -360,8 +360,8 @@
     grid-template-columns: 1fr;
   }
 }
-[data-sidebar]:has(~ [data-main] :is(.nl-library, .nl-home)),
-[data-main]:has(.nl-home) ~ [data-right] {
+[data-sidebar]:has(~ .nl-center :is(.nl-library, .nl-home)),
+.nl-center:has(.nl-home) ~ [data-right] {
   position: relative;
   z-index: 1;
   background: var(--surface);

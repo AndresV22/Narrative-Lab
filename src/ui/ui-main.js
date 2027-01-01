@@ -342,6 +342,12 @@ function bindAppSettingsPanel(main, app) {
 }
 
 export function renderMain(app) {
+  app.els.desk?.remember();
+  renderView(app);
+  app.els.desk?.sync();
+}
+
+function renderView(app) {
   const { main } = app.els;
   app.disposeEditor();
 

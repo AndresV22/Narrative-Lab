@@ -1,3 +1,4 @@
+import { documentTabs } from './document-tabs.js';
 import {groupNavigation} from './navigation.js';
 import {cover,libraryLinks} from './views/bookshelf.js';
 import { indexLabels, relTypeLabel } from './bindings/relationship-list.js';
@@ -155,7 +156,8 @@ export function mountShell(root, app) {
     sidebar.removeAttribute('data-expanded');
     app.refreshSidebar();
   });
-  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow };
+  const desk = documentTabs(app, main, root.querySelector('[data-desk-bar]'));
+  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow, desk };
 }
 
 /**

@@ -8,6 +8,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 
 - [Tu primer libro](#tu-primer-libro)
 - [Paneles y navegación](#paneles-y-navegación)
+- [Pestañas del libro](#pestañas-del-libro)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
 - [Inicio del libro](#inicio-del-libro)
 - [Fondos personalizados](#fondos-personalizados)
@@ -138,6 +139,14 @@ La barra izquierda cambia según estés en la biblioteca o dentro de un libro. *
 - **Teclado.** Tab y Mayús + Tab recorren los controles. En los diálogos usa el botón de cierre o Esc. Si quieres conservar una edición, confírmala antes de cerrar.
 
 Si no encuentras una herramienta, abre las acciones rápidas con **Ctrl o ⌘ + K**, escribe parte del nombre, recorre las opciones con las flechas y confirma con Enter. Puedes guardar, descargar el respaldo actual o la versión anterior, buscar en la biblioteca y abrir Ajustes. Con un libro abierto también aparecen sus secciones y, al escribir, los modos del editor.
+
+### Pestañas del libro
+
+Al abrir una escena, el texto de un capítulo, una ficha de personaje o un documento, aparece una pestaña sobre el área de trabajo. Pulsa **+ Abrir**, busca por título o nombre y elige un resultado. Con Enter se abre el primero. Por ejemplo, alterna entre «La puerta cerrada», la ficha de Ana y la sinopsis.
+
+Usa Tab para llegar a las pestañas, las flechas para recorrerlas y Enter para elegir una. La **×** cierra la pestaña sin borrar el contenido. Si cierras la última activa vuelves a Inicio. Si un formulario pide confirmar cambios, guárdalos antes de salir.
+
+La lista se conserva por libro en la pestaña del navegador, incluso al recargar si hay almacenamiento disponible. Al alternar documentos recuperas el punto de escritura. La distribución no viaja en el JSON.
 
 ### Biblioteca y actividad
 
