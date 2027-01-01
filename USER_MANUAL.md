@@ -11,6 +11,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Pestañas del libro](#pestañas-del-libro)
 - [Vista dividida](#vista-dividida)
 - [Distribución de paneles](#distribución-de-paneles)
+- [Recorrido de primeros pasos](#recorrido-de-primeros-pasos)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
 - [Inicio del libro](#inicio-del-libro)
 - [Fondos personalizados](#fondos-personalizados)
@@ -161,6 +162,12 @@ El panel **Consulta** es de solo lectura y se desplaza por separado. Pulsa **Abr
 Abre un libro y pulsa **Paneles** sobre el documento. Elige **Izquierda** o **Derecha** para situar la navegación. La consulta y el panel de progreso o comentarios quedan al otro lado. Desmarca **Mostrar navegación** para ampliar el espacio de escritura. Confirma con **Aplicar**. Recupera la barra con el botón de tres líneas o vuelve a **Paneles**.
 
 En escritorio arrastra el borde de cada panel o usa Tab y las flechas sobre el separador. Un doble clic recupera ese ancho. **Restablecer** y **Aplicar** devuelven todos los anchos y la navegación a su posición inicial. Esc sale sin aplicar los cambios del diálogo. Las preferencias se guardan en el navegador y la biblioteca conserva su propia navegación.
+
+### Recorrido de primeros pasos
+
+Pulsa **Primeros pasos** en **Mi biblioteca** para localizar la creación de libros, los fondos y las copias de seguridad. Dentro de un libro, abre **Inicio → Primeros pasos** o **Guía → Primeros pasos** para descubrir las pestañas, la vista dividida y los paneles.
+
+El recorrido resalta un control visible en cada paso. Pulsa **Siguiente** o **Anterior** o usa las flechas derecha e izquierda. Sal con **Salir**, **Terminar** o Esc. Puedes repetirlo cuando quieras. No ejecuta las acciones que muestra ni cambia el manuscrito.
 
 ### Biblioteca y actividad
 

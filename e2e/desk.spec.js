@@ -140,3 +140,35 @@ test('paneles reversibles y recuperables sin ocultar la biblioteca', async ({ pa
   await p.click('[data-show-nav]');
   await expect(nav).toBeVisible();
 });
+
+test('recorridos opcionales con teclado sin crear ni cambiar libros', async ({ page: p }) => {
+  await p.goto('/');
+  const tour = p.getByRole('dialog', { name: 'Primeros pasos' });
+  const startTour = p.locator('main [data-tour]');
+  await expect(tour).toHaveCount(0);
+  await startTour.click();
+  await expect(tour).toContainText('Empieza un libro');
+  await p.keyboard.press('ArrowRight');
+  await expect(tour).toContainText('respaldo');
+  await p.keyboard.press('ArrowLeft');
+  await p.keyboard.press('Escape');
+  await expect(tour).toHaveCount(0);
+  await expect(startTour).toBeFocused();
+  await expect(p.locator('[data-volume]')).toHaveCount(0);
+  await start(p);
+  await p.click('[data-sidebar] [data-tour]');
+  await p.click('[data-stop-tour]');
+  await expect(tour).toHaveCount(0);
+  await expect(p.locator('[data-ed-scene]')).toBeVisible();
+  await p.click('[data-nav=bookHome]');
+  await startTour.click();
+  await expect(tour).toContainText('Retoma la escritura');
+  for (let i = 0; i < 6 && (await tour.isVisible()); i++) {
+    const a = await tour.locator('section').boundingBox(),
+      b = await tour.locator('[data-spot]').boundingBox();
+    expect(a.y + a.height <= b.y || a.y >= b.y + b.height).toBeTruthy();
+    await p.click('[data-next-tour]');
+  }
+  await expect(tour).toHaveCount(0);
+  await expect(p.locator('.nl-home')).toBeVisible();
+});

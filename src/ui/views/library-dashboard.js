@@ -196,7 +196,8 @@ export function renderLibraryDashboard(app) {
       <section class="nl-library">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
           <h1 class="font-serif text-4xl text-white">Mi biblioteca</h1>
-          <button class="nl-chip ml-auto" data-background><i class="fa-regular fa-image"></i> Fondo</button><button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
+          <button class="nl-chip ml-auto" data-tour><i class="fa-regular fa-compass" aria-hidden="true"></i> Primeros pasos</button>
+          <button class="nl-chip" data-background><i class="fa-regular fa-image"></i> Fondo</button><button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
         </div>
         ${shelf(bookList,last)}
       </section>

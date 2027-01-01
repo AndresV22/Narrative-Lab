@@ -155,7 +155,7 @@ export function bookHome(main, book, app) {
   const link = (v, l) => `<button data-home="${v}">${l} <span>›</span></button>`;
   const count = book.editorComments.filter((c) => !c.resolved).length;
   main.innerHTML = `<div class="nl-view-wide nl-home">
- <div class="flex flex-wrap items-center justify-between gap-3"><h1>${title(book)}</h1><button class="nl-chip" data-home="settings">Editar libro</button></div>
+ <div class="flex flex-wrap items-center justify-between gap-3"><h1>${title(book)}</h1><button class="nl-chip ml-auto" data-tour><i class="fa-regular fa-compass" aria-hidden="true"></i> Primeros pasos</button><button class="nl-chip" data-home="settings">Editar libro</button></div>
  <section class="nl-tile nl-hero">${book.coverImageDataUrl ? `<img alt="" src="${esc(book.coverImageDataUrl)}">` : ''}
  <small>${esc(book.status)} · Manuscrito</small><h2>${esc(last.chapter?.title || 'Tu primer capítulo')}</h2>
  <p>${esc(last.scene?.title || '')}</p>

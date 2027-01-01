@@ -6,7 +6,7 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
-La primera etapa de **1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Las capturas del recorrido ilustran la interfaz anterior.
+**1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
 
 Puedes [comparar versiones de una escena](docs/features/versiones/README.md) y [vincular varios personajes a un evento](docs/features/linea-tiempo/README.md). Cada evento admite una fecha civil y otra narrativa a la vez. En el [mapa de relaciones](docs/features/mapa/README.md), las líneas entre personajes de una misma generación tienen carriles separados.
 
@@ -92,6 +92,7 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | [Pestañas del libro](docs/features/pestanas/README.md) | Pestañas para alternar entre textos y fichas de un libro y retomar la escritura. |
 | [Vista dividida](docs/features/vista-dividida/README.md) | Vista dividida para consultar capítulos, escenas, fichas y notas junto al manuscrito. |
 | [Distribución de paneles](docs/features/paneles/README.md) | Distribución personalizable con navegación a izquierda o derecha, paneles ajustables y opción de restablecer. |
+| [Recorrido de primeros pasos](docs/features/recorrido/README.md) | Recorrido opcional de primeros pasos en la biblioteca y dentro del libro. |
 | Apariencia | Alternar entre Lino, Grafito, Brasas y Salvia, con papel cálido opcional. |
 | Reorganización | Dividir en el cursor, duplicar, fusionar o convertir capítulos y escenas con una copia previa en el historial. |
 | Marcadores | Guardar posiciones con nombre para regresar a pasajes concretos. |

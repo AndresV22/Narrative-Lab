@@ -1,3 +1,4 @@
+import { bindTour } from './guided-tour.js';
 import { documentTabs } from './document-tabs.js';
 import {groupNavigation} from './navigation.js';
 import {cover,libraryLinks} from './views/bookshelf.js';
@@ -156,6 +157,7 @@ export function mountShell(root, app) {
     sidebar.removeAttribute('data-expanded');
     app.refreshSidebar();
   });
+  bindTour(root,app);
   const desk = documentTabs(app, main, root.querySelector('[data-desk-bar]'));
   const reference = root.querySelector('[data-reference]');
   return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow, desk, reference };
@@ -417,6 +419,7 @@ export function renderSidebar(app) {
       ${nav('export', 'Exportar libro', 'fa-file-export')}
       ${nav('settings', 'Metadatos del libro', 'fa-sliders')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Guía</p>
+      <button type="button" data-tour class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm" title="Primeros pasos" aria-label="Recorrido de primeros pasos"><i class="fa-regular fa-compass w-4 shrink-0 text-center" aria-hidden="true"></i><span class="sidebar-nav-label">Primeros pasos</span></button>
       <button type="button" data-act="writing-guide" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }" title="Guía de escritura" aria-label="Guía de escritura"><i class="fa-solid fa-book-open-reader w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Guía de escritura</span></button>
