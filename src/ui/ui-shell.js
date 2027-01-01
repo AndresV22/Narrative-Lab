@@ -216,8 +216,8 @@ export function renderSidebar(app) {
     : getSidebarCollapsed();
   applySidebarCollapseLayout(sidebar, collapsed);
 
-  const nav = (id, label, iconClass) =>
-    `<button type="button" data-nav="${id}" title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
+  const nav = (id, label, iconClass, action = null) =>
+    `<button type="button" ${action ? `data-act="${action}"` : `data-nav="${id}"`} title="${escapeHtml(label)}" aria-label="${escapeHtml(label)}" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
       app.state.view === id || (id === 'chapters' && ['chapter', 'chapterText', 'scene'].includes(app.state.view)) ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
     }"><i class="fa-solid ${iconClass} w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">${escapeHtml(
       label
@@ -270,31 +270,13 @@ export function renderSidebar(app) {
             })
             .join('');
 
-    const libFooter = collapsed
-      ? `
-      <div class="p-2 border-t border-nl-border space-y-2">
-        <p class="sidebar-section-title text-[10px] uppercase tracking-wider text-nl-muted text-center px-1 leading-tight">Workspace</p>
-        <button type="button" data-act="export-ws" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised" title="Exportar workspace (JSON)" aria-label="Exportar workspace"><i class="fa-solid fa-file-export" aria-hidden="true"></i></button>
-        <button type="button" data-act="import-ws" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised" title="Importar workspace" aria-label="Importar workspace"><i class="fa-solid fa-file-import" aria-hidden="true"></i></button>
-        <button type="button" data-act="writing-guide" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised ${
-          app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }" title="Guía de escritura" aria-label="Guía de escritura"><i class="fa-solid fa-book-open-reader" aria-hidden="true"></i></button>
-        ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
-        <button type="button" data-act="app-settings" class="w-full flex justify-center py-2 rounded-lg border border-nl-border hover:bg-nl-raised ${
-          app.state.view === 'appSettings' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }" title="Ajustes" aria-label="Ajustes"><i class="fa-solid fa-gear" aria-hidden="true"></i></button>
-      </div>`
-      : `
-      <div class="p-4 border-t border-nl-border space-y-2">
-        <button type="button" data-act="export-ws" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised">Exportar workspace (JSON)</button>
-        <button type="button" data-act="import-ws" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised">Importar workspace…</button>
-        <button type="button" data-act="writing-guide" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised ${
-          app.state.view === 'writingGuide' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }">Guía de escritura</button>
-        ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
-        <button type="button" data-act="app-settings" class="w-full py-2 px-3 rounded-lg border border-nl-border text-xs hover:bg-nl-raised ${
-          app.state.view === 'appSettings' ? 'bg-nl-raised text-white' : 'text-slate-300'
-        }">Ajustes</button>
+    const libFooter = `
+      <div class="nl-library-footer p-2 border-t border-nl-border">
+        ${nav('exportWorkspace','Exportar workspace (JSON)','fa-file-export','export-ws')}
+        ${nav('importWorkspace','Importar workspace…','fa-file-import','import-ws')}
+        ${nav('writingGuide','Guía de escritura','fa-book-open-reader','writing-guide')}
+        ${nav('userManual','Manual de usuario','fa-book-bookmark')}
+        ${nav('appSettings','Ajustes','fa-gear','app-settings')}
       </div>`;
 
     sidebar.innerHTML = `

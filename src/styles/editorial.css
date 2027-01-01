@@ -311,6 +311,7 @@
   overflow-wrap: anywhere;
 }
 .nl-hero img {
+  object-position: center 76%;
   position: absolute;
   right: 0;
   top: 0;
@@ -336,6 +337,7 @@
     text-align: center;
   }
   .nl-hero img {
+    object-position: center 76%;
     display: none;
   }
   .nl-hero:has(img) {
@@ -557,14 +559,7 @@
   color: rgb(var(--nl-muted));
 }
 [data-sidebar]:has([data-act='library-home']):not(.nl-sidebar-collapsed)
-  :is(
-    [data-act='template'],
-    [data-act='library-home'],
-    [data-act='export-ws'],
-    [data-act='import-ws'],
-    [data-act='writing-guide'],
-    [data-act='app-settings']
-  ) {
+  :is([data-act='template'], [data-act='library-home']) {
   border-color: transparent;
   text-align: left;
   font-size: 0.86rem;
@@ -584,4 +579,19 @@
     radial-gradient(closest-side, var(--surface) 80%, transparent 82%),
     conic-gradient(rgb(var(--nl-success)) var(--progress), rgb(var(--nl-raised)) 0);
   border-radius: 50%;
+}
+
+.nl-library-footer .nav-item {
+  min-height: 2.35rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
+.nl-library-footer .sidebar-nav-label {
+  overflow-wrap: anywhere;
+}
+@media (max-height: 650px) {
+  .nl-library-footer .nav-item {
+    min-height: 2rem;
+    padding-block: 0.3rem;
+  }
 }

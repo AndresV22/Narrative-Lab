@@ -13,3 +13,26 @@ test('atajos disponibles con grupos plegados y búsqueda con ejemplo', async ({ 
   await p.fill('[data-q]', 'inexistente');
   await expect(p.locator('[data-modal-host] [data-results]')).toContainText('Sin resultados');
 });
+
+test('Manual y acciones de biblioteca comparten tamaño, iconos y alineación', async ({ page }) => {
+  await page.goto('/');
+  const actions = page.locator('.nl-library-footer button');
+  await expect(actions).toHaveCount(5);
+  await expect(actions.locator('i')).toHaveCount(5);
+  const styles = await actions.evaluateAll((buttons) =>
+    buttons.map((b) => {
+      const s = getComputedStyle(b);
+      return [
+        s.fontSize,
+        s.lineHeight,
+        b.querySelector('span').getBoundingClientRect().left,
+        b.getBoundingClientRect().height,
+      ].join('/');
+    })
+  );
+  expect(new Set(styles).size).toBe(1);
+  await page.click('[data-sidebar-collapse]');
+  await expect(actions.locator('span:visible')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Manual de usuario' }).click();
+  await expect(page.locator('.nl-manual')).toBeVisible();
+});
