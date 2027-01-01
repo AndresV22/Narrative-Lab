@@ -317,8 +317,6 @@ export async function setupReader(dialog, app, book) {
   section.addEventListener('scroll', status);
   applyOptions();
 
-  if (last) go(current, offset);
-  else save();
   const drawer = document.createElement('aside');
   drawer.hidden = true;
   const readingArea = document.createElement('div');
@@ -786,6 +784,10 @@ export async function setupReader(dialog, app, book) {
       focus?.focus({ preventScroll: true });
     }
   });
+  // Al mover la sección al contenedor del lector se reinicia su desplazamiento.
+  // Recuperar el punto de lectura solo cuando todos los controles ya están en su sitio.
+  if (last) go(current, offset);
+  else save();
   resize.observe(section);
   dialog.addEventListener('close', () => resize.disconnect());
 }
