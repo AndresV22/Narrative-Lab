@@ -2,6 +2,10 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## Sin publicar
+
+- Eliminar una colección conserva sus libros, favoritos y otras colecciones.
+
 ## [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0) — 2027-01-01
 
 - Pestañas para alternar entre textos y fichas de un libro y retomar la escritura.

@@ -242,7 +242,7 @@ function organize(prefs, books, current, book, onSave) {
           : `<p>${book ? 'Escribe un nombre para crear tu primera colección con este libro.' : 'Puedes añadir libros más adelante desde ••• junto a la colección.'}</p>`
       }
       <p>${current || book ? 'Desmarcar conserva los libros en la biblioteca. ' : ''}Solo en este navegador.</p>
-      <footer><button type="button" data-cancel>Cancelar</button>
+      <footer>${current ? '<button type="button" data-delete-collection>Eliminar colección</button>' : ''}<button type="button" data-cancel>Cancelar</button>
         <button type="submit" class="nl-gold">${current || book ? 'Guardar cambios' : 'Crear colección'}</button></footer>
     </form>`
   );
@@ -258,6 +258,29 @@ function organize(prefs, books, current, book, onSave) {
   count();
   form.onchange = count;
   form.onclick = (e) => {
+    if (e.target.matches('[data-delete-collection]')) {
+      const confirm = panel(
+        'Eliminar colección',
+        `<p>¿Eliminar «${esc(current)}»? Se conservarán los libros, los favoritos y las demás colecciones.</p>
+        <footer class="flex justify-end gap-3 mt-5"><button data-keep>Cancelar</button><button data-remove class="text-nl-danger">Eliminar</button></footer>`
+      );
+      confirm.querySelector('[data-keep]').onclick = () => confirm.close();
+      confirm.querySelector('[data-keep]').focus();
+      confirm.querySelector('[data-remove]').onclick = () => {
+        const next = { ...prefs, collections: names.filter((n) => n !== current) };
+        // Incluye libros en la papelera para que restaurarlos no recree la colección.
+        for (const [id, item] of Object.entries(prefs)) {
+          if (!id.startsWith('id:') || !memberships(item).includes(current)) continue;
+          const collections = memberships(item).filter((n) => n !== current);
+          next[id] = { ...item, collections, collection: collections[0] || '' };
+        }
+        if (!savePreference(key, next)) return;
+        Object.assign(prefs, next);
+        confirm.close();
+        dialog.close();
+        onSave();
+      };
+    }
     if (e.target.matches('[data-cancel]')) dialog.close();
     if (e.target.matches('[data-all],[data-none]')) {
       for (const box of boxes) box.checked = e.target.hasAttribute('data-all');
