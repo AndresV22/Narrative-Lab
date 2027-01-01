@@ -13,6 +13,7 @@ import { escapeHtml } from '../core/utils.js';
 import {
   EXPORT_REMINDER_DAYS,
   daysSinceLastExport,
+  dismissExportReminder,
   getSidebarCollapsed,
   setSidebarCollapsed,
   shouldShowExportReminder,
@@ -108,7 +109,8 @@ function exportReminderBanner() {
       ? 'Conserva una copia fuera de este navegador.'
       : `Llevas ${d} días sin registrar una exportación (aviso tras ${EXPORT_REMINDER_DAYS} días).`;
   return `
-    <div class="px-3 py-2 mb-2 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-100/90" role="status">
+    <div class="nl-reminder" role="status">
+      <button type="button" data-dismiss-reminder title="Descartar durante ${EXPORT_REMINDER_DAYS} días" aria-label="Descartar aviso de respaldo durante ${EXPORT_REMINDER_DAYS} días">×</button>
       <details><summary>Copia de seguridad</summary><p>${lead}</p></details>
       <button type="button" data-download-reminder class="mt-1 block text-indigo-300 hover:text-indigo-200 underline">Descargar respaldo</button>
     </div>
@@ -141,6 +143,11 @@ export function mountShell(root, app) {
     applyRightPanelLayout(app);
   });
 
+  sidebar.addEventListener('click', event => {
+    if (!event.target.closest('[data-dismiss-reminder]')) return;
+    dismissExportReminder();
+    sidebar.querySelector('.nl-reminder')?.remove();
+  });
   const narrow = window.matchMedia('(max-width: 900px)');
   narrow.addEventListener('change', () => {
     sidebar.removeAttribute('data-expanded');
@@ -347,8 +354,8 @@ export function renderSidebar(app) {
         <button type="button" data-back class="flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 min-w-0 flex-1 text-left"><i class="fa-solid fa-arrow-left text-[10px] shrink-0" aria-hidden="true"></i><span class="truncate">Biblioteca</span></button>
         <button type="button" data-sidebar-collapse class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-lg border border-nl-border text-slate-300 hover:bg-nl-raised" title="Contraer barra lateral" aria-label="Contraer barra lateral"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
       </div>
-      <div class="nl-mini-cover">${cover(book)}<strong>${escapeHtml(book.name)}</strong></div>
-      <p class="text-xs text-nl-muted truncate">${escapeHtml(book.author || 'Sin autor')}</p>
+      <div class="nl-mini-cover">${cover(book)}<div class="min-w-0"><strong title="${escapeHtml(book.name)}">${escapeHtml(book.name)}</strong>
+      <p class="text-xs text-nl-muted truncate">${escapeHtml(book.author || 'Sin autor')}</p></div></div>
     </div>`;
 
   const delBlock = collapsed

@@ -6,6 +6,7 @@ import { formatDateTimeShort } from '../core/date-format.js';
 
 const KEY_AUTOSAVE = 'nl_autosave_ms';
 const KEY_PROGRESS = 'nl_progress_mode';
+const KEY_REMINDER_UNTIL = 'nl_export_reminder_until';
 const KEY_LAST_EXPORT = 'nl_last_export_iso';
 const KEY_SPELLCHECK = 'nl_spellcheck';
 const KEY_SNAPSHOT_INTERVAL = 'nl_snapshot_interval_min';
@@ -142,10 +143,12 @@ export function daysSinceLastExport() {
   return Math.floor((Date.now() - t) / (24 * 60 * 60 * 1000));
 }
 
-/**
- * @returns {boolean}
- */
+export function dismissExportReminder() {
+  localStorage.setItem(KEY_REMINDER_UNTIL, String(Date.now() + EXPORT_REMINDER_DAYS * 86400000));
+}
+
 export function shouldShowExportReminder() {
+  if (Number(localStorage.getItem(KEY_REMINDER_UNTIL)) > Date.now()) return false;
   const d = daysSinceLastExport();
   if (d === null) return true;
   return d >= EXPORT_REMINDER_DAYS;

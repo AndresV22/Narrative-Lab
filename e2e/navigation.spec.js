@@ -36,3 +36,30 @@ test('Manual y acciones de biblioteca comparten tamaño, iconos y alineación', 
   await page.getByRole('button', { name: 'Manual de usuario' }).click();
   await expect(page.locator('.nl-manual')).toBeVisible();
 });
+
+test('descartar el aviso, quitar accesos con el grupo plegado y conservar el logo', async ({
+  page: p,
+}) => {
+  await p.goto('/');
+  await p.click('[data-create-book]');
+  await p.click('[data-save-meta]');
+  await p.click('[data-dismiss-reminder]');
+  expect(await p.evaluate(() => localStorage.getItem('nl_last_export_iso'))).toBeNull();
+  await p.click('[aria-label="Fijar Publicación"]');
+  await p.click('[aria-label="Desfijar Publicación"]');
+  await expect(p.locator('.nl-pinned button')).toHaveCount(0);
+  await p.click('[aria-label="Fijar Exportar libro"]');
+  await p.locator('.nl-nav-group summary').filter({ hasText: 'Publicación' }).click();
+  await p.click('[aria-label="Quitar acceso a Exportar libro"]');
+  await p.reload();
+  await expect(p.locator('.nl-reminder')).toHaveCount(0);
+  await p.click('[data-lib-open]');
+  await expect(p.locator('.nl-pinned button')).toHaveCount(0);
+  await p.setViewportSize({ width: 375, height: 600 });
+  await expect(p.locator('header .fa-book-open').first()).toBeInViewport();
+  await expect(p.locator('header [data-action=toggle-right]')).toBeInViewport();
+  await p.click('[data-sidebar-expand]');
+  expect(await p.locator('[data-sidebar-nav]').evaluate((n) => n.clientHeight)).toBeGreaterThan(
+    310
+  );
+});

@@ -15,14 +15,24 @@ export function groupNavigation(sidebar) {
   function update() {
     favorites.replaceChildren();
     for (const id of pinned) {
-      const button = buttons.get(id);
-      if (!button) continue;
+      if (!buttons.has(id)) continue;
+      const { button, pin } = buttons.get(id);
       const copy = document.createElement('button');
       copy.className = 'nav-item flex items-center gap-2 px-3 w-full text-sm';
       copy.innerHTML = '<i class="fa-solid fa-star" aria-hidden="true"></i>';
       copy.append(button.title);
       copy.onclick = () => button.click();
-      favorites.append(copy);
+      const row = document.createElement('div');
+      row.className = 'nl-nav-row';
+      const remove = pin.cloneNode(true);
+      remove.title = 'Quitar acceso a ' + button.title;
+      remove.setAttribute('aria-label', remove.title);
+      remove.onclick = () => {
+        pin.click();
+        nav.querySelector('[data-nav=bookHome]').focus({ preventScroll: true });
+      };
+      row.append(copy, remove);
+      favorites.append(row);
     }
   }
   for (const heading of nav.querySelectorAll('.sidebar-section-title')) {
@@ -41,8 +51,8 @@ export function groupNavigation(sidebar) {
       row.className = 'nl-nav-row';
       row.append(item);
       if (id) {
-        buttons.set(id, item);
         const pin = document.createElement('button');
+        buttons.set(id, { button: item, pin });
         pin.className = 'nl-pin';
         pin.innerHTML = '<i class="fa-solid fa-thumbtack"></i>';
         function sync() {
@@ -51,11 +61,14 @@ export function groupNavigation(sidebar) {
           pin.setAttribute('aria-pressed', pinned.has(id));
         }
         pin.onclick = () => {
+          const before = row.getBoundingClientRect().top;
           if (pinned.has(id)) pinned.delete(id);
           else pinned.add(id);
           sync();
           save();
           update();
+          if (group.open && document.activeElement === pin)
+            nav.scrollTop += row.getBoundingClientRect().top - before;
         };
         row.append(pin);
         sync();
