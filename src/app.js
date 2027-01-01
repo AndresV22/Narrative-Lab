@@ -1,3 +1,4 @@
+import { formatHighlightSource } from './editor/highlight-source.js';
 import { createWritingTracker } from './application/writing-tracker.js';
 import { archive, checkpoint } from './domain/recovery.js';
 import { automaticBackup } from './application/backups.js';
@@ -531,7 +532,9 @@ export class App {
     const range = window.getSelection().getRangeAt(0).cloneRange();
     const okAdd = await showConfirmModal(this, {
       title: 'Frase destacada',
-      message: '¿Añadir esta frase a «Frases destacadas»?',
+      message: '«' + text + '»\nOrigen: ' + formatHighlightSource(book, {
+        sourceKind: kind, sourceId: id || kind, chapterId,
+      }) + '.\nSe guardará una ficha vinculada al texto.',
       confirmLabel: 'Añadir',
       cancelLabel: 'Cancelar',
     });

@@ -85,17 +85,17 @@ export function manageRecords(book, key, onSave, scene, listHost) {
     const draft = record ? structuredClone(record) : { id: uuid(), entries: [] };
     dialog.scrollTop = 0;
     body.innerHTML = `${guide}<div class="nl-fields">
-    <label class="wide">${isObject ? 'Nombre del objeto' : 'Información o secreto'}<input data-record-title required value="${esc(draft.title)}"></label>
-    <label class="wide">Descripción<textarea data-description rows="2">${esc(draft.description)}</textarea></label>
+    <label class="wide">${isObject ? 'Nombre del objeto' : 'Información o secreto'}<input name="nl-record-title" data-record-title required value="${esc(draft.title)}"></label>
+    <label class="wide">Descripción<textarea name="nl-description" data-description rows="2">${esc(draft.description)}</textarea></label>
    ${
      isObject
-       ? `<label>Estado inicial<select data-initial>${options(
+       ? `<label>Estado inicial<select name="nl-initial" data-initial>${options(
            Object.entries(objectStates).map(([id, name]) => ({ id, name })),
            draft.state
          )}</select></label>
-   <label>Portador inicial<select data-owner>${choices(characters, draft.ownerId, 'Sin definir')}</select></label>
-   <label>Lugar inicial<select data-place>${choices(book.places, draft.placeId, 'Sin definir')}</select></label>
-   <label>Imagen<input data-picture type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+   <label>Portador inicial<select name="nl-owner" data-owner>${choices(characters, draft.ownerId, 'Sin definir')}</select></label>
+   <label>Lugar inicial<select name="nl-place" data-place>${choices(book.places, draft.placeId, 'Sin definir')}</select></label>
+   <label>Imagen<input name="nl-picture" data-picture type="file" accept="image/png,image/jpeg,image/gif,image/webp"></label>
    <div class="wide"><img data-preview class="w-24 rounded" alt="" hidden><button data-clear-picture hidden>Quitar imagen</button><p role="alert"></p></div>`
        : ''
    }
@@ -145,13 +145,13 @@ export function manageRecords(book, key, onSave, scene, listHost) {
       const row = document.createElement('div');
       row.className = 'nl-fields nl-record-row';
       row.dataset.id = e.id || uuid();
-      row.innerHTML = `<label class="wide">Escena<select required data-scene-ref>${choices(scenes, e.sceneId || scene?.id, 'Elegir escena')}</select></label>
-     <label>Acción<select data-action-ref>${options(
+      row.innerHTML = `<label class="wide">Escena<select name="nl-scene-ref" required data-scene-ref>${choices(scenes, e.sceneId || scene?.id, 'Elegir escena')}</select></label>
+     <label>Acción<select name="nl-action-ref" data-action-ref>${options(
        Object.entries(actions).map(([id, name]) => ({ id, name })),
        e.action
      )}</select></label>
-     <label>Personaje<select required data-person-ref>${choices(characters, e.personId, 'Elegir personaje')}</select></label>
-     ${isObject ? `<label class="wide">Lugar<select data-place-ref>${choices(book.places, e.placeId, 'Lugar de la escena')}</select></label>` : ''}
+     <label>Personaje<select name="nl-person-ref" required data-person-ref>${choices(characters, e.personId, 'Elegir personaje')}</select></label>
+     ${isObject ? `<label class="wide">Lugar<select name="nl-place-ref" data-place-ref>${choices(book.places, e.placeId, 'Lugar de la escena')}</select></label>` : ''}
      <button class="wide">Quitar registro</button>`;
       if (isObject) {
         const action = row.querySelector('[data-action-ref]');

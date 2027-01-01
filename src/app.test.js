@@ -58,3 +58,16 @@ it('abre y cierra el asistente de relaciones', () => {
   main.querySelector('[data-rel-modal-close]').click();
   expect(modal.classList.contains('hidden')).toBe(true);
 });
+
+it('el autoguardado de metadatos no sobrescribe otros campos de un libro anterior', async () => {
+  const book = app.getCurrentBook();
+  book.author = 'Autora original';
+  book.category = 'Categoría antigua';
+  const name = document.querySelector('[data-f="name"]');
+  name.value = 'El faro';
+  name.dispatchEvent(new Event('input', { bubbles: true }));
+  await app.persistImmediate();
+  expect(app.repository.save.mock.lastCall[0].books[0]).toMatchObject({
+    name: 'El faro', author: 'Autora original', category: 'Categoría antigua',
+  });
+});

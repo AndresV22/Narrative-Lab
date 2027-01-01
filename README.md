@@ -6,6 +6,8 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
+En la 1.7.2 puedes [comparar versiones de una escena](docs/features/versiones/README.md) y [vincular varios personajes a un evento](docs/features/linea-tiempo/README.md). Cada evento admite una fecha civil y otra narrativa a la vez. En el [mapa de relaciones](docs/features/mapa/README.md), las líneas entre personajes de una misma generación tienen carriles separados.
+
 El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. También puedes abrirlo en la biblioteca o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
 
 El [índice de funcionalidades](docs/features/README.md) enlaza cada README con sus instrucciones y módulos de implementación.
@@ -66,7 +68,7 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | Función | Qué puedes hacer |
 | --- | --- |
 | Plantillas | Empezar un proyecto con una estructura predefinida. |
-| Metadatos y perfil de autor | Definir la categoría, el narrador y la meta de cada libro, y mantener los datos de autor por separado. |
+| Metadatos y perfil de autor | El nombre, la categoría, el narrador, el estado y la meta se guardan al editar la ficha. El perfil de autor se mantiene por separado. |
 | Sinopsis, prólogo y epílogo | Resumir la obra y escribir su apertura y cierre fuera de los capítulos. |
 | Actos | Agrupar capítulos por etapas de la historia sin alterar su orden de lectura. |
 | Escaleta | Filtrar escenas, editar varias filas y descargar las columnas visibles en CSV. |
@@ -103,7 +105,7 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | Función | Qué puedes hacer |
 | --- | --- |
 | Autoguardado | Comprobar cuándo se guardó el texto y recuperar la copia local anterior si hace falta. |
-| Historial | Comparar hasta 20 versiones por escena y guardar copias del libro completo. |
+| Historial | Comparar hasta 20 versiones por escena, distinguir cambios de palabras y saltos de línea y guardar copias del libro completo. |
 | Papelera | Recuperar libros, capítulos y escenas eliminados en ese navegador. |
 | Respaldos JSON | Descargar la biblioteca manualmente o a intervalos e importar respaldos anteriores. |
 | Exportación | Preparar un capítulo o un libro en TXT, Markdown, DOCX, EPUB o PDF mediante impresión, con títulos de escena y objetivos opcionales. |

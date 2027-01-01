@@ -164,7 +164,7 @@ Al elegir una se crea un libro independiente. Revisa el título provisional y la
 
 ### Metadatos del libro
 
-Abre **Herramientas → Metadatos del libro** para cambiar la ficha que identifica la obra.
+Abre **Herramientas → Metadatos del libro** para cambiar la ficha que identifica la obra. Los cambios se guardan automáticamente al escribir. Espera a que aparezca **Guardado** antes de recargar o pulsa **Ctrl o ⌘ + S**. En un libro nuevo, **Guardar cambios** también abre los capítulos.
 
 1. Completa nombre, categoría y tipo de narrador. Si falta tu categoría, selecciona la opción personalizada y descríbela. Consulta el autor y la fecha de creación, que se asignan al crear el libro.
 2. Elige **Borrador**, **En revisión** o **Publicado**. Esta etiqueta clasifica la obra en la biblioteca. Marcarla como publicada no la envía a ningún sitio.
@@ -213,7 +213,7 @@ Ambos forman parte del manuscrito y cuentan para la meta. Para describir el argu
 
 ### Capítulos y escenas
 
-En **Plan → Capítulos y escenas**, pulsa **+ Capítulo**. Abre su título para ver el objetivo, la lista de escenas y la opción de escribir de corrido. Anota en **Objetivo del capítulo** qué debe cambiar, por ejemplo «Ana decide entrar al faro».
+En **Plan → Capítulos y escenas**, pulsa **+ Capítulo**. Abre su título para ver el objetivo, la lista de escenas y la opción de escribir de corrido. Pulsa la etiqueta **Objetivo del capítulo** para situar el cursor en el campo y anota qué debe cambiar, por ejemplo «Ana decide entrar al faro».
 
 - **Con escenas.** Pulsa **+ Escena** o abre una existente. Escribe su título y contenido. Usa **← Escenas** para volver al capítulo. Las flechas del editor permiten pasar al fragmento vecino.
 - **Sin escenas.** Pulsa **Escribir el capítulo completo**. Cuando ya tenga contenido, vuelve con **Editar texto del capítulo**.
@@ -402,6 +402,8 @@ En **Capítulos y escenas → Banco**, busca la escena, elige el capítulo de de
 
 Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Si la ventana es estrecha, desplázate dentro de la barra de formato para ver más controles. En la fila superior puedes desplazarte hacia los lados.
 
+Pasa el puntero sobre un botón de alineación para ver una muestra del primer bloque. Pulsa para aplicar. La alineación se aplica al bloque completo y conserva los saltos de línea dentro de citas y párrafos.
+
 **Letra y énfasis**
 
 - Elige la fuente. Para el tamaño, escribe un número en píxeles y confirma con Enter o usa **−** y **+**. Sin selección, el nuevo tamaño se aplica al texto que escribas después.
@@ -421,7 +423,7 @@ Selecciona el pasaje y utiliza **Ctrl o ⌘ + C**. Abre otra escena o capítulo,
 
 Entre editores de la aplicación se conservan fuente, tamaño, color, énfasis, títulos, citas, listas, alineación, interlineado y sangrías. Puedes pasar de vista continua a hojas. Los cortes visuales de página se reúnen al copiar.
 
-Las anotaciones siguen en el original. Para señalar la copia vuelve a seleccionarla y elige **Comentar** o **Destacar**. Si pasas por una aplicación de texto plano o copias desde la lectura, puede perderse el formato. Para descartar los estilos tras pegar utiliza **Borrar formato**.
+Las anotaciones siguen en el original. Para señalar la copia vuelve a seleccionarla y elige **Comentar** o **Guardar en frases destacadas**. Si pasas por una aplicación de texto plano o copias desde la lectura, puede perderse el formato. Para descartar los estilos tras pegar utiliza **Borrar formato**.
 
 ### Vista de página y concentración
 
@@ -436,7 +438,9 @@ Al escribir en capítulos largos, el editor reutiliza las hojas anteriores al ca
 
 ### Consultar fichas y diccionario
 
-Mientras escribes, pulsa **Consultar** para ver personajes, lugares y notas del libro. Elige una categoría y una entrada. Con **Manuscrito** o Esc vuelves al cursor y a la posición anterior. También puedes escribir **@Ana** y pulsar la sugerencia si coincide con una ficha. La mención permanece como texto.
+Si la categoría está vacía, pulsa Crear para abrir la ficha. Sin coincidencias indica que el filtro no encontró resultados. Volver al manuscrito recupera el cursor.
+
+Mientras escribes, pulsa **Consultar** para ver personajes, lugares y notas del libro. Elige una categoría y una entrada. Con **Volver al manuscrito** o Esc vuelves al cursor y a la posición anterior. También puedes escribir **@Ana** y pulsar la sugerencia si coincide con una ficha. La mención permanece como texto.
 
 En **Consultar → Diccionario**, introduce una palabra por línea. Por ejemplo, añade «Brumaria» para evitar que el corrector señale ese nombre inventado. Para retirar una excepción borra su línea. El diccionario se comparte entre los libros de este navegador y queda fuera del JSON.
 
@@ -450,7 +454,9 @@ Desde **Modo lectura → Revisión** puedes resolver una observación sin perder
 
 ### Frases destacadas
 
-Selecciona una frase en el editor y pulsa **Destacar**. En **Herramientas → Frases destacadas** abre la entrada. Añade una descripción o nota, asigna opcionalmente un personaje y guarda. Úsalo, por ejemplo, para reunir las frases características de Ana.
+Al añadir o quitar una frase, comprueba el fragmento y su origen. Quitar la ficha conserva el texto original.
+
+Selecciona una frase en el editor y pulsa **Guardar en frases destacadas**. En **Herramientas → Frases destacadas** abre la entrada. Añade una descripción o nota, asigna opcionalmente un personaje y guarda. Úsalo, por ejemplo, para reunir las frases características de Ana.
 
 Pulsa **Ir al origen** para recuperar el contexto. Si el fragmento original cambió o ya no está, revisa la referencia antes de eliminar el destacado. También puedes quitar la marca desde la lectura seleccionando parte del texto resaltado y eligiendo **Quitar destacado**. Si abarca varios, revisa la confirmación.
 
@@ -477,7 +483,7 @@ Abre **Plan → Modo lectura** o **Lectura continua** desde Capítulos. El índi
 
 Abre **Buscar** para recorrer coincidencias. Activa la distinción entre mayúsculas y minúsculas cuando busques un nombre propio. Usa las flechas del buscador para pasar al resultado anterior o siguiente.
 
-Selecciona texto dentro de un capítulo o escena. **Copiar** permite llevarte el pasaje. **Destacar** lo añade a tus frases. **Comentar** registra una observación. **Marcar** facilita volver. Con **Editar** puedes corregir el original y pulsar **Volver a la lectura**.
+Selecciona texto dentro de un capítulo o escena. **Copiar** permite llevarte el pasaje. **Guardar en frases destacadas** lo añade a tus frases. **Comentar** registra una observación. **Marcar** facilita volver. Con **Editar** puedes corregir el original y pulsar **Volver a la lectura**.
 
 Abre **Revisión** para ver los comentarios sin resolver, los resueltos, las frases destacadas y los marcadores. Filtra por capítulo o escena y tipo de observación. Pulsa una entrada para visitar su pasaje. Elige **Resolver** al terminar la corrección o **Reabrir** para retomarla. El contador muestra los comentarios pendientes.
 
@@ -517,6 +523,8 @@ Vuelve a la lista para abrir, modificar o eliminar una regla. Estas fichas docum
 
 ### Personajes y fichas
 
+Nombre, papel, descripción y demás campos se guardan al escribir. Pulsa Guardar para revisar posibles sustituciones de nombres en el libro.
+
 Pulsa **Personajes → + Personaje**. Crea primero a quienes participarán en las escenas para poder elegirlos en los demás formularios.
 
 1. Añade foto, nombre, apellidos y apodos separados por comas. Elige su papel en la historia. Registra edad, lugar de nacimiento y fechas de nacimiento y defunción si las conoces.
@@ -543,6 +551,8 @@ En Relaciones, selecciona personajes, eventos y capítulos y pulsa **Vincular**.
 
 ### Lugares
 
+El nombre y el tipo se guardan automáticamente al editar. Guardar lugar vuelve al listado.
+
 Elige **Lugares → + Nuevo lugar**, escribe un nombre y clasifícalo como Ciudad, Pueblo, País, Región u Otro. Escribe los detalles útiles para la historia en **Descripción**. El texto se desplaza dentro del editor y los vínculos quedan debajo. Usa un nombre estable como «Faro del Norte» para reconocerlo en los selectores.
 
 Vincula personajes, tramas y eventos desde la ficha. Quita las asociaciones incorrectas y pulsa **Guardar lugar**. En cada ficha de escena selecciona dónde sucede la acción. Una relación general entre Ana y el faro no implica que esté presente allí en una escena concreta.
@@ -562,11 +572,15 @@ Desde una ficha de escena puedes abrir un objeto existente sin registrar un uso.
 
 ### Línea de tiempo
 
+Al crear o editar, escribe en el título junto a la tarjeta. Puedes añadir hora inicial, fecha final y hora final. Si el final es anterior al inicio, se conserva el último intervalo válido. Para una llamada de 23:50 a 00:10, indica como fecha final el día siguiente. El orden manual se conserva en eventos sin hora. Entre eventos del mismo día con hora se muestran primero los más tempranos. Pulsa **Guardar evento** para volver a la tarjeta.
+
+Busca un nombre, marca a la persona y repite la búsqueda. Puedes escribir «Lia» para encontrar a «Lía». **Fuera del filtro** muestra las personas que ya marcaste y que la búsqueda actual oculta. Borra el filtro para revisar o desmarcar casillas. **Vincular seleccionados** incluye todas las personas marcadas. **Quitar** desvincula solo a esa persona.
+
 En **Línea de tiempo → + Evento**, pon un título, describe lo sucedido y asigna un número de **Orden** para situarlo en la lista. Dejar huecos entre números, por ejemplo 10, 20 y 30, facilita insertar un evento intermedio.
 
-Elige una fecha civil o escribe la **Fecha narrativa libre** de tu mundo. Si un respaldo conserva una etiqueta como «Invierno», puedes mantenerla, sustituirla o usar **Quitar fecha** cuando aparezca. Un texto libre puede conservarse aunque el sistema no sepa situarlo en un día concreto.
+Puedes usar **Fecha** y **Fecha narrativa libre** juntas o por separado. Por ejemplo, escribe 10/05/2200 y «Primera marea». La tarjeta muestra ambas. **Quitar fecha narrativa** conserva la fecha civil y borrar la fecha civil conserva el texto libre. Los respaldos anteriores mantienen etiquetas como «Invierno».
 
-Selecciona un personaje y pulsa **Vincular**. Quita los vínculos incorrectos y pulsa **Guardar evento**. Para contrastar el evento con una escena selecciónalo también en la ficha de esa escena. Para eliminarlo abre el evento y revisa la confirmación.
+Quita los vínculos incorrectos y pulsa **Guardar evento**. Para contrastar el evento con una escena selecciónalo también en la ficha de esa escena. Para eliminarlo abre el evento y revisa la confirmación.
 
 ### Cronología visual
 
@@ -602,6 +616,8 @@ Las notas también están disponibles en **Consultar** mientras escribes. Para u
 ## Continuidad y análisis
 
 ### Revisión de estilo
+
+Despliega los avisos del mismo pasaje para revisar coincidencias superpuestas. Al editar el fragmento o su contexto inmediato pueden reaparecer avisos ya decididos.
 
 Abre **Herramientas → Revisión de estilo** para localizar pasajes que podrías pulir. La revisión se ejecuta en tu navegador. Las ventanas de proximidad siguen el orden del manuscrito incluso al cambiar de capítulo o escena. Comprende el prólogo, el texto propio de cada capítulo, sus escenas y el epílogo. Las sugerencias son orientativas.
 
@@ -643,6 +659,8 @@ Abre un capítulo, una escena, el prólogo o el epílogo. En la barra del editor
 4. Elige **Revisión de estilo** para revisar el conjunto de la obra, ajustar umbrales, ver repeticiones entre escenas y registrar decisiones. El contador local puede diferir del general porque solo analiza el texto abierto.
 
 ### Riqueza léxica y ritmo
+
+Sin texto permite abrir el capítulo vacío. Las comparaciones incluyen capítulos con palabras. Una línea de diálogo puede continuar con ».
 
 En **Herramientas → Revisión de estilo → Estadísticas** consulta el vocabulario y el ritmo de los fragmentos incluidos en el manuscrito. Cada capítulo suma su texto y sus escenas. Prólogo y epílogo aparecen por separado cuando tienen contenido.
 
@@ -728,6 +746,8 @@ Elige **Imprimir / PDF** para imprimir o guardar una copia, **Word (DOCX)** para
 
 ### Análisis del libro
 
+Abre Ver desglose para consultar el total del manuscrito y los campos de apoyo que suma Análisis. Progreso cuenta prólogo, capítulos, escenas y epílogo.
+
 Abre **Herramientas → Análisis** o accede desde el panel de progreso. La **Salud narrativa** es un indicador sobre 100 acompañado de fortalezas. Úsalo para localizar información que falta. La calidad literaria queda a tu criterio.
 
 - **Resumen** cuenta palabras, capítulos, escenas, personajes y personajes con vínculos. Estima el tiempo de lectura a 200 palabras por minuto, aunque uses otro ritmo en el lector.
@@ -737,6 +757,8 @@ Abre **Herramientas → Análisis** o accede desde el panel de progreso. La **Sa
 Completa los datos en la sección de origen y vuelve a abrir el análisis. Para investigar si el personaje podía estar allí o conocer un secreto, abre Continuidad.
 
 ### Relaciones
+
+En Relaciones recientes, pulsa el nombre de un personaje para abrir su ficha.
 
 Crea primero los dos elementos. Abre **Herramientas → Relaciones → + Nueva relación**. Elige el tipo, selecciona ambos extremos, añade una descripción cuando corresponda y pulsa **Vincular**. Para una escena, elige primero su capítulo.
 
@@ -753,7 +775,7 @@ Despliega una fila para editar la descripción, ocultar o mostrar el vínculo en
 Abre **Mapa / grafo** para explorar cómo se conectan las fichas. Cada nodo representa un elemento y cada línea una relación visible.
 
 1. En **Solo personajes**, selecciona una raíz. La red muestra las personas conectadas a ella. Consulta la leyenda de colores para distinguir parentescos y otros vínculos. Para construir un árbol familiar, registra antes los roles en Relaciones.
-2. Arrastra el fondo para recorrer la red. Usa la rueda o los botones de zoom para acercarte. **Raíz** centra el personaje inicial y **⊙** ajusta toda la red.
+2. Sigue cada línea de color desde el personaje hasta el otro extremo. Los vínculos de una misma generación se separan en carriles con su etiqueta. Usa **+** y **−** o la rueda para cambiar el zoom. Arrastra el fondo para recorrer la red. **Raíz** centra el personaje inicial y **⊙** vuelve a mostrar la red completa.
 3. Prueba **Personajes + capítulos** para ver su participación o **Todo** para ampliar el conjunto y consultar la representación por anillos.
 
 Si falta una persona, comprueba la raíz, el tipo de vista, los vínculos y su visibilidad en Relaciones.
@@ -772,9 +794,13 @@ Si el guardado falla, mantén abierta la sesión, intenta descargar el JSON y co
 
 ### Historial de una escena
 
+En **Versión elegida**, el texto tachado indica lo que quitaste. En **Actual**, el texto subrayado indica lo que añadiste. Si solo agregaste «verde» a «El bosque», verás una marca únicamente en **Actual**. Al sustituir una palabra, verás las dos marcas juntas al recorrer los cambios.
+
+Usa **Anterior** y **Siguiente** para revisar los cambios. Cuando solo cambian espacios en blanco, **·** representa un espacio, **↵** un salto de línea y **⇥** una tabulación. Son ayudas visuales y no se guardan en tu escena. Activa **Texto completo** para leer sin marcas. Los cambios de formato por sí solos no se cuentan como cambios de texto.
+
 Abre una escena y elige **Historial → Guardar versión** antes de probar otro final. Al empezar a modificar una escena con contenido ya guardado también se conserva el estado anterior.
 
-Selecciona una versión por fecha y título. Compara **Versión elegida** con **Actual** y pulsa **Restaurar versión** si quieres recuperar el título y el texto. El estado sustituido se guarda también. Se conservan hasta 20 versiones por escena y viajan en el JSON. Para recuperar varios capítulos juntos consulta las versiones del libro.
+Selecciona una versión por fecha y título. Compara **Versión elegida** con **Actual** y pulsa **Restaurar versión**. Revisa el título y la fecha en la ventana. **Cancelar** o Esc conserva el texto actual. **Restaurar escena** recupera el título y el texto de esa versión y conserva una copia del estado anterior. Se conservan hasta 20 versiones por escena y viajan en el JSON. Para recuperar varios capítulos juntos consulta las versiones del libro.
 
 ### Historial y snapshots del libro
 
@@ -836,7 +862,7 @@ Si aparece una biblioteca vacía inesperadamente, comprueba primero dirección, 
 
 ### Preparar una edición
 
-Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edición independiente. Elige una plantilla y un formato. Los cambios se guardan en el perfil del libro y viajan en el JSON.
+Abre **Herramientas → Publicación** y pulsa **Duplicar** para crear una edición independiente. Escribe un nombre distinto, por ejemplo «Lectura de prueba», y pulsa **Crear copia**. Con **Renombrar** y **Guardar nombre** cambias solo el nombre del perfil activo. **Cancelar** o Esc cierra la ventana sin aplicar cambios. Elige una plantilla y un formato. Los cambios se guardan en el perfil del libro y viajan en el JSON.
 
 En **Contenido e índice** selecciona las partes de la obra. Ajusta la tipografía, los capítulos, los márgenes y el pie. Completa **Datos de publicación** y las páginas iniciales o finales que necesites. Si cambias un ajuste durante la preparación, la vista previa se recalcula con el ajuste más reciente. Usa las flechas o el índice para recorrer las páginas y revisa los avisos antes de pulsar **Exportar edición**.
 

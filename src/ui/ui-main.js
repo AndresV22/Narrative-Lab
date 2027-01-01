@@ -99,19 +99,36 @@ function bindBookSettings(main, app) {
     const customEl = main.querySelector('[data-f="category-custom"]');
     if (customEl) customEl.classList.toggle('hidden', v !== NOVEL_CATEGORY_OTHER);
   });
+  // Al escribir, actualizar solo el campo editado para conservar metadatos antiguos.
+  function updateMetadata(book, field) {
+    const key = field.dataset.f;
+    if (key === 'category-sel' || key === 'category-custom') {
+      const category = gv(main, 'category-sel');
+      book.category = category === NOVEL_CATEGORY_OTHER ? gv(main, 'category-custom').trim() : category;
+    } else if (key === 'wordGoal') {
+      if (!field.validity.valid) return;
+      book.wordGoal = Number(field.value);
+    } else if (['name', 'status', 'narratorType'].includes(key)) {
+      book[key] = field.value;
+    }
+  }
+  const fields = main.querySelectorAll('[data-f]');
+  fields.forEach((field) => {
+    field.addEventListener('input', () => {
+      const book = app.getCurrentBook();
+      if (!book) return;
+      updateMetadata(book, field);
+      app.persist();
+    });
+  });
   main.querySelector('[data-save-meta]')?.addEventListener('click', () => {
     const book = app.getCurrentBook();
     if (!book || !app.workspace) return;
+    if (!main.querySelector('[data-f="wordGoal"]').reportValidity()) return;
+    fields.forEach((field) => updateMetadata(book, field));
     const ap = app.workspace.authorProfile || createEmptyAuthorProfile();
-    book.name = gv(main, 'name');
     book.author = String(ap.name || '').trim();
     if (book.createdAt) book.date = book.createdAt.slice(0, 10);
-    const catSel = gv(main, 'category-sel');
-    const catCustom = gv(main, 'category-custom').trim();
-    book.category = catSel === NOVEL_CATEGORY_OTHER ? catCustom : catSel;
-    book.narratorType = gv(main, 'narratorType');
-    book.status = gv(main, 'status');
-    book.wordGoal = parseInt(gv(main, 'wordGoal'), 10) || 0;
     app.persist();
     const goChapters = app.state.afterNewBookMeta;
     app.state.afterNewBookMeta = false;

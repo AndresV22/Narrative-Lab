@@ -39,7 +39,7 @@ export function manuscriptStats(items, comments) {
     byItem = new Map();
   for (const item of items) {
     const key = item.kind === 'scene' ? 'chapter:' + item.chapterId : item.kind + ':' + item.id;
-    if (!groups.has(key)) groups.set(key, bucket(item.title));
+    if (!groups.has(key)) groups.set(key, { ...bucket(item.title), source: item });
     byItem.set(item, groups.get(key));
   }
   for (const comment of comments) {
@@ -60,8 +60,8 @@ export function manuscriptStats(items, comments) {
         /\p{L}/u.test(s.segment)
       ).length;
       // En diálogo con raya se omiten los incisos alternos del narrador.
-      const dialogue = /^\s*—/.test(text)
-        ? text.split('—').reduce((n, t, i) => n + (i % 2 ? words(t).length : 0), 0)
+      const dialogue = /^\s*[—»]/.test(text)
+        ? text.replace(/^\s*»\s*/, '—').split('—').reduce((n, t, i) => n + (i % 2 ? words(t).length : 0), 0)
         : 0;
       for (const b of [group, total]) {
         b.paragraphs++;

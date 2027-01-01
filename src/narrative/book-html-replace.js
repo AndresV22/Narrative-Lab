@@ -104,6 +104,7 @@ export function applyReplacementsToBook(book, pairs) {
   for (const ev of book.events || []) {
     ev.title = run(ev.title || '');
     ev.dateLabel = run(ev.dateLabel || '');
+    if (ev.narrativeDate) ev.narrativeDate = run(ev.narrativeDate);
     ev.content = run(ev.content || '');
   }
   for (const note of book.notes || []) {

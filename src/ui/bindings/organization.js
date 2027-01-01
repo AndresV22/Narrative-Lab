@@ -34,7 +34,7 @@ function bookmarks(app, item, host, tracker) {
   const offset = tracker.position();
   const dialog = panel(
     'Marcadores',
-    `<input placeholder="Nombre del marcador" aria-label="Nombre del marcador"><button data-mark>Marcar posición actual</button><section data-marks></section>`,
+    `<input name="nl-bookmark-name" placeholder="Nombre del marcador" aria-label="Nombre del marcador"><button data-mark>Marcar posición actual</button><section data-marks></section>`,
     host
   );
   const list = dialog.querySelector('[data-marks]');
@@ -173,7 +173,7 @@ export function bindOrganization(main, app, book, ch, scene) {
       esc(item.title),
       `<div class="nl-actions">
    ${statusField(book, item)}
-   <label><input type="checkbox" data-exclude ${item.excluded ? 'checked' : ''}> Excluir de la exportación ${sc ? 'del capítulo y del libro' : 'del libro'}</label>
+   <label><input name="nl-exclude" type="checkbox" data-exclude ${item.excluded ? 'checked' : ''}> Excluir de la exportación ${sc ? 'del capítulo y del libro' : 'del libro'}</label>
    <div data-operations></div></div>`,
       host
     );
@@ -220,6 +220,7 @@ export function bindOrganization(main, app, book, ch, scene) {
       const targets = sortByOrder(book.chapters).filter((c) => c !== chapter);
       if (targets.length) {
         const select = document.createElement('select');
+        select.name = 'move-scene';
         select.setAttribute('aria-label', 'Mover escena a');
         select.innerHTML = options(targets, null, 'Mover escena a…');
         dialog.querySelector('[data-operations]').append(select);
@@ -326,7 +327,7 @@ export function bindOrganization(main, app, book, ch, scene) {
  ${meter(book, book.chapters)}
  <button data-bank>Banco (${book.sceneBank?.length || 0})</button>
  <button data-config>Estados</button>
- ${mode === 'tree' ? '<label><input type="checkbox" data-number ' + (prefs.number === false ? '' : 'checked') + '> Numerar</label>' : ''}`;
+ ${mode === 'tree' ? '<label><input name="nl-number" type="checkbox" data-number ' + (prefs.number === false ? '' : 'checked') + '> Numerar</label>' : ''}`;
   list.before(bar);
   bar.querySelectorAll('[data-mode]').forEach(
     (btn) =>

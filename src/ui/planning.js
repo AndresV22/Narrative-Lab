@@ -24,7 +24,7 @@ export function people(book) {
 }
 export function statusField(book, item) {
   const state = stateOf(book, item);
-  return `<select data-state="${esc(item.id)}" class="nl-state" aria-label="Estado de ${esc(item.title)}" style="--state:${state.color}">${options(statesOf(book), state.id)}</select>`;
+  return `<select name="stateId" data-state="${esc(item.id)}" class="nl-state" aria-label="Estado de ${esc(item.title)}" style="--state:${state.color}">${options(statesOf(book), state.id)}</select>`;
 }
 export function meter(book, chapters) {
   const { done, total, percent } = progress(book, chapters);
@@ -54,7 +54,7 @@ export function configureStates(app, book) {
     const row = document.createElement('div');
     row.className = 'nl-state-edit';
     row.dataset.id = id;
-    row.innerHTML = `<input type="color" aria-label="Color" value="${color}"><input required aria-label="Nombre del estado" value="${esc(name)}"><label><input type="checkbox" ${complete ? 'checked' : ''}> Final</label><button title="Subir">↑</button><button title="Bajar">↓</button><button title="Eliminar estado">×</button>`;
+    row.innerHTML = `<input name="nl-state-color" type="color" aria-label="Color" value="${color}"><input name="nl-state-name" required aria-label="Nombre del estado" value="${esc(name)}"><label><input name="nl-state-complete" type="checkbox" ${complete ? 'checked' : ''}> Final</label><button title="Subir">↑</button><button title="Bajar">↓</button><button title="Eliminar estado">×</button>`;
     const [up, down, remove] = row.querySelectorAll('button');
     up.onclick = () => row.previousElementSibling?.before(row);
     down.onclick = () => row.nextElementSibling?.after(row);
@@ -105,7 +105,7 @@ export function configureStates(app, book) {
 export function bankPanel(app, book, restore) {
   const dialog = panel(
     'Banco de escenas',
-    `<input type="search" aria-label="Buscar en el banco" placeholder="Buscar en el banco"><div data-bank-list></div>`
+    `<input name="nl-bank-search" type="search" aria-label="Buscar en el banco" placeholder="Buscar en el banco"><div data-bank-list></div>`
   );
   const input = dialog.querySelector('input');
   const list = dialog.querySelector('[data-bank-list]');
@@ -127,7 +127,7 @@ export function bankPanel(app, book, restore) {
       const entry = document.createElement('div');
       entry.className = 'nl-entry';
       entry.innerHTML = `<details><summary>${esc(scene.title)}</summary><pre>${esc(text)}</pre></details>
-     <select aria-label="Capítulo de destino">${options(sortByOrder(book.chapters), chapterId)}</select> <button ${book.chapters.length ? '' : 'disabled'}>Recuperar</button>`;
+     <select name="nl-target-chapter" aria-label="Capítulo de destino">${options(sortByOrder(book.chapters), chapterId)}</select> <button ${book.chapters.length ? '' : 'disabled'}>Recuperar</button>`;
       entry.querySelector('button').onclick = () => {
         dialog.close();
         restore(scene.id, entry.querySelector('select').value);

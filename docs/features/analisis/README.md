@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#análisis-del-libro) · [Todas las funciones](../../../docs/features/README.md)
 
+Abre Ver desglose para consultar el total del manuscrito y los campos de apoyo que suma Análisis. Progreso cuenta prólogo, capítulos, escenas y epílogo.
+
 Abre **Herramientas → Análisis** o accede desde el panel de progreso. La **Salud narrativa** es un indicador sobre 100 acompañado de fortalezas. Úsalo para localizar información que falta. La calidad literaria queda a tu criterio.
 
 - **Resumen** cuenta palabras, capítulos, escenas, personajes y personajes con vínculos. Estima el tiempo de lectura a 200 palabras por minuto, aunque uses otro ritmo en el lector.

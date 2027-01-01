@@ -4,7 +4,7 @@
 
 Abre **Buscar** para recorrer coincidencias. Activa la distinción entre mayúsculas y minúsculas cuando busques un nombre propio. Usa las flechas del buscador para pasar al resultado anterior o siguiente.
 
-Selecciona texto dentro de un capítulo o escena. **Copiar** permite llevarte el pasaje. **Destacar** lo añade a tus frases. **Comentar** registra una observación. **Marcar** facilita volver. Con **Editar** puedes corregir el original y pulsar **Volver a la lectura**.
+Selecciona texto dentro de un capítulo o escena. **Copiar** permite llevarte el pasaje. **Guardar en frases destacadas** lo añade a tus frases. **Comentar** registra una observación. **Marcar** facilita volver. Con **Editar** puedes corregir el original y pulsar **Volver a la lectura**.
 
 Abre **Revisión** para ver los comentarios sin resolver, los resueltos, las frases destacadas y los marcadores. Filtra por capítulo o escena y tipo de observación. Pulsa una entrada para visitar su pasaje. Elige **Resolver** al terminar la corrección o **Reabrir** para retomarla. El contador muestra los comentarios pendientes.
 

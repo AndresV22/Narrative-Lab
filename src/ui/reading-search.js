@@ -6,7 +6,7 @@ export function bindReadingSearch({ dialog, button, form, items, go }) {
   search.hidden = true;
   form.after(search);
   search.innerHTML =
-    '<input type="search" placeholder="Buscar en el libro" aria-label="Buscar en el libro"><label><input type="checkbox"> Mayúsculas</label><span role="status"></span>';
+    '<input name="nl-reader-search" type="search" placeholder="Buscar en el libro" aria-label="Buscar en el libro"><label><input name="nl-reader-case" type="checkbox"> Mayúsculas</label><span role="status"></span>';
   const input = search.querySelector('input'),
     sensitive = search.querySelector('input[type=checkbox]');
   const count = search.querySelector('span');

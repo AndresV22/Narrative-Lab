@@ -1085,6 +1085,36 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
     return [...new Set(blocks)].filter(block => block && block !== editor.host);
   };
 
+  const alignments = {
+    justifyLeft: 'left', justifyRight: 'right', justifyCenter: 'center', justifyFull: 'justify',
+  };
+  const preview = document.createElement('aside');
+  preview.className = 'nl-alignment-preview';
+  preview.setAttribute('popover', 'manual');
+  preview.setAttribute('aria-label', 'Vista previa de alineación');
+  card?.append(preview);
+  const hidePreview = () => preview.hidePopover?.();
+  for (const btn of toolbarEl.querySelectorAll('[data-cmd^="justify"]')) {
+    const showPreview = () => {
+      if (!preview.isConnected || !preview.showPopover) return;
+      const block = selectedBlocks()[0];
+      if (!block || block === editor.host) return;
+      const label = document.createElement('strong');
+      label.textContent = 'Vista previa · ' + btn.title;
+      const sample = document.createElement('div');
+      sample.style.textAlign = alignments[btn.dataset.cmd];
+      sample.textContent = block.innerText.slice(0, 360);
+      if (!sample.textContent.trim()) return;
+      preview.replaceChildren(label, sample);
+      preview.showPopover();
+      const box = btn.getBoundingClientRect();
+      preview.style.left = Math.max(4,Math.min(box.left,window.innerWidth-preview.offsetWidth-6)) + 'px';
+      preview.style.top = (box.bottom + preview.offsetHeight < window.innerHeight
+        ? box.bottom + 6 : Math.max(4,box.top - preview.offsetHeight - 6)) + 'px';
+    };
+    btn.onmouseenter = btn.onfocus = showPreview;
+    btn.onmouseleave = btn.onblur = btn.onclick = hidePreview;
+  }
   toolbarEl.querySelectorAll('[data-cmd]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const cmd = btn.getAttribute('data-cmd');
@@ -1124,6 +1154,18 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
             const next = Math.max(0, margin + (cmd === 'indent' ? 32 : -32));
             block.style.marginLeft = next ? next + 'px' : '';
           }
+          editor.host.dispatchEvent(new Event('input'));
+          syncSavedRangeAfterCommand();
+          return;
+        }
+      }
+      // El comando nativo de Chrome divide bloques con saltos manuales.
+      const alignment = alignments[cmd];
+      if (alignment) {
+        restoreSelectionFromSaved();
+        const blocks = selectedBlocks();
+        if (blocks.length) {
+          for (const block of blocks) block.style.textAlign = alignment;
           editor.host.dispatchEvent(new Event('input'));
           syncSavedRangeAfterCommand();
           return;
@@ -1411,6 +1453,7 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
 
   const unbindModes = bindWritingModes(editor.host,toolbarEl);
   const cleanup = () => {
+    preview.remove();
     unbindModes();
     toolbarEl.removeEventListener('focusout', schedulePageLayout);
     document.fonts?.removeEventListener('loadingdone', schedulePageLayout);
@@ -1588,7 +1631,7 @@ export function toolbarHtml() {
           <button type="button" data-zoom-in class="nl-tool-btn w-7 h-7 rounded text-slate-300 hover:bg-nl-bg text-lg leading-none" aria-label="Acercar">+</button>
         </div>
         ${sep}
-        <button type="button" data-highlight-btn class="px-2 py-1.5 rounded text-xs border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10 shrink-0" title="Añadir a frases destacadas">Destacar</button>
+        <button type="button" data-highlight-btn class="px-2 py-1.5 rounded text-xs border border-indigo-500/40 text-indigo-300 hover:bg-indigo-500/10 shrink-0" title="Añadir a frases destacadas">Guardar en frases destacadas</button>
         <button type="button" data-export-fragment class="px-2 py-1.5 rounded text-xs border border-emerald-500/35 text-emerald-300/95 hover:bg-emerald-500/10 shrink-0" title="Opciones de exportación" aria-label="Exportar" aria-haspopup="dialog">Exportar</button>
         <button type="button" data-editor-fullscreen class="nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised border border-nl-border shrink-0" title="Pantalla completa del editor" aria-label="Pantalla completa del editor">${iconMaximize}</button>
         <button type="button" data-editor-fullscreen-exit class="hidden nl-tool-btn p-1.5 rounded text-slate-200 hover:bg-nl-raised border border-nl-border shrink-0" title="Salir de pantalla completa" aria-label="Salir de pantalla completa">${iconMinimize}</button>

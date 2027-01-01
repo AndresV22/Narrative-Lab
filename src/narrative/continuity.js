@@ -59,6 +59,7 @@ export function continuity(book, rows = sceneRows(book)) {
         r.scene.temporalType || 'present',
       ]),
       ...record.slice(2),
+      ...(event?.narrativeDate ? [event.narrativeDate] : []),
       event?.dateLabel,
       code === 'birth' ? person.birthDate : code === 'death' ? person.deathDate : null,
     ]);
@@ -87,7 +88,10 @@ export function continuity(book, rows = sceneRows(book)) {
     }
     for (const id of s.eventIds || []) {
       const event = events.get(id);
-      const day = storyDay(event?.dateLabel, book.storyCalendar);
+      // Comparar con el calendario de la escena si el evento tiene dos fechas.
+      const label = start.scale !== 'civil' && event?.narrativeDate
+        ? event.narrativeDate : event?.dateLabel;
+      const day = storyDay(label, book.storyCalendar);
       if (
         day?.scale === start.scale &&
         r.comparable &&
@@ -100,7 +104,7 @@ export function continuity(book, rows = sceneRows(book)) {
           'El evento «' +
             event.title +
             '» (' +
-            event.dateLabel +
+            label +
             ') queda fuera de las fechas de la escena.',
           [r],
           null,

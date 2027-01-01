@@ -6,7 +6,7 @@ import { rerenderRightPanelChrome } from './shared.js';
 
 const pageSize = 20;
 
-function relTypeLabel(t) {
+export function relTypeLabel(t) {
   if (t === 'character_chapter') return 'Personaje → Capítulo';
   if (t === 'character_scene') return 'Personaje → Escena';
   if (t === 'event_event') return 'Evento ↔ Evento';
@@ -21,10 +21,10 @@ function relTypeLabel(t) {
   return String(t);
 }
 
-function indexLabels(book) {
+export function indexLabels(book) {
   const labels = new Map();
   const add = (kind, item, title) => labels.set(kind + ':' + item.id, title || 'Sin título');
-  for (const person of book.characters)
+  for (const person of book.characters || [])
     add('character', person, formatCharacterDisplayName(person));
   for (const chapter of book.chapters) {
     add('chapter', chapter, chapter.title);
@@ -54,9 +54,9 @@ export function bindRelationshipList(root, book, app) {
     const id = escapeHtml(r.id);
     li.innerHTML = `<details>
       <summary><strong></strong> <span>${escapeHtml(relTypeLabel(r.type))}</span> <small></small></summary>
-      <label>Descripción<textarea data-rel-desc="${id}" rows="2"></textarea></label>
+      <label>Descripción<textarea name="rel-desc" data-rel-desc="${id}" rows="2"></textarea></label>
       <div class="nl-links-nav">
-        <label><input type="checkbox" data-rel-visible="${id}"> Visible en el grafo</label>
+        <label><input type="checkbox" name="rel-visible" data-rel-visible="${id}"> Visible en el grafo</label>
         <button type="button" data-rel-del="${id}">Eliminar</button>
       </div>
     </details>`;

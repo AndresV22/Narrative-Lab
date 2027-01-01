@@ -54,7 +54,7 @@ export function renderGraphHost(book, app) {
       <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3 p-3 rounded-xl border border-nl-border bg-nl-surface/50">
         <label class="flex flex-col gap-1 text-xs text-nl-muted shrink-0">
           Red desde personaje
-          <select data-graph-root class="min-w-[12rem] bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+          <select name="graphRoot" data-graph-root class="min-w-[12rem] bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
             ${rootOpts}
           </select>
         </label>
@@ -68,7 +68,7 @@ export function renderGraphHost(book, app) {
     <div class="nl-view-wide nl-view-grow space-y-4">
       <div>
         <h2 class="text-lg font-semibold text-white mb-1">Mapa de relaciones</h2>
-        <p class="text-sm text-nl-muted">En «Solo personajes», elige un raíz para ver su red conexa con líneas solo horizontales/verticales y color por tipo de vínculo. Otros modos: vista clásica por anillos.</p>
+        <p class="text-sm text-nl-muted">En «Solo personajes», elige a alguien para ver sus vínculos. Sigue cada línea de color hasta la otra persona. Pulsa ⊙ para volver a ver toda la red.</p>
       </div>
       <div class="flex flex-wrap gap-2">
         ${btn('characters', 'Solo personajes')}
@@ -89,7 +89,7 @@ export function renderSnapshots(book, _app) {
     <div class="nl-view space-y-6">
       <h2 class="text-lg font-semibold text-white">Historial de versiones</h2>
       <div class="flex flex-wrap gap-2">
-        <input data-snap-label placeholder="Etiqueta del snapshot" class="flex-1 bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" />
+        <input name="nl-snap-label" aria-label="Nombre del snapshot" data-snap-label placeholder="Etiqueta del snapshot" class="flex-1 bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" />
         <button type="button" data-save-snap class="px-3 py-2 rounded-lg bg-indigo-600 text-sm text-white">Guardar snapshot</button>
       </div>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
@@ -97,10 +97,10 @@ export function renderSnapshots(book, _app) {
         <p class="text-xs text-nl-muted">Elige dos versiones y revisa diferencias de palabras, estructura y capítulos cambiados (por id).</p>
         <div class="flex flex-col sm:flex-row sm:items-end gap-2">
           <label class="flex-1 text-xs text-nl-muted">Versión A
-            <select data-snap-diff-a class="mt-1 w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-white">${snapOpts}</select>
+            <select name="nl-snap-diff-a" data-snap-diff-a class="mt-1 w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-white">${snapOpts}</select>
           </label>
           <label class="flex-1 text-xs text-nl-muted">Versión B
-            <select data-snap-diff-b class="mt-1 w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-white">${snapOpts}</select>
+            <select name="nl-snap-diff-b" data-snap-diff-b class="mt-1 w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-white">${snapOpts}</select>
           </label>
           <button type="button" data-snap-compare class="px-3 py-2 rounded-lg bg-indigo-600 text-sm text-white shrink-0">Comparar</button>
         </div>
@@ -168,120 +168,120 @@ export function renderRelations(book, _app) {
           <div data-rel-wiz-form class="hidden space-y-3 mt-4">
             <button type="button" data-rel-wiz-back class="text-sm text-indigo-400 hover:text-indigo-300">← Elegir otro tipo</button>
             <div data-rel-wiz-panel-pc class="hidden space-y-2">
-              <select data-wz-pc-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-pc-char" data-wz-pc-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Personaje</option>${charOpts}
               </select>
-              <select data-wz-pc-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-pc-ch" data-wz-pc-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Capítulo</option>${chOpts}
               </select>
-              <textarea data-wz-pc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-pc-desc" data-wz-pc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-pc-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-ps class="hidden space-y-2">
-              <select data-wz-ps-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ps-char" data-wz-ps-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Personaje</option>${charOpts}
               </select>
-              <select data-wz-ps-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ps-ch" data-wz-ps-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Capítulo</option>${chOpts}
               </select>
-              <select data-wz-ps-sc class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ps-sc" data-wz-ps-sc class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Escena</option>
               </select>
-              <textarea data-wz-ps-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-ps-desc" data-wz-ps-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-ps-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-ee class="hidden space-y-2">
-              <select data-wz-ee-a class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ee-a" data-wz-ee-a class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Evento A</option>${evOpts}
               </select>
-              <select data-wz-ee-b class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ee-b" data-wz-ee-b class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Evento B</option>${evOpts}
               </select>
-              <textarea data-wz-ee-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-ee-desc" data-wz-ee-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-ee-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-cc class="hidden space-y-2">
               <p class="text-[11px] text-nl-muted leading-relaxed">La <strong class="text-slate-400 font-medium">primera persona</strong> es quien cumple el rol respecto a la <strong class="text-slate-400 font-medium">segunda</strong> (igual que al vincular desde la ficha de la primera).</p>
-              <select data-wz-cc-a class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-cc-a" data-wz-cc-a class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Personaje A</option>${charOpts}
               </select>
-              <select data-wz-cc-b class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-cc-b" data-wz-cc-b class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Personaje B</option>${charOpts}
               </select>
-              <select data-wz-cc-role class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-cc-role" data-wz-cc-role class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Tipo de vínculo</option>${roleOpts}
               </select>
-              <textarea data-wz-cc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-cc-desc" data-wz-cc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-cc-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-ce class="hidden space-y-2">
-              <select data-wz-ce-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ce-char" data-wz-ce-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Personaje</option>${charOpts}
               </select>
-              <select data-wz-ce-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ce-ev" data-wz-ce-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Evento</option>${evOpts}
               </select>
-              <textarea data-wz-ce-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-ce-desc" data-wz-ce-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-ce-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-plc class="hidden space-y-2">
-              <select data-wz-plc-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plc-plot" data-wz-plc-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Trama</option>${plotOpts}
               </select>
-              <select data-wz-plc-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plc-char" data-wz-plc-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Personaje</option>${charOpts}
               </select>
-              <textarea data-wz-plc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-plc-desc" data-wz-plc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-plc-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-ple class="hidden space-y-2">
-              <select data-wz-ple-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ple-plot" data-wz-ple-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Trama</option>${plotOpts}
               </select>
-              <select data-wz-ple-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-ple-ev" data-wz-ple-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Evento</option>${evOpts}
               </select>
-              <textarea data-wz-ple-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-ple-desc" data-wz-ple-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-ple-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-plch class="hidden space-y-2">
-              <select data-wz-plch-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plch-plot" data-wz-plch-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Trama</option>${plotOpts}
               </select>
-              <select data-wz-plch-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plch-ch" data-wz-plch-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Capítulo</option>${chOpts}
               </select>
-              <textarea data-wz-plch-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-plch-desc" data-wz-plch-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-plch-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-plcc class="hidden space-y-2">
-              <select data-wz-plcc-place class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plcc-place" data-wz-plcc-place class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Lugar</option>${placeOpts}
               </select>
-              <select data-wz-plcc-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plcc-char" data-wz-plcc-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Personaje</option>${charOpts}
               </select>
-              <textarea data-wz-plcc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-plcc-desc" data-wz-plcc-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-plcc-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-plpp class="hidden space-y-2">
-              <select data-wz-plpp-place class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plpp-place" data-wz-plpp-place class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Lugar</option>${placeOpts}
               </select>
-              <select data-wz-plpp-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plpp-plot" data-wz-plpp-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Trama</option>${plotOpts}
               </select>
-              <textarea data-wz-plpp-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-plpp-desc" data-wz-plpp-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-plpp-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
             <div data-rel-wiz-panel-plev class="hidden space-y-2">
-              <select data-wz-plev-place class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plev-place" data-wz-plev-place class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Lugar</option>${placeOpts}
               </select>
-              <select data-wz-plev-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+              <select name="wz-plev-ev" data-wz-plev-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
                 <option value="">Evento</option>${evOpts}
               </select>
-              <textarea data-wz-plev-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
+              <textarea name="wz-plev-desc" data-wz-plev-desc rows="2" class="w-full text-xs bg-nl-bg border rounded px-2 py-1" placeholder="Descripción (opcional)"></textarea>
               <button type="button" data-wz-plev-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Vincular</button>
             </div>
           </div>
@@ -294,11 +294,11 @@ export function renderRelations(book, _app) {
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Personaje → Capítulo</h3>
         <div class="flex flex-wrap gap-2">
-          <select data-rel-pc-char class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-pc-char" data-rel-pc-char class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Personaje</option>
             ${charOpts}
           </select>
-          <select data-rel-pc-ch class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-pc-ch" data-rel-pc-ch class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Capítulo</option>
             ${chOpts}
           </select>
@@ -308,15 +308,15 @@ export function renderRelations(book, _app) {
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Personaje → Escena</h3>
         <div class="flex flex-wrap gap-2">
-          <select data-rel-ps-char class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-ps-char" data-rel-ps-char class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Personaje</option>
             ${charOpts}
           </select>
-          <select data-rel-ps-ch class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-ps-ch" data-rel-ps-ch class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Capítulo</option>
             ${chOpts}
           </select>
-          <select data-rel-ps-sc class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-ps-sc" data-rel-ps-sc class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Escena</option>
           </select>
           <button type="button" data-rel-ps-add class="px-3 py-1 rounded bg-indigo-600 text-sm text-white">Vincular</button>
@@ -325,11 +325,11 @@ export function renderRelations(book, _app) {
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Evento ↔ Evento</h3>
         <div class="flex flex-wrap gap-2">
-          <select data-rel-ee-a class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-ee-a" data-rel-ee-a class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Evento A</option>
             ${evOpts}
           </select>
-          <select data-rel-ee-b class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-ee-b" data-rel-ee-b class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Evento B</option>
             ${evOpts}
           </select>
@@ -340,15 +340,15 @@ export function renderRelations(book, _app) {
         <h3 class="text-sm font-medium text-slate-200">Personaje ↔ Personaje</h3>
         <p class="text-[11px] text-nl-muted leading-relaxed">Personaje A es quien cumple el rol respecto a B (A es la «primera» del vínculo guardado).</p>
         <div class="flex flex-wrap gap-2">
-          <select data-rel-cc-a class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-cc-a" data-rel-cc-a class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Personaje A</option>
             ${charOpts}
           </select>
-          <select data-rel-cc-b class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-cc-b" data-rel-cc-b class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Personaje B</option>
             ${charOpts}
           </select>
-          <select data-rel-cc-role class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
+          <select name="rel-cc-role" data-rel-cc-role class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm">
             <option value="">Tipo</option>
             ${roleOpts}
           </select>
@@ -358,9 +358,9 @@ export function renderRelations(book, _app) {
       </details>
       <section data-relation-list class="nl-links" aria-label="Listado de relaciones">
         <div class="nl-links-filters">
-          <input type="search" data-rel-query aria-label="Buscar relaciones" placeholder="Buscar por nombre o descripción…">
-          <select data-rel-kind aria-label="Tipo de relación"><option value="">Todos los tipos</option></select>
-          <select data-rel-filter aria-label="Visibilidad en el grafo">
+          <input type="search" name="rel-query" data-rel-query aria-label="Buscar relaciones" placeholder="Buscar por nombre o descripción…">
+          <select name="rel-kind" data-rel-kind aria-label="Tipo de relación"><option value="">Todos los tipos</option></select>
+          <select name="rel-filter" data-rel-filter aria-label="Visibilidad en el grafo">
             <option value="">Visibles y ocultas</option>
             <option value="shown">Visibles en el grafo</option>
             <option value="hidden">Ocultas en el grafo</option>
