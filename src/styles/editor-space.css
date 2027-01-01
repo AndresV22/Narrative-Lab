@@ -125,5 +125,9 @@
 [data-nl-comments-list] .flex {
   flex-wrap: wrap;
 }
-.nl-editor-desk .nl-editor-zoom-wrap{transform-origin:var(--nl-zoom-origin)}
-.nl-editor-page-mode .nl-editor-zoom-wrap{transform-origin:top left}
+.nl-editor-desk .nl-editor-zoom-wrap {
+  transform-origin: var(--nl-zoom-origin);
+}
+.nl-editor-page-mode .nl-editor-zoom-wrap {
+  transform-origin: top left;
+}

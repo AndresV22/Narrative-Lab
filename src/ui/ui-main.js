@@ -378,7 +378,7 @@ export function renderMain(app) {
       return;
     }
     main.innerHTML = renderLibraryDashboard(app);
-    bindShelf(main, app.workspace.books);
+    bindShelf(main, app.workspace.books,app);
     bindBookTools(main,app);
     return;
   }

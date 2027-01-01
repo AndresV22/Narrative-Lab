@@ -52,7 +52,7 @@ export function shelf(books, last) {
  }`;
 }
 
-export function bindShelf(main, books) {
+export function bindShelf(main, books, app) {
   const grid = main.querySelector('.nl-shelf');
   if (!grid) return;
   const prefs = readPreference(key, {});
@@ -80,6 +80,7 @@ export function bindShelf(main, books) {
         item.collection = form.elements.collection.value.trim();
         prefs['id:' + book.id] = item;
         dialog.close();
+        app.refreshSidebar();
         update();
       };
     };
@@ -87,6 +88,12 @@ export function bindShelf(main, books) {
   });
   const collections = () =>
     [...new Set(entries.map((e) => e.item.collection).filter(Boolean))].sort();
+  main.querySelector('.nl-library').addEventListener('filter-books', ({ detail }) => {
+    filter.value = detail;
+    if (detail === '') order.value = 'recent';
+    update();
+    grid.scrollIntoView({ block: 'nearest' });
+  });
   order.value = prefs.order || 'recent';
   function update(persist = true) {
     const selected = filter.value;
@@ -154,7 +161,7 @@ export function bookHome(main, book, app) {
  <p>${esc(last.scene?.title || '')}</p>
  <button class="nl-gold mt-4" data-continue>${last.chapter ? 'Continuar escribiendo' : 'Ir a capítulos'} →</button></section>
  <div class="nl-home-grid"><section class="nl-tile"><h2>Progreso del libro</h2>${meter(total, goal)}</section>
- <section class="nl-tile"><h2>Meta de hoy</h2>${plan.daily ? meter(today.credit, plan.daily) : link('writingPlan', 'Definir meta diaria')}</section>
+ <section class="nl-tile"><h2>Meta de hoy</h2>${plan.daily ? `<div class="nl-goal"><strong style="--progress:${Math.min(100, Math.round((today.credit / plan.daily) * 100))}%">${Math.min(100, Math.round((today.credit / plan.daily) * 100))}%</strong><span>${n(today.credit)} de ${n(plan.daily)} palabras<br>${today.credit >= plan.daily ? 'Meta alcanzada' : 'Te faltan ' + n(plan.daily - today.credit) + ' palabras'}</span></div>` : link('writingPlan', 'Definir meta diaria')}</section>
  <section class="nl-tile"><h2>Pendientes</h2>${link('reader', 'Comentarios sin resolver · ' + count)}${link('analysis', 'Avisos de análisis · ' + countWarningIssues(book))}${link('continuity', 'Revisar continuidad')}</section>
  <section class="nl-tile"><h2>Accesos rápidos</h2>${link('chapters', 'Capítulos')}${link('characters', 'Personajes')}${link('notes', 'Notas')}${link('reader', 'Modo lectura')}</section></div></div>`;
   main
@@ -169,11 +176,27 @@ export function bookHome(main, book, app) {
     app.state.chapterId = last.chapter.id;
     app.state.sceneId = last.scene?.id || null;
     app.setView(
-      last.scene
-        ? 'scene'
-        : !saved && last.chapter.scenes.length
-          ? 'chapter'
-          : 'chapterText'
+      last.scene ? 'scene' : !saved && last.chapter.scenes.length ? 'chapter' : 'chapterText'
     );
   };
+}
+
+export function libraryLinks(books) {
+  if (!books.length) return '';
+  const prefs = readPreference(key, {});
+  const names = new Set(books.map((b) => prefs['id:' + b.id]?.collection).filter(Boolean));
+  const button = (id, label, icon) =>
+    `<button class="nav-item" data-library-filter="${esc(id)}"><i aria-hidden="true" class="fa-solid fa-${icon}"></i>${esc(label)}</button>`;
+  return `<div class="nl-library-links">
+    ${button('', 'Recientes', 'clock')}
+    ${button('fav', 'Favoritos', 'star')}
+    <h3>Colecciones</h3>
+    ${
+      [...names]
+        .sort()
+        .map((name) => button('c:' + name, name, 'folder'))
+        .join('') || '<p>Usa ••• en una portada para crear una colección.</p>'
+    }
+    <h3>Libros</h3>
+  </div>`;
 }

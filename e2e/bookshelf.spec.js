@@ -18,7 +18,8 @@ test('colecciones locales, favoritos, inicio y última escena por libro', async 
   await p.check('[name=favorite]');
   await p.fill('[name=collection]', 'Pruebas');
   await p.click('dialog section form button');
-  await p.selectOption('[name=shelf-filter]', 'fav');
+  await p.click('[data-library-filter=fav]');
+  await expect(p.locator('[name=shelf-filter]')).toHaveValue('fav');
   await expect(p.locator('[data-lib-open]:visible')).toHaveCount(1);
   await p.click('[data-list]');
   await p.reload();

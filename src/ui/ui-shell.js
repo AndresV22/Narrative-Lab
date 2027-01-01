@@ -1,5 +1,5 @@
 import {groupNavigation} from './navigation.js';
-import {cover} from './views/bookshelf.js';
+import {cover,libraryLinks} from './views/bookshelf.js';
 import { indexLabels, relTypeLabel } from './bindings/relationship-list.js';
 import { characterLinkCanonicalPhrase } from '../narrative/relations.js';
 import { progress as writingProgress } from '../domain/writing-plan.js';
@@ -245,7 +245,7 @@ export function renderSidebar(app) {
         </div>
         <button type="button" data-act="library-home" class="w-full py-2 px-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm text-slate-200 mb-2 ${
           app.state.view === 'library' || app.state.view === 'authorProfile' ? 'bg-nl-raised text-white' : ''
-        }">Inicio</button>
+        }"><i class="fa-solid fa-book-open mr-2"></i>Mi biblioteca</button>
         <button type="button" data-act="new-book" class="w-full py-2 px-3 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium">+ Nuevo libro</button>
         <button type="button" data-act="template" class="mt-2 w-full py-2 px-3 rounded-lg border border-nl-border hover:bg-nl-raised text-sm text-slate-200">Desde plantilla…</button>
       </div>`;
@@ -258,8 +258,8 @@ export function renderSidebar(app) {
         : ws.books
             .map((b) => {
               const cover = b.coverImageDataUrl
-                ? `<span class="w-10 h-14 shrink-0 rounded border border-nl-border overflow-hidden bg-nl-raised"><img src="${b.coverImageDataUrl}" alt="" class="w-full h-full object-cover"/></span>`
-                : '<span class="w-10 h-14 shrink-0 rounded border border-dashed border-nl-border bg-nl-raised/40"></span>';
+                ? `<span class="w-10 h-14 shrink-0 rounded border border-nl-border overflow-hidden bg-nl-raised"><img src="${escapeHtml(b.coverImageDataUrl)}" alt="" class="w-full h-full object-cover"/></span>`
+                : '<i class="fa-solid fa-book text-nl-muted" aria-hidden="true"></i>';
               return `
             <li>
               <button type="button" data-open-book="${escapeHtml(b.id)}" title="${escapeHtml(b.name)}" class="w-full text-left px-3 py-2 rounded-lg hover:bg-nl-raised text-sm text-slate-200 flex items-center gap-2 min-w-0">
@@ -301,6 +301,7 @@ export function renderSidebar(app) {
       ${libHeader}
       ${!collapsed ? exportReminderBanner() : ''}
       <div class="p-2 flex-1 min-h-0 nl-scroll overflow-y-auto" data-sidebar-nav>
+        ${!collapsed && app.state.view==='library'?libraryLinks(ws.books):''}
         <ul class="space-y-1">
           ${bookRows}
         </ul>
@@ -319,6 +320,9 @@ export function renderSidebar(app) {
     sidebar.querySelector('[data-act="app-settings"]')?.addEventListener('click', () => app.setView('appSettings'));
     sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
       app.exportWorkspace();
+    });
+    sidebar.querySelectorAll('[data-library-filter]').forEach(button=>{
+      button.onclick=()=>app.els.main.querySelector('.nl-library')?.dispatchEvent(new CustomEvent('filter-books',{detail:button.dataset.libraryFilter}));
     });
     sidebar.querySelectorAll('[data-open-book]').forEach((btn) => {
       btn.addEventListener('click', () => {
