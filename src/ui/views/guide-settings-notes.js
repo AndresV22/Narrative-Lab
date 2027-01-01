@@ -184,7 +184,7 @@ export function renderNotesList(book, _app) {
             </button>
             <button type="button" data-del-note="${n.id}" class="shrink-0 px-3 rounded-lg border border-nl-border text-red-400 hover:bg-red-500/10 text-sm" title="Eliminar">✕</button>
           </li>
-        `).join('') || '<li class="text-sm text-nl-muted">Sin notas.</li>'}
+        `).join('') || '<li class="text-sm text-nl-muted">Anota ideas para retomarlas después. Pulsa «+ Nota» para empezar.</li>'}
       </ul>
     </div>
   `;
@@ -213,7 +213,7 @@ export function renderHighlightsList(book) {
     <div class="nl-view">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between mb-6">
         <h2 class="text-lg font-semibold text-white">Frases destacadas</h2>
-        <p class="text-xs text-nl-muted sm:max-w-sm">Pulsa una frase para editarla. En el editor usa «Destacar selección» para añadir más.</p>
+        <p class="text-xs text-nl-muted sm:max-w-sm">Guarda fragmentos que quieras recordar. Pulsa una frase para editarla.</p>
       </div>
       <ul class="space-y-2">
         ${list.length
@@ -231,7 +231,7 @@ export function renderHighlightsList(book) {
           </li>`;
               })
               .join('')
-          : '<li class="text-nl-muted text-sm">Selecciona texto en el editor y usa «Destacar selección».</li>'}
+          : '<li class="text-nl-muted text-sm">Selecciona texto en el editor y pulsa «Guardar en frases destacadas». <button class="nl-chip" data-go-manuscript>Ir a capítulos</button></li>'}
       </ul>
     </div>
   `;

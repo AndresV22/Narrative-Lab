@@ -41,7 +41,7 @@ export function renderCharacterList(book, _app) {
             </button>
             <button type="button" data-del-char="${c.id}" class="shrink-0 px-3 rounded-lg border border-nl-border text-red-400 hover:bg-red-500/10 text-sm" title="Eliminar">✕</button>
           </li>
-        `).join('') || '<li class="text-sm text-nl-muted">No hay personajes.</li>'}
+        `).join('') || '<li class="text-sm text-nl-muted">Pulsa «+ Personaje» para crear una ficha. Empieza por un nombre y añade sus vínculos después.</li>'}
       </ul>
     </div>
   `;
@@ -97,6 +97,8 @@ export function renderCharacterForm(book, ch, _app) {
       </div>
       <div hidden data-trajectory class="nl-continuity"></div>
       <div class="space-y-3" data-bio-fields>
+      <p class="text-sm text-nl-muted">Los campos se guardan al escribir. Si cambias el nombre, pulsa «Guardar» para revisar posibles reemplazos en el manuscrito.</p>
+      <details open class="nl-section"><summary>Identidad y fechas</summary>
       <div class="flex gap-4">
         <div class="shrink-0 flex flex-col gap-2 w-full max-w-[200px] sm:w-40">
           <div class="w-24 h-24 rounded-xl border border-nl-border bg-nl-raised overflow-hidden">
@@ -139,16 +141,19 @@ export function renderCharacterForm(book, ch, _app) {
           <input id="character-deathDate" name="character-deathDate" data-f="deathDate" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.deathDate || '')}" />
         </div>
       </div>
+      </details>
+      <details open class="nl-section"><summary>Descripción y personalidad</summary>
       ${ta('likes', 'Cosas que le gustan', 2)}
       ${ta('dislikes', 'Cosas que no le gustan', 2)}
       ${ta('description', 'Descripción', 3)}
       ${ta('personality', 'Personalidad', 2)}
+      </details>
+      <details open class="nl-section"><summary>Objetivos y evolución</summary>
       ${ta('goals', 'Objetivos', 2)}
       ${ta('conflicts', 'Conflictos', 2)}
-      ${ta('narrativeArc', 'Arco narrativo', 3)}
+      ${ta('narrativeArc', 'Arco narrativo', 3)}</details>
 
-      <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
-        <h3 class="text-sm font-medium text-slate-200">Relaciones con otros personajes</h3>
+      <details open class="nl-section space-y-3"><summary>Relaciones con otros personajes</summary>
         <p class="text-[11px] text-nl-muted leading-relaxed">El tipo de vínculo describe tu papel respecto al otro personaje <strong class="text-slate-400 font-medium">desde esta ficha</strong> (por ejemplo: si eliges «Soy hija de la otra persona», queda guardado que tú eres hija suya).</p>
         <ul class="space-y-1">${rows || '<li class="text-nl-muted text-xs">Ninguna aún.</li>'}</ul>
         <div class="flex flex-col sm:flex-row flex-wrap gap-2">
@@ -165,7 +170,7 @@ export function renderCharacterForm(book, ch, _app) {
           <label for="cc-desc" class="text-xs text-nl-muted">Nota sobre el vínculo (opcional)</label>
           <textarea id="cc-desc" name="cc-desc" data-cc-desc rows="2" class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm mt-1" placeholder="Ej. detalle del parentesco…"></textarea>
         </div>
-      </section>
+      </details>
 
       <div class="flex flex-wrap items-center gap-2">
         <button type="button" data-char-pdf class="px-4 py-2 rounded-lg border border-nl-border text-sm text-slate-200 hover:bg-nl-raised">PDF — esta ficha</button>

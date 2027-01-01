@@ -53,6 +53,11 @@ export function renderAnalysisPanel(book) {
           <span class="text-4xl font-semibold text-white tabular-nums">${health.score}</span>
           <span class="text-sm text-nl-muted">/ 100</span>
         </div>
+        <div class="text-sm text-nl-muted" data-coverage>
+          ${stats.chapterCount} capítulos · ${stats.sceneCount} escenas · ${progress.total} palabras de manuscrito.
+          ${stats.chapterCount < 2 && stats.sceneCount < 2 ? '<strong>Muestra limitada.</strong>' : ''}
+          La puntuación refleja los avisos narrativos y de cronología detectados. No mide la calidad literaria.
+        </div>
         <ul class="text-sm space-y-1 text-emerald-400/90">
           ${health.strengths.length ? health.strengths.map((s) => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-emerald-400/90 mt-0.5 shrink-0" aria-hidden="true"></i><span>${escapeHtml(s)}</span></li>`).join('') : '<li class="text-nl-muted">Aún no hay fortalezas destacadas.</li>'}
         </ul>

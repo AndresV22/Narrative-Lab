@@ -100,8 +100,8 @@ export function outline(root, book, app, move) {
         .map((row) => {
           const { ch, item } = row;
           const id = esc(item.id);
-          return `<tr class="${ch === item ? 'nl-ch-row' : ''}" data-row="${id}"><td><input name="nl-pick" type="checkbox" aria-label="Seleccionar ${esc(item.title)}" data-pick="${id}" ${selected.has(item.id) ? 'checked' : ''}></td>${visible.map((k) => '<td>' + cell(row, k) + '</td>').join('')}
-     <td><button data-write="${id}">Abrir</button> ${ch === item ? '<button title="Crear escena" data-new-scene="' + id + '">+ Escena</button>' : '<button data-card="' + id + '">Ficha</button>'} ${more(item)}</td></tr>`;
+          return `<tr class="${ch === item ? 'nl-ch-row' : ''}" data-row="${id}"><td><input name="nl-pick" type="checkbox" aria-label="Seleccionar ${esc(item.title)}" data-pick="${id}" ${selected.has(item.id) ? 'checked' : ''}></td>${visible.map((k) => '<td data-column="' + columns[k] + '">' + cell(row, k) + '</td>').join('')}
+     <td data-column="Acciones"><button data-write="${id}">Abrir</button> ${ch === item ? '<button title="Crear escena" data-new-scene="' + id + '">+ Escena</button>' : '<button data-card="' + id + '">Ficha</button>'} ${more(item)}</td></tr>`;
         })
         .join('') || `<tr><td colspan="${visible.length + 2}">Sin resultados</td></tr>`;
     updateBulk();

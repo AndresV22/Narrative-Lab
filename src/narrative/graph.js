@@ -276,8 +276,8 @@ function mountCharacterNetworkGraph(container, book, rootId) {
     // Reservar margen para dos aumentos sin perder los extremos.
     const { x, y, width: w, height: h } = svg.getBBox();
     const margin = zoomStep ** 2;
-    vbW = Math.max(420, (w + 24) * margin);
-    vbH = Math.max(240, (h + 24) * margin);
+    vbW = Math.max(300, (w + 12) * margin);
+    vbH = Math.max(170, (h + 12) * margin);
     vbX = x + (w - vbW) / 2;
     vbY = y + (h - vbH) / 2;
     setViewBox();

@@ -674,6 +674,7 @@ const bookBindings = new Map([
 ]);
 
 export function bindMainInteractions(app) {
+  app.els.main.querySelector('[data-go-manuscript]')?.addEventListener('click',()=>app.setView('chapters'));
   const main = app.els.main;
   if (app.state.view === 'writingGuide') {
     main
