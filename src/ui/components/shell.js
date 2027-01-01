@@ -9,12 +9,12 @@ export function shellMarkup() {
     <header class="shrink-0 border-b border-nl-border bg-nl-surface/95 backdrop-blur z-20">
       <div class="flex items-center gap-4 px-4 py-3 max-w-[100vw]">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="text-lg font-semibold tracking-tight text-white truncate">Rinconcito narrativo</span>
+          <i class="fa-solid fa-book-open text-xl text-amber-200" aria-hidden="true"></i><span class="nl-brand text-lg font-semibold tracking-tight text-white truncate">Rinconcito narrativo</span>
         </div>
         <div class="flex-1 flex justify-center min-w-0">
           <button type="button" data-action="search" class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-nl-border bg-nl-raised text-sm text-nl-muted hover:text-slate-200 max-w-md w-full justify-start" aria-label="Abrir búsqueda global">
             <i class="fa-solid fa-magnifying-glass text-sm opacity-80" aria-hidden="true"></i>
-            <span>Búsqueda global…</span>
+            <span>Buscar en todo…</span>
           </button>
         </div>
         <div class="flex items-center gap-2 shrink-0">

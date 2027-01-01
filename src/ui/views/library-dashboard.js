@@ -200,7 +200,7 @@ export function renderLibraryDashboard(app) {
       <section class="nl-library">
         <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
           <h1 class="font-serif text-4xl text-white">Mi biblioteca</h1>
-          <button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
+          <button class="nl-chip ml-auto" data-background><i class="fa-regular fa-image"></i> Fondo</button><button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
         </div>
         ${last ? `<button data-resume class="block text-left rounded-lg border border-nl-border bg-nl-surface hover:bg-nl-raised w-full p-4 mb-6">
           <span class="text-xs uppercase tracking-widest text-amber-200">Continuar escribiendo →</span>

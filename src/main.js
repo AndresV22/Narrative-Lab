@@ -5,7 +5,11 @@ import { bindWorkspaceControls } from './ui/workspace-controls.js';
 import { App } from './app.js';
 import { createWorkspaceRepository } from './infrastructure/workspace-repository.js';
 
+import './styles/editorial.css';
+import { bindAppearance } from './ui/appearance.js';
+
 restoreTheme();
+bindAppearance();
 bindThemes();
 const app = new App(createWorkspaceRepository(indexedDB));
 app

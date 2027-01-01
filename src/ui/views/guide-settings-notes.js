@@ -98,7 +98,7 @@ export function renderAppSettingsPanel() {
       <h2 class="text-lg font-semibold text-white">Ajustes</h2>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface">
         <h3 class="font-medium mb-3">Apariencia</h3>
-        ${themeChoices()}
+        ${themeChoices()}<button class="nl-chip mt-3" data-background>Fondo del espacio de trabajo</button>
         <p class="text-xs text-nl-muted mt-3">Se aplica al instante en este navegador. «Papel cálido» mantiene la hoja en tono crema con cualquier tema.</p>
       </section>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
