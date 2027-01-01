@@ -13,6 +13,15 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Distribución de paneles](#distribución-de-paneles)
 - [Recorrido de primeros pasos](#recorrido-de-primeros-pasos)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
+- [Planificación y continuidad de la saga](#planificación-y-continuidad-de-la-saga)
+- [Continuidad de la saga](#continuidad-de-la-saga)
+- [Control de spoilers](#control-de-spoilers)
+- [Estadísticas y búsqueda de la serie](#estadísticas-y-búsqueda-de-la-serie)
+- [Exportar la serie](#exportar-la-serie)
+- [Universos compartidos](#universos-compartidos)
+- [Series y entregas](#series-y-entregas)
+- [Catálogo y evolución](#catálogo-y-evolución)
+- [Línea de tiempo de la serie](#línea-de-tiempo-de-la-serie)
 - [Inicio del libro](#inicio-del-libro)
 - [Fondos personalizados](#fondos-personalizados)
 - [Perfil de autor](#perfil-de-autor)
@@ -173,9 +182,11 @@ El recorrido resalta un control visible en cada paso. Pulsa **Siguiente** o **An
 
 En **Mis libros**, alterna entre portadas y lista. Ordena por actividad reciente, título, creación o progreso. Pulsa la **estrella** de la portada para añadir o quitar un favorito. Elige **Favoritos** en la barra lateral para verlos juntos.
 
+- En **Series**, pulsa **+** para iniciar una serie o elige su nombre para abrirla. En **Libros** puedes seguir abriendo cada entrega por separado.
 - En **Colecciones**, pulsa **+**, escribe un nombre como «Misterio», marca los libros y pulsa **Crear colección**.
 - En la portada, pulsa **•••** para guardar el libro en varias colecciones o crear otra.
-- Junto a una colección, pulsa **•••** para cambiar sus libros. Desmarca los que quieras retirar o pulsa **Ninguno** para vaciarla y confirma con **Guardar cambios**. Los libros siguen en la biblioteca. Estas preferencias son locales y no alteran el JSON.
+- Junto a una colección, pulsa **•••** para cambiar sus libros. Desmarca los que quieras retirar o pulsa **Ninguno** para vaciarla y confirma con **Guardar cambios**. Los libros siguen en la biblioteca.
+- Para eliminar una colección, pulsa **•••** junto a su nombre, **Eliminar colección** y confirma con **Eliminar**. Se conservan todos los libros, los favoritos y las demás colecciones. Estas preferencias son locales y no alteran el JSON.
 
 Cada portada abre **Inicio**. También puedes elegir el libro en la barra lateral. **Continuar escribiendo** recupera el último capítulo o escena de este navegador. **Continuar leyendo** retoma la lectura guardada. Estos accesos aparecen cuando hay una posición que recuperar.
 
@@ -185,6 +196,94 @@ En **Actividad de la biblioteca**, compara todos los libros o selecciona un subc
 - El gráfico circular muestra la proporción de cada obra con texto. Si solo una tiene palabras, verás un anillo completo. Los títulos sin palabras siguen en el recuento de libros. Las barras permiten comparar estados, categorías principales y palabras por libro. Las páginas reales dependerán del formato de impresión.
 
 Para retirar una obra, ábrela y pulsa **Eliminar libro** al pie de la barra. Confirma el título y consulta **Papelera** si quieres recuperarla.
+
+### Planificación y continuidad de la saga
+
+Abre una serie en la biblioteca y elige **Plan global**. Pulsa el lápiz para escribir la trama principal. Abre cada portada para guardar su objetivo.
+
+- Con **Planear entrega** puedes preparar un final sin crear otro libro. La tarjeta discontinua es una idea. Ábrela y elige **Convertir en entrega** para crear el libro o incorporar uno independiente. Se añade al final de los tres órdenes. Puedes moverlo en **Entregas**.
+- En **Arcos narrativos → Añadir arco**, escribe un hito por libro y elige fichas relacionadas. Por ejemplo, Clara primero desconfía de Ivo y termina confiándole el mapa.
+- En **Revelaciones → Añadir revelación**, indica cuándo el lector descubre el secreto. Puedes asociar un arco y un cabo.
+
+En **Cabos sueltos → Nuevo cabo**, registra una pista, promesa, profecía o secreto. Elige el origen y, si lo conoces, el desenlace previsto. Al pasar a **Resuelto**, confirma una entrega real y escribe cómo terminó. Si lo reabres se conserva la resolución anterior. Separar la entrega que lo resolvía devuelve el cabo a **En curso**.
+
+### Continuidad de la saga
+
+En una serie, abre **Continuidad**. Se comparan las fechas de sucesos vinculados. Si el mismo personaje está vinculado o narra escenas en dos lugares distintos a la misma hora, verás un aviso. Pulsa **Ver contexto** para leer las fuentes. Para otras comprobaciones pulsa **Registrar hecho**. Selecciona la ficha y el origen. Usa una fecha exacta o elige una escena fechada.
+
+- Para la edad, indica cuántos años tiene el personaje en esa fecha. Necesita una fecha de nacimiento.
+- Para estados, relaciones y objetos, registra valores excluyentes con hora. En una regla compara el valor permitido con la acción observada. En un viaje indica los minutos mínimos al registrar el destino.
+- Para comprobar si Clara usa una clave antes de aprenderla, crea una revelación en el plan. Registra **Aprendizaje** y **Uso de conocimiento** con la misma ficha y revelación.
+
+En **Hechos**, revisa las fuentes y los datos insuficientes. La revisión depende de hechos registrados y de fechas comparables. En **Por revisar**, contrasta las dos evidencias. Si la contradicción es deliberada, pulsa **Marcar como intencionado** y escribe el motivo. En **Excepciones** puedes elegir **Volver a revisar**. Un cambio de valor o fecha puede reactivar el aviso.
+
+### Control de spoilers
+
+En la serie, entra en **Control de spoilers → Aprobar texto**. Selecciona la fuente, abre **Consultar el original privado** y elige la primera entrega desde la que se puede compartir. Escribe un título y una redacción seguros. Por ejemplo, para el campo Ocupación de Clara puedes aprobar «Aprendiz» desde el primer libro y «Capitana» desde el tercero.
+
+- Pulsa una portada para ver solo la última versión aprobada de cada campo hasta esa entrega incluida. El corte sigue el orden de publicación. El plan y los cabos privados se ocultan. Si cambia la fuente o el orden, comprueba las versiones que requieren revisión.
+- Para cambiar el límite, pulsa **Hasta el libro** en la parte superior. **Vista de autor** recupera los datos privados. El corte sirve para preparar documentos dentro de la serie. Al salir vuelves al espacio privado. No entregues el dispositivo ni un respaldo JSON a quien deba ver únicamente lo aprobado.
+- Revisa lo que escribes. Si el propio texto desvela el final, el filtro no puede adivinarlo.
+
+### Estadísticas y búsqueda de la serie
+
+Abre **Estadísticas** en la serie. **Avance** compara las palabras de prólogo, capítulos, escenas y epílogo. Solo las entregas con meta contribuyen al porcentaje. **Tiempo** suma las sesiones registradas. La lectura se estima a 200 palabras por minuto.
+
+- **Apariciones** cuenta escenas vinculadas al personaje elegido. Vincula sus fichas en el catálogo para reunir distintas entregas.
+- **Ritmo** muestra palabras por escena. **Punto de vista** agrupa por voz narrativa y permite localizar escenas sin asignar.
+
+En **Buscar en la serie**, escribe una frase, filtra por libro y elige **Manuscritos**, **Fichas** o **Notas**. Prueba «brujula» para encontrar «brújula». Pulsa un resultado para leer el contexto. Puedes abrir directamente capítulos y escenas editables. Con un límite de lectura solo intervienen textos aprobados.
+
+### Exportar la serie
+
+Abre **Exportar** dentro de la serie. Elige **Libro individual** o **Volumen conjunto** para reunir el manuscrito en orden de publicación. La **Biblia de la serie** recoge fichas y material de referencia. La **Cronología** presenta sucesos. El **Informe de continuidad** incluye motivos privados y solo aparece en vista de autor.
+
+1. Para compartir, elige **Mostrar información hasta**. Solo se incluyen redacciones aprobadas. Para los manuscritos aprueba cada capítulo o escena que quieras incluir. En la cronología comprueba la fecha pública del suceso.
+2. Elige **PDF** o **Word**. Pulsa **Revisar documento** y lee la selección. Cada sección comienza en la página siguiente, sea par o impar. Para preparar un libro con capítulos en páginas impares, usa **Publicación** dentro del libro.
+3. Pulsa **Descargar**. Para conservar tus datos editables, usa además **Respaldos JSON**. Esos respaldos son privados.
+
+### Universos compartidos
+
+Abre **Universo → Crear universo** en una serie y ponle nombre. Se incluye la serie actual. En **Vincular obra**, elige otra serie o un libro independiente. Indica si comparten mundo o si la nueva obra deriva de la elegida.
+
+- Selecciona una isla o una obra de la lista para ver sus conexiones. El mapa se adapta al zoom. Si un título es muy largo, puedes leerlo completo en **Obras vinculadas**. Una línea discontinua indica mundo común y una continua indica una derivación.
+- Con **Tab** y **Mayús + Tab** recorre las islas y después las filas de la lista. Pulsa **Enter** o **Espacio** para elegir una obra. La ficha cambia y el foco permanece en el botón que usaste. Puedes seguir con **Tab** sin volver al inicio del mapa.
+- Con **Conectar fichas** puedes confirmar que dos lugares son el mismo faro. El vínculo mantiene los datos propios de cada obra. Puedes retirarlo con la cruz junto al nombre.
+- En **Desvincular obra**, revisa las conexiones afectadas antes de confirmar. Desvincula un libro independiente antes de añadirlo a una serie. **Eliminar universo** conserva los libros y series.
+
+Puedes cambiar de universo con el selector superior. Guarda la biblioteca completa en JSON para conservar las relaciones entre obras.
+
+### Series y entregas
+
+En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres, elige una portada y la primera entrega. También puedes pulsar **Organizar en serie** bajo una portada para **Convertir en serie** o **Agregar a una serie existente**. Un libro pertenece a una sola serie. Las colecciones se mantienen aparte.
+
+- En la barra lateral, **Series** reúne tus sagas. Pulsa **+** para iniciar otra o elige un título para abrirla. Con la barra contraída, pasa el puntero sobre cada icono de capas para leer el título.
+- En **Entregas → Añadir entrega**, crea un libro o incorpora uno independiente. Elige novela, precuela, relato o historia paralela.
+- Selecciona **Publicación**, **Cronología** o **Lectura recomendada** y usa las flechas. Una precuela puede ser la tercera publicación y la primera en la cronología. Cada orden se guarda por separado.
+- Pulsa **Proteger** para conservar la entrega en modo de solo lectura. Pulsa **Protegida** para volver a editarla. Para regresar desde el libro, usa **Volver a la serie**.
+- En **Sinopsis y notas**, escribe el resumen, las reglas generales y las notas que pertenecen a la serie.
+- En **Respaldos JSON**, revisa la exportación de la serie completa o elige **Libro autónomo**. La copia autónoma incluye las fichas del libro y convierte los campos nuevos en una nota compatible con 1.8.0. Para recuperar los vínculos necesitas la serie completa. Si hay entregas protegidas, **Reemplazar todo** queda desactivado. Usa **Fusionar (nuevos ids si hay conflicto)** para mantener ambas copias.
+
+**Antes de separar o eliminar**, descarga la serie. En **Entregas → ••• → Separar de la serie**, el libro vuelve a ser independiente y editable, con sus fichas e historial. En **Configuración → Eliminar serie**, se conservan todos los libros y se pierden los vínculos, los órdenes y el material exclusivo de la serie.
+
+### Catálogo y evolución
+
+Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lugares, objetos, relaciones, reglas y sucesos. Busca una ficha por nombre y revisa su procedencia.
+
+1. Pulsa **Revisar coincidencias** si dos entregas tienen fichas con el mismo nombre. Elige **Mantenerlas separadas** si son homónimos o **Vincular con la primera ficha** si son la misma. Vincular conserva los datos locales.
+2. En **Ver ficha**, elige otra entrega y pulsa **Reutilizar ficha**. Se crea una copia local vinculada con los datos comunes. Para una relación, primero incorpora sus dos extremos. **Retirar** desvincula la participación y conserva ambas fichas. Si vuelves a elegir esa entrega, **Reutilizar ficha** recupera el vínculo con sus datos locales.
+3. En **Evolución**, elige un personaje y dos libros. **Editar solo aquí** permite que Clara sea cartógrafa a los 24 años y capitana a los 27. Puedes indicar su residencia y situación. Las relaciones proceden de cada libro.
+4. Con **Editar datos comunes**, marca solo las entregas a actualizar y revisa los valores anteriores antes de confirmar. Las entregas protegidas quedan fuera. Un cambio local nunca se propaga por su cuenta.
+5. En **Mapa conjunto**, elige una ficha central. Pulsa una conexión para consultar su procedencia o un nombre de la lista inferior para cambiar el centro.
+
+### Línea de tiempo de la serie
+
+Entra en **Línea de tiempo** desde una serie. Aquí se reúnen los sucesos de sus libros. Con **Añadir suceso** puedes registrar algo que aún no pertenece a una entrega. Por ejemplo, la señal del faro y su recepción en otra isla pueden ocurrir el 12/10/1986 a las 21:00.
+
+- Elige fecha exacta, aproximada o sin fecha. Usa **Personajes y lugares** para enlazar fichas. En sucesos de libros pulsa el icono de enlace. Verás los nombres asociados bajo el título del suceso. Edita la fecha original en la entrega.
+- Filtra por origen, personaje o lugar. **Simultáneos** compara instantes e intervalos con hora precisa. Las fechas aproximadas no se tratan como coincidencias exactas.
+- En **Narrativo**, quita los filtros y mueve sucesos con las flechas. **Cronológico** vuelve a ordenarlos por fecha.
+- Si un libro usa un calendario ficticio, pulsa **Calendarios**. Indica un día de ese calendario y su equivalente civil, por ejemplo «3 Bruma 12» y «12/10/1986». Usa esta opción solo si ambos días duran lo mismo. Sin equivalencia los calendarios se muestran por separado.
 
 ### Inicio del libro
 
@@ -900,13 +999,13 @@ Primero exporta tu biblioteca actual, incluso si vas a fusionar. Vuelve a **Bibl
 
 - **Fusionar (nuevos ids si hay conflicto)** conserva los libros locales y agrega los importados. Si uno coincide, crea otra copia. Elige esta opción si quieres comparar dos versiones sin perder ninguna.
 - **Fusionar (por id)** conserva los libros que solo estaban en tu biblioteca, añade los nuevos y sustituye íntegramente cada libro coincidente por el del archivo. No combina párrafos ni decide cuál versión es más reciente.
-- **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo.
+- **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo. Para evitar perder una entrega protegida, esta opción queda desactivada mientras haya alguna en la biblioteca.
 
-**Atención al perfil.** Las fusiones también cargan el perfil del respaldo. Comprueba Autor después de importar, especialmente si la copia es antigua. La papelera local se mantiene aparte.
+**Atención al perfil.** Al fusionar, se conserva tu perfil si ya lo configuraste. Si está vacío, se carga el del respaldo. La papelera local se mantiene aparte.
 
 Por ejemplo, si tu biblioteca contiene A y B y el respaldo contiene otra versión de B y un libro C, conservar ambas copias deja A, B, B importado y C. Fusionar por identificador deja A, B importado y C. Reemplazar deja solo B importado y C.
 
-La aplicación admite respaldos anteriores y mantiene el esquema 7. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
+Los respaldos antiguos se abren como libros independientes. Los datos compatibles con 1.8.0 se exportan en esquema 7. Las series y los campos adicionales usan el esquema 8. Los planes y universos requieren el esquema 9. Una copia sin planificación excluye el material de la etapa 2. Para conservar los universos, exporta toda la biblioteca. Si hay coincidencias de identificador con una serie, usa nuevos identificadores para conservar ambas versiones. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
 
 ### Recuperación local y borrado
 
@@ -997,8 +1096,10 @@ Para trabajar la motivación de Ana, busca los artículos de personajes. Si est�
 
 ### Manual de usuario
 
-Abre **Guía → Manual de usuario** dentro del libro o pulsa **Manual de usuario** en la biblioteca. Si la barra está contraída, busca el icono de libro con marcador.
+Pulsa **Manual de usuario** en la biblioteca o al pie de la barra lateral de una serie. Dentro de un libro, abre **Guía → Manual de usuario**. Si la barra está contraída, busca el icono de libro con marcador.
 
 En el índice, escribe una palabra como «llave», «JSON» o «márgenes» para buscar en títulos y explicaciones. Pulsa un tema para leerlo. Usa **Anterior** y **Siguiente** para continuar en el orden del manual o **Volver al índice** para elegir otro tema. Borra la búsqueda para recuperar el índice completo.
 
-Las consultas de ayuda no cambian los datos del libro. Guarda primero los formularios pendientes y vuelve a la sección que necesites desde la barra lateral.
+En una serie, pulsa **Volver a la serie** o **Esc** para continuar en la misma pantalla con el mismo límite de lectura. Por ejemplo, si consultas «ritmo» desde **Estadísticas → Ritmo**, al cerrar el manual seguirás viendo las palabras por escena.
+
+Consultar el manual no cambia tus datos. En la biblioteca o dentro de un libro, guarda primero los formularios pendientes y vuelve a la sección que necesites desde la barra lateral.

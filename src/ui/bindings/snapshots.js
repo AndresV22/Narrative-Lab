@@ -57,6 +57,8 @@ export function bindSnapshotsView({ app, book, main, redraw }) {
       const idx = app.workspace.books.findIndex((b) => b.id === book.id);
       if (idx >= 0) {
         const restored = deepCloneBook(s.payload);
+        // El vínculo a la serie pertenece al libro actual, incluso en copias antiguas.
+        restored.id = book.id;
         if (book.exportHistory) restored.exportHistory = book.exportHistory;
         if (book.writingPlan) {
           restored.writingPlan = book.writingPlan;

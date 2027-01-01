@@ -103,6 +103,28 @@
 .nl-paper-dialog form button {
   font-size: 1.3rem;
 }
+.nl-paper-dialog.nl-series-manual {
+  width: min(50rem, 94vw);
+  height: 85dvh;
+  padding: 0;
+  gap: 0;
+  background: rgb(var(--nl-bg));
+}
+.nl-series-manual form {
+  padding: 0.6rem 1.5rem 0.6rem 1rem;
+  background: var(--surface);
+  border-bottom: var(--edge);
+}
+.nl-series-manual form button {
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+.nl-series-manual form i {
+  margin-right: 0.4rem;
+}
+.nl-series-manual .nl-manual button {
+  color: var(--ink);
+}
 .nl-paper-dialog :is(select, input) {
   border: 1px solid rgb(var(--nl-control));
   background-color: rgb(var(--nl-bg));

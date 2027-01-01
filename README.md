@@ -6,11 +6,15 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
+**1.9.0** incorpora [series y entregas](docs/features/series/README.md), [catálogo común](docs/features/catalogo/README.md) y [cronología maestra](docs/features/cronologia-serie/README.md). Desde **Series** en la biblioteca puedes [planificar la saga](docs/features/saga/README.md), [revisar la continuidad](docs/features/continuidad-saga/README.md), [limitar las revelaciones](docs/features/spoilers/README.md), [consultar estadísticas y buscar](docs/features/estadisticas-saga/README.md), [exportar documentos](docs/features/exportar-saga/README.md) y [vincular universos](docs/features/universos/README.md).
+
+Los respaldos de series sin planificación usan el esquema 8. Para incluir la planificación o los universos se usa el esquema 9. Los libros autónomos se pueden exportar en esquema 7. Consulta [compatibilidad e importación](docs/features/importacion/README.md).
+
 **1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. El fondo de escritura permanece fijo al desplazarte por el texto. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
 
 Puedes [comparar versiones de una escena](docs/features/versiones/README.md) y [vincular varios personajes a un evento](docs/features/linea-tiempo/README.md). Cada evento admite una fecha civil y otra narrativa a la vez. En el [mapa de relaciones](docs/features/mapa/README.md), las líneas entre personajes de una misma generación tienen carriles separados.
 
-El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. También puedes abrirlo en la biblioteca o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
+El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. Ábrelo en la barra lateral de la biblioteca o de una serie, o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
 
 El [índice de funcionalidades](docs/features/README.md) enlaza cada README con sus instrucciones y módulos de implementación.
 
@@ -145,6 +149,8 @@ El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting es
 
 ## Calidad de código
 
+Pruebas de series y sagas 1.9.0 · [Series y entregas](docs/pruebas-fase-10-etapa-1.md) · [Planificación y continuidad](docs/pruebas-fase-10-etapa-2.md) · [Biblioteca ficticia de saga](docs/ejemplo-saga-v9.json)
+
 Pruebas manuales del rediseño 1.8.0 · [Primera etapa](docs/pruebas-1.8.0-etapa-1.md) · [Segunda etapa](docs/pruebas-1.8.0-etapa-2.md) · [Verificación de correcciones](docs/retest-1.8.0-etapa-2.md)
 
 - `npm run lint` — ESLint
@@ -176,7 +182,7 @@ Los modales usan foco atrapado, `aria-modal`, cierre con Escape y retorno de foc
 - **Inicio / biblioteca**: panel de **resumen del workspace** con totales (libros, palabras, páginas estimadas, capítulos, escenas, personajes, eventos), gráfico **donut** del reparto de palabras entre libros, barras por **estado** y por **categoría**, comparativa de **palabras por libro** y rejilla de **tarjetas** con carátula.
 - **Perfil de autor**: datos del workspace (accesible desde la cabecera), independientes de cada libro.
 - **Nuevo libro** abre los metadatos. Al guardarlos se muestra **Capítulos y escenas**. Los libros existentes se abren en **Inicio**.
-- La estrella de la portada alterna favoritos. El **+** junto a **Colecciones** crea grupos de libros. Pulsa **•••** para editar los miembros de una colección o las colecciones de un libro.
+- La estrella de la portada alterna favoritos. El **+** junto a **Colecciones** crea grupos de libros. Pulsa **•••** para editar los miembros de una colección o las colecciones de un libro. Para borrar el grupo sin perder sus libros, pulsa **••• → Eliminar colección** junto a su nombre.
 
 ## Navegación por libro (barra lateral)
 
