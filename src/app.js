@@ -1191,6 +1191,7 @@ export class App {
       if (this.autosave.dirty) return;
     }
     const incoming = result.workspace;
+    const previousWorkspace = this.workspace;
     const trash = this.workspace.trash;
     if (mode === 'replace') {
       const okReplace = await showConfirmModal(this, {
@@ -1201,13 +1202,23 @@ export class App {
       });
       if (!okReplace) return;
       this.workspace = incoming;
-    } else if (mode === 'merge') {
-      this.workspace = mergeWorkspaces(/** @type {any} */(this.workspace), incoming);
     } else {
-      this.workspace = mergeWorkspacesKeepBoth(/** @type {any} */(this.workspace), incoming);
+      try {
+        this.workspace = mode === 'merge' ? mergeWorkspaces(this.workspace,incoming) : mergeWorkspacesKeepBoth(this.workspace,incoming);
+      } catch (error) {
+        alert(error.message);
+        return;
+      }
     }
     if (trash) this.workspace.trash=trash;
-    await this.persistImmediate();
+    try {
+      await this.persistImmediate();
+    } catch {
+      this.autosave.cancel();
+      this.workspace = previousWorkspace;
+      alert('No se pudo guardar la importación. Se conserva la biblioteca anterior.');
+      return;
+    }
     this.state.bookId = null;
     this.state.view = 'library';
     this.refresh();

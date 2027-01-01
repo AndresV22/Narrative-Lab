@@ -8,11 +8,11 @@ Primero exporta tu biblioteca actual, incluso si vas a fusionar. Vuelve a **Bibl
 - **Fusionar (por id)** conserva los libros que solo estaban en tu biblioteca, añade los nuevos y sustituye íntegramente cada libro coincidente por el del archivo. No combina párrafos ni decide cuál versión es más reciente.
 - **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo.
 
-**Atención al perfil.** Las fusiones también cargan el perfil del respaldo. Comprueba Autor después de importar, especialmente si la copia es antigua. La papelera local se mantiene aparte.
+**Atención al perfil.** Al fusionar, se conserva tu perfil si ya lo configuraste. Si está vacío, se carga el del respaldo. La papelera local se mantiene aparte.
 
 Por ejemplo, si tu biblioteca contiene A y B y el respaldo contiene otra versión de B y un libro C, conservar ambas copias deja A, B, B importado y C. Fusionar por identificador deja A, B importado y C. Reemplazar deja solo B importado y C.
 
-La aplicación admite respaldos anteriores y mantiene el esquema 7. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
+Los respaldos antiguos se abren como libros independientes. Los datos compatibles con 1.8.0 se exportan en esquema 7. Las series y los campos adicionales requieren esquema 8. Si hay coincidencias de identificador con una serie, usa nuevos identificadores para conservar ambas versiones. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
 
 ## Implementación
 

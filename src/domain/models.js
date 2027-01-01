@@ -12,7 +12,8 @@ import { planFields, normalizeStates } from './planning.js';
 import { normalizeCharacterRole } from './character-roles.js';
 import { uuid, deepClone, stripHtml, sortByOrder } from '../core/utils.js';
 
-export const SCHEMA_VERSION = 7;
+import { validateSeries, localCharacter, localEvent, schemaFor } from './series.js';
+export const SCHEMA_VERSION = 8;
 
 /** @typedef {{ kind: string, id: string }} EntityRef */
 
@@ -358,6 +359,7 @@ export function createEmptyAuthorProfile(overrides = {}) {
 export function createEmptyWorkspace() {
   return {
     schemaVersion: SCHEMA_VERSION,
+    series: [],
     authorProfile: createEmptyAuthorProfile(),
     books: [],
   };
@@ -595,6 +597,7 @@ function normalizeCharacter(raw) {
   const x = typeof raw === 'object' && raw !== null ? /** @type {Record<string, unknown>} */ (raw) : {};
   return createCharacter({
     id: typeof x.id === 'string' ? x.id : uuid(),
+    ...Object.fromEntries(localCharacter.filter(k=>typeof x[k]==='string').map(k=>[k,x[k]])),
     name: str(x, 'name'),
     paternalSurname: str(x, 'paternalSurname'),
     maternalSurname: str(x, 'maternalSurname'),
@@ -622,6 +625,7 @@ function normalizeEvent(raw) {
   const e = typeof raw === 'object' && raw !== null ? /** @type {Record<string, unknown>} */ (raw) : {};
   return createEvent({
     id: typeof e.id === 'string' ? e.id : uuid(),
+    ...Object.fromEntries(localEvent.filter(k=>k.endsWith('Ids')?Array.isArray(e[k])&&e[k].every(v=>typeof v==='string'):typeof e[k]==='string').map(k=>[k,e[k]])),
     title: typeof e.title === 'string' ? e.title : '',
     narrativeDate: typeof e.narrativeDate === 'string' ? e.narrativeDate : '',
     startTime: typeof e.startTime === 'string' ? e.startTime : '',
@@ -795,12 +799,15 @@ export function validateWorkspace(raw) {
       return { ok: false, error: `Versión de esquema no soportada (${ver}). Actualiza Rinconcito narrativo.` };
     }
     const books = o.books.map(normalizeBook);
+    if (ver<8 && o.series?.length) throw new Error('Las series requieren el esquema 8.');
+    const series=validateSeries(o.series??[],books);
     const apRaw = o.authorProfile && typeof o.authorProfile === 'object' ? o.authorProfile : null;
     const authorProfile = normalizeAuthorProfile(apRaw);
     return {
       ok: true,
       workspace: {
-        schemaVersion: SCHEMA_VERSION,
+        schemaVersion: books.length || ver < 8 || series.length ? schemaFor(books, series) : SCHEMA_VERSION,
+        series,
         authorProfile,
         books,
       },
@@ -837,5 +844,5 @@ function normalizeAuthorProfile(raw) {
 export function migrateWorkspace(ws) {
   const books = (ws.books || []).map((bk) => normalizeBook(bk));
   const authorProfile = normalizeAuthorProfile(ws.authorProfile);
-  return { ...ws, schemaVersion: SCHEMA_VERSION, authorProfile, books };
+  return { ...ws, schemaVersion: SCHEMA_VERSION, authorProfile, books, series: ws.series??[] };
 }

@@ -1,3 +1,4 @@
+import { syncCatalog } from '../domain/series.js';
 import { uuid } from '../core/utils.js';
 import { createEmptyWorkspace, migrateWorkspace } from '../domain/models.js';
 
@@ -65,6 +66,7 @@ export function createWorkspaceRepository(indexedDB) {
    * @returns {Promise<void>}
    */
   async function saveWorkspace(workspace) {
+    for(const s of workspace.series||[])syncCatalog(s,workspace.books);
     const db = await openDatabase();
     return new Promise((resolve, reject) => {
       const tx = db.transaction(STORE, 'readwrite');

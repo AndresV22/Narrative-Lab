@@ -3,6 +3,7 @@
  */
 
 import { validateWorkspace, createEmptyAuthorProfile } from './models.js';
+import { membership, schemaFor, syncCatalog, validateSeries } from './series.js';
 import { deepClone, uuid } from '../core/utils.js';
 
 /** Nombre de la aplicación en metadatos de exportación */
@@ -17,7 +18,16 @@ export const EXPORT_FORMAT_VERSION = 1;
  */
 export function buildExportPayload(workspace) {
   return {
-    schemaVersion: workspace.schemaVersion,
+    schemaVersion: schemaFor(workspace.books, workspace.series),
+    ...(workspace.series?.length
+      ? {
+          series: workspace.series.map((s) => {
+            const snapshot = deepClone(s);
+            syncCatalog(snapshot, workspace.books);
+            return snapshot;
+          }),
+        }
+      : {}),
     authorProfile: workspace.authorProfile || createEmptyAuthorProfile(),
     books: workspace.books,
     exportedAt: new Date().toISOString(),
@@ -39,7 +49,9 @@ export function serializeWorkspace(workspace) {
  * @param {string} [filename]
  */
 export function downloadWorkspaceJson(workspace, filename = 'narrative-lab-workspace.json') {
-  const blob = new Blob([serializeWorkspace(workspace)], { type: 'application/json;charset=utf-8' });
+  const blob = new Blob([serializeWorkspace(workspace)], {
+    type: 'application/json;charset=utf-8',
+  });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -77,59 +89,68 @@ export function readJsonFile(file) {
  * @returns {import('../core/types.js').Workspace}
  */
 export function mergeWorkspaces(base, incoming) {
-  const map = new Map();
-  for (const b of base.books) map.set(b.id, deepClone(b));
+  const books = new Map(base.books.map((b) => [b.id, b]));
+  const series = new Map((base.series || []).map((s) => [s.id, s]));
   for (const b of incoming.books) {
-    if (map.has(b.id)) {
-      map.set(b.id, deepClone(b));
-    } else {
-      map.set(b.id, deepClone(b));
-    }
+    if (membership(base, b.id))
+      throw new Error(
+        'Este libro pertenece a una serie. Conserva ambas copias para proteger sus vínculos.'
+      );
+    books.set(b.id, deepClone(b));
   }
-  const authorProfile = incoming.authorProfile
-    ? deepClone(incoming.authorProfile)
-    : base.authorProfile
-      ? deepClone(base.authorProfile)
-      : createEmptyAuthorProfile();
+  for (const s of incoming.series || []) {
+    if (series.has(s.id))
+      throw new Error('Ya existe esa serie. Usa la opción de nuevos identificadores.');
+    series.set(s.id, deepClone(s));
+  }
+  return merged(base, incoming, [...books.values()], [...series.values()]);
+}
+function merged(base, incoming, books, series) {
+  validateSeries(series, books);
+  const local = base.authorProfile;
+  const profile = local && Object.values(local).some(Boolean) ? local : incoming.authorProfile;
   return {
-    schemaVersion: base.schemaVersion,
-    authorProfile,
-    books: Array.from(map.values()),
+    schemaVersion: schemaFor(books, series),
+    authorProfile: deepClone(profile || createEmptyAuthorProfile()),
+    books,
+    series,
   };
 }
 
-/**
- * Reasigna IDs de libros entrantes para evitar colisiones.
- * @param {import('../core/types.js').Workspace} base
- * @param {import('../core/types.js').Workspace} incoming
- */
-export function mergeWorkspacesKeepBoth(base, incoming) {
-  const existing = new Set(base.books.map((b) => b.id));
-  const books = [...base.books.map(deepClone)];
-  for (const b of incoming.books) {
-    let nb = deepClone(b);
-    if (existing.has(nb.id)) {
-      const oldId = nb.id;
-      nb.id = uuid();
-      // Actualizar referencias internas bookId en highlights
-      for (const h of [...(nb.highlights || []), ...(nb.editorComments || [])]) {
-        if (h.bookId === oldId) h.bookId = nb.id;
-      }
-    }
-    existing.add(nb.id);
-    books.push(nb);
-  }
-  const authorProfile = incoming.authorProfile
-    ? deepClone(incoming.authorProfile)
-    : base.authorProfile
-      ? deepClone(base.authorProfile)
-      : createEmptyAuthorProfile();
-  return { schemaVersion: base.schemaVersion, authorProfile, books };
+function remapBook(book, oldId, newId) {
+  book.id = newId;
+  for (const h of [...(book.highlights || []), ...(book.editorComments || [])])
+    if (h.bookId === oldId) h.bookId = newId;
+  for (const snapshot of book.snapshots || []) remapBook(snapshot.payload, oldId, newId);
 }
 
-/**
- * @param {unknown} raw
- */
+export function mergeWorkspacesKeepBoth(base, incoming) {
+  const books = [...base.books],
+    used = new Set(books.map((b) => b.id)),
+    ids = new Map();
+  for (const book of incoming.books) {
+    const copy = deepClone(book);
+    if (used.has(copy.id)) remapBook(copy, book.id, uuid());
+    ids.set(book.id, copy.id);
+    used.add(copy.id);
+    books.push(copy);
+  }
+  const series = [...(base.series || [])];
+  for (const s of deepClone(incoming.series || [])) {
+    if (series.some((other) => other.id === s.id)) s.id = uuid();
+    const replace = (id) => ids.get(id) ?? id;
+    for (const r of [
+      ...s.members,
+      ...s.excludedRefs,
+      ...s.links.map((l) => l.local),
+      ...s.catalog.map((e) => e.origin),
+    ])
+      if (r.bookId) r.bookId = replace(r.bookId);
+    for (const [k, list] of Object.entries(s.orders)) s.orders[k] = list.map(replace);
+    series.push(s);
+  }
+  return merged(base, incoming, books, series);
+}
 export function parseAndValidate(raw) {
   return validateWorkspace(raw);
 }

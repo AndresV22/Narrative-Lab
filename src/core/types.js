@@ -248,6 +248,7 @@
  * @property {number} schemaVersion
  * @property {AuthorProfile} authorProfile
  * @property {Book[]} books
+ * @property {ReturnType<typeof import('../domain/series.js').newSeries>[]} series
  */
 
 /**

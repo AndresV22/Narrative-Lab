@@ -6,6 +6,8 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
+En desarrollo · Los respaldos con series usan el esquema 8. [Compatibilidad e importación](docs/features/importacion/README.md).
+
 **1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. El fondo de escritura permanece fijo al desplazarte por el texto. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
 
 Puedes [comparar versiones de una escena](docs/features/versiones/README.md) y [vincular varios personajes a un evento](docs/features/linea-tiempo/README.md). Cada evento admite una fecha civil y otra narrativa a la vez. En el [mapa de relaciones](docs/features/mapa/README.md), las líneas entre personajes de una misma generación tienen carriles separados.

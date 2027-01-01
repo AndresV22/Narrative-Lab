@@ -196,14 +196,23 @@ export function renderTemplateModal(app, templates) {
  */
 export function renderImportModal(app) {
   const host = app.els.modalHost;
+  const incoming=app.pendingImport;
+  const books=Array.isArray(incoming?.books)?incoming.books:[];
+  const series=Array.isArray(incoming?.series)?incoming.series:[];
+  const conflicts=books.filter(b=>app.workspace.books.some(x=>x.id===b?.id));
+  const sameSeries=series.filter(s=>app.workspace.series.some(x=>x.id===s?.id));
+  const blocked=sameSeries.length||conflicts.some(b=>app.workspace.series.some(s=>s.members.some(m=>m.bookId===b.id)));
   host.innerHTML = `
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" data-imp-backdrop>
       <div class="max-w-md w-full rounded-xl border border-nl-border bg-nl-surface p-6" role="dialog" aria-modal="true" aria-labelledby="nl-imp-title">
         <h3 id="nl-imp-title" class="text-lg font-semibold text-white mb-2">Importar workspace</h3>
-        <p class="text-sm text-nl-muted mb-4">Elige si reemplazar todo o fusionar con los datos actuales.</p>
+        <p class="text-sm text-nl-muted mb-4">${books.length} libros · ${series.length} series. Al fusionar se conserva tu perfil si ya está configurado.</p>
+        ${conflicts.length||sameSeries.length?`<div class="mb-4 max-h-40 overflow-auto"><strong>Identificadores coincidentes</strong>
+        ${[...conflicts,...sameSeries].map(x=>'<p>'+escapeHtml(x.name||'Sin título')+'</p>').join('')}
+        <p>${blocked?'Hay vínculos de serie. Elige nuevos identificadores para conservar ambas versiones.':'Fusionar por id sustituye estos libros. Con nuevos ids conservarás las dos versiones.'}</p></div>`:'<p class="text-sm mb-4">Sin coincidencias de identificador.</p>'}
         <div class="flex flex-col gap-2">
           <button type="button" data-imp="replace" class="py-2 rounded-lg bg-red-500/20 text-red-300 border border-red-500/30 text-sm">Reemplazar todo</button>
-          <button type="button" data-imp="merge" class="py-2 rounded-lg bg-indigo-600 text-white text-sm">Fusionar (por id)</button>
+          <button type="button" data-imp="merge" ${blocked?'disabled':''} class="disabled:opacity-50 py-2 rounded-lg bg-indigo-600 text-white text-sm">Fusionar (por id)</button>
           <button type="button" data-imp="merge-new" class="py-2 rounded-lg border border-nl-border text-sm">Fusionar (nuevos ids si hay conflicto)</button>
           <button type="button" data-cancel class="text-sm text-nl-muted mt-2">Cancelar</button>
         </div>

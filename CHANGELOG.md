@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- Respaldos de series en esquema 8, lectura de esquemas anteriores y revisión de coincidencias antes de fusionar.
+
 - Eliminar una colección conserva sus libros, favoritos y otras colecciones.
 
 ## [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0) — 2027-01-01
