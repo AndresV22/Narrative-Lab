@@ -67,6 +67,7 @@ ${Object.entries(pages)
     if (page === app.state.series.page) {
       b.classList.add('bg-nl-raised');
       b.setAttribute('aria-current', 'page');
+      b.scrollIntoView?.({ block: 'nearest' });
     }
     b.onclick = () => enter(app, s, page);
   }

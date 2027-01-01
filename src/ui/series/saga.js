@@ -11,11 +11,11 @@ import { universeView } from './universe.js';
 export const sagaPages = {
   plan: ['Plan global', 'route', planView],
   threads: ['Cabos sueltos', 'bookmark', threadsView],
-  spoilers: ['Control de spoilers', 'eye-slash', readerView],
   review: ['Continuidad', 'shield-halved', reviewView],
+  spoilers: ['Control de spoilers', 'eye-slash', readerView],
   stats: ['Estadísticas', 'chart-simple', statsView],
-  documents: ['Exportar', 'file-arrow-down', documentView],
   search: ['Buscar en la serie', 'magnifying-glass', searchView],
+  documents: ['Exportar', 'file-arrow-down', documentView],
   universe: ['Universo', 'globe', universeView],
 };
 export function renderSaga(ctx, main) {

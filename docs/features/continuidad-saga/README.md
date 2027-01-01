@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#continuidad-de-la-saga) · [Todas las funciones](../README.md)
 
-En una serie, abre **Continuidad**. Se comparan las fechas de sucesos vinculados. Para otras comprobaciones pulsa **Registrar hecho**. Selecciona la ficha y el origen. Usa una fecha exacta o elige una escena fechada.
+En una serie, abre **Continuidad**. Se comparan las fechas de sucesos vinculados. Si el mismo personaje está vinculado o narra escenas en dos lugares distintos a la misma hora, verás un aviso. Pulsa **Ver contexto** para leer las fuentes. Para otras comprobaciones pulsa **Registrar hecho**. Selecciona la ficha y el origen. Usa una fecha exacta o elige una escena fechada.
 
 - Para la edad, indica cuántos años tiene el personaje en esa fecha. Necesita una fecha de nacimiento.
 - Para estados, relaciones y objetos, registra valores excluyentes con hora. En una regla compara el valor permitido con la acción observada. En un viaje indica los minutos mínimos al registrar el destino.

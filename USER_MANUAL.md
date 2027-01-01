@@ -208,7 +208,7 @@ En **Cabos sueltos → Nuevo cabo**, registra una pista, promesa, profecía o se
 
 ### Continuidad de la saga
 
-En una serie, abre **Continuidad**. Se comparan las fechas de sucesos vinculados. Para otras comprobaciones pulsa **Registrar hecho**. Selecciona la ficha y el origen. Usa una fecha exacta o elige una escena fechada.
+En una serie, abre **Continuidad**. Se comparan las fechas de sucesos vinculados. Si el mismo personaje está vinculado o narra escenas en dos lugares distintos a la misma hora, verás un aviso. Pulsa **Ver contexto** para leer las fuentes. Para otras comprobaciones pulsa **Registrar hecho**. Selecciona la ficha y el origen. Usa una fecha exacta o elige una escena fechada.
 
 - Para la edad, indica cuántos años tiene el personaje en esa fecha. Necesita una fecha de nacimiento.
 - Para estados, relaciones y objetos, registra valores excluyentes con hora. En una regla compara el valor permitido con la acción observada. En un viaje indica los minutos mínimos al registrar el destino.
@@ -218,7 +218,7 @@ En **Hechos**, revisa las fuentes y los datos insuficientes. La revisión depend
 
 ### Control de spoilers
 
-En la serie, entra en **Control de spoilers → Aprobar texto**. Selecciona la fuente y la primera entrega desde la que se puede compartir. Escribe un título y una redacción seguros. Por ejemplo, para el campo Ocupación de Clara puedes aprobar «Aprendiz» desde el primer libro y «Capitana» desde el tercero.
+En la serie, entra en **Control de spoilers → Aprobar texto**. Selecciona la fuente, abre **Consultar el original privado** y elige la primera entrega desde la que se puede compartir. Escribe un título y una redacción seguros. Por ejemplo, para el campo Ocupación de Clara puedes aprobar «Aprendiz» desde el primer libro y «Capitana» desde el tercero.
 
 - Pulsa una portada para ver solo la última versión aprobada de cada campo hasta esa entrega incluida. El corte sigue el orden de publicación. El plan y los cabos privados se ocultan. Si cambia la fuente o el orden, comprueba las versiones que requieren revisión.
 - Para cambiar el límite, pulsa **Hasta el libro** en la parte superior. **Vista de autor** recupera los datos privados. El corte sirve para preparar documentos dentro de la serie. Al salir vuelves al espacio privado. No entregues el dispositivo ni un respaldo JSON a quien deba ver únicamente lo aprobado.

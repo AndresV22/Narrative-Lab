@@ -1,3 +1,4 @@
+import { htmlToPlainText } from '../../narrative/export.js';
 import { uuid } from '../../core/utils.js';
 import { display } from '../../domain/catalog.js';
 import { predicates, subjectKinds } from '../../domain/saga.js';
@@ -131,9 +132,9 @@ export function reviewView(ctx) {
               ? 'Aquí aparecerán los avisos justificados.'
               : 'Sin avisos pendientes. Registra hechos del mismo personaje para contrastarlos.'
           )
-        : `<div class="grid split"><div class="stack choices">${list.map((a, i) => `<button data-sg="pick:${i}" class="${a === r ? 'active' : ''}">${ic('triangle-exclamation')}<div class="grow"><small>${predicates[a.ruleId] || 'Fecha'}</small><h3>${esc(a.title)}</h3><p>${esc(a.pair.map((x) => x.book.name).join(' · '))}</p></div>${ic('chevron-right')}</button>`).join('')}</div>
+        : `<div class="grid split"><div class="stack choices">${list.map((a, i) => `<button data-sg="pick:${i}" class="${a === r ? 'active' : ''}">${ic('triangle-exclamation')}<div class="grow"><small>${predicates[a.ruleId] || (a.ruleId === 'simultaneous' ? 'Ubicación' : 'Fecha')}</small><h3>${esc(a.title)}</h3><p>${esc([...new Set(a.pair.map((x) => x.book.name))].join(' · '))}</p></div>${ic('chevron-right')}</button>`).join('')}</div>
  <section class="panel"><div class="eyebrow">${r.exception ? 'Excepción intencionada' : 'Posible contradicción'}</div><h2 class="mt">${esc(r.title)}</h2><p>${r.message}</p>
- ${r.pair.map((x) => `<article class="excerpt"><div class="flex">${cover(x.book, books.indexOf(x.book), 'mini')}<div><h3>${esc(x.book.name)}</h3><small>${esc(x.detail)}</small></div></div><div class="note">${esc(x.value)} · ${esc(x.note || x.book.name)}</div></article>`).join('')}
+ ${r.pair.map((x) => `<article class="excerpt"><div class="flex">${cover(x.book, books.indexOf(x.book), 'mini')}<div><h3>${esc(x.book.name)}</h3><small>${esc(x.detail)}</small></div></div><div class="note">${esc(x.value)}${x.note ? ' · ' + esc(x.note) : ''}</div></article>`).join('')}
  ${r.exception ? hint(r.exception.reason) : ''}<div class="row mt">${btn(r.exception ? 'Volver a revisar' : 'Marcar como intencionado', 'except', 'check', 'main') + btn('Ver contexto', 'context', 'book-open')}</div></section></div>`) +
     (unknown.length
       ? `<p class="mt">Hechos con datos insuficientes · ${unknown.length}. Consulta Hechos.</p>`
@@ -148,7 +149,7 @@ export function reviewView(ctx) {
       if (a === 'rules')
         dialog(
           'Qué se revisa',
-          '<p>Se contrastan fechas de un mismo suceso vinculado. Para otras comprobaciones registra hechos con la misma ficha y fechas comparables.</p><p>Por ejemplo, registra cuándo Clara usa una clave y cuándo la aprende. Las edades usan la fecha de nacimiento. Para estados, objetos, relaciones o reglas se comparan valores excluyentes a la misma hora. Para viajes, indica la duración mínima al llegar.</p><p>Los calendarios necesitan una equivalencia para cruzarse. Una frase aislada no acredita una contradicción.</p>'
+          '<p>Se contrastan fechas del mismo suceso y ubicaciones simultáneas de un personaje vinculado o con punto de vista en dos libros. Para otras comprobaciones registra hechos con la misma ficha y fechas comparables.</p><p>Por ejemplo, registra cuándo Clara usa una clave y cuándo la aprende. Las edades usan la fecha de nacimiento. Para estados, objetos, relaciones o reglas se comparan valores excluyentes a la misma hora. Para viajes, indica la duración mínima al llegar.</p><p>Los calendarios necesitan una equivalencia para cruzarse. Una frase aislada no acredita una contradicción.</p>'
         );
       if (a === 'context')
         dialog(
@@ -156,7 +157,7 @@ export function reviewView(ctx) {
           r.pair
             .map(
               (x) =>
-                `<h3>${esc(x.book.name)}</h3><p>${esc(x.detail)} · ${esc(x.value)}</p><p>${esc(x.note)}</p>`
+                `<h3>${esc(x.book.name)}</h3><p>${esc(x.detail)} · ${esc(x.value)}</p><p>${esc(x.note)}</p><p class="note whitespace-pre-wrap">${esc(htmlToPlainText(x.context || ''))}</p>`
             )
             .join('')
         );

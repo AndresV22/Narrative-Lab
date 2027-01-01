@@ -1,7 +1,7 @@
 import { normalizeSearch } from '../../core/utils.js';
 import { metrics, searchIndex } from '../../narrative/saga-insights.js';
 import { display } from '../../domain/catalog.js';
-import { btn, ic, esc, seg, tag, cover, title, select, dialog } from './shared.js';
+import { ic, esc, seg, tag, cover, title, select, dialog } from './shared.js';
 const fmt = (n) => n.toLocaleString('es-ES', { useGrouping: 'always' });
 const minutes = (n) => Math.floor(n / 60) + ' h ' + String(n % 60).padStart(2, '0') + ' min';
 const time = (ms) => (ms == null ? 'Sin registro' : minutes(Math.round(ms / 60000)));

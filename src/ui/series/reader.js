@@ -1,3 +1,5 @@
+import { readerSource } from '../../domain/saga-reader.js';
+import { htmlToPlainText } from '../../narrative/export.js';
 import { uuid } from '../../core/utils.js';
 import { display } from '../../domain/catalog.js';
 import { approval, currentApproval, targetKey } from '../../domain/saga-reader.js';
@@ -65,6 +67,7 @@ function edit(ctx, r) {
       'Escribe únicamente lo que se puede compartir. Para una ficha, cada campo puede tener varias versiones. Una nueva versión sustituye a la anterior desde el libro indicado.'
     ) +
       choice('target', 'Origen', opts, String(current)) +
+      '<details data-origin><summary>Consultar el original privado</summary><p class="whitespace-pre-wrap" style="max-height:10rem;overflow:auto"></p></details>' +
       choice('from', 'Visible desde', visible, r?.visibleFromBookId) +
       field('field', 'Campo', r?.field || 'Resumen', true) +
       field('title', 'Título para lectores', r?.title, true) +
@@ -106,6 +109,19 @@ function edit(ctx, r) {
   const origin = d.querySelector('[name=target]');
   const update = () => {
     const t = pairs[origin.value][1];
+    const source = readerSource(s, plan, books, t);
+    const lines = source && typeof source === 'object' ? Object.values(source) : [source];
+    d.querySelector('[data-origin] p').textContent =
+      lines
+        .filter(Boolean)
+        .map((v) => htmlToPlainText(String(v)))
+        .join('\n') || 'Aún sin texto.';
+    const from = d.querySelector('[name=from]');
+    const earliest = books.findIndex(
+      (b) => b.id === (t.bookId || slots.find((v) => t.kind === 'slot' && v.id === t.id)?.bookId)
+    );
+    for (const option of from.options) option.disabled = option.index < earliest;
+    if (from.selectedIndex < earliest) from.selectedIndex = earliest;
     d.querySelector('[name=date]').parentElement.hidden = !s.catalog.some(
       (e) => e.id === t.id && t.kind === 'entry' && e.kind === 'event'
     );
@@ -143,7 +159,7 @@ export function readerView(ctx) {
       reader || !books.length ? '' : btn('Aprobar texto', 'approve', 'plus', 'main')
     ) +
     `<div class="panel"><div class="eyebrow">Orden de publicación</div><div class="cuts">${cards.join('')}</div><p>El corte incluye la entrega elegida. Las precuelas se muestran cuando se publican, aunque ocurran antes.</p></div>
- <div class="grid top"><section class="panel"><div class="eyebrow">${reader ? 'Vista previa' : 'Versiones para lectores'}</div>
+ <div class="grid top" style="align-items:start"><section class="panel"><div class="eyebrow">${reader ? 'Vista previa' : 'Versiones para lectores'}</div>
  ${entries.map((e, i) => `<div class="line"><div class="grow">${reader ? bookLabel(e.index) : tag(currentApproval(ctx, e) ? books.find((b) => b.id === e.visibleFromBookId).name + ' · ' + e.field : 'Requiere revisión')}<h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div>${reader ? '' : icon('pen', 'approve:' + i, 'Editar versión')}</div>`).join('') || '<p>' + (!books.length ? 'Añade una entrega para empezar.' : reader ? 'Sin material aprobado para este límite.' : 'Pulsa Aprobar texto para preparar una ficha, un objetivo o un fragmento.') + '</p>'}</section>
  <section class="panel"><h2>${esc(ctx.audience)}</h2><p>El límite se aplica a las vistas de planificación, las búsquedas de la serie, las estadísticas y los documentos. Al salir de la serie vuelves a tu biblioteca privada.</p><hr>
  ${hint('El JSON conserva secretos, notas e historial. Compártelo solo con personas de confianza.')}<div class="row mt">${btn('Preparar documento', 'documents', 'file-arrow-down', 'main')}</div></section></div>`;

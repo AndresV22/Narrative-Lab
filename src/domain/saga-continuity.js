@@ -4,6 +4,8 @@ import { display } from './catalog.js';
 import { predicates, sourceItem } from './saga.js';
 
 const warnings = {
+  simultaneous:
+    'El personaje figura en lugares distintos a la misma hora. Revisa la escena o la identidad de los lugares.',
   date: 'Las fechas del mismo suceso difieren o el final precede al inicio.',
   age: 'La edad declarada no coincide con la fecha de nacimiento.',
   state: 'Dos estados excluyentes coinciden en el tiempo.',
@@ -33,6 +35,11 @@ export function reviewSaga({ s, plan, index, books }) {
         ...[a, b].map((x) => [
           x.id,
           x.value,
+          x.originalValue,
+          x.at?.slotId,
+          x.at?.source?.id,
+          x.at?.source?.chapterId,
+          x.note,
           x.group,
           x.day,
           x.from,
@@ -55,6 +62,52 @@ export function reviewSaga({ s, plan, index, books }) {
       exception,
     });
   }
+  // Solo la misma identidad con presencia explícita y hora conocida permite cruzar escenas.
+  for (const entry of index.list.filter((e) => e.kind === 'character')) {
+    const visits = [];
+    for (const { book, item } of entry.rows) {
+      const slot = plan.slots.find((v) => v.bookId === book.id);
+      const present = new Set(
+        (book.relationships || [])
+          .filter((r) => !r.disabled && r.type === 'character_scene' && r.from?.id === item.id)
+          .map((r) => r.to.id)
+      );
+      for (const ch of book.chapters || [])
+        for (const scene of ch.scenes) {
+          if (
+            !scene.placeId ||
+            !(scene.povId === item.id || present.has(scene.id)) ||
+            ['dream', 'memory'].includes(scene.temporalType)
+          )
+            continue;
+          const place = index.find(book.id, { kind: 'place', id: scene.placeId });
+          if (!place) continue;
+          const time = pos(
+            { ...scene, dateLabel: scene.storyDate, startTime: scene.storyTime },
+            book
+          );
+          if (time.from === null) continue;
+          const row = {
+            ...time,
+            book,
+            id: JSON.stringify([slot.id, ch.id, scene.id]),
+            detail: [ch.title, scene.title, scene.storyDate, scene.storyTime].join(' · '),
+            value: display(place),
+            originalValue: place.id,
+            context: scene.content,
+          };
+          for (const prev of visits)
+            if (
+              prev.book !== book &&
+              prev.originalValue !== place.id &&
+              prev.value !== row.value &&
+              overlaps(prev, row)
+            )
+              issue('simultaneous', entry, prev, row);
+          visits.push(row);
+        }
+    }
+  }
   for (const entry of index.list.filter((e) => e.kind === 'event')) {
     const rows = [];
     for (const { book, item } of entry.rows) {
@@ -64,6 +117,7 @@ export function reviewSaga({ s, plan, index, books }) {
         id: 'event:' + plan.slots.find((v) => v.bookId === book.id)?.id + ':' + item.id,
         value: item.dateLabel,
         detail: item.title,
+        context: item.content,
         ...pos(item, book),
       };
       if (!Number.isFinite(row.day) || item.precision === 'approximate') continue;
@@ -101,6 +155,8 @@ export function reviewSaga({ s, plan, index, books }) {
     const row = {
       ...f,
       ...time,
+      originalValue: f.value,
+      context: src?.content || src?.description,
       book,
       entry,
       value,
@@ -127,7 +183,7 @@ export function reviewSaga({ s, plan, index, books }) {
       const birth =
         entry.rows.find((x) => x.book === book)?.item.birthDate || entry.common.birthDate;
       const date =
-        row.group === 'civil'
+        row.group === 'civil' && Math.abs(row.day) <= 100000000
           ? new Date(row.day * 86400000).toISOString().slice(0, 10)
           : ev.dateLabel;
       const cal = calendars.get(book.id);
@@ -174,12 +230,15 @@ export function reviewSaga({ s, plan, index, books }) {
         const b = rows[j];
         if (b.from === null) continue;
         if (a.predicate === 'location') {
-          if (a.value !== b.value && b.from - a.until < Number(b.min || 0))
+          if (
+            a.originalValue !== b.originalValue &&
+            (b.from === a.from || b.from - a.until < Number(b.min || 0))
+          )
             issue('location', a.entry, a, b);
           break;
         }
         if (b.from > a.until) break;
-        if (a.value === b.value || !overlaps(a, b)) continue;
+        if (a.originalValue === b.originalValue || !overlaps(a, b)) continue;
         if (['action', 'rule'].includes(a.predicate)) {
           if (a.predicate !== b.predicate) issue('rule', a.entry, a, b);
         } else issue(a.predicate, a.entry, a, b);

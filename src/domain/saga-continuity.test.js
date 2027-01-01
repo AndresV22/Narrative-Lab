@@ -77,3 +77,36 @@ it('señala fechas distintas de un suceso común', () => {
   }));
   expect(review().issues[0].ruleId).toBe('date');
 });
+it('detecta una presencia simultánea entre libros sin confundir recuerdos', () => {
+  const { books, entry } = sample();
+  entry.rows = books.map((book, i) => {
+    book.chapters = [
+      {
+        id: 'a',
+        title: 'Capítulo',
+        scenes: [
+          {
+            id: 's',
+            title: 'Luz',
+            povId: 'p',
+            placeId: 'l',
+            storyDate: '12/10/1986',
+            storyTime: '21:00',
+            temporalType: i ? 'present' : '',
+          },
+        ],
+      },
+    ];
+    return { book, item: { id: 'p' } };
+  });
+  const index = { list: [entry], find: (id) => ({ id, kind: 'place', common: { name: id } }) };
+  const ctx = {
+    books,
+    index,
+    s: { equivalences: [] },
+    plan: { facts: [], exceptions: [], slots: books.map((b) => ({ bookId: b.id, id: b.id })) },
+  };
+  expect(reviewSaga(ctx).issues[0].ruleId).toBe('simultaneous');
+  books[1].chapters[0].scenes[0].temporalType = 'dream';
+  expect(reviewSaga(ctx).issues).toHaveLength(0);
+});

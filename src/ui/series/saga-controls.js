@@ -60,7 +60,7 @@ export function pointInput(ctx, key, title, at, optional = false, real = false) 
   );
   return {
     html,
-    get: (v) => list[Number(v[key]?.slice(1) || (v[key] === 'p0' ? '0' : '-1'))]?.point,
+    get: (v) => (v[key] ? list[Number(v[key].slice(1))]?.point : undefined),
   };
 }
 export function sourceText(ctx, point) {
