@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
+import { importBooks } from './import-books.js';
 const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
 
 async function book(page) {
@@ -245,10 +246,51 @@ test('capítulo, escena y exportación identifican los campos antes de recargar'
   await expect(goal).toHaveValue('Descubrir quién encendió el faro.');
 });
 
+test('Escaleta muestra Palabras completa al abrir y ordenar sin desplazar la tabla', async ({ page }) => {
+  await page.setViewportSize({ width: 1470, height: 780 });
+  await importBooks(page, [{
+    id: 'marte', name: 'Ecos de Marte',
+    characters: [{ id: 'clara', name: 'Clara', paternalSurname: 'Vidal' }],
+    places: [{ id: 'islote', name: 'El islote de las mareas' }],
+    chapters: [{
+      id: 'puerto', title: 'El puerto',
+      scenes: [{ id: 's1', title: 'La señal' }, { id: 's2', title: 'La llegada' }],
+    }],
+  }]);
+  await page.click('[data-lib-open=marte]');
+  await page.click('[data-nav=chapters]');
+  await page.click('[data-mode=outline]');
+  await page.evaluate(() => document.fonts.ready);
+  const table = page.locator('.nl-table-wrap');
+  const words = table.locator('[data-sort=words]');
+  async function checkColumns() {
+    // Medir antes de dar foco. Al tabular se corrige automáticamente el desplazamiento.
+    const visible = await table.evaluate((wrap) => {
+      const button = wrap.querySelector('[data-sort=words]');
+      const actions = wrap.querySelector('th:last-child');
+      const rect = button.getBoundingClientRect();
+      return wrap.scrollLeft === 0 && wrap.scrollWidth <= wrap.clientWidth + 1 &&
+        (!actions.getClientRects().length || rect.right <= actions.getBoundingClientRect().left);
+    });
+    expect(visible).toBe(true);
+  }
+  await checkColumns();
+  await words.click();
+  await expect(words).toContainText('Palabras ↑');
+  for (const width of [1470, 1280, 1152, 1140, 1022, 960]) {
+    await page.setViewportSize({ width, height: 664 });
+    await checkColumns();
+  }
+});
+
 test('Escaleta mantiene el foco fuera de la columna fija en ambos sentidos', async ({page}) => {
   await book(page);
   await page.click('[data-nav=chapters]');
   await page.click('[data-mode=outline]');
+  await page.click('.nl-plan-bar summary');
+  await page.check('.nl-columns [value=summary]');
+  await page.check('.nl-columns [value=objective]');
+  await page.click('.nl-plan-bar summary');
   for (const width of [1152, 1440]) {
     await page.setViewportSize({width, height:720});
     const table = page.locator('.nl-table-wrap');

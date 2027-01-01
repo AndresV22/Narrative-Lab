@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#escaleta-y-csv) · [Todas las funciones](../../../docs/features/README.md)
 
-Cuando falta ancho, cada fila se presenta como una ficha. El estado y las acciones tienen etiquetas independientes. Los botones de la cabecera siguen ordenando las filas.
+La Escaleta ajusta las seis columnas iniciales al espacio disponible para que puedas ver el recuento de palabras junto a las acciones. Cuando falta ancho, cada fila se presenta como una ficha. El estado y las acciones tienen etiquetas independientes. Los botones de la cabecera siguen ordenando las filas.
 
 Usa **Capítulos y escenas → Escaleta** para comparar filas sin abrir cada ficha. Avanza con Tab o retrocede con Mayús + Tab. La tabla se desplaza para que Acciones no tape el campo seleccionado.
 

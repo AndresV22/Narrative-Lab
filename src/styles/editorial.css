@@ -499,7 +499,30 @@
   right: 0;
   border-left: var(--edge);
 }
-@container (max-width:720px) {
+/* Reservar espacio para Palabras y Acciones antes de desplazar la tabla. */
+@container (width > 52rem) {
+  .nl-table-wrap :is(th, td) {
+    padding-inline: 0.32rem;
+  }
+  .nl-organize .nl-table-wrap tr button {
+    padding-inline: 0.35rem;
+  }
+  .nl-table-wrap input[data-cell] {
+    width: 100%;
+    min-width: 6rem;
+  }
+  .nl-table-wrap select[data-cell] {
+    max-width: 10cqi;
+  }
+  .nl-table-wrap select.nl-state {
+    max-width: 8.5rem;
+  }
+  .nl-table-wrap td[data-column]:not(:last-child) {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+@container (width <= 52rem) {
   .nl-table-wrap :is(table, tbody) {
     display: block;
   }
