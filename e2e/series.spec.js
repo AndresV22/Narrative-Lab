@@ -16,6 +16,15 @@ const books = ['La señal del faro', 'Cartas a la deriva', 'Antes de la niebla']
     },
     { id: 'p', name: ['Tomás', 'Ivo', 'Mara'][i] },
   ],
+  relationships: [
+    {
+      id: 'r',
+      type: 'character_character',
+      from: { kind: 'character', id: 'c' },
+      to: { kind: 'character', id: 'p' },
+      description: ['Padre', 'Capitán', 'Amiga'][i],
+    },
+  ],
   places: [{ id: 'l', name: ['Faro del Estrecho', 'Isla Sur', 'Puerto Gris'][i] }],
   events: [
     {
@@ -107,4 +116,47 @@ test('órdenes, protección, lectura, respaldo y separación', async ({ page: p 
   await click(p, 'delete');
   await submit(p);
   await expect(p.locator('[data-volume]')).toHaveCount(3);
+});
+test('catálogo, homónimos, cambios locales y comunes, mapa y persistencia', async ({
+  page: p,
+}, info) => {
+  await setup(p);
+  await nav(p, 'catalog');
+  for (let i = 0; i < 2; i++) {
+    await click(p, 'match');
+    await expect(p.locator('dialog[open] [value=separate]')).toBeChecked();
+    await p.check('dialog[open] [value=link]');
+    await submit(p);
+  }
+  await p.fill('[name=filter]', 'Clara');
+  await expect(p.locator('tbody tr:visible')).toHaveCount(1);
+  await click(p, 'compare:0');
+  for (const [i, job] of ['Cartógrafa', 'Jefa de expedición'].entries()) {
+    await click(p, 'local:' + i);
+    await p.fill('dialog[open] [name=occupation]', job);
+    await submit(p);
+  }
+  await expect(p.locator('thead .cover')).toHaveCount(2);
+  await expect(p.locator('thead select')).toHaveCount(2);
+  await p.screenshot({ path: info.outputPath('evolucion.png') });
+  await click(p, 'shared:0');
+  await p.fill('dialog[open] [name=birthPlace]', 'El faro');
+  await p.check('dialog[open] [name=target][value="1"]');
+  await submit(p);
+  await p.click('dialog[open] button:text("Aplicar cambios")');
+  await nav(p, 'map');
+  await p.screenshot({ path: info.outputPath('mapa.png') });
+  await nav(p, 'backup');
+  await click(p, 'export');
+  const ws = await download(p);
+  expect(ws.books.map((b) => b.characters[0].birthPlace)).toEqual([
+    'Puerto Gris',
+    'El faro',
+    'Puerto Gris',
+  ]);
+  await p.reload();
+  await click(p, 'series:0');
+  await nav(p, 'evolution');
+  await expect(p.locator('tbody')).toContainText('Jefa de expedición');
+  await expect(p.locator('tbody')).toContainText('Cartógrafa');
 });

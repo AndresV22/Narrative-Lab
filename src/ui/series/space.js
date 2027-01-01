@@ -32,10 +32,15 @@ import {
 } from './shared.js';
 import { addVolume, editSeries } from './library.js';
 
+import { catalogIndex, candidates } from '../../domain/catalog.js';
+import { catalogView, catalogActions, catalogSummary } from './catalog.js';
 const pages = {
   home: ['Inicio de la serie', 'house'],
   books: ['Entregas', 'book-open'],
   notes: ['Sinopsis y notas', 'feather-pointed'],
+  catalog: ['Catálogo común', 'book-atlas'],
+  evolution: ['Evolución', 'route'],
+  map: ['Mapa conjunto', 'diagram-project'],
   backup: ['Respaldos JSON', 'file-arrow-down'],
   settings: ['Configuración', 'gear'],
 };
@@ -95,7 +100,7 @@ export function renderSeries(app, s) {
     state = app.state.series,
     main = app.els.main;
   const { page, order = 'publication', topic = 'synopsis', scope = 0 } = state;
-  syncCatalog(s, ws.books);
+  const index = catalogIndex(s, syncCatalog(s, ws.books));
   const map = new Map(ws.books.map((b) => [b.id, b]));
   const books = s.orders[order].map((id) => map.get(id));
   const locked = (b) => protectedBook(ws, b.id);
@@ -113,6 +118,7 @@ export function renderSeries(app, s) {
     .join('');
   const tabs = { synopsis: 'Sinopsis', rules: 'Reglas generales', notes: 'Notas' };
   const rows = s[topic];
+  const ctx = { s, books, locked, go, save, state, index, matches: candidates(s, index.list) };
   let content = '';
   if (page === 'home') {
     content =
@@ -123,6 +129,9 @@ export function renderSeries(app, s) {
       ) +
       `<div class="between top mb"><div class="row"><h2>Entregas</h2>${tag(books.length + ' ' + (books.length === 1 ? 'libro' : 'libros'))}</div>${btn('Gestionar orden', 'go:books', 'arrow-right', 'link')}</div>${cards ? `<div class="grid books">${cards}</div>` : empty}`;
   }
+  if (page === 'home')
+    content += `<div class="grid top">${catalogSummary(index, ctx.matches)}</div>`;
+  if (['catalog', 'map', 'evolution'].includes(page)) content = catalogView(ctx);
   if (page === 'books') {
     content =
       title(
@@ -209,7 +218,9 @@ export function renderSeries(app, s) {
   root
     .querySelectorAll('[name=scope]')
     .forEach((el) => (el.onchange = () => go('backup', { scope: Number(el.value) })));
+  const catalogAction = catalogActions(ctx, root);
   bind(root, (a, x) => {
+    catalogAction(a, x);
     const i = Number(x),
       b = books[i];
     if (a === 'library') app.closeBook();

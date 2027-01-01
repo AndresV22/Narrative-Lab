@@ -1,3 +1,4 @@
+import {protectedBook} from './series.js';
 import { uuid } from '../core/utils.js';
 
 export function archive(ws, book, chapter, scene) {
@@ -26,6 +27,7 @@ export function archive(ws, book, chapter, scene) {
 }
 
 export function restore(ws, entry) {
+  if(entry.bookId&&protectedBook(ws,entry.bookId))throw new Error('Desprotege la entrega antes de restaurar contenido.');
   const book = ws.books.find((b) => b.id === entry.bookId);
   const chapter = book?.chapters.find((c) => c.id === entry.chapterId);
   const list = entry.chapterId ? chapter?.scenes : entry.bookId ? book?.chapters : ws.books;

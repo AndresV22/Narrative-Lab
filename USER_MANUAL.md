@@ -14,6 +14,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Recorrido de primeros pasos](#recorrido-de-primeros-pasos)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
 - [Series y entregas](#series-y-entregas)
+- [Catálogo y evolución](#catálogo-y-evolución)
 - [Inicio del libro](#inicio-del-libro)
 - [Fondos personalizados](#fondos-personalizados)
 - [Perfil de autor](#perfil-de-autor)
@@ -199,6 +200,16 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 - En **Respaldos JSON**, revisa la exportación de la serie completa o elige **Libro autónomo**. La copia autónoma incluye las fichas del libro y convierte los campos nuevos en una nota compatible con 1.8.0. Para recuperar los vínculos necesitas la serie completa.
 
 **Antes de separar o eliminar**, descarga la serie. En **Entregas → ••• → Separar de la serie**, el libro vuelve a ser independiente y editable, con sus fichas e historial. En **Configuración → Eliminar serie**, se conservan todos los libros y se pierden los vínculos, los órdenes y el material exclusivo de la serie.
+
+### Catálogo y evolución
+
+Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lugares, objetos, relaciones, reglas y sucesos. Busca una ficha por nombre y revisa su procedencia.
+
+1. Pulsa **coincidencias por revisar** si dos entregas tienen fichas con el mismo nombre. Elige **Mantenerlas separadas** si son homónimos o **Vincular con la primera ficha** si son la misma. Vincular conserva los datos locales.
+2. En **Ver ficha**, elige otra entrega y pulsa **Reutilizar ficha**. Se crea una copia local vinculada con los datos comunes. Para una relación, primero incorpora sus dos extremos. **Retirar** desvincula la participación y conserva ambas fichas.
+3. En **Evolución**, elige un personaje y dos libros. **Editar solo aquí** permite que Clara sea cartógrafa a los 24 años y capitana a los 27. Puedes indicar su residencia y situación. Las relaciones proceden de cada libro.
+4. Con **Editar datos comunes**, marca solo las entregas a actualizar y revisa los valores anteriores antes de confirmar. Las entregas protegidas quedan fuera. Un cambio local nunca se propaga por su cuenta.
+5. En **Mapa conjunto**, elige una ficha central. Pulsa una conexión para consultar su procedencia o un nombre de la lista inferior para cambiar el centro.
 
 ### Inicio del libro
 

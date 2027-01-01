@@ -26,15 +26,15 @@ export const seg = (list, active, key, c = 'seg') =>
     .map(([k, t]) => btn(t, key + ':' + k, '', k === active ? 'active' : ''))
     .join('')}</div>`;
 export const tbl = (head, body) =>
-  `<div class="panel table"><table><thead><tr>${head.map((t) => `<th>${esc(t)}</th>`).join('')}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  `<div class="panel table"><table><thead><tr>${head.map((t) => `<th>${t}</th>`).join('')}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((x) => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 export const field = (name, t, v = '', required = false, area = false) =>
   `<label class="field">${esc(t)}${area ? `<textarea name="${name}" ${required ? 'required' : ''}>${esc(v)}</textarea>` : `<input name="${name}" value="${esc(v)}" ${required ? 'required' : ''}>`}</label>`;
 const cloth = ['#154448', '#643744', '#273859', '#74512f'];
 export function cover(b, i = 0, c = '') {
-  return `<div class="cover ${c}" style="--cloth:${cloth[i % 4]}">${safePicture(b.coverImageDataUrl) ? `<img class="custom" alt="" src="${b.coverImageDataUrl}">` : art(i) + `<div>${esc(b.name)}<span>${esc(b.author)}</span></div>`}</div>`;
+  return `<div class="cover ${c}" style="--cloth:${cloth[i % 4]}">${safePicture(b.coverImageDataUrl) ? `<img class="custom" alt="" src="${esc(b.coverImageDataUrl)}">` : art(i) + `<div>${esc(b.name)}<span>${esc(b.author)}</span></div>`}</div>`;
 }
 export function hero(s, buttons, library = false) {
-  return `<div class="hero">${safePicture(s.coverImageDataUrl) ? `<img class="art custom" alt="" src="${s.coverImageDataUrl}">` : art(0, true)}<div class="eyebrow">${library ? 'Serie · ' + s.members.length + ' entregas' : esc([s.category || 'Serie', s.status].join(' · '))}</div><h1>${esc(s.name)}</h1><p>${esc(library ? s.author : s.description || s.author)}</p><div class="row">${buttons}</div></div>`;
+  return `<div class="hero">${safePicture(s.coverImageDataUrl) ? `<img class="art custom" alt="" src="${esc(s.coverImageDataUrl)}">` : art(0, true)}<div class="eyebrow">${library ? 'Serie · ' + s.members.length + ' entregas' : esc([s.category || 'Serie', s.status].join(' · '))}</div><h1>${esc(s.name)}</h1><p>${esc(library ? s.author : s.description || s.author)}</p><div class="row">${buttons}</div></div>`;
 }
 export function dialog(t, body, cta, save) {
   const d = document.createElement('dialog');
@@ -56,7 +56,8 @@ export function dialog(t, body, cta, save) {
           return;
         }
       }
-    e.submitter.disabled = true;
+    const submit = e.submitter || form.querySelector('[type=submit]');
+    submit.disabled = true;
     try {
       if ((await save(values, form)) !== false) d.close();
     } catch (err) {
@@ -64,7 +65,7 @@ export function dialog(t, body, cta, save) {
       p.hidden = false;
       p.textContent = err.message;
     } finally {
-      e.submitter.disabled = false;
+      submit.disabled = false;
     }
   };
   document.body.append(d);

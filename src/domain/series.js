@@ -136,6 +136,12 @@ export function validateSeries(list, books) {
     ids(s.catalog.map((e) => e.id));
     const entries = new Map(s.catalog.map((e) => [e.id, e]));
     const available = records(s, books);
+    check(
+      Array.isArray(s.distinct ?? []) &&
+        (s.distinct ?? []).every(
+          (pair) => Array.isArray(pair) && pair.length === 2 && pair.every((id) => entries.has(id))
+        )
+    );
     for (const e of s.catalog) {
       check(
         Object.hasOwn(kinds, e.kind) &&
@@ -143,6 +149,15 @@ export function validateSeries(list, books) {
           typeof e.common === 'object' &&
           typeof e.origin?.label === 'string'
       );
+      for (const [k, kind] of [
+        ['characterRefs', 'character'],
+        ['placeRefs', 'place'],
+      ]) {
+        check(
+          Array.isArray(e[k] ?? []) && (e[k] ?? []).every((id) => entries.get(id)?.kind === kind),
+          'Referencia de suceso inválida'
+        );
+      }
       check(
         fields[e.kind].every((k) => e.common[k] === undefined || typeof e.common[k] === 'string')
       );

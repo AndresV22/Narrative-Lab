@@ -12,6 +12,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Recorrido de primeros pasos](recorrido/README.md)
 - [Biblioteca y actividad](biblioteca/README.md)
 - [Series y entregas](series/README.md)
+- [Catálogo y evolución](catalogo/README.md)
 - [Inicio del libro](inicio-libro/README.md)
 - [Fondos personalizados](fondos/README.md)
 - [Perfil de autor](autor/README.md)
