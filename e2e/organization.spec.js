@@ -244,3 +244,27 @@ test('capítulo, escena y exportación identifican los campos antes de recargar'
   await expect(states.last()).toHaveValue('writing');
   await expect(goal).toHaveValue('Descubrir quién encendió el faro.');
 });
+
+test('Escaleta mantiene el foco fuera de la columna fija en ambos sentidos', async ({page}) => {
+  await book(page);
+  await page.click('[data-nav=chapters]');
+  await page.click('[data-mode=outline]');
+  for (const width of [1152, 1440]) {
+    await page.setViewportSize({width, height:720});
+    const table = page.locator('.nl-table-wrap');
+    for (const key of ['Tab','Shift+Tab']) {
+      const items = table.locator('button:visible,input:visible,select:visible');
+      const count = await items.count();
+      await (key === 'Tab' ? items.first() : items.last()).focus();
+      for(let i=1; i<count; i++){
+        await page.keyboard.press(key);
+        const focused = table.locator(':focus');
+        await expect(focused).toHaveCount(1);
+        await expect.poll(() => focused.evaluate(el=>{
+          const b = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(b.x+b.width/2,b.y+b.height/2));
+        })).toBe(true);
+      }
+    }
+  }
+});

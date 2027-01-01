@@ -50,6 +50,17 @@ export function outline(root, book, app, move) {
  <div class="nl-table-wrap"><table><thead></thead><tbody></tbody></table></div>`;
   const q = (sel) => root.querySelector(sel);
   const bulk = q('[data-bulk]');
+  const wrap = q('.nl-table-wrap');
+  // El desplazamiento nativo no descuenta el espacio ocupado por la columna fija.
+  wrap.addEventListener('focusin', ({ target }) => {
+    const actions = target.closest('tr')?.lastElementChild;
+    if (!actions || actions.contains(target) || getComputedStyle(actions).position !== 'sticky') return;
+    const field = target.getBoundingClientRect();
+    const left = wrap.getBoundingClientRect().left + 5;
+    const right = actions.getBoundingClientRect().left - 5;
+    if (field.right > right) wrap.scrollLeft += field.right - right;
+    else if (field.left < left) wrap.scrollLeft += field.left - left;
+  });
   function value({ ch, item }, k) {
     if (k === 'chapter') return ch.title;
     if (k === 'title' && item === ch) return '';
