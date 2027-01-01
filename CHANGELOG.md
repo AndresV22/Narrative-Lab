@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- Cronología maestra con sucesos simultáneos, filtros, orden narrativo y equivalencias de calendarios ficticios.
+
 - Catálogo de seis tipos de ficha, revisión de homónimos, evolución por entrega y mapa conjunto.
 
 - Espacio de serie con portada, entregas, tres órdenes independientes, protección de lectura y notas generales.

@@ -173,6 +173,8 @@ export function validateSeries(list, books) {
     for (const id of ids(s.narrativeOrder))
       check(entries.get(id)?.kind === 'event', 'Suceso desconocido');
     const calendarIds = ids(s.calendars.map((c) => c.id));
+    for (const entry of s.catalog)
+      if (entry.calendarId) check(calendarIds.has(entry.calendarId), 'Calendario desconocido');
     check(
       s.calendars.every(validCalendar) &&
         s.equivalences.every((eq) => calendarIds.has(eq.calendarId) && Number.isFinite(eq.offset)),

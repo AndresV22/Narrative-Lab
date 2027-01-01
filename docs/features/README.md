@@ -13,6 +13,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Biblioteca y actividad](biblioteca/README.md)
 - [Series y entregas](series/README.md)
 - [Catálogo y evolución](catalogo/README.md)
+- [Línea de tiempo de la serie](cronologia-serie/README.md)
 - [Inicio del libro](inicio-libro/README.md)
 - [Fondos personalizados](fondos/README.md)
 - [Perfil de autor](autor/README.md)

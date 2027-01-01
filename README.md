@@ -6,7 +6,7 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
-En desarrollo · [Series y entregas](docs/features/series/README.md) y [catálogo común](docs/features/catalogo/README.md). Los respaldos con series usan el esquema 8. [Compatibilidad e importación](docs/features/importacion/README.md).
+En desarrollo · [Series y entregas](docs/features/series/README.md), [catálogo común](docs/features/catalogo/README.md) y [cronología maestra](docs/features/cronologia-serie/README.md). Los respaldos con series usan el esquema 8. [Compatibilidad e importación](docs/features/importacion/README.md).
 
 **1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. El fondo de escritura permanece fijo al desplazarte por el texto. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
 

@@ -15,6 +15,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Biblioteca y actividad](#biblioteca-y-actividad)
 - [Series y entregas](#series-y-entregas)
 - [Catálogo y evolución](#catálogo-y-evolución)
+- [Línea de tiempo de la serie](#línea-de-tiempo-de-la-serie)
 - [Inicio del libro](#inicio-del-libro)
 - [Fondos personalizados](#fondos-personalizados)
 - [Perfil de autor](#perfil-de-autor)
@@ -210,6 +211,15 @@ Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lu
 3. En **Evolución**, elige un personaje y dos libros. **Editar solo aquí** permite que Clara sea cartógrafa a los 24 años y capitana a los 27. Puedes indicar su residencia y situación. Las relaciones proceden de cada libro.
 4. Con **Editar datos comunes**, marca solo las entregas a actualizar y revisa los valores anteriores antes de confirmar. Las entregas protegidas quedan fuera. Un cambio local nunca se propaga por su cuenta.
 5. En **Mapa conjunto**, elige una ficha central. Pulsa una conexión para consultar su procedencia o un nombre de la lista inferior para cambiar el centro.
+
+### Línea de tiempo de la serie
+
+Entra en **Línea de tiempo** desde una serie. Aquí se reúnen los sucesos de sus libros. Con **Añadir suceso** puedes registrar algo que aún no pertenece a una entrega. Por ejemplo, la señal del faro y su recepción en otra isla pueden ocurrir el 12/10/1986 a las 21:00.
+
+- Elige fecha exacta, aproximada o sin fecha. Usa **Personajes y lugares** para enlazar fichas. En sucesos de libros pulsa el icono de enlace. Edita la fecha original en la entrega.
+- Filtra por origen, personaje o lugar. **Simultáneos** compara instantes e intervalos con hora precisa. Las fechas aproximadas no se tratan como coincidencias exactas.
+- En **Narrativo**, quita los filtros y mueve sucesos con las flechas. **Cronológico** vuelve a ordenarlos por fecha.
+- Si un libro usa un calendario ficticio, pulsa **Calendarios**. Indica un día de ese calendario y su equivalente civil, por ejemplo «3 Bruma 12» y «12/10/1986». Usa esta opción solo si ambos días duran lo mismo. Sin equivalencia los calendarios se muestran por separado.
 
 ### Inicio del libro
 
