@@ -1,3 +1,4 @@
+import { referencePane } from './reference-pane.js';
 import { documents, pickDocument } from './work-documents.js';
 import { jump } from '../editor/positions.js';
 
@@ -8,6 +9,7 @@ export function documentTabs(app, main, bar) {
     active,
     sessionKey;
   const positions = new Map();
+  const syncReference = referencePane(app, bar);
   const strip = bar.querySelector('[data-tabs]');
   const add = bar.querySelector('[data-open-document]');
   add.onclick = () => pickDocument(entries, 'Abrir en pestaña', open);
@@ -116,6 +118,7 @@ export function documentTabs(app, main, bar) {
     const previous = active;
     active = entries.find((d) => d.matches(app.state));
     bar.hidden = !book || app.state.view === 'appSettings';
+    syncReference(book, entries, active);
     if (!book) {
       strip.replaceChildren();
       return;

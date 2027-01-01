@@ -63,3 +63,38 @@ for (const mode of ['normal', 'página'])
     await tab.first().click();
     await expect(p.locator('[data-ed]')).toContainText('Farol');
   });
+
+test('consulta un capítulo completo, cambia de referencia y vuelve al manuscrito', async ({
+  page: p,
+}) => {
+  await start(p);
+  await p.click('[data-nav=notes]');
+  await p.click('[data-add-note]');
+  await p.fill('[data-note-title]', 'Correo');
+  await p.click('[data-ed-note] p');
+  await p.keyboard.type('La carta');
+  await p.click('[data-split]');
+  await pick(p, 'El puerto');
+  const pane = p.locator('[data-reference]');
+  await expect(pane).toContainText('La señal');
+  await expect(pane.locator('[contenteditable]')).toHaveCount(0);
+  await p.click('[data-edit-reference]');
+  await expect(pane).toContainText('La carta');
+  await expect(p.locator('[data-ed-chapter]')).toBeVisible();
+  await p.click('[data-choose-reference]');
+  await pick(p, 'señal');
+  await expect(pane).toContainText('La señal');
+  await p.click('[data-nav=characters]');
+  await p.click('[data-add-char]');
+  await p.fill('#character-name', 'Clara');
+  await p.locator('[data-document]').filter({ hasText: 'Correo' }).click();
+  await p.click('[data-choose-reference]');
+  await pick(p, 'clara');
+  await expect(pane).toContainText('Clara');
+  await p.click('[data-edit-reference]');
+  await expect(p.locator('#character-name')).toHaveValue('Clara');
+  await expect(pane).toContainText('La carta');
+  await p.click('[data-close-reference]');
+  await expect(pane).toBeHidden();
+  await expect(p.locator('[data-split]')).toBeFocused();
+});

@@ -90,6 +90,7 @@ Organiza la revisión en columnas y arrastra las tareas a medida que avanzas. Ca
 | --- | --- |
 | Concentración y máquina de escribir | Ocultar los paneles o mantener centrada la línea activa mientras escribes. |
 | [Pestañas del libro](docs/features/pestanas/README.md) | Pestañas para alternar entre textos y fichas de un libro y retomar la escritura. |
+| [Vista dividida](docs/features/vista-dividida/README.md) | Vista dividida para consultar capítulos, escenas, fichas y notas junto al manuscrito. |
 | Apariencia | Alternar entre Lino, Grafito, Brasas y Salvia, con papel cálido opcional. |
 | Reorganización | Dividir en el cursor, duplicar, fusionar o convertir capítulos y escenas con una copia previa en el historial. |
 | Marcadores | Guardar posiciones con nombre para regresar a pasajes concretos. |

@@ -48,9 +48,18 @@ export function shellMarkup() {
         <nav data-desk-bar hidden aria-label="Espacio de trabajo">
           <div data-tabs class="nl-scroll"></div>
           <button data-open-document aria-label="Abrir en pestaña" title="Abrir en pestaña"><i class="fa-solid fa-plus" aria-hidden="true"></i> Abrir</button>
+          <button data-split aria-label="Vista dividida" aria-pressed="false" title="Consultar otro documento en paralelo"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> <span>Vista dividida</span></button>
         </nav>
         <main data-main class="flex-1 min-w-0 flex flex-col bg-nl-bg nl-scroll overflow-y-auto" role="main" aria-label="Editor y vistas"></main>
       </div>
+      <aside data-reference hidden aria-label="Consulta en paralelo">
+        <div><h2>Consulta</h2>
+          <button data-choose-reference title="Cambiar documento">Cambiar</button>
+          <button data-close-reference aria-label="Cerrar consulta">×</button>
+        </div>
+        <article tabindex="0" aria-label="Documento de consulta" class="nl-scroll"></article>
+        <button data-edit-reference></button>
+      </aside>
       <aside data-right class="nl-right-panel shrink-0 flex flex-col bg-nl-surface nl-scroll transition-[width] duration-200 ease-out w-0 min-w-0 overflow-hidden border-l-0" aria-label="Panel de información"></aside>
     </div>
     <div data-modal-host></div>

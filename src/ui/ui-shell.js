@@ -157,7 +157,8 @@ export function mountShell(root, app) {
     app.refreshSidebar();
   });
   const desk = documentTabs(app, main, root.querySelector('[data-desk-bar]'));
-  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow, desk };
+  const reference = root.querySelector('[data-reference]');
+  return { sidebar, main, right, modalHost, saveStatus, saveSnapshotBtn, narrow, desk, reference };
 }
 
 /**
