@@ -1,4 +1,24 @@
 import { test, expect } from '@playwright/test';
+
+test('los tres fondos cargan como imágenes desde la raíz de la aplicación', async ({ page }) => {
+  await page.goto('./');
+  for (const name of ['library', 'desk', 'forest']) {
+    if (name !== 'library') {
+      await page.click('[data-background]');
+      await page.locator('.nl-ambience select[name=library]').selectOption(name);
+      await page.locator('.nl-ambience [value=save]').click();
+    }
+    const url = new URL(`backgrounds/${name}.jpg`, page.url()).href;
+    const main = page.locator('[data-main]');
+    await expect(page.locator('html')).toHaveCSS('--scene-library', `url("${url}")`);
+    await main.evaluate(async (element) => {
+      const image = new Image();
+      image.src = getComputedStyle(element, '::before').backgroundImage.slice(5, -2);
+      await image.decode();
+    });
+  }
+});
+
 test('fondos independientes, previsualización, imagen propia y cancelación', async ({ page }) => {
   await page.goto('/');
   await page.click('[data-background]');

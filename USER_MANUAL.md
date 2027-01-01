@@ -158,7 +158,7 @@ Desde un libro, pulsa **Inicio**. Verás el progreso del manuscrito, tu meta dia
 
 ### Fondos personalizados
 
-Abre **Fondo** en Mi biblioteca o **Ajustes → Fondo del espacio de trabajo**. Elige Biblioteca, Escritorio, Bosque o Sin fondo por separado para la biblioteca y el editor. Para usar tu propia foto selecciona **Imagen propia** y carga un JPG, PNG o WebP de hasta 12 MB. Se conserva una copia reducida local compartida por ambos espacios.
+Al empezar, **Biblioteca e inicio** muestra el fondo Biblioteca y **Escritura** queda sin fondo. Abre **Fondo** en Mi biblioteca o **Ajustes → Fondo del espacio de trabajo**. Elige Biblioteca, Escritorio, Bosque o Sin fondo por separado para la biblioteca y el editor. Para usar tu propia foto selecciona **Imagen propia** y carga un JPG, PNG o WebP de hasta 12 MB. Se conserva una copia reducida local compartida por ambos espacios.
 
 Ajusta desenfoque, luminosidad y opacidad con la vista previa. Puedes ocultar el fondo en concentración. **Aplicar** guarda en este navegador. **Cancelar** descarta los cambios. **Restablecer** y después **Aplicar** recupera los fondos iniciales y elimina la copia de la imagen personalizada. Los fondos no se incluyen en los respaldos ni en la exportación del libro.
 

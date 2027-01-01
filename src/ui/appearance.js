@@ -36,13 +36,15 @@ export function savePreference(name, value) {
 
 function paint(p) {
   const root = document.documentElement;
+  // Al compilar, el CSS se sirve desde assets/ y las fotos desde la raíz de la aplicación.
+  const base = new URL(import.meta.env.BASE_URL, document.baseURI);
   for (const area of ['library', 'editor']) {
     const mode = p[area];
     const src =
       mode === 'custom' && /^data:image\/jpeg;base64,[\w+/=]+$/.test(p.image)
         ? 'url("' + p.image + '")'
         : ['library', 'desk', 'forest'].includes(mode)
-          ? 'url("' + import.meta.env.BASE_URL + 'backgrounds/' + mode + '.jpg")'
+          ? `url("${new URL(`backgrounds/${mode}.jpg`, base).href}")`
           : 'none';
     root.style.setProperty('--scene-' + area, src);
   }
