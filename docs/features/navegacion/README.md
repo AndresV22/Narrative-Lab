@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#paneles-y-navegación) · [Todas las funciones](../../../docs/features/README.md)
 
-La barra izquierda cambia según estés en la biblioteca o dentro de un libro. **Biblioteca** vuelve al conjunto de obras. En un libro, **Plan** agrupa el manuscrito, **Notas del autor** reúne la planificación y **Herramientas** contiene las revisiones, exportaciones y metadatos.
+La barra izquierda cambia según estés en la biblioteca o dentro de un libro. **Biblioteca** vuelve al conjunto de obras. En un libro, pulsa el título de un grupo para plegarlo. Manuscrito, Universo, Planificación, Recursos, Revisión, Publicación y Guía agrupan las tareas. En la barra expandida, pasa el cursor sobre una herramienta o recórrela con Tab. Pulsa la chincheta para fijar un acceso bajo Inicio o vuelve a pulsarla para retirarlo.
 
 - **Cabecera.** Busca contenido, cambia de tema, abre acciones rápidas, comprueba el guardado o entra en Ajustes y Autor. Con un libro abierto también puedes guardar una versión del libro.
 - **Centro.** Aquí se abre la sección elegida. Si un formulario ofrece **Guardar**, úsalo antes de cambiar de vista. Guardar el espacio de trabajo no confirma un formulario pendiente.

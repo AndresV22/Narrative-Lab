@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#continuidad-narrativa) · [Todas las funciones](../../../docs/features/README.md)
 
-En **Herramientas → Continuidad** se comparan datos que has registrado en fichas e historiales. La aplicación no deduce hechos a partir de la prosa. Un panel vacío también puede significar que faltan fechas, personas o registros.
+En **Revisión → Continuidad** se comparan datos que has registrado en fichas e historiales. La aplicación no deduce hechos a partir de la prosa. Un panel vacío también puede significar que faltan fechas, personas o registros.
 
 **Probar una contradicción**
 

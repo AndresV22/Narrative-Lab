@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#capítulos-y-escenas) · [Todas las funciones](../../../docs/features/README.md)
 
-En **Plan → Capítulos y escenas**, pulsa **+ Capítulo**. Abre su título para ver el objetivo, la lista de escenas y la opción de escribir de corrido. Pulsa la etiqueta **Objetivo del capítulo** para situar el cursor en el campo y anota qué debe cambiar, por ejemplo «Ana decide entrar al faro».
+En **Manuscrito → Capítulos y escenas**, pulsa **+ Capítulo**. Abre su título para ver el objetivo, la lista de escenas y la opción de escribir de corrido. Pulsa la etiqueta **Objetivo del capítulo** para situar el cursor en el campo y anota qué debe cambiar, por ejemplo «Ana decide entrar al faro».
 
 - **Con escenas.** Pulsa **+ Escena** o abre una existente. Escribe su título y contenido. Usa **← Escenas** para volver al capítulo. Las flechas del editor permiten pasar al fragmento vecino.
 - **Sin escenas.** Pulsa **Escribir el capítulo completo**. Cuando ya tenga contenido, vuelve con **Editar texto del capítulo**.

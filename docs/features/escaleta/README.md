@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#escaleta-y-csv) · [Todas las funciones](../../../docs/features/README.md)
 
+Cuando falta ancho, cada fila se presenta como una ficha. El estado y las acciones tienen etiquetas independientes. Los botones de la cabecera siguen ordenando las filas.
+
 Usa **Capítulos y escenas → Escaleta** para comparar filas sin abrir cada ficha.
 
 1. Elige las columnas. Empieza por capítulo, escena, estado, POV (punto de vista), lugar y palabras. En **Columnas** también puedes activar fecha, resumen, objetivo, conflicto, resultado, tensión, emoción, etiquetas y notas. El navegador recuerda la selección por libro.

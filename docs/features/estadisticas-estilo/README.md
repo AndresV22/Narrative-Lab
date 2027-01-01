@@ -4,7 +4,7 @@
 
 Sin texto permite abrir el capítulo vacío. Las comparaciones incluyen capítulos con palabras. Una línea de diálogo puede continuar con ».
 
-En **Herramientas → Revisión de estilo → Estadísticas** consulta el vocabulario y el ritmo de los fragmentos incluidos en el manuscrito. Cada capítulo suma su texto y sus escenas. Prólogo y epílogo aparecen por separado cuando tienen contenido.
+En **Revisión → Revisión de estilo → Estadísticas** consulta el vocabulario y el ritmo de los fragmentos incluidos en el manuscrito. Cada capítulo suma su texto y sus escenas. Prólogo y epílogo aparecen por separado cuando tienen contenido.
 
 - **Diversidad** divide las formas distintas entre las palabras totales. «Luz, luz, faro, mar» tiene tres formas en cuatro palabras, es decir, un 75 %. Se ignoran las mayúsculas. Compara pasajes de extensión similar porque los textos largos tienden a repetir más términos.
 - En **Ritmo por capítulo**, cambia el indicador para comparar palabras por oración o párrafo, diversidad, avisos, extensión y minutos estimados a 200 palabras por minuto. Los avisos cuentan también casos ya revisados y cada grupo se atribuye al fragmento que lo detectó.

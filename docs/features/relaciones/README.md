@@ -4,7 +4,7 @@
 
 En Relaciones recientes, pulsa el nombre de un personaje para abrir su ficha.
 
-Crea primero los dos elementos. Abre **Herramientas → Relaciones → + Nueva relación**. Elige el tipo, selecciona ambos extremos, añade una descripción cuando corresponda y pulsa **Vincular**. Para una escena, elige primero su capítulo.
+Crea primero los dos elementos. Abre **Universo → Relaciones → + Nueva relación**. Elige el tipo, selecciona ambos extremos, añade una descripción cuando corresponda y pulsa **Vincular**. Para una escena, elige primero su capítulo.
 
 - Puedes unir personaje con capítulo, escena, evento u otro personaje. En un vínculo familiar, la persona A cumple el rol indicado respecto a B. Si A es la madre de B, elige a la madre primero.
 - También puedes unir dos eventos, vincular una trama con un personaje, evento o capítulo, y relacionar un lugar con un personaje, trama o evento.

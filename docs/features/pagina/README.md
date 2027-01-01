@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#vista-de-página-y-concentración) · [Todas las funciones](../../../docs/features/README.md)
 
+Las flechas de los extremos de la barra desplazan las herramientas sin mover el manuscrito. En ventanas pequeñas el panel derecho se abre sobre el texto. Pulsa **Contraer panel** para cerrarlo antes de seguir escribiendo.
+
 Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas. Puedes cambiar de vista y seguir escribiendo donde dejaste el cursor.
 
 - **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Pulsa Enter en un campo de margen para volver al punto donde escribías. Espera a que cargue la fuente antes de valorar los cortes.

@@ -92,3 +92,15 @@ test('el índice y la búsqueda del manual explican las salidas de Publicación'
   await page.locator('[data-prev]').click();
   await expect(page.locator('.nl-manual article h1')).toHaveText('Preparar un documento de Word');
 });
+
+test('el manual permite encontrar fondos e inicio por libro', async ({page}) => {
+  await page.goto('/');
+  await page.getByRole('button', {name:'Manual de usuario'}).click();
+  const search = page.getByRole('searchbox',{name:'Buscar en el manual'});
+  for (const [topic,description] of [['Fondos personalizados','Imagen propia'],['Inicio del libro','Continuar escribiendo']]) {
+    await search.fill(topic);
+    await page.locator('.nl-manual nav').getByRole('button',{name:topic,exact:true}).click();
+    await expect(page.locator('.nl-manual article')).toContainText(description);
+    await page.locator('.nl-manual article [data-index]').first().click();
+  }
+});
