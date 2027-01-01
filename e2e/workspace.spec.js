@@ -41,6 +41,7 @@ test('papel, escritura centrada y concentración no cambian el texto', async ({
   await page.click('[data-back]');
   await page.screenshot({ path: testInfo.outputPath('biblioteca.png') });
   await page.click('[data-lib-open]');
+  await page.click('[data-nav=chapters]');
   await page.click('[data-open-ch]');
   await page.click('[data-open-sc]');
   await expect(page.locator('.nl-paper.nl-typewriter p')).toHaveCount(13);
@@ -63,11 +64,13 @@ test('guarda, recupera la versión previa y protege otra pestaña', async ({ pag
   const backup = JSON.parse(await readFile(await (await pending).path(), 'utf8'));
   expect(backup.schemaVersion).toBe(7);
   expect(backup.books[0].chapters[0].scenes[0].content).toBe('<p>En la isla</p>');
+  await other.click('[data-nav=chapters]');
   await other.click('[data-add-ch]');
   await other.click('[data-save-status]');
   await expect(other.locator('[data-save-error]')).toContainText('Otra pestaña');
   await page.reload();
   await page.click('[data-lib-open]');
+  await page.click('[data-nav=chapters]');
   await page.click('[data-open-ch]');
   await page.click('[data-open-sc]');
   await expect(page.locator('[data-ed-scene]')).toHaveText('En la isla llovia');

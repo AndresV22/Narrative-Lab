@@ -46,6 +46,7 @@ test('escenas primero y edición inmediata sin perder el último cambio', async 
   await expect(page.locator('[data-ed-scene]')).toHaveText('Ultima frase');
   await page.click('[data-back]');
   await page.click('[data-lib-open]');
+  await page.click('[data-nav=chapters]');
   await expect(page.locator('[data-open-ch]')).toHaveCount(1);
 });
 
@@ -186,6 +187,7 @@ test('respaldo v7, opciones de capítulo y libro y reexportación sin alterar el
   await page.click('[data-imp="replace"]');
   await page.click('[data-cf-ok]');
   await page.click('[data-open-book="b1"]');
+  await page.click('[data-nav=chapters]');
   await page.click('[data-open-ch="c1"]');
   await page.click('main summary');
   const text = async () => (await download(page, '[data-exp="txt"]')).toString();
@@ -257,43 +259,48 @@ test('Exportar desde la barra respeta el alcance y las opciones', async ({ page 
   expect(await text()).toBe('Nuevo libro\nCapítulo sin título\nInicio\nEn el mar');
 });
 
-test('A5 al 80% recupera el espacio de la cita al cargar la cursiva', async ({ page }) => {
-  let release;
-  const pending = new Promise((resolve) => {
-    release = resolve;
-  });
-  await page.route('**/*crimson-pro*400-italic*.woff2*', async (route) => {
-    await pending;
-    await route.continue();
-  });
-  await page.evaluate(() => localStorage.setItem('nl_editor_zoom_pct', '80'));
-  await page.click('[data-ch-text]');
-  await page.click('[data-page-mode-toggle]');
-  await page.selectOption('[data-page-size]', 'a5');
-  await expect(page.locator('[data-nl-zoom-label]')).toHaveText('80%');
-  await expect(page.locator('[data-editor-margin-y]')).toHaveValue('1.32');
-  const host = page.locator('[data-ed-chapter]');
-  await host.locator('p').click();
-  const voices = Array.from(
-    { length: 12 },
-    (_, i) => i + ' Esperamos nuevas informaciones sobre el objeto encontrado.'
-  );
-  voices.push('— BBC News, transmisión internacional traducida al español.');
-  try {
-    for (const [i, line] of voices.entries()) {
-      if (i) await page.keyboard.press('Enter');
-      await page.keyboard.type(line);
-      if (!i) await page.selectOption('[data-block-style]', 'blockquote');
+test.describe('carga controlada de fuentes', () => {
+  // La precarga de la aplicación sin conexión eludiría la espera simulada por page.route.
+  test.use({ serviceWorkers: 'block' });
+
+  test('A5 al 80% recupera el espacio de la cita al cargar la cursiva', async ({ page }) => {
+    let release;
+    const pending = new Promise((resolve) => {
+      release = resolve;
+    });
+    await page.route('**/*crimson-pro*400-italic*.woff2*', async (route) => {
+      await pending;
+      await route.continue();
+    });
+    await page.evaluate(() => localStorage.setItem('nl_editor_zoom_pct', '80'));
+    await page.click('[data-ch-text]');
+    await page.click('[data-page-mode-toggle]');
+    await page.selectOption('[data-page-size]', 'a5');
+    await expect(page.locator('[data-nl-zoom-label]')).toHaveText('80%');
+    await expect(page.locator('[data-editor-margin-y]')).toHaveValue('1.32');
+    const host = page.locator('[data-ed-chapter]');
+    await host.locator('p').click();
+    const voices = Array.from(
+      { length: 12 },
+      (_, i) => i + ' Esperamos nuevas informaciones sobre el objeto encontrado.'
+    );
+    voices.push('— BBC News, transmisión internacional traducida al español.');
+    try {
+      for (const [i, line] of voices.entries()) {
+        if (i) await page.keyboard.press('Enter');
+        await page.keyboard.type(line);
+        if (!i) await page.selectOption('[data-block-style]', 'blockquote');
+      }
+      await page.waitForTimeout(550);
+      await expect(host.locator('blockquote').nth(1)).toHaveCount(1);
+    } finally {
+      release();
     }
-    await page.waitForTimeout(550);
-    await expect(host.locator('blockquote').nth(1)).toHaveCount(1);
-  } finally {
-    release();
-  }
-  await page.evaluate(() => document.fonts.ready.then(() => true));
-  await expect(host.locator('blockquote')).toHaveCount(1);
-  await expect(host.locator('blockquote')).toHaveText(voices.join(''));
-  await expect(host.locator('blockquote br')).toHaveCount(voices.length - 1);
-  await page.keyboard.type(' Fin.');
-  await expect(host.locator('blockquote')).toHaveText(voices.join('') + ' Fin.');
+    await page.evaluate(() => document.fonts.ready.then(() => true));
+    await expect(host.locator('blockquote')).toHaveCount(1);
+    await expect(host.locator('blockquote')).toHaveText(voices.join(''));
+    await expect(host.locator('blockquote br')).toHaveCount(voices.length - 1);
+    await page.keyboard.type(' Fin.');
+    await expect(host.locator('blockquote')).toHaveText(voices.join('') + ' Fin.');
+  });
 });

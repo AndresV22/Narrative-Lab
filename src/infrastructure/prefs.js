@@ -6,6 +6,7 @@ import { formatDateTimeShort } from '../core/date-format.js';
 
 const KEY_AUTOSAVE = 'nl_autosave_ms';
 const KEY_PROGRESS = 'nl_progress_mode';
+const KEY_REMINDER_UNTIL = 'nl_export_reminder_until';
 const KEY_LAST_EXPORT = 'nl_last_export_iso';
 const KEY_SPELLCHECK = 'nl_spellcheck';
 const KEY_SNAPSHOT_INTERVAL = 'nl_snapshot_interval_min';
@@ -142,10 +143,12 @@ export function daysSinceLastExport() {
   return Math.floor((Date.now() - t) / (24 * 60 * 60 * 1000));
 }
 
-/**
- * @returns {boolean}
- */
+export function dismissExportReminder() {
+  localStorage.setItem(KEY_REMINDER_UNTIL, String(Date.now() + EXPORT_REMINDER_DAYS * 86400000));
+}
+
 export function shouldShowExportReminder() {
+  if (Number(localStorage.getItem(KEY_REMINDER_UNTIL)) > Date.now()) return false;
   const d = daysSinceLastExport();
   if (d === null) return true;
   return d >= EXPORT_REMINDER_DAYS;
@@ -338,11 +341,11 @@ export function setSidebarCollapsed(collapsed) {
  */
 export function clearAllAppLocalPreferences() {
   const keys = [
-    ...Object.keys(localStorage).filter(k=>k.startsWith('nl_live_style_')),
+    ...Object.keys(localStorage).filter(k=>k.startsWith('nl_live_style_') || k.startsWith('nl_resume:')),
     'nl_width_sidebar',
     'nl_width_right',
     'nl_dictionary', 'nl_backup_minutes', 'nl_backup_last',
-    'nl_theme',
+    'nl_theme', 'nl_shelf', 'nl_ambiente', 'nl_activity', 'nl_navigation',
     'nl_resume',
     'nl_mode_paper',
     'nl_mode_typewriter',
@@ -374,15 +377,19 @@ export function clearAllAppLocalPreferences() {
 
 export function rememberWritingPosition(bookId, chapterId, sceneId = null) {
   try {
-    localStorage.setItem('nl_resume', JSON.stringify({bookId,chapterId,sceneId}));
+    const value = JSON.stringify({bookId,chapterId,sceneId});
+    localStorage.setItem('nl_resume',value);
+    localStorage.setItem('nl_resume:'+bookId,value);
+    const times = JSON.parse(localStorage.getItem('nl_activity')||'{}');
+    localStorage.setItem('nl_activity',JSON.stringify({...times,[bookId]:Date.now()}));
   } catch {
     // Una preferencia opcional no debe impedir escribir.
   }
 }
 
-export function lastWritingPosition(workspace) {
+export function lastWritingPosition(workspace, bookId) {
   try {
-    const ids=JSON.parse(localStorage.getItem('nl_resume') || 'null');
+    const ids=JSON.parse((bookId && localStorage.getItem('nl_resume:'+bookId)) || localStorage.getItem('nl_resume') || 'null');
     if (!ids) return null;
     const book=workspace.books.find(b=>b.id===ids.bookId);
     const chapter=book?.chapters.find(ch=>ch.id===ids.chapterId);

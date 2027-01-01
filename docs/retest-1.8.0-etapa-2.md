@@ -1,0 +1,20 @@
+# Retest de Rinconcito narrativo 1.8.0 · Fase 9, etapa 2
+
+Comprueba las tres correcciones en [la vista local](http://127.0.0.1:5198/) con Chrome y un perfil temporal vacío. Si ves libros reales, detente. No publiques, edites código ni uses tu perfil habitual. Anota sistema, versión de Chrome, tamaño de ventana y zoom. Empieza al 100 % con la ventana horizontal y verifica **1.8.0** en Ajustes.
+
+Importa **retest-etapa-2-v6.json** con **Fusionar (por id)**. Deben aparecer dos libros. El archivo incluye una versión larga de «La señal» con fragmentos numerados. Usa únicamente esta copia ficticia para escribir.
+
+## Tres casos prioritarios
+
+1. **Botón visible durante la guía.** Elige Salvia y fija **Biblioteca e inicio → Bosque** y **Escritura → Escritorio**. Pulsa Aplicar. Abre Ecos de Marte por la portada. Desde **Inicio → Primeros pasos** avanza hasta «Alterna entre documentos» (3 de 6). Debes distinguir el signo + y la palabra Abrir dentro del marco sobre una barra opaca. Avanza a Vista dividida y Paneles. Sal con Esc y comprueba que **+ Abrir** abre el buscador. Repite desde **Guía → Primeros pasos**. Guarda una captura del paso 3 en ambos recorridos.
+2. **Fondo hasta el final.** Abre **Capítulos y escenas → El puerto → La señal**. En vista continua desplaza solo el manuscrito del inicio hasta «Fin de la transmisión» y vuelve arriba. Repite en modo página A5, con ambos márgenes a 2 cm y zoom del editor al 110 %. En ambos modos, la foto debe permanecer fija en los laterales, sin franja lisa en el borde inferior ni desaparición en la última página. Captura el final de cada vista. Prueba también Sin fondo y vuelve a Escritorio.
+3. **Márgenes y selección.** En A5 restablece el zoom del editor al 100 % y los márgenes a 1,32 cm. Selecciona «Clara» al principio. Con el ratón entra en el margen horizontal, cambia a 2, pulsa Tab, cambia el vertical a 2 y pulsa Tab. Pulsa + de zoom una vez. Espera un segundo sin volver al papel. Recorre las páginas con la rueda. Comprueba que los fragmentos del 01 al 24 se leen en orden y que ninguna línea queda cortada entre hojas. Aplica negrita. Solo «Clara» debe cambiar. Coloca el cursor al principio de «Fragmento 01», cambia el margen horizontal, espera un segundo y pulsa Enter. El cursor debe volver a ese inicio, sin saltar al final de la cita. Escribe al final del documento tres párrafos propios, letra por letra, usando Enter. Termina con «El faro respondió». Espera Guardado, recarga y revisa la frase, la selección formateada y la cita inicial en ambas vistas.
+
+## Comprobaciones adicionales
+
+- En **Capítulos y escenas → Escaleta**, usa las seis columnas predeterminadas. Al 100 %, antes de pulsar Tab o desplazar la tabla, comprueba que se lee «Palabras» completa junto a «Acciones». Pulsa «Palabras» dos veces. La flecha debe verse en ambos sentidos. Recarga y vuelve a entrar. Repite al 125 % y al 150 %. Si la tabla se convierte en fichas, comprueba la etiqueta y el recuento de cada fila. Guarda una captura de la posición inicial.
+- A 125 % y 150 % de **Chrome**, recorre pestañas, Vista dividida, Paneles y cada grupo de la barra con Tab y Mayús+Tab. Usa Enter para abrir y Esc para cerrar. En Escaleta comprueba que Acciones no oculta Lugar ni Palabras. Distingue el desplazamiento de una hoja ampliada del de la barra de herramientas.
+- Con Grafito y Biblioteca revisa Inicio y los gráficos de Actividad. En una tableta grande, si está disponible, cambia la orientación y usa toques para intercambiar escena y ficha. Indica si usaste emulación.
+- En otro perfil vacío, importa **biblioteca-ficticia-v6.json**. Sin editar, comprueba 50 libros, 60 capítulos, 300 escenas y 150.000 palabras. Exporta y fusiona en un tercer perfil vacío. Compara títulos, orden y contenido e indica exactamente qué revisaste.
+
+Entrega una fila por caso con **Correcto**, **Fallo** o **Pendiente**, pasos, resultado observado y captura. Para cada fallo indica cuántas veces se reprodujo y si cambió el texto al recargar. Separa los dispositivos reales de los emulados y las muestras de las comparaciones completas.

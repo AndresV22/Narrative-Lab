@@ -77,6 +77,12 @@ export function controls(book, p, profiles, active) {
  ${field('template', 'Plantilla de maquetación', fields)}
  ${field('format', 'Formato', formats)}
  <small data-format-hint></small>
+ <nav class="pub-steps" aria-label="Preparar edición">
+ <button data-step="content">1. Contenido</button>
+ <button data-step="paper">2. Interior</button>
+ <button data-step="cover">3. Portada</button>
+ <button data-step="metadata">4. Datos</button>
+ <button data-step="review">5. Revisar</button></nav>
  ${group(
    'content',
    'Contenido e índice',

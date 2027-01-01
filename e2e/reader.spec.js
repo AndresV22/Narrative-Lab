@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { importBooks } from './import-books.js';
 async function read(p) {
   await p.goto('/');
   await p.click('[data-create-book]');
@@ -274,4 +275,42 @@ test('los controles de pantalla completa quedan fuera del borde de la ventana', 
   await expect(form.locator('[name=font-family]')).toBeVisible();
   await clickAtCenter('Salir de pantalla completa');
   await expect.poll(() => p.evaluate(() => !document.fullscreenElement)).toBe(true);
+});
+
+test('el lector se cierra pulsando fuera y permite seleccionar dentro', async ({ page: p }) => {
+  await read(p);
+  const reader = p.locator('dialog.nl-reader');
+  await reader.locator('article p').first().click();
+  await expect(reader).toBeVisible();
+  await p.mouse.click(2, 2);
+  await expect(reader).toHaveCount(0);
+});
+
+test('el lector reabre el párrafo visible y conserva el porcentaje del libro', async ({ page }) => {
+  const content = Array.from(
+    { length: 100 },
+    (_, i) =>
+      '<p>Entrada ' +
+      String(i).padStart(2, '0') +
+      ' del diario de viaje. Las olas alcanzaron el faro antes del alba.</p>'
+  ).join('');
+  await importBooks(page, [
+    { id: 'b', name: 'El faro', chapters: [{ id: 'c', title: 'Viaje', content }] },
+  ]);
+  await page.click('[data-lib-open]');
+  await page.click('[data-nav=reader]');
+  const target = page.locator('.nl-reader .nl-prose p').nth(17);
+  const footer = page.locator('.nl-reader footer');
+  await target.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+  await expect(footer).toContainText('Libro 17%');
+  await page.mouse.click(2, 2);
+  await expect(footer).toHaveCount(0);
+  await page.click('[data-nav=reader]');
+  await expect(target).toBeInViewport();
+  await expect(footer).toContainText('Libro 17%');
+  await page.click('dialog [aria-label=Cerrar]');
+  await page.reload();
+  await page.getByText(/Continuar leyendo/).click();
+  await expect(target).toBeInViewport();
+  await expect(footer).toContainText('Libro 17%');
 });

@@ -2,7 +2,9 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#escaleta-y-csv) · [Todas las funciones](../../../docs/features/README.md)
 
-Usa **Capítulos y escenas → Escaleta** para comparar filas sin abrir cada ficha.
+La Escaleta ajusta las seis columnas iniciales al espacio disponible para que puedas ver el recuento de palabras junto a las acciones. Cuando falta ancho, cada fila se presenta como una ficha. El estado y las acciones tienen etiquetas independientes. Los botones de la cabecera siguen ordenando las filas.
+
+Usa **Capítulos y escenas → Escaleta** para comparar filas sin abrir cada ficha. Avanza con Tab o retrocede con Mayús + Tab. La tabla se desplaza para que Acciones no tape el campo seleccionado.
 
 1. Elige las columnas. Empieza por capítulo, escena, estado, POV (punto de vista), lugar y palabras. En **Columnas** también puedes activar fecha, resumen, objetivo, conflicto, resultado, tensión, emoción, etiquetas y notas. El navegador recuerda la selección por libro.
 2. Filtra por texto y estado. Pulsa un encabezado para ordenar la tabla. Este orden de consulta es independiente del orden del manuscrito.

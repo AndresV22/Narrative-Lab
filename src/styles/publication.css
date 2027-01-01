@@ -151,3 +151,7 @@
     padding: 0.5rem;
   }
 }
+.pub-steps{display:flex;flex-wrap:wrap;gap:.4rem;padding:.55rem 0;position:sticky;top:0;background:rgb(var(--nl-bg));z-index:1}
+.pub-settings .pub-steps button{font-size:.8rem}
+.pub-settings small,.pub-status{font-size:.85rem}
+@media(max-width:900px),(max-height:660px){.pub-steps{position:static}}

@@ -294,6 +294,15 @@ export function showPublication(app, book, main) {
   side.onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.dataset.step) {
+      for (const group of side.querySelectorAll('details[data-group]')) group.open = false;
+      if (b.dataset.step === 'review') {
+        const preview=find('[data-page]');
+        preview.focus();
+        preview.scrollIntoView({block:'nearest'});
+      } else jump(b.dataset.step);
+      return;
+    }
     if (b.hasAttribute('data-all'))
       return select(
         [...side.querySelectorAll('[data-include]')].map((el) => el.dataset.include),

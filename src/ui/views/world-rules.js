@@ -30,7 +30,7 @@ export function renderWorldRulesList(book) {
           </li>`
               )
               .join('')
-          : '<li class="text-sm text-nl-muted">No hay reglas. Crea una con «+ Nueva regla».</li>'}
+          : '<li class="text-sm text-nl-muted">Define cómo funciona tu mundo con «+ Nueva regla». Por ejemplo, la magia solo funciona de noche.</li>'}
       </ul>
     </div>
   `;

@@ -200,7 +200,6 @@ mark.nl-search-hit {
 }
 
 .nl-editor-desk.nl-editor-page-mode {
-  background: rgb(var(--nl-bg));
   padding: 0.25rem 1rem 2.5rem;
 }
 
@@ -503,11 +502,7 @@ span.nl-highlight-mark::before {
 .nl-view-editor:not(.nl-view-grow) .nl-editor-fullscreen-root:not(:fullscreen) {
   height: clamp(28rem, 78dvh, 58rem);
 }
-.nl-view-editor .nl-toolbar {
-  max-height: clamp(6rem, 24dvh, 16rem);
-  overflow-y: auto;
-}
-.nl-editor-desk {overscroll-behavior:contain;container-type:size;background:rgb(var(--nl-bg))}
+.nl-editor-desk {overscroll-behavior:contain;container-type:size}
 .nl-editor-desk:not(.nl-editor-page-mode) .nl-editor-sheet {max-width:49rem;margin-block:1rem;min-height:calc(100cqh - 3rem);background:rgb(var(--nl-page));border-radius:.5rem}
 .nl-editor-desk.nl-paper :is(.nl-page,.nl-editor-sheet:not(.nl-editor-sheet--page)) {background:#f7efdd;border-color:#d8c9ac;color:#382f26}
 .nl-paper .nl-editor,.nl-paper .nl-editor :is(p,h1,h2,h3,li,blockquote){color:#382f26}
@@ -526,8 +521,6 @@ span.nl-highlight-mark::before {
 @media(max-width:900px){
   #app-root header [data-action=author-profile],.nl-command-key kbd {display:none}
   #app-root header > div {gap:.35rem;padding-inline:.5rem}
-  .nl-view-editor [data-writing-controls] {flex-wrap:nowrap;white-space:nowrap;overflow-x:auto}
-  .nl-view-editor .nl-toolbar {max-height:max(6rem,20dvh)}
   [data-writing-controls] button {font-size:.68rem;padding:.25rem}
 }
 
@@ -623,14 +616,7 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 
 /* Reservar espacio para el desplegable en los cuatro temas. */
 :is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select, .nl-continuity select, .nl-fields select) {
-  appearance: none;
-  padding-right: 2rem;
   max-width: 10.5rem;
-  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
-    linear-gradient(135deg, currentColor 50%, transparent 50%);
-  background-position: right 1rem center, right .7rem center;
-  background-size: .3rem .3rem;
-  background-repeat: no-repeat;
 }
 @media (forced-colors: active) {
   :is(select.nl-state[data-state], .nl-reader-options select, .nl-links-filters select, .nl-quick-links select, [data-rel-modal-panel] select, .nl-continuity select, .nl-fields select) { appearance: auto; background-image: none; }

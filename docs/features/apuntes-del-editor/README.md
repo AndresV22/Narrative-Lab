@@ -4,7 +4,7 @@
 
 Mientras escribes en un capítulo, escena, prólogo, epílogo, sinopsis u otro editor del libro, usa la barra junto a **Consultar**.
 
-- **Nueva nota** guarda una idea independiente en **Notas del autor → Notas**. Escribe el contenido y, si quieres, un título. Pulsa **Guardar nota**.
+- **Nueva nota** guarda una idea independiente en **Recursos → Notas**. Escribe el contenido y, si quieres, un título. Pulsa **Guardar nota**.
 - **Diario** abre la entrada de hoy. Si ya existe, puedes ampliarla. Elige la fecha antes de escribir y pulsa **Guardar entrada**. La encontrarás en **Planificación → Diario**.
 
 Al guardar vuelves al punto donde escribías. Para descartar lo escrito en el cuadro pulsa **Cerrar** o Escape.

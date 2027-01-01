@@ -1,0 +1,225 @@
+/* Las familias de herramientas pasan juntas a la siguiente fila. */
+.nl-editor-card {
+  container: editor / inline-size;
+}
+.nl-tool-strip {
+  flex: none;
+  border-bottom: var(--edge);
+  min-width: 0;
+}
+.nl-tool-strip:has([data-nl-toolbar][hidden]),
+.nl-tool-choices {
+  display: none;
+}
+.nl-tool-strip [data-nl-toolbar],
+.nl-editor-card [data-writing-controls] {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-height: none;
+  overflow: visible;
+  flex-shrink: 0;
+  gap: 0.24rem;
+  padding: 0.35rem 0.48rem;
+}
+.nl-tool-strip [data-nl-toolbar] {
+  border: none;
+}
+.nl-toolbar [data-tools] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15rem;
+  padding-inline: 0.28rem;
+  border-left: var(--edge);
+  max-width: 100%;
+}
+.nl-toolbar .nl-tool-choices + [data-tools] {
+  border: none;
+}
+.nl-toolbar [data-tools] > button,
+.nl-toolbar [data-text-color-toggle] {
+  min-width: 1.85rem;
+  min-height: 1.85rem;
+  padding: 0.24rem 0.38rem;
+  font-size: 0.77rem;
+}
+.nl-toolbar :is(select, input) {
+  font-size: 0.75rem;
+}
+.nl-toolbar select[data-font-family] {
+  width: 8.3rem;
+}
+.nl-toolbar select[data-page-size] {
+  width: 8.2rem;
+}
+.nl-toolbar [data-font-size-px] {
+  width: 4.25rem;
+}
+.nl-toolbar [data-tools] > button:hover {
+  background: rgb(var(--nl-raised));
+}
+.nl-toolbar [data-tools] [data-highlight-btn] {
+  color: var(--accent);
+}
+.nl-toolbar [data-tools] [data-export-fragment] {
+  color: rgb(var(--nl-success));
+}
+.nl-editor-card [data-writing-controls] button {
+  font-size: 0.8rem;
+  min-height: 1.8rem;
+}
+@container editor (max-width: 61rem) {
+  .nl-toolbar [data-new-comment-btn] span,
+  .nl-toolbar [data-tools] div:has(> [data-editor-margin-x]) > span:first-child {
+    display: none;
+  }
+  .nl-editor-card [data-writing-controls] button {
+    padding: 0.24rem 0.38rem;
+    font-size: 0.75rem;
+  }
+  .nl-toolbar [data-tools] {
+    gap: 0.06rem;
+    padding-inline: 0.12rem;
+  }
+}
+@container editor (max-width: 39rem) {
+  .nl-tool-choices {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: 0.15rem;
+  }
+  .nl-tool-choices button {
+    flex: 1;
+    min-height: 1.9rem;
+    font-size: 0.76rem;
+    border-radius: 0.4rem;
+    background: rgb(var(--nl-raised));
+  }
+  .nl-tool-choices [aria-pressed='true'] {
+    background: var(--accent);
+    color: rgb(var(--nl-bg));
+  }
+  .nl-toolbar [data-tools] {
+    border: 0;
+    padding: 0;
+  }
+  [data-active-tools='0'] [data-tools]:not([data-tools='0']),
+  [data-active-tools='1'] [data-tools]:not([data-tools='1']),
+  [data-active-tools='2'] [data-tools]:not([data-tools='2']),
+  [data-active-tools='3'] [data-tools]:not([data-tools='3']) {
+    display: none;
+  }
+  .nl-editor-card [data-writing-controls] button {
+    font-size: 0.7rem;
+    padding: 0.15rem 0.25rem;
+    min-height: 1.55rem;
+  }
+  .nl-toolbar select[data-font-family] {
+    width: 7.6rem;
+  }
+  .nl-toolbar [data-tools='0']:has([data-undo]) {
+    gap: 0;
+  }
+  .nl-toolbar [data-font-size-px] {
+    width: 3.6rem;
+    padding-inline: 0.22rem;
+  }
+  .nl-toolbar [data-tools='0'] [data-font-size-step] {
+    min-width: 1.4rem;
+    width: 1.4rem;
+  }
+  .nl-toolbar [data-tools='0'] [data-undo],
+  .nl-toolbar [data-tools='0'] [data-redo] {
+    min-width: 1.5rem;
+  }
+  .nl-toolbar [data-tools] > button {
+    padding: 0.18rem 0.24rem;
+  }
+}
+.nl-toolbar :focus-visible {
+  outline-offset: -2px;
+}
+.nl-editor-desk .nl-editor-zoom-wrap {
+  width: calc(100% / max(1, var(--nl-editor-zoom, 1)));
+}
+.nl-editor-page-mode .nl-editor-zoom-wrap {
+  min-width: max-content;
+}
+#app-root [data-header-book-only] button {
+  gap: 0.4rem;
+  align-items: center;
+}
+#app-root [data-header-book-only] i {
+  display: none;
+}
+@media (max-width: 1150px) {
+  #app-root [data-header-book-only]:not(.hidden) {
+    display: flex;
+  }
+  #app-root [data-header-book-only] span {
+    display: none;
+  }
+  #app-root [data-header-book-only] i {
+    display: block;
+  }
+  #app-root [data-header-book-only] button {
+    min-height: 2rem;
+    min-width: 2rem;
+    justify-content: center;
+  }
+  #app-root header [data-action='search'] span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 1099px) {
+  #app-root > [data-workspace] {
+    position: relative;
+  }
+  #app-root [data-right]:not(.w-0) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 15;
+    max-width: 92vw;
+    min-width: 0;
+    box-shadow: -12px 0 22px #0003;
+    background: var(--surface);
+  }
+}
+@media (max-width: 900px) {
+  #app-root [data-sidebar][data-expanded] {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 16;
+    box-shadow: 10px 0 24px #0005;
+  }
+  #app-root [data-sidebar]:not([data-expanded]) {
+    width: 3.6rem;
+  }
+  .nl-sidebar-collapsed .sidebar-section-title {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  #app-root > header > div > div:last-child {
+    gap: 0.15rem;
+  }
+  #app-root > header [data-header-book-only] {
+    gap: 0.1rem;
+  }
+  #app-root > header [data-action='search'] {
+    padding: 0.3rem;
+  }
+}
+[data-right] > div:first-child > div:first-child,
+[data-nl-comments-list] .flex {
+  flex-wrap: wrap;
+}
+.nl-editor-desk .nl-editor-zoom-wrap {
+  transform-origin: var(--nl-zoom-origin);
+}
+.nl-editor-page-mode .nl-editor-zoom-wrap {
+  transform-origin: top left;
+}

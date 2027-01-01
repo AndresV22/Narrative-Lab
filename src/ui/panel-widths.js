@@ -1,9 +1,11 @@
 /** Separadores accesibles también desde el teclado. */
-export function bindPanelWidths({ sidebar, right }) {
+export function bindPanelWidths({ sidebar, right, reference }) {
   for (const [panel, key, label, direction, initial, min, max] of [
     [sidebar, 'sidebar', 'Ancho de navegación', 1, 256, 208, 360],
+    [reference, 'reference', 'Ancho de consulta', -1, 350, 260, 520],
     [right, 'right', 'Ancho de progreso', -1, 320, 256, 420],
   ]) {
+    if (!panel) continue;
     const handle = document.createElement('div');
     handle.tabIndex = 0;
     handle.className = 'nl-divider nl-divider-' + key;
@@ -34,10 +36,11 @@ export function bindPanelWidths({ sidebar, right }) {
       update(initial);
       persist();
     };
+    const sign = () => (panel.parentElement.hasAttribute('data-reversed') ? -direction : direction);
     handle.onkeydown = (e) => {
       if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
       e.preventDefault();
-      update(width + direction * (e.key === 'ArrowRight' ? 8 : -8));
+      update(width + sign() * (e.key === 'ArrowRight' ? 8 : -8));
       persist();
     };
     handle.onpointerdown = (e) => {
@@ -45,7 +48,7 @@ export function bindPanelWidths({ sidebar, right }) {
       const size = width;
       handle.setPointerCapture(e.pointerId);
       panel.style.transition = 'none';
-      handle.onpointermove = (event) => update(size + direction * (event.clientX - start));
+      handle.onpointermove = (event) => update(size + sign() * (event.clientX - start));
     };
     handle.onlostpointercapture = () => {
       handle.onpointermove = null;

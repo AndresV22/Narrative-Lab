@@ -218,6 +218,7 @@ test('respaldo v6 con historial, cambios de un solo lado, espacios y copia previ
   await page.click('[data-imp=replace]');
   await page.click('[data-cf-ok]');
   await page.click('[data-open-book=b]');
+  await page.click('[data-nav=chapters]');
   await page.click('[data-open-ch=c]');
   await page.click('[data-open-sc=s]');
   await page.click('[data-versions]');

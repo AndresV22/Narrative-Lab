@@ -1,4 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Rinconcito narrativo">
-  <rect width="512" height="512" rx="96" fill="#0c0e12"/>
-  <path fill="#6366f1" d="M128 128h256v48H128zm0 88h192v40H128zm0 88h256v40H128zm0 88h160v40H128z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-19 -19 102 102" role="img" aria-label="Rinconcito narrativo">
+  <rect x="-19" y="-19" width="102" height="102" rx="22" fill="var(--paper, #211c18)"/>
+  <g fill="var(--accent, #f5c77d)">
+    <path d="M2 24Q19 24 30 36V54Q20 45 2 45ZM62 24V45Q44 45 34 54V41Q51 40 58 24Z"/>
+    <path d="M34 37C32 20 40 10 60 3L55 19L49 22L54 22Q50 34 38 36Q42 24 50 15Q39 23 34 37Z"/>
+    <path d="M2 49Q20 49 32 58Q44 49 62 49V54Q44 54 32 62Q20 54 2 54Z"/>
+    <path d="M19 3Q20 13 29 14Q20 15 19 25Q18 15 9 14Q18 13 19 3Z"/>
+  </g>
 </svg>

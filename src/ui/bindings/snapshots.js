@@ -69,7 +69,21 @@ export function bindSnapshotsView({ app, book, main, redraw }) {
       }
     });
   });
-  main.querySelector('[data-snap-compare]')?.addEventListener('click', async () => {
+  const compare = main.querySelector('[data-snap-compare]');
+  const versions = [...main.querySelectorAll('[data-snap-diff-a],[data-snap-diff-b]')];
+  function checkVersions() {
+    const [a,b] = versions;
+    compare.disabled = !a.value || !b.value || a.value === b.value;
+    main.querySelector('[data-compare-help]').textContent = book.snapshots.length < 2
+      ? 'Guarda al menos dos versiones para comparar.'
+      : compare.disabled ? 'Elige dos versiones distintas.' : 'Compara palabras, estructura y capítulos.';
+    main.querySelector('[data-snap-diff-result]').classList.add('hidden');
+  }
+  if (compare) {
+    versions.forEach(el => el.addEventListener('change',checkVersions));
+    checkVersions();
+  }
+  compare?.addEventListener('click', async () => {
     const idA = /** @type {HTMLSelectElement} */ (main.querySelector('[data-snap-diff-a]'))?.value;
     const idB = /** @type {HTMLSelectElement} */ (main.querySelector('[data-snap-diff-b]'))?.value;
     if (!idA || !idB || idA === idB) {
