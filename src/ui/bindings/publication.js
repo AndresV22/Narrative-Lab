@@ -2,6 +2,7 @@ export function profileSelector(app, book, main) {
   const first = main.querySelector('[data-scene-titles]')?.closest('fieldset');
   const select = document.createElement('select');
   if (first && app) {
+    select.name = 'publicationProfile';
     select.className = 'p-2 bg-nl-raised rounded text-sm max-w-full';
     select.setAttribute('aria-label', 'Perfil de publicación');
     select.add(new Option('Sin perfil', ''));

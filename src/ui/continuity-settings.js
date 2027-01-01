@@ -12,11 +12,11 @@ export function editRules(app, book) {
     ${Object.entries(checks)
       .map(
         ([code, label]) =>
-          `<label class="block"><input type="checkbox" value="${code}" ${settings.disabled.includes(code) ? '' : 'checked'}> ${label}</label>`
+          `<label class="block"><input name="nl-enabled-checks" type="checkbox" value="${code}" ${settings.disabled.includes(code) ? '' : 'checked'}> ${label}</label>`
       )
       .join('')}
     </fieldset>
-    <label>Minutos mínimos entre lugares <input data-minutes type="number" required min="1" step="1" value="${settings.minutes}" class="w-24"></label>
+    <label>Minutos mínimos entre lugares <input name="nl-minutes" data-minutes type="number" required min="1" step="1" value="${settings.minutes}" class="w-24"></label>
     <p class="text-sm text-nl-muted mt-2">Con la regla de trayectos activa, si eliges 15 minutos y un personaje llega a otro lugar en 10, recibirás un aviso.</p>
     <div class="nl-actions"><button data-default>Restablecer</button><button data-apply>Guardar reglas</button></div>`
   );

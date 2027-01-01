@@ -54,6 +54,14 @@ export function bindPlacesView({ app, book, main, redraw }) {
   if (app.state.view === 'place' && app.state.placeId) {
     const place = book.places?.find((p) => p.id === app.state.placeId);
     if (place) {
+      main.querySelector('[data-place-name]')?.insertAdjacentHTML('afterend',
+        '<p class="text-xs text-nl-muted">El nombre y el tipo se guardan automáticamente.</p>');
+      main.querySelectorAll('[data-place-name],[data-place-kind]').forEach((field) => {
+        field.addEventListener('input', () => {
+          syncPlaceFieldsFromDom(place, main);
+          app.persist();
+        });
+      });
       main.querySelector('[data-back-places]')?.addEventListener('click', () => {
         syncPlaceFieldsFromDom(place, main);
         app.applyEditorHtml('place', place.id, null, app.editor?.getHtml() || place.description);

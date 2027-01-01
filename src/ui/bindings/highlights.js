@@ -1,6 +1,11 @@
 import { resolveFragment } from '../../domain/fragments.js';
-import { inferChapterIdForSceneHighlight } from '../../editor/highlight-source.js';
+import { formatHighlightSource, inferChapterIdForSceneHighlight } from '../../editor/highlight-source.js';
 import { showConfirmModal } from '../ui-modals.js';
+
+function removalMessage(book, entry) {
+  return '¿Quitar «' + entry.excerpt + '» de Frases destacadas?\nOrigen: ' +
+    formatHighlightSource(book, entry) + '.\nEl texto permanecerá en el manuscrito.';
+}
 
 export function removeHighlight(book, id) {
   const entry = book.highlights.find((item) => item.id === id);
@@ -30,9 +35,11 @@ export function bindHighlightsView({ app, book, main, redraw }) {
       btn.addEventListener('click', async () => {
         const id = btn.getAttribute('data-del-hl');
         if (!id) return;
+        const entry = book.highlights.find(h => h.id === id);
+        if (!entry) return;
         const ok = await showConfirmModal(app, {
           title: 'Eliminar frase destacada',
-          message: '¿Eliminar esta frase destacada?',
+          message: removalMessage(book, entry),
           confirmLabel: 'Eliminar',
           danger: true,
         });
@@ -68,7 +75,7 @@ export function bindHighlightsView({ app, book, main, redraw }) {
       main.querySelector(`[data-del-hl="${hl.id}"]`)?.addEventListener('click', async () => {
         const ok = await showConfirmModal(app, {
           title: 'Eliminar frase destacada',
-          message: '¿Eliminar esta frase destacada?',
+          message: removalMessage(book, hl),
           confirmLabel: 'Eliminar',
           danger: true,
         });

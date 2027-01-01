@@ -117,3 +117,23 @@ describe('normalizeBook via validateWorkspace', () => {
     }
   });
 });
+
+it('migra fechas libres y conserva intervalos tras reexportar', () => {
+  const input = { schemaVersion: 7, books: [{ id:'b', events: [{ id:'e', dateLabel:'Invierno' }] }] };
+  const first = validateWorkspace(input).workspace;
+  const ev = first.books[0].events[0];
+  expect(ev).toMatchObject({dateLabel:'Invierno',startTime:'',endDate:'',endTime:''});
+  Object.assign(ev,{startTime:'03:16',endDate:'1990-05-26',endTime:'14:30'});
+  const next = validateWorkspace(JSON.parse(JSON.stringify(first))).workspace;
+  expect(next.schemaVersion).toBe(7);
+  expect(next.books[0].events[0]).toEqual(ev);
+});
+
+it('conserva la fecha civil y su nombre narrativo sin cambiar el formato del respaldo', () => {
+  const event = { id: 'e', dateLabel: '10/05/2200', narrativeDate: 'Primera marea' };
+  const data = { schemaVersion: 7, books: [{ id: 'b', events: [event] }] };
+  const { workspace } = validateWorkspace(data);
+  const restored = validateWorkspace(JSON.parse(JSON.stringify(workspace))).workspace;
+  expect(restored.books[0].events[0]).toMatchObject(event);
+  expect(restored.schemaVersion).toBe(7);
+});

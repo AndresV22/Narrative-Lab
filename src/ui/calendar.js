@@ -8,7 +8,7 @@ export function editCalendar(app, book) {
     'Calendario ficticio',
     `
  <p class="text-sm text-nl-muted">Los meses se cuentan de arriba abajo. Usa el nombre del mes en las fechas de escenas, personajes y eventos, por ejemplo «3 Bruma 12». Si cambias un nombre, las fechas anteriores conservan su texto.</p>
- <label>Nombre del calendario<input class="nl-entry" data-calendar-name value="${esc(current?.name)}" required></label>
+ <label>Nombre del calendario<input name="nl-calendar-name" class="nl-entry" data-calendar-name value="${esc(current?.name)}" required></label>
  <div data-months></div>
  <button data-month-add>+ Mes</button>
  <p role="alert"></p>
@@ -18,8 +18,8 @@ export function editCalendar(app, book) {
   function add(month) {
     const row = document.createElement('div');
     row.className = 'nl-actions';
-    row.innerHTML = `<label>Mes <input required data-month value="${esc(month?.name)}" placeholder="Bruma"></label>
-  <label>Días <input required data-days type="number" min="1" max="9999" value="${month?.days ?? 30}"></label>
+    row.innerHTML = `<label>Mes <input name="nl-month" required data-month value="${esc(month?.name)}" placeholder="Bruma"></label>
+  <label>Días <input name="nl-days" required data-days type="number" min="1" max="9999" value="${month?.days ?? 30}"></label>
   <button>Quitar</button>`;
     row.querySelector('button').onclick = () => row.remove();
     rows.append(row);

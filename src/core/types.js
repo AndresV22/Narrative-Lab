@@ -52,6 +52,10 @@
  * @property {string} id
  * @property {string} title
  * @property {string} dateLabel
+ * @property {string} [narrativeDate] Fecha libre adicional cuando hay fecha civil.
+ * @property {string} [startTime]
+ * @property {string} [endDate]
+ * @property {string} [endTime]
  * @property {number} sortKey
  * @property {string} content
  */

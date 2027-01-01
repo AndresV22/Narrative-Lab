@@ -42,7 +42,7 @@ export function showPublication(app, book, main) {
  <div class="pub-body"><aside class="pub-settings nl-fields nl-scroll"></aside>
  <section class="pub-work"><div class="pub-actions">
  <button data-prev aria-label="Página anterior">←</button>
- <label>Página <input aria-label="Ir a página" type="number" min="1" data-page></label><span data-pages></span>
+ <label>Página <input name="nl-page" aria-label="Ir a página" type="number" min="1" data-page></label><span data-pages></span>
  <button data-next aria-label="Página siguiente">→</button>
  <button data-zoom="-1" aria-label="Alejar">−</button><button data-fit>Ajustar</button><button data-zoom="1" aria-label="Acercar">+</button>
  <button data-full>Pantalla completa</button></div>
@@ -301,17 +301,42 @@ export function showPublication(app, book, main) {
       );
     if (b.hasAttribute('data-copy') || b.hasAttribute('data-rename')) {
       const copy = b.hasAttribute('data-copy');
-      const name = prompt('Nombre del perfil', copy ? p.name + ' · copia' : p.name)?.trim();
-      if (!name) return;
-      if (profiles.some((item) => (copy || item !== p) && item.name === name))
-        return showToast('Elige un nombre diferente.', 'warning');
-      if (copy) {
-        profiles.push({ ...p, name, omit: [...p.omit] });
-        switchProfile(profiles.length - 1);
-      } else {
-        p.name = name;
-        render();
-      }
+      const dialog = panel(
+        copy ? 'Duplicar perfil' : 'Renombrar perfil',
+        `<form data-profile-form>
+          <label>Nombre del perfil <input name="profileName" required></label>
+          <p role="alert"></p>
+          <div class="nl-actions">
+            <button type="button" data-cancel>Cancelar</button>
+            <button type="submit">${copy ? 'Crear copia' : 'Guardar nombre'}</button>
+          </div>
+        </form>`
+      );
+      const form = dialog.querySelector('[data-profile-form]');
+      const input = form.querySelector('input');
+      input.value = copy ? p.name + ' · copia' : p.name;
+      input.select();
+      form.querySelector('[data-cancel]').onclick = () => dialog.close();
+      form.onsubmit = (event) => {
+        event.preventDefault();
+        const name = input.value.trim();
+        if (!name || profiles.some((item) => (copy || item !== p) && item.name === name)) {
+          form.querySelector('[role=alert]').textContent = name
+            ? 'Elige un nombre diferente.' : 'Escribe un nombre para el perfil.';
+          input.select();
+          return;
+        }
+        dialog.close();
+        if (copy) {
+          profiles.push({ ...p, name, omit: [...p.omit] });
+          switchProfile(profiles.length - 1);
+        } else {
+          p.name = name;
+          render();
+        }
+        side.querySelector('[data-profile]').focus();
+      };
+      return;
     }
     if (
       b.hasAttribute('data-delete-profile') &&

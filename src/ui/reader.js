@@ -372,7 +372,7 @@ export async function setupReader(dialog, app, book) {
     openDrawer('Nuevo marcador');
     drawer.insertAdjacentHTML(
       'beforeend',
-      '<label>Nombre<input data-mark-name placeholder="Opcional"></label><label>Nota<textarea data-mark-note placeholder="Opcional"></textarea></label>'
+      '<label>Nombre<input name="nl-mark-name" data-mark-name placeholder="Opcional"></label><label>Nota<textarea name="nl-mark-note" data-mark-note placeholder="Opcional"></textarea></label>'
     );
     button(
       'Guardar marcador',
@@ -535,6 +535,8 @@ export async function setupReader(dialog, app, book) {
     () => {
       openDrawer('Comentar pasaje');
       const input = document.createElement('textarea');
+      input.name = 'reader-comment';
+      input.setAttribute('aria-label', 'Comentario');
       input.placeholder = 'Comentario';
       drawer.append(input);
       button(
@@ -557,6 +559,8 @@ export async function setupReader(dialog, app, book) {
       } catch {
         openDrawer('Copia el texto');
         const t = document.createElement('textarea');
+        t.name = 'reader-excerpt';
+        t.setAttribute('aria-label', 'Texto seleccionado');
         t.value = selected.text;
         drawer.append(t);
         t.select();
@@ -609,6 +613,8 @@ export async function setupReader(dialog, app, book) {
     const kind = document.createElement('select'),
       scope = document.createElement('select'),
       rows = document.createElement('div');
+    kind.name = 'reader-kind';
+    scope.name = 'reader-scope';
     kind.setAttribute('aria-label', 'Tipo de observación');
     scope.setAttribute('aria-label', 'Capítulo o escena');
     for (const [key, label] of Object.entries({

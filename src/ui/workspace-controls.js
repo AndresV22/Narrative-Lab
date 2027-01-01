@@ -48,7 +48,7 @@ export function bindWorkspaceControls(app) {
     dialog.className = 'nl-commands';
     dialog.setAttribute('aria-label', 'Acciones rápidas');
     dialog.innerHTML =
-      '<form method="dialog"><button class="float-right" aria-label="Cerrar">✕</button><h2 class="font-serif text-2xl">Acciones rápidas</h2></form><input aria-label="Buscar acción" placeholder="Buscar una acción…" autofocus><div data-results></div>';
+      '<form method="dialog"><button class="float-right" aria-label="Cerrar">✕</button><h2 class="font-serif text-2xl">Acciones rápidas</h2></form><input name="nl-command-search" aria-label="Buscar acción" placeholder="Buscar una acción…" autofocus><div data-results></div>';
     const input = dialog.querySelector('input');
     const results = dialog.querySelector('[data-results]');
     const actions = [

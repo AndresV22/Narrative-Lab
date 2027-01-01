@@ -160,21 +160,21 @@ function mountKanbanTaskModal(app, book, board) {
           <button type="button" data-kan-task-modal-close class="text-nl-muted hover:text-slate-300 text-sm" aria-label="Cerrar">✕</button>
         </div>
         <div class="space-y-3">
-          <input type="text" data-kan-task-title class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-white" value="${escapeHtml(editTask.title)}" placeholder="Título" />
-          <textarea data-kan-task-desc rows="3" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200" placeholder="Descripción">${escapeHtml(editTask.description)}</textarea>
+          <input name="nl-kan-task-title" aria-label="Título de la tarea" type="text" data-kan-task-title class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-white" value="${escapeHtml(editTask.title)}" placeholder="Título" />
+          <textarea name="nl-kan-task-desc" aria-label="Descripción de la tarea" data-kan-task-desc rows="3" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200" placeholder="Descripción">${escapeHtml(editTask.description)}</textarea>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label class="text-xs text-nl-muted">Inicio</label>
-              <input type="date" data-kan-task-start class="mt-1 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200" value="${escapeHtml(editTask.startDate)}" />
+              <label for="nl-kan-task-start" class="text-xs text-nl-muted">Inicio</label>
+              <input type="date" id="nl-kan-task-start" data-kan-task-start class="mt-1 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200" value="${escapeHtml(editTask.startDate)}" />
             </div>
             <div>
-              <label class="text-xs text-nl-muted">Fin estimado</label>
-              <input type="date" data-kan-task-due class="mt-1 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200" value="${escapeHtml(editTask.dueDate)}" />
+              <label for="nl-kan-task-due" class="text-xs text-nl-muted">Fin estimado</label>
+              <input type="date" id="nl-kan-task-due" data-kan-task-due class="mt-1 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200" value="${escapeHtml(editTask.dueDate)}" />
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-3">
-            <label class="text-xs text-nl-muted">Color de fondo</label>
-            <input type="color" data-kan-task-color class="h-8 w-14 rounded border border-nl-border bg-nl-raised cursor-pointer" value="${defaultColor}" />
+            <label for="nl-kan-task-color" class="text-xs text-nl-muted">Color de fondo</label>
+            <input type="color" id="nl-kan-task-color" data-kan-task-color class="h-8 w-14 rounded border border-nl-border bg-nl-raised cursor-pointer" value="${defaultColor}" />
             <button type="button" data-kan-task-clear-color class="text-xs text-indigo-400 hover:text-indigo-300">Quitar color</button>
           </div>
           <div class="flex justify-end gap-2 pt-2">
@@ -260,7 +260,7 @@ export function renderKanbanList(book, _app) {
           <li class="flex flex-col sm:flex-row sm:items-center gap-2 p-3 rounded-lg border border-nl-border bg-nl-surface">
             <button type="button" data-kan-open-board="${escapeHtml(kb.id)}" class="flex-1 text-left text-sm text-white hover:text-indigo-300 font-medium">${escapeHtml(kb.name)}</button>
             <div class="flex items-center gap-2 shrink-0">
-              <input type="text" data-kan-rename-board="${escapeHtml(kb.id)}" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 w-40 max-w-full" value="${escapeHtml(kb.name)}" aria-label="Renombrar tablero" />
+              <input name="nl-kan-rename-board" type="text" data-kan-rename-board="${escapeHtml(kb.id)}" class="bg-nl-raised border border-nl-border rounded px-2 py-1 text-xs text-slate-200 w-40 max-w-full" value="${escapeHtml(kb.name)}" aria-label="Renombrar tablero" />
               <button type="button" data-kan-del-board="${escapeHtml(kb.id)}" class="text-xs text-red-400 hover:text-red-300 px-2" title="Eliminar tablero">Eliminar</button>
             </div>
           </li>`
@@ -320,7 +320,7 @@ export function renderKanbanBoardView(_book, board, _app) {
           <button type="button" draggable="true" data-kan-col-handle="${escapeHtml(col.id)}" class="shrink-0 w-7 flex flex-col items-center justify-center rounded text-nl-muted hover:text-slate-300 cursor-grab active:cursor-grabbing select-none" title="Arrastrar columna" aria-label="Arrastrar columna">
             <span class="text-[10px] leading-none">⋮⋮</span>
           </button>
-          <input type="text" data-kan-col-title="${escapeHtml(col.id)}" class="flex-1 min-w-0 bg-transparent border-b border-transparent focus:border-indigo-500 text-sm text-white font-medium focus:outline-none" value="${escapeHtml(col.title)}" />
+          <input name="nl-kan-col-title" aria-label="Título de columna" type="text" data-kan-col-title="${escapeHtml(col.id)}" class="flex-1 min-w-0 bg-transparent border-b border-transparent focus:border-indigo-500 text-sm text-white font-medium focus:outline-none" value="${escapeHtml(col.title)}" />
           <button type="button" data-kan-col-del="${escapeHtml(col.id)}" class="text-xs text-red-400 hover:text-red-300 shrink-0 px-1" title="Eliminar columna">✕</button>
         </div>
         <ul data-kan-col-tasks="${escapeHtml(col.id)}" class="flex-1 p-2 space-y-2 nl-scroll overflow-y-auto min-h-[8rem]">
@@ -338,7 +338,7 @@ export function renderKanbanBoardView(_book, board, _app) {
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between shrink-0 mb-3">
         <div class="flex items-center gap-3 min-w-0">
           <button type="button" data-kan-back-list class="text-sm text-indigo-400 hover:text-indigo-300 shrink-0">← Tableros</button>
-          <input type="text" data-kan-board-title class="text-lg font-semibold bg-transparent border-b border-nl-border flex-1 min-w-0 text-white focus:outline-none focus:border-indigo-500 pb-1" value="${escapeHtml(board.name)}" />
+          <input name="nl-kan-board-title" aria-label="Nombre del tablero" type="text" data-kan-board-title class="text-lg font-semibold bg-transparent border-b border-nl-border flex-1 min-w-0 text-white focus:outline-none focus:border-indigo-500 pb-1" value="${escapeHtml(board.name)}" />
         </div>
         <button type="button" data-kan-board-del class="text-xs text-red-400 hover:text-red-300 shrink-0 self-start sm:self-center">Eliminar tablero</button>
       </div>

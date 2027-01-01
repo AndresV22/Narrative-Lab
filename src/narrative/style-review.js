@@ -85,7 +85,7 @@ export function analyze(
       if (p.disabled.includes(rule)) return;
       const left = text.slice(Math.max(0, at - 32), at),
         right = text.slice(at + size, at + size + 40);
-      const sample = text.slice(at, at + Math.min(size, 100));
+      const sample = text.slice(at, at + Math.min(size, 200));
       const signature = JSON.stringify([rule, left, text.slice(at, at + size), right, detail]);
       const occurrence = seen.get(signature) || 0;
       seen.set(signature, occurrence + 1);
@@ -93,9 +93,9 @@ export function analyze(
         rule,
         start: start + at,
         size,
-        left,
+        left: text.slice(Math.max(0, at - 70), at),
         sample,
-        right,
+        right: text.slice(at + size, at + size + 85),
         detail,
         fix,
         key: signature + ':' + occurrence,
@@ -132,9 +132,9 @@ export function analyze(
         item,
         start: start + at,
         size,
-        left: text.slice(Math.max(0, at - 32), at),
+        left: text.slice(Math.max(0, at - 70), at),
         sample: text.slice(at, at + size),
-        right: text.slice(at + size, at + size + 40),
+        right: text.slice(at + size, at + size + 85),
       };
       recent.push(match);
       if (recent.length < threshold) return;

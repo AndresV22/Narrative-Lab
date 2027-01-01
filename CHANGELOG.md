@@ -2,6 +2,18 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.7.2](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.2) — 2027-01-01
+
+- Metadatos del libro con guardado automático y compatibilidad con el atajo de guardar. Identificadores y etiquetas asociados en los formularios de la aplicación.
+- Ventanas de confirmación dentro de la aplicación para restaurar escenas y duplicar o renombrar perfiles de publicación.
+- Guardado automático de fichas de personajes y lugares. Alineación de párrafos y citas sin dividir líneas.
+- Línea de tiempo con fechas civil y narrativa independientes, intervalos y retorno a la tarjeta. El filtro de personajes oculta los nombres que no coinciden e identifica las selecciones de búsquedas anteriores.
+- Mapa de personajes con carriles separados, etiquetas legibles y margen para ampliar la red. Campos identificados para Chrome en fichas, relaciones, ajustes y herramientas de escritura.
+- El historial de escena alinea las palabras tras insertar o borrar frases, identifica espacios y saltos de línea y evita marcas vacías en la columna sin cambios.
+- Identificadores para títulos, estados y opciones de exportación. La etiqueta del objetivo del capítulo activa el campo correspondiente.
+- Vista previa de frases destacadas, creación desde Consultar y relaciones con nombres.
+- Desglose del conteo, capítulos vacíos diferenciados y revisión de estilo con más contexto y continuaciones de diálogo.
+
 ## [1.7.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.1)
 
 ### Correcciones y rendimiento

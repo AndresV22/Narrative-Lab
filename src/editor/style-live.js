@@ -93,7 +93,7 @@ export function bindLive(app, book, controls, kind, id, panel) {
       'Estilo del fragmento',
       `
 <p>Revisa el texto abierto mientras escribes. Los subrayados solo se ven aquí. Para comparar escenas abre Revisión de estilo.</p>
-<label><input data-live-toggle type="checkbox" ${enabled ? 'checked' : ''} ${supported ? '' : 'disabled'}> Subrayar en tiempo real</label>
+<label><input name="nl-live-toggle" data-live-toggle type="checkbox" ${enabled ? 'checked' : ''} ${supported ? '' : 'disabled'}> Subrayar en tiempo real</label>
 ${supported ? '' : '<p>Este navegador no admite los subrayados.</p>'}
 <div data-live-panel></div><button data-full-review>Revisión de estilo</button>`,
       host
@@ -106,7 +106,7 @@ ${supported ? '' : '<p>Este navegador no admite los subrayados.</p>'}
 <fieldset><legend>Comprobaciones del perfil ${escapeHtml(p.name)}</legend>${Object.entries(rules)
         .map(
           ([rule, title]) =>
-            `<label class="block"><input type="checkbox" data-rule="${rule}" ${p.disabled.includes(rule) ? '' : 'checked'}> ${title}</label>`
+            `<label class="block"><input name="nl-rule" type="checkbox" data-rule="${rule}" ${p.disabled.includes(rule) ? '' : 'checked'}> ${title}</label>`
         )
         .join('')}</fieldset>
 <h3>${hits.length} avisos · selecciona uno para editarlo</h3><div class="nl-live-list"></div>`;

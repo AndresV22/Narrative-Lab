@@ -21,7 +21,7 @@ function list(items, current) {
 }
 export function controls(book, p, profiles, active) {
   const field = (key, label, values) => {
-    const data = `data-field="${key}"`;
+    const data = `name="publication-${key}" data-field="${key}"`;
     const value = p[key];
     if (typeof value === 'boolean')
       return `<label class="pub-check"><input type="checkbox" ${data} ${value ? 'checked' : ''}> ${label}</label>`;
@@ -54,7 +54,7 @@ export function controls(book, p, profiles, active) {
   }
   const chapters = chaptersOf(book);
   const included = (row, disabled = false) =>
-    `<label class="pub-check"><input type="checkbox" data-include="${esc(row.id)}" ${row.excluded || disabled ? 'disabled' : ''} ${!row.excluded && !p.omit.includes(row.id) ? 'checked' : ''}> ${esc(row.title)}${row.excluded ? ' (excluido)' : ''}</label>`;
+    `<label class="pub-check"><input name="nl-include" type="checkbox" data-include="${esc(row.id)}" ${row.excluded || disabled ? 'disabled' : ''} ${!row.excluded && !p.omit.includes(row.id) ? 'checked' : ''}> ${esc(row.title)}${row.excluded ? ' (excluido)' : ''}</label>`;
   const selection = chapters
     .map(
       (ch) =>
@@ -64,11 +64,11 @@ export function controls(book, p, profiles, active) {
   const acts = (book.acts || [])
     .map(
       (act, i) =>
-        `<label class="pub-check"><input data-act-pick="${i}" type="checkbox"> ${esc(act.title)}</label>`
+        `<label class="pub-check"><input name="nl-act-pick" data-act-pick="${i}" type="checkbox"> ${esc(act.title)}</label>`
     )
     .join('');
   const fields = Object.fromEntries(Object.entries(templates).map(([key, [name]]) => [key, name]));
-  return `<label>Perfil de este libro<select data-profile>${list(
+  return `<label>Perfil de este libro<select name="nl-profile" data-profile>${list(
     profiles.map((x) => x.name),
     active
   )}</select></label>
@@ -131,7 +131,7 @@ export function controls(book, p, profiles, active) {
    }) +
      (p.cover === 'none'
        ? '<p>Elige un diseño o reutiliza la imagen del libro.</p>'
-       : `<label>Imagen de fondo<input data-cover-file type="file" accept="image/jpeg,image/png,image/webp"></label><button data-clear-image>Usar fondo liso</button>${field('fit', 'Ajuste', { cover: 'Rellenar y recortar', contain: 'Imagen completa' })}${field('background', 'Fondo', 'color')}${p.cover === 'design' ? field('ink', 'Texto', 'color') + field('coverSize', 'Tamaño del título') + field('position', 'Posición vertical (%)') : ''}<button data-jpg>Descargar frontal JPG</button>`) +
+       : `<label>Imagen de fondo<input name="nl-cover-file" data-cover-file type="file" accept="image/jpeg,image/png,image/webp"></label><button data-clear-image>Usar fondo liso</button>${field('fit', 'Ajuste', { cover: 'Rellenar y recortar', contain: 'Imagen completa' })}${field('background', 'Fondo', 'color')}${p.cover === 'design' ? field('ink', 'Texto', 'color') + field('coverSize', 'Tamaño del título') + field('position', 'Posición vertical (%)') : ''}<button data-jpg>Descargar frontal JPG</button>`) +
      '<p data-wrap></p><a href="https://kdp.amazon.com/cover-calculator" target="_blank" rel="noopener">Calculadora oficial de cubiertas KDP ↗</a>'
  )}
  ${group(

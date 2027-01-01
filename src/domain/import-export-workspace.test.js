@@ -98,3 +98,93 @@ describe('parseAndValidate', () => {
     expect(r.ok).toBe(true);
   });
 });
+
+describe('compatibilidad de respaldos al reexportar', () => {
+  function roundTrip(data) {
+    const first = parseAndValidate(data);
+    expect(first.ok).toBe(true);
+    const second = parseAndValidate(JSON.parse(serializeWorkspace(first.workspace)));
+    expect(second.ok).toBe(true);
+    expect(second.workspace).toEqual(first.workspace);
+    return second.workspace;
+  }
+
+  it.each([undefined, 1, 2, 3, 4, 5, 6, 7])(
+    'conserva el manuscrito del esquema %s',
+    (schemaVersion) => {
+      const chapter = {
+        id: 'c',
+        title: 'El faro',
+        chapterGoal: 'Recuperar la luz',
+        content: '<p>Viento</p>',
+        scenes: [
+          { id: 's', title: 'Mar', content: '<blockquote>Uno<br>Dos</blockquote><p>Fin</p>' },
+        ],
+      };
+      const old = {
+        id: 'b',
+        name: 'Las islas',
+        worldRules: '<p>Siempre llueve</p>',
+        extras: '<p>Glosario</p>',
+        chapters: [chapter],
+        events: [{ id: 'e', dateLabel: 'Invierno', title: 'Tormenta' }],
+      };
+      const data = schemaVersion ? { schemaVersion, books: [old] } : { books: [old] };
+      const [book] = roundTrip(data).books;
+      expect(book.chapters[0]).toMatchObject(chapter);
+      expect(book.rules[0].content).toBe(old.worldRules);
+      expect(book.extraBlocks[0].content).toBe(old.extras);
+      expect(book.events).toMatchObject(old.events);
+      expect(book.chapters[0].scenes[0]).not.toHaveProperty('versions');
+    }
+  );
+
+  it('mantiene estados, historial, comentarios, vínculos y fechas en un respaldo completo', () => {
+    const reference = { bookId: 'b', sourceKind: 'scene', sourceId: 's', chapterId: 'c' };
+    const book = {
+      id: 'b',
+      name: 'Puerto',
+      writingStates: [{ id: 'ready', name: 'Revisado', color: '#123456', complete: true }],
+      chapters: [
+        {
+          id: 'c',
+          title: 'Puerto',
+          stateId: 'ready',
+          chapterGoal: 'Volver',
+          scenes: [
+            {
+              id: 's',
+              title: 'Llegada',
+              stateId: 'ready',
+              content: '<p>Última luz</p>',
+              versions: [{ date: 1700000000000, title: 'Borrador', content: '<p>Luz</p>' }],
+            },
+          ],
+        },
+      ],
+      highlights: [{ ...reference, id: 'h', excerpt: 'luz' }],
+      editorComments: [{ ...reference, id: 'm', body: 'Revisar', resolved: true }],
+      characters: [{ id: 'p', name: 'Mara' }],
+      events: [
+        {
+          id: 'e',
+          dateLabel: '10/05/2200',
+          narrativeDate: 'Primera marea',
+          startTime: '23:50',
+          endDate: '2200-05-11',
+          endTime: '00:10',
+        },
+      ],
+      relationships: [
+        {
+          id: 'r',
+          type: 'character_event',
+          from: { kind: 'character', id: 'p' },
+          to: { kind: 'event', id: 'e' },
+        },
+      ],
+    };
+    const restored = roundTrip({ schemaVersion: 7, books: [book] });
+    expect(restored.books[0]).toMatchObject(book);
+  });
+});

@@ -11,7 +11,7 @@ export function configure(container, settings, save, reset = false) {
   container.innerHTML = `<h2>Configuración</h2>
 <p>Guarda criterios distintos para cada revisión de este libro. Selecciona un perfil para activarlo. Guarda los cambios antes de cambiar de perfil.</p>
 <form class="nl-fields">
-<label>Perfil activo<select data-profile>${profiles.map((item, i) => `<option value="${i}" ${active === i ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}</select></label>
+<label>Perfil activo<select id="nl-style-profile" data-profile>${profiles.map((item, i) => `<option value="${i}" ${active === i ? 'selected' : ''}>${esc(item.name)}</option>`).join('')}</select></label>
 <label>Nombre del perfil<input name="name" required pattern=".*\\S.*" value="${esc(p.name)}"></label>
 <fieldset class="wide"><legend>Qué revisar</legend>${Object.entries(rules)
     .map(

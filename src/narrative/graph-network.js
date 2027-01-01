@@ -131,7 +131,7 @@ export { polylinePointsAttr };
  * @property {number} width
  * @property {number} height
  * @property {string} rootId
- * @property {object[]} drawEdges instrucciones de dibujo (segment_h | dual_parent | polyline)
+ * @property {object[]} drawEdges instrucciones de dibujo (dual_parent | polyline)
  */
 
 /** @param {import('../core/types.js').Relationship} r */
@@ -469,54 +469,61 @@ export function buildCharacterNetworkLayout(book, rootId) {
   /** @param {string} id */
   const npos = (id) => nodes.get(id);
 
-  for (const r of partnerRels) {
-    const na = npos(r.from.id);
-    const nb = npos(r.to.id);
-    if (!na || !nb) continue;
-    const y = yStub(na.y);
-    const left = na.x <= nb.x ? na : nb;
-    const right = na.x <= nb.x ? nb : na;
-    let x1 = left.x + nodeHalfWidth(left.label);
-    let x2 = right.x - nodeHalfWidth(right.label);
-    if (x1 >= x2) {
-      const mx = (left.x + right.x) / 2;
-      x1 = mx - 1;
-      x2 = mx + 1;
+  // Separar los vínculos de una generación en carriles, de dentro hacia fuera.
+  const lateral = [...partnerRels, ...siblingRels, ...otherRels];
+  const rows = new Map();
+  const ports = new Map();
+  for (const rel of lateral) {
+    const a = npos(rel.from.id);
+    const b = npos(rel.to.id);
+    if (!a || !b || a.layer !== b.layer || a === b) continue;
+    const [left, right] = a.x < b.x ? [a, b] : [b, a];
+    if (!rows.has(a.layer)) rows.set(a.layer, []);
+    rows.get(a.layer).push({ left, right, rel });
+    for (const [node, target] of [[left, right], [right, left]]) {
+      if (!ports.has(node)) ports.set(node, []);
+      ports.get(node).push({ rel, target });
     }
-    drawEdges.push({
-      kind: 'segment_h',
-      x1,
-      x2,
-      y,
-      stroke: roleEdgeColor(roleOf(r)),
-      label: roleEdgeLabel(r),
-      rel: r,
-    });
   }
-
-  for (const r of siblingRels) {
-    const na = npos(r.from.id);
-    const nb = npos(r.to.id);
-    if (!na || !nb) continue;
-    const y = yStub(na.y);
-    const left = na.x <= nb.x ? na : nb;
-    const right = na.x <= nb.x ? nb : na;
-    let x1 = left.x + nodeHalfWidth(left.label);
-    let x2 = right.x - nodeHalfWidth(right.label);
-    if (x1 >= x2) {
-      const mx = (left.x + right.x) / 2;
-      x1 = mx - 1;
-      x2 = mx + 1;
+  // Cada línea sale de un punto distinto de la caja, aun con una raíz común.
+  const exits = new Map();
+  for (const [node, links] of ports) {
+    // Hacia cada lado, las rutas más largas salen por dentro para no cruzar las cortas.
+    links.sort((a, b) => Number(a.target.x > node.x) - Number(b.target.x > node.x)
+      || b.target.x - a.target.x);
+    const step = Math.min(14, (nodeBoxWidth(node.label) - 16) / links.length);
+    exits.set(node, new Map(links.map(({ rel }, i) =>
+      [rel, node.x + (i - (links.length - 1) / 2) * step])));
+  }
+  let offset = 0;
+  for (const [level, row] of [...byLayer].sort(([a], [b]) => a - b)) {
+    for (const id of row) npos(id).y += offset;
+    const links = rows.get(level) || [];
+    const rowNodes = row.map(npos).sort((a,b) => a.x - b.x);
+    const nextX = new Map(rowNodes.map((node,i) => [node, rowNodes[i+1]?.x]));
+    links.sort((a, b) => (a.right.x - a.left.x) - (b.right.x - b.left.x));
+    const lanes = [];
+    for (const { left, right, rel } of links) {
+      let lane = lanes.findIndex(ranges =>
+        ranges.every(([a, b]) => right.x < a || left.x > b));
+      if (lane === -1) lane = lanes.push([]) - 1;
+      lanes[lane].push([left.x, right.x]);
+      const x1 = exits.get(left).get(rel);
+      const x2 = exits.get(right).get(rel);
+      const y = left.y + NODE_HALF_H;
+      const track = y + 28 + lane * 26;
+      // Situar la etiqueta entre cajas consecutivas, lejos de las bajadas.
+      const next = nextX.get(left);
+      drawEdges.push({
+        kind: 'polyline',
+        points: [[x1, y], [x1, track], [x2, track], [x2, y]],
+        labelPosition: [(left.x + next) / 2, track - 6],
+        stroke: roleEdgeColor(roleOf(rel)),
+        label: roleEdgeLabel(rel),
+        rel,
+      });
     }
-    drawEdges.push({
-      kind: 'segment_h',
-      x1,
-      x2,
-      y,
-      stroke: roleEdgeColor(roleOf(r)),
-      label: roleEdgeLabel(r),
-      rel: r,
-    });
+    offset += lanes.length * 26;
   }
 
   for (const [child, ps] of parentsOf) {
@@ -593,10 +600,10 @@ export function buildCharacterNetworkLayout(book, rootId) {
     }
   }
 
-  for (const r of otherRels) {
+  for (const r of lateral) {
     const na = npos(r.from.id);
     const nb = npos(r.to.id);
-    if (!na || !nb) continue;
+    if (!na || !nb || na.layer === nb.layer) continue;
     const pts = orthogonalLPath(
       na.x,
       na.y + NODE_HALF_H,
@@ -612,7 +619,7 @@ export function buildCharacterNetworkLayout(book, rootId) {
     });
   }
 
-  return { nodes, edges, width, height, rootId, drawEdges };
+  return { nodes, edges, width, height: height + offset, rootId, drawEdges };
 }
 
 export { NODE_HALF_H, CELL_W, CELL_H, PAD };

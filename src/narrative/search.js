@@ -111,7 +111,7 @@ export function searchInBook(book, query) {
   }
 
   for (const ev of book.events || []) {
-    if (match(ev.title) || match(ev.dateLabel) || match(ev.content)) {
+    if (match(ev.title) || match(ev.dateLabel) || match(ev.narrativeDate || '') || match(ev.content)) {
       hits.push({
         kind: 'event',
         bookId: book.id,

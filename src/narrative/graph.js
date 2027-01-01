@@ -55,6 +55,7 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   }
 
   const { nodes, width, height, rootId: root, drawEdges } = layout;
+  const zoomStep = 1.15;
   const vbW0 = width;
   const vbH0 = height;
   let vbX = 0;
@@ -66,7 +67,7 @@ function mountCharacterNetworkGraph(container, book, rootId) {
 
   const viewport = document.createElement('div');
   viewport.className =
-    'nl-graph-pan-zoom relative w-full min-h-[min(80vh,720px)] max-h-[min(80vh,720px)] overflow-hidden touch-none select-none cursor-grab';
+    'nl-graph-pan-zoom flex flex-col w-full h-full overflow-hidden touch-none select-none cursor-grab';
   viewport.setAttribute(
     'aria-label',
     'Vista del grafo: arrastra para mover; rueda del ratón o pellizco para acercar o alejar.'
@@ -76,8 +77,7 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   const setViewBox = () => {
     svg.setAttribute('viewBox', `${vbX} ${vbY} ${vbW} ${vbH}`);
   };
-  svg.setAttribute('class', 'block w-full h-full');
-  viewport.style.height = 'min(80vh, 720px)';
+  svg.setAttribute('class', 'block w-full flex-1 min-h-0');
   svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
   svg.setAttribute('role', 'img');
   const rootLabel = nodes.get(root)?.label || 'Personaje';
@@ -105,7 +105,10 @@ function mountCharacterNetworkGraph(container, book, rootId) {
     lbl.setAttribute('y', String(ty));
     lbl.setAttribute('text-anchor', 'middle');
     lbl.setAttribute('fill', stroke);
-    lbl.setAttribute('font-size', '10');
+    lbl.setAttribute('font-size', '12');
+    lbl.setAttribute('paint-order', 'stroke');
+    lbl.setAttribute('stroke', 'rgb(var(--nl-bg))');
+    lbl.setAttribute('stroke-width', '3');
     lbl.setAttribute('font-weight', '500');
     lbl.textContent = short;
     gEdges.appendChild(lbl);
@@ -113,19 +116,7 @@ function mountCharacterNetworkGraph(container, book, rootId) {
 
   for (const d of drawEdges || []) {
     if (!d || typeof d.kind !== 'string') continue;
-    if (d.kind === 'segment_h') {
-      const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-      line.setAttribute('x1', String(d.x1));
-      line.setAttribute('y1', String(d.y));
-      line.setAttribute('x2', String(d.x2));
-      line.setAttribute('y2', String(d.y));
-      line.setAttribute('stroke', d.stroke);
-      line.setAttribute('stroke-width', '2');
-      line.setAttribute('stroke-linecap', 'round');
-      if (d.label) line.setAttribute('title', d.label);
-      gEdges.appendChild(line);
-      edgeLabel(d.stroke, d.label, (d.x1 + d.x2) / 2, d.y - 8);
-    } else if (d.kind === 'dual_parent') {
+    if (d.kind === 'dual_parent') {
       const h = document.createElementNS('http://www.w3.org/2000/svg', 'line');
       h.setAttribute('x1', String(d.xL));
       h.setAttribute('y1', String(d.yLine));
@@ -157,7 +148,9 @@ function mountCharacterNetworkGraph(container, book, rootId) {
       poly.setAttribute('opacity', '0.95');
       if (d.label) poly.setAttribute('title', d.label);
       gEdges.appendChild(poly);
-      if (d.points.length >= 2) {
+      if (d.labelPosition) {
+        edgeLabel(d.stroke, d.label, ...d.labelPosition);
+      } else if (d.points.length >= 2) {
         const mx = (d.points[0][0] + d.points[1][0]) / 2;
         const my = (d.points[0][1] + d.points[1][1]) / 2;
         edgeLabel(d.stroke, d.label, mx, my - 5);
@@ -209,7 +202,7 @@ function mountCharacterNetworkGraph(container, book, rootId) {
 
   const toolbar = document.createElement('div');
   toolbar.className =
-    'absolute top-2 right-2 z-10 flex flex-wrap items-center gap-1 rounded-lg border border-nl-border bg-nl-surface/95 px-1.5 py-1 shadow-sm';
+    'self-end m-2 flex flex-wrap items-center gap-1 rounded-lg border border-nl-border bg-nl-surface/95 px-1.5 py-1 shadow-sm';
   const mkBtn = (label, title) => {
     const b = document.createElement('button');
     b.type = 'button';
@@ -229,7 +222,7 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   toolbar.appendChild(btnReset);
 
   const hint = document.createElement('p');
-  hint.className = 'absolute bottom-2 left-2 z-10 max-w-[min(100%,20rem)] rounded border border-nl-border/80 bg-nl-bg/90 px-2 py-1 text-[10px] text-nl-muted pointer-events-none';
+  hint.className = 'self-start m-2 max-w-[min(100%,20rem)] rounded border border-nl-border/80 bg-nl-bg/90 px-2 py-1 text-[10px] text-nl-muted pointer-events-none';
   hint.textContent =
     'Arrastra para mover · Rueda para zoom';
 
@@ -280,10 +273,13 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   };
 
   const resetView = () => {
-    vbX = 0;
-    vbY = 0;
-    vbW = vbW0;
-    vbH = vbH0;
+    // Reservar margen para dos aumentos sin perder los extremos.
+    const { x, y, width: w, height: h } = svg.getBBox();
+    const margin = zoomStep ** 2;
+    vbW = Math.max(420, (w + 24) * margin);
+    vbH = Math.max(240, (h + 24) * margin);
+    vbX = x + (w - vbW) / 2;
+    vbY = y + (h - vbH) / 2;
     setViewBox();
   };
 
@@ -320,10 +316,9 @@ function mountCharacterNetworkGraph(container, book, rootId) {
     const dy = e.clientY - lastPy;
     lastPx = e.clientX;
     lastPy = e.clientY;
-    const rw = svg.clientWidth || 1;
-    const rh = svg.clientHeight || 1;
-    vbX -= (dx / rw) * vbW;
-    vbY -= (dy / rh) * vbH;
+    const scale = svg.getScreenCTM()?.a || 1;
+    vbX -= dx / scale;
+    vbY -= dy / scale;
     clampViewBox();
     setViewBox();
   };
@@ -348,10 +343,10 @@ function mountCharacterNetworkGraph(container, book, rootId) {
   viewport.addEventListener('lostpointercapture', endDrag);
 
   btnIn.addEventListener('click', () => {
-    zoomAt(vbX + vbW / 2, vbY + vbH / 2, 1 / 1.15);
+    zoomAt(vbX + vbW / 2, vbY + vbH / 2, 1 / zoomStep);
   });
   btnOut.addEventListener('click', () => {
-    zoomAt(vbX + vbW / 2, vbY + vbH / 2, 1.15);
+    zoomAt(vbX + vbW / 2, vbY + vbH / 2, zoomStep);
   });
   btnReset.addEventListener('click', resetView);
 

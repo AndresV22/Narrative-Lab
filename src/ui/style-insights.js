@@ -1,6 +1,6 @@
 import { frequent, summarize } from '../narrative/style-stats.js';
 import { esc } from './planning.js';
-export function statistics(root, stats) {
+export function statistics(root, stats, open) {
   const total = summarize(stats.total);
   const rows = stats.groups.map(summarize);
   const bar = (name, value, max, unit = '') =>
@@ -22,19 +22,20 @@ export function statistics(root, stats) {
     .map(([key, label]) => `<div>${label}<strong>${total[key]}</strong></div>`)
     .join('')}</div>
 <h3>Ritmo por capítulo</h3>
-<p>Se estima el diálogo por las intervenciones con raya. El resto cuenta como narración. Las longitudes son medias y los avisos incluyen decisiones anteriores.</p>
-<div class="nl-actions"><select aria-label="Comparar por">${metrics.map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}</select></div>
+<p>Se estima el diálogo por las intervenciones con raya y las continuaciones con ». Se cuentan palabras con letras en los fragmentos incluidos. Los capítulos sin texto quedan fuera de las comparaciones. El resto cuenta como narración. Las longitudes son medias y los avisos incluyen decisiones anteriores.</p>
+<div class="nl-actions"><select name="nl-compare-by" aria-label="Comparar por">${metrics.map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}</select></div>
 <div class="nl-bars" data-rhythm></div>
 <h3>Palabras más frecuentes</h3>
 <p>Las diez formas más usadas, incluidos artículos y preposiciones. Elige un capítulo para consultar su vocabulario.</p>
-<div class="nl-actions"><select aria-label="Vocabulario de">${[stats.total, ...stats.groups].map((b) => `<option>${esc(b.title)}</option>`).join('')}</select></div><div class="nl-bars" data-frequency></div>`;
+<div class="nl-actions"><select name="nl-vocabulary" aria-label="Vocabulario de">${[stats.total, ...stats.groups].map((b) => `<option>${esc(b.title)}</option>`).join('')}</select></div><div class="nl-bars" data-frequency></div>`;
   const [metric, scope] = root.querySelectorAll('select');
   metric.onchange = () => {
     const key = metric.value;
     const percent = ['dialogue', 'diversity'].includes(key);
-    const max = percent ? 100 : rows.reduce((m, r) => Math.max(m, r[key]), 1);
+    const populated = rows.filter((r) => r.words);
+    const max = percent ? 100 : populated.reduce((m, r) => Math.max(m, r[key]), 1);
     root.querySelector('[data-rhythm]').innerHTML =
-      rows
+      populated
         .map((r) =>
           bar(
             r.title,
@@ -47,7 +48,15 @@ export function statistics(root, stats) {
                 : ''
           )
         )
-        .join('') || 'Sin capítulos.';
+        .join('') || 'Sin capítulos con texto.';
+    const graph = root.querySelector('[data-rhythm]');
+    stats.groups.forEach((group) => {
+      if (group.words) return;
+      const entry = document.createElement('button');
+      entry.textContent = group.title + ' · Sin texto · Abrir';
+      entry.onclick = () => open(group.source);
+      graph.append(entry);
+    });
   };
   scope.onchange = () => {
     const terms = frequent([stats.total, ...stats.groups][scope.selectedIndex]);

@@ -37,7 +37,7 @@ export function showManual(main) {
     <nav aria-label="Índice del manual">
       <h1>Manual de usuario</h1>
       <p>Elige un tema o busca en todo el manual.</p>
-      <input type="search" aria-label="Buscar en el manual" placeholder="Buscar capítulos, márgenes, respaldos…">
+      <input name="nl-manual-search" type="search" aria-label="Buscar en el manual" placeholder="Buscar capítulos, márgenes, respaldos…">
       <p role="status"></p>
     </nav>
     <article hidden></article>

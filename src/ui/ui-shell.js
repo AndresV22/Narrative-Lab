@@ -1,3 +1,5 @@
+import { indexLabels, relTypeLabel } from './bindings/relationship-list.js';
+import { characterLinkCanonicalPhrase } from '../narrative/relations.js';
 import { progress as writingProgress } from '../domain/writing-plan.js';
 import { continuousReading } from './manuscript-tools.js';
 /**
@@ -482,6 +484,17 @@ export function renderRightPanel(app) {
     stats.total > 0 ? Math.max(1, Math.round(stats.total / 200)) : 0;
 
   const rels = listRelationships(book).slice(0, 12);
+  const label = rels.length ? indexLabels(book) : null;
+  function recent(rel) {
+    const link = (end) => end.kind === 'character'
+      ? '<button class="underline" data-person-card="' + escapeHtml(end.id) + '">' + escapeHtml(label(end)) + '</button>'
+      : escapeHtml(label(end));
+    const phrase = rel.type === 'character_character'
+      ? characterLinkCanonicalPhrase(rel, label(rel.from), label(rel.to))
+      : relTypeLabel(rel.type);
+    return '<li class="mb-2">' + escapeHtml(phrase) + '<div>' + link(rel.from) + ' · ' +
+      link(rel.to) + '</div></li>';
+  }
 
   const warnN = countWarningIssues(book);
   const plan = book.writingPlan;
@@ -533,7 +546,7 @@ export function renderRightPanel(app) {
         <button type="button" data-right-panel-collapse class="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-nl-border text-slate-300 hover:bg-nl-raised shrink-0" title="Contraer panel" aria-label="Contraer panel"><i class="fa-solid fa-angles-right" aria-hidden="true"></i></button>
       </div>
       <div class="text-2xl font-semibold text-white tabular-nums">${stats.total.toLocaleString()}</div>
-      <div class="text-xs text-nl-muted mt-1">palabras · meta ${stats.goal.toLocaleString()}</div>
+      <div class="text-xs text-nl-muted mt-1">palabras de prólogo, capítulos, escenas y epílogo · meta ${stats.goal.toLocaleString()}</div>
       ${
         pagesEst > 0
           ? `<div class="text-xs text-slate-400 mt-2">Estimación: ~${pagesEst.toLocaleString()} páginas (≈300 palabras/página)</div>`
@@ -563,12 +576,18 @@ export function renderRightPanel(app) {
     <div class="p-4">
       <h3 class="text-xs font-semibold uppercase tracking-wider text-nl-muted mb-2">Relaciones recientes</h3>
       <ul class="text-xs space-y-2 text-slate-400">
-        ${rels.length ? rels.map((r) => `<li>${escapeHtml(r.type)}: ${escapeHtml(r.from.kind)} → ${escapeHtml(r.to.kind)}</li>`).join('') : '<li class="text-nl-muted">Sin relaciones aún.</li>'}
+        ${rels.length ? rels.map(recent).join('') : '<li class="text-nl-muted">Sin relaciones aún.</li>'}
       </ul>
       <p class="text-[10px] text-nl-muted mt-3">Gestiona vínculos en la vista «Relaciones».</p>
     </div>
   `;
 
+  right.querySelectorAll('[data-person-card]').forEach(btn => {
+    btn.onclick = () => {
+      app.state.characterId = btn.dataset.personCard;
+      app.setView('character');
+    };
+  });
   right.querySelector('[data-writing-progress]')?.addEventListener('click', () => app.setView('writingPlan'));
   right.querySelector('[data-go-analysis]')?.addEventListener('click', () => {
     app.setView('analysis');

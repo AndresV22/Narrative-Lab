@@ -126,7 +126,13 @@ export function bindCharactersView({ app, book, main, redraw }) {
       maternalSurname: ch.maternalSurname || '',
       nicknames: ch.nicknames || '',
     };
+    const save = main.querySelector('[data-save-char]');
+    save?.insertAdjacentHTML('beforebegin', '<span class="text-xs text-nl-muted">Guardado automático · Guarda para revisar reemplazos de nombres</span>');
     const fields = main.querySelector('[data-bio-fields]');
+    main.querySelectorAll('[data-f]').forEach(field => field.addEventListener('input', () => {
+      syncCharacterFormToModel(main, ch);
+      app.persist();
+    }));
     const history = main.querySelector('[data-trajectory]');
     const bio = main.querySelector('[data-bio]');
     const trajectory = main.querySelector('[data-history-tab]');

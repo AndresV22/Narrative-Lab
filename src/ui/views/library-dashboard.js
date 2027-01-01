@@ -79,7 +79,7 @@ export function renderLibraryDashboard(app) {
             .map(
               (b) => `
             <li class="flex items-center gap-2">
-              <input type="checkbox" data-dash-book="${escapeHtml(b.id)}" class="accent-indigo-500 shrink-0" ${subsetChecked(b.id) ? 'checked' : ''} />
+              <input name="nl-dash-book" type="checkbox" data-dash-book="${escapeHtml(b.id)}" class="accent-indigo-500 shrink-0" ${subsetChecked(b.id) ? 'checked' : ''} />
               <span class="text-sm text-slate-300 truncate">${escapeHtml(b.name)}</span>
             </li>`
             )

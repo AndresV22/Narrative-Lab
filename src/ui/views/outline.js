@@ -35,18 +35,18 @@ export function outline(root, book, app, move) {
     direction = 1;
   const selected = new Set();
   root.innerHTML = `<div class="nl-plan-bar">
- <input type="search" data-filter placeholder="Filtrar escaleta…" aria-label="Filtrar escaleta">
- <select data-filter-state aria-label="Filtrar por estado">${options(statesOf(book), null, 'Todos los estados')}</select>
+ <input name="nl-filter" type="search" data-filter placeholder="Filtrar escaleta…" aria-label="Filtrar escaleta">
+ <select name="nl-filter-state" data-filter-state aria-label="Filtrar por estado">${options(statesOf(book), null, 'Todos los estados')}</select>
  <details><summary>Columnas</summary><div class="nl-columns">${Object.entries(columns)
    .map(
      ([k, title]) =>
-       `<label><input type="checkbox" value="${k}" ${visible.includes(k) ? 'checked' : ''}> ${title}</label>`
+       `<label><input name="nl-visible-columns" type="checkbox" value="${k}" ${visible.includes(k) ? 'checked' : ''}> ${title}</label>`
    )
    .join('')}</div></details>
  <button data-csv>Exportar CSV</button></div>
  <div class="nl-plan-bar" data-bulk hidden><span></span>
- <select data-assign aria-label="Asignar estado">${options(statesOf(book), null, 'Asignar estado…')}</select>
- <select data-move-many aria-label="Mover escenas a">${options(chapters, null, 'Mover escenas a…')}</select></div>
+ <select name="nl-assign" data-assign aria-label="Asignar estado">${options(statesOf(book), null, 'Asignar estado…')}</select>
+ <select name="nl-move-many" data-move-many aria-label="Mover escenas a">${options(chapters, null, 'Mover escenas a…')}</select></div>
  <div class="nl-table-wrap"><table><thead></thead><tbody></tbody></table></div>`;
   const q = (sel) => root.querySelector(sel);
   const bulk = q('[data-bulk]');
@@ -77,7 +77,7 @@ export function outline(root, book, app, move) {
   }
   function cell(row, k) {
     const { ch, item } = row;
-    const label = 'aria-label="' + columns[k] + '" data-cell="' + k + '"';
+    const label = 'name="outline-' + k + '" aria-label="' + columns[k] + '" data-cell="' + k + '"';
     if (k === 'state') return statusField(book, item);
     if (k === 'words') return value(row, k);
     if (k === 'chapter' && item !== ch) return esc(ch.title);
@@ -94,13 +94,13 @@ export function outline(root, book, app, move) {
   }
   function render() {
     q('thead').innerHTML =
-      `<tr><th><input type="checkbox" aria-label="Seleccionar filas visibles" data-all></th>${visible.map((k) => `<th><button data-sort="${k}">${columns[k]} ${sort === k ? (direction === 1 ? '↑' : '↓') : ''}</button></th>`).join('')}<th>Acciones</th></tr>`;
+      `<tr><th><input name="nl-all" type="checkbox" aria-label="Seleccionar filas visibles" data-all></th>${visible.map((k) => `<th><button data-sort="${k}">${columns[k]} ${sort === k ? (direction === 1 ? '↑' : '↓') : ''}</button></th>`).join('')}<th>Acciones</th></tr>`;
     q('tbody').innerHTML =
       filtered()
         .map((row) => {
           const { ch, item } = row;
           const id = esc(item.id);
-          return `<tr class="${ch === item ? 'nl-ch-row' : ''}" data-row="${id}"><td><input type="checkbox" aria-label="Seleccionar ${esc(item.title)}" data-pick="${id}" ${selected.has(item.id) ? 'checked' : ''}></td>${visible.map((k) => '<td>' + cell(row, k) + '</td>').join('')}
+          return `<tr class="${ch === item ? 'nl-ch-row' : ''}" data-row="${id}"><td><input name="nl-pick" type="checkbox" aria-label="Seleccionar ${esc(item.title)}" data-pick="${id}" ${selected.has(item.id) ? 'checked' : ''}></td>${visible.map((k) => '<td>' + cell(row, k) + '</td>').join('')}
      <td><button data-write="${id}">Abrir</button> ${ch === item ? '<button title="Crear escena" data-new-scene="' + id + '">+ Escena</button>' : '<button data-card="' + id + '">Ficha</button>'} ${more(item)}</td></tr>`;
         })
         .join('') || `<tr><td colspan="${visible.length + 2}">Sin resultados</td></tr>`;

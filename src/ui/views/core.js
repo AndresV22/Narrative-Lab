@@ -50,46 +50,47 @@ export function renderBookSettings(book) {
   return `
     <div class="nl-view space-y-6">
       <h2 class="text-lg font-semibold text-white">Metadatos</h2>
+      <p class="text-sm text-nl-muted">Los cambios se guardan automáticamente. Si estás creando un libro, pulsa Guardar cambios para ir a sus capítulos.</p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
         <div class="space-y-1">
-          <label class="block text-xs text-nl-muted">Nombre</label>
-          <input data-f="name" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(book.name)}" />
+          <label for="nl-name" class="block text-xs text-nl-muted">Nombre</label>
+          <input id="nl-name" data-f="name" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(book.name)}" />
         </div>
         <div class="space-y-1">
-          <label class="block text-xs text-nl-muted">Autor</label>
+          <p class="block text-xs text-nl-muted">Autor</p>
           <p class="text-sm text-slate-300 py-2 px-1">${escapeHtml(book.author || '—')}</p>
           <p class="text-[11px] text-nl-muted">Procede del <button type="button" data-go-author-profile class="text-indigo-400 hover:text-indigo-300 underline">perfil de autor</button>. Edítalo allí para actualizar los libros nuevos.</p>
         </div>
         <div class="space-y-1 md:col-span-2">
-          <label class="block text-xs text-nl-muted">Fecha de creación</label>
+          <p class="block text-xs text-nl-muted">Fecha de creación</p>
           <p class="text-sm text-slate-300 py-2">${escapeHtml(createdLabel)}</p>
           <p class="text-[11px] text-nl-muted">Se asigna automáticamente al crear el libro.</p>
         </div>
         <div class="space-y-1 md:col-span-2">
-          <label class="block text-xs text-nl-muted">Categoría</label>
-          <select data-f="category-sel" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">${categoryOptionsHtml}</select>
-          <input data-f="category-custom" placeholder="Describe la categoría" class="mt-2 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm ${isCategoryOther ? '' : 'hidden'}" value="${escapeHtml(categoryCustomValue)}" />
+          <label for="nl-category-sel" class="block text-xs text-nl-muted">Categoría</label>
+          <select id="nl-category-sel" data-f="category-sel" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">${categoryOptionsHtml}</select>
+          <input name="nl-category-custom" aria-label="Categoría personalizada" data-f="category-custom" placeholder="Describe la categoría" class="mt-2 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm ${isCategoryOther ? '' : 'hidden'}" value="${escapeHtml(categoryCustomValue)}" />
         </div>
         <div class="space-y-1">
-          <label class="block text-xs text-nl-muted">Tipo de narrador</label>
-          <input data-f="narratorType" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(book.narratorType)}" />
+          <label for="nl-narratorType" class="block text-xs text-nl-muted">Tipo de narrador</label>
+          <input id="nl-narratorType" data-f="narratorType" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(book.narratorType)}" />
         </div>
         <div class="space-y-1">
-          <label class="block text-xs text-nl-muted">Estado</label>
-          <select data-f="status" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">
+          <label for="nl-status" class="block text-xs text-nl-muted">Estado</label>
+          <select id="nl-status" data-f="status" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">
             ${['Borrador', 'En revisión', 'Publicado'].map((s) => `<option ${book.status === s ? 'selected' : ''}>${s}</option>`).join('')}
           </select>
         </div>
         <div class="space-y-1 md:col-span-2">
-          <label class="block text-xs text-nl-muted">Meta de palabras</label>
-          <input data-f="wordGoal" type="number" min="0" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${book.wordGoal}" />
+          <label for="nl-wordGoal" class="block text-xs text-nl-muted">Meta de palabras</label>
+          <input id="nl-wordGoal" data-f="wordGoal" type="number" min="0" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${book.wordGoal}" />
         </div>
         <div class="space-y-2 md:col-span-2">
-          <label class="block text-xs text-nl-muted">Carátula</label>
+          <label for="nl-cover-file" class="block text-xs text-nl-muted">Carátula</label>
           <div class="flex flex-col sm:flex-row gap-4 items-start">
             <div class="w-full sm:w-40 shrink-0">${coverPreview}</div>
             <div class="flex flex-col gap-2">
-              <input type="file" accept="image/*" data-cover-file class="text-xs text-nl-muted" />
+              <input type="file" accept="image/*" id="nl-cover-file" data-cover-file class="text-xs text-nl-muted" />
               <button type="button" data-cover-zoom class="text-left text-sm text-indigo-400 hover:text-indigo-300 disabled:opacity-40 disabled:pointer-events-none" ${hasCover ? '' : 'disabled'}>Ver en grande</button>
             </div>
           </div>

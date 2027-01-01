@@ -19,3 +19,12 @@ it('agrega escenas por capítulo, omite incisos y cuenta formas sin distinguir m
   });
   expect(frequent(stats.total)[0]).toEqual(['ana', 2]);
 });
+
+it('incluye la comilla de continuación de diálogo y permite abrir capítulos vacíos', () => {
+  const chapter = {kind:'chapter', id:'a', title:'Uno'};
+  const empty = {kind:'chapter', id:'b', title:'Dos'};
+  const stats = manuscriptStats([chapter,empty],[]);
+  stats.collect(chapter,[{text:'»Volvemos a casa.'}],[]);
+  expect(summarize(stats.total).dialogue).toBe(100);
+  expect(stats.groups[1].source).toBe(empty);
+});

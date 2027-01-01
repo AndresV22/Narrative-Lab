@@ -84,8 +84,8 @@ export function renderCharacterForm(book, ch, _app) {
     CHARACTER_LINK_ROLE_OPTIONS.map((o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`).join('');
 
   const ta = (field, label, rows, placeholder = '') => `
-    <label class="text-xs text-nl-muted">${label}</label>
-    <textarea data-f="${field}" rows="${rows}" placeholder="${escapeHtml(placeholder)}" class="nl-textarea-autosize w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm max-h-96 overflow-y-auto">${escapeHtml(ch[field] || '')}</textarea>
+    <label for="character-${field}" class="text-xs text-nl-muted">${label}</label>
+    <textarea id="character-${field}" name="character-${field}" data-f="${field}" rows="${rows}" placeholder="${escapeHtml(placeholder)}" class="nl-textarea-autosize w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm max-h-96 overflow-y-auto">${escapeHtml(ch[field] || '')}</textarea>
   `;
 
   return `
@@ -102,41 +102,41 @@ export function renderCharacterForm(book, ch, _app) {
           <div class="w-24 h-24 rounded-xl border border-nl-border bg-nl-raised overflow-hidden">
             ${ch.imageDataUrl ? `<img src="${ch.imageDataUrl}" alt="" class="w-full h-full object-cover cursor-pointer" data-char-img/>` : '<div class="w-full h-full flex items-center justify-center text-xs text-nl-muted">Sin imagen</div>'}
           </div>
-          <input type="file" accept="image/*" data-char-file class="w-full text-xs text-nl-muted file:mr-2" />
+          <input type="file" accept="image/*" aria-label="Imagen del personaje" name="char-file" data-char-file class="w-full text-xs text-nl-muted file:mr-2" />
           ${ch.imageDataUrl ? `<button type="button" data-char-img-zoom class="w-full text-left text-xs text-indigo-400 hover:text-indigo-300 py-1">Ver imagen</button>` : ''}
         </div>
         <div class="flex-1 space-y-2 min-w-0">
-          <label class="text-xs text-nl-muted">Nombre</label>
-          <input data-f="name" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.name)}" />
-          <label class="text-xs text-nl-muted">Apellido paterno</label>
-          <input data-f="paternalSurname" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.paternalSurname || '')}" />
-          <label class="text-xs text-nl-muted">Apellido materno</label>
-          <input data-f="maternalSurname" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.maternalSurname || '')}" />
-          <label class="text-xs text-nl-muted">Apodos (separados por coma)</label>
-          <input data-f="nicknames" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.nicknames || '')}" placeholder="Ej. Jay, J" />
-          <label class="text-xs text-nl-muted">Papel en la historia</label>
-          <select data-f="role" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm text-slate-200">
+          <label for="character-name" class="text-xs text-nl-muted">Nombre</label>
+          <input id="character-name" name="character-name" data-f="name" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.name)}" />
+          <label for="character-paternalSurname" class="text-xs text-nl-muted">Apellido paterno</label>
+          <input id="character-paternalSurname" name="character-paternalSurname" data-f="paternalSurname" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.paternalSurname || '')}" />
+          <label for="character-maternalSurname" class="text-xs text-nl-muted">Apellido materno</label>
+          <input id="character-maternalSurname" name="character-maternalSurname" data-f="maternalSurname" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.maternalSurname || '')}" />
+          <label for="character-nicknames" class="text-xs text-nl-muted">Apodos (separados por coma)</label>
+          <input id="character-nicknames" name="character-nicknames" data-f="nicknames" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.nicknames || '')}" placeholder="Ej. Jay, J" />
+          <label for="character-role" class="text-xs text-nl-muted">Papel en la historia</label>
+          <select id="character-role" name="character-role" data-f="role" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm text-slate-200">
             ${CHARACTER_ROLES.map((r) => {
               const sel = (ch.role || 'secundario') === r ? ' selected' : '';
               return `<option value="${r}"${sel}>${escapeHtml(characterRoleLabel(r))}</option>`;
             }).join('')}
           </select>
-          <label class="text-xs text-nl-muted">Edad</label>
-          <input data-f="age" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.age)}" />
+          <label for="character-age" class="text-xs text-nl-muted">Edad</label>
+          <input id="character-age" name="character-age" data-f="age" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.age)}" />
         </div>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label class="text-xs text-nl-muted">Lugar de nacimiento</label>
-          <input data-f="birthPlace" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.birthPlace || '')}" />
+          <label for="character-birthPlace" class="text-xs text-nl-muted">Lugar de nacimiento</label>
+          <input id="character-birthPlace" name="character-birthPlace" data-f="birthPlace" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.birthPlace || '')}" />
         </div>
         <div>
-          <label class="text-xs text-nl-muted">Fecha de nacimiento</label>
-          <input data-f="birthDate" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.birthDate || '')}" placeholder="Texto libre o DD/MM/AAAA" />
+          <label for="character-birthDate" class="text-xs text-nl-muted">Fecha de nacimiento</label>
+          <input id="character-birthDate" name="character-birthDate" data-f="birthDate" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.birthDate || '')}" placeholder="Texto libre o DD/MM/AAAA" />
         </div>
         <div>
-          <label class="text-xs text-nl-muted">Fecha de defunción</label>
-          <input data-f="deathDate" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.deathDate || '')}" />
+          <label for="character-deathDate" class="text-xs text-nl-muted">Fecha de defunción</label>
+          <input id="character-deathDate" name="character-deathDate" data-f="deathDate" class="w-full bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm" value="${escapeHtml(ch.deathDate || '')}" />
         </div>
       </div>
       ${ta('likes', 'Cosas que le gustan', 2)}
@@ -152,18 +152,18 @@ export function renderCharacterForm(book, ch, _app) {
         <p class="text-[11px] text-nl-muted leading-relaxed">El tipo de vínculo describe tu papel respecto al otro personaje <strong class="text-slate-400 font-medium">desde esta ficha</strong> (por ejemplo: si eliges «Soy hija de la otra persona», queda guardado que tú eres hija suya).</p>
         <ul class="space-y-1">${rows || '<li class="text-nl-muted text-xs">Ninguna aún.</li>'}</ul>
         <div class="flex flex-col sm:flex-row flex-wrap gap-2">
-          <select data-cc-other class="flex-1 min-w-[140px] bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+          <select aria-label="Otro personaje" name="cc-other" data-cc-other class="flex-1 min-w-[140px] bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
             <option value="">Otro personaje</option>
             ${otherOptions}
           </select>
-          <select data-cc-role class="flex-1 min-w-[140px] bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
+          <select aria-label="Tipo de vínculo" name="cc-role" data-cc-role class="flex-1 min-w-[140px] bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm">
             ${roleOpts}
           </select>
           <button type="button" data-cc-add class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-sm">Añadir vínculo</button>
         </div>
         <div>
-          <label class="text-xs text-nl-muted">Nota sobre el vínculo (opcional)</label>
-          <textarea data-cc-desc rows="2" class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm mt-1" placeholder="Ej. detalle del parentesco…"></textarea>
+          <label for="cc-desc" class="text-xs text-nl-muted">Nota sobre el vínculo (opcional)</label>
+          <textarea id="cc-desc" name="cc-desc" data-cc-desc rows="2" class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm mt-1" placeholder="Ej. detalle del parentesco…"></textarea>
         </div>
       </section>
 
