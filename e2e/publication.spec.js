@@ -137,6 +137,7 @@ test('una copia guardada se reutiliza al exportar desde el editor', async ({ pag
   await expect(p.locator('[data-save-status]')).toHaveAttribute('data-state', 'saved');
   await p.reload();
   await p.click('[data-lib-open]');
+  await p.click('[data-nav=chapters]');
   await p.click('[data-open-ch]');
   await p.click('[data-open-sc]');
   await p.click('[data-export-fragment]');

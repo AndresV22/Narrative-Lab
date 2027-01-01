@@ -46,6 +46,7 @@ test('escenas primero y edición inmediata sin perder el último cambio', async 
   await expect(page.locator('[data-ed-scene]')).toHaveText('Ultima frase');
   await page.click('[data-back]');
   await page.click('[data-lib-open]');
+  await page.click('[data-nav=chapters]');
   await expect(page.locator('[data-open-ch]')).toHaveCount(1);
 });
 
@@ -186,6 +187,7 @@ test('respaldo v7, opciones de capítulo y libro y reexportación sin alterar el
   await page.click('[data-imp="replace"]');
   await page.click('[data-cf-ok]');
   await page.click('[data-open-book="b1"]');
+  await page.click('[data-nav=chapters]');
   await page.click('[data-open-ch="c1"]');
   await page.click('main summary');
   const text = async () => (await download(page, '[data-exp="txt"]')).toString();

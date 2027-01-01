@@ -246,7 +246,7 @@ export function renderLibraryDashboard(app) {
         <h3 class="text-sm font-medium text-slate-200 mb-3">Libros por categoría (top 10)</h3>
         <div class="max-w-xl space-y-2">${categoryBars}</div>
       </div>
-      <div>
+      <div class="nl-tile">
         <h3 class="text-sm font-medium text-slate-200 mb-3">Palabras por libro</h3>
         <div class="max-w-xl space-y-3">${bars}</div>
       </div>

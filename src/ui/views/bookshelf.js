@@ -31,6 +31,7 @@ export function shelf(books, last) {
       (b, i) => `<article data-volume="${esc(b.id)}">
  <button type="button" data-lib-open="${esc(b.id)}" class="nl-book" title="${title(b)}">${cover(b, i)}<strong>${title(b)}</strong>
  <span class="text-sm text-nl-muted">${esc(b.status || 'Borrador')} · ${b.chapters.length} ${b.chapters.length === 1 ? 'capítulo' : 'capítulos'}</span></button>
+ <button class="nl-chip" data-star aria-label="Favorito · ${title(b)}" aria-pressed="false"><i aria-hidden="true" class="fa-regular fa-star"></i></button>
  <button class="nl-chip" data-manage aria-label="Organizar ${title(b)}">•••</button></article>`
     )
     .join('');
@@ -47,48 +48,45 @@ export function shelf(books, last) {
      ? `<div class="nl-shelf-bar"><h2>Mis libros</h2>
  <select name="shelf-filter" class="nl-chip" aria-label="Filtrar libros"></select>
  <select name="shelf-order" class="nl-chip" aria-label="Ordenar libros"><option value="recent">Actividad reciente</option><option value="title">Título</option><option value="date">Creación</option><option value="progress">Progreso</option></select>
- <button class="nl-chip" data-list aria-label="Vista de lista"><i class="fa-solid fa-list"></i></button></div><div class="nl-shelf">${cards}</div><p class="nl-tile" data-no-books hidden>Sin libros en este filtro. Usa ••• en un libro para organizarlo.</p>`
+ <button class="nl-chip" data-list aria-label="Vista de lista"><i class="fa-solid fa-list"></i></button></div><div class="nl-shelf">${cards}</div><p class="nl-tile" data-no-books hidden>Sin libros en este filtro. Elige Todos para ver tus libros o edita la colección desde la barra lateral.</p>`
      : '<p class="nl-tile">Crea tu primer libro con «Nuevo libro» o importa un respaldo desde la barra lateral.</p>'
  }`;
 }
 
 export function bindShelf(main, books, app) {
   const grid = main.querySelector('.nl-shelf');
-  if (!grid) return;
   const prefs = readPreference(key, {});
   const filter = main.querySelector('[name=shelf-filter]'),
     order = main.querySelector('[name=shelf-order]'),
     list = main.querySelector('[data-list]');
   const map = new Map(books.map((b) => [b.id, b]));
+  const library = main.querySelector('.nl-library');
+  library.addEventListener('manage-collection', ({ detail }) => {
+    organize(prefs, books, detail, null, () => {
+      app.refreshSidebar();
+      if (grid) update(false);
+    });
+  });
+  if (!grid) return;
   const entries = [...grid.children].map((card) => {
     const book = map.get(card.dataset.volume);
-    const item = prefs['id:' + book.id] || {};
-    card.querySelector('[data-manage]').onclick = () => {
-      const dialog = panel(
-        'Organizar libro',
-        `<h3>${title(book)}</h3><form><label><input name="favorite" type="checkbox" ${item.favorite ? 'checked' : ''}> Favorito</label>
- <label>Colección <input name="collection" list="shelf-names" maxlength="60" placeholder="Ej. Misterio" value="${esc(item.collection || '')}"></label>
- <datalist id="shelf-names">${collections()
-   .map((v) => `<option value="${esc(v)}"></option>`)
-   .join('')}</datalist>
- <button>Guardar</button></form><p>Deja el nombre en blanco para retirar el libro de la colección. Solo en este navegador.</p>`
-      );
-      const form = dialog.querySelector('section form');
-      form.onsubmit = (e) => {
-        e.preventDefault();
-        item.favorite = form.elements.favorite.checked;
-        item.collection = form.elements.collection.value.trim();
-        prefs['id:' + book.id] = item;
-        dialog.close();
-        app.refreshSidebar();
-        update();
-      };
+    const id = 'id:' + book.id;
+    const star = card.querySelector('[data-star]');
+    star.onclick = () => {
+      const item = (prefs[id] ??= {});
+      item.favorite = !item.favorite;
+      update();
+      if (card.hidden) filter.focus();
+      else star.focus({ preventScroll: true });
     };
-    return { book, item, card };
+    card.querySelector('[data-manage]').onclick = () =>
+      organize(prefs, books, '', book, () => {
+        app.refreshSidebar();
+        update(false);
+      });
+    return { book, id, card, star };
   });
-  const collections = () =>
-    [...new Set(entries.map((e) => e.item.collection).filter(Boolean))].sort();
-  main.querySelector('.nl-library').addEventListener('filter-books', ({ detail }) => {
+  library.addEventListener('filter-books', ({ detail }) => {
     filter.value = detail;
     if (detail === '') order.value = 'recent';
     update();
@@ -100,7 +98,7 @@ export function bindShelf(main, books, app) {
     filter.replaceChildren(
       new Option('Todos', ''),
       new Option('Favoritos', 'fav'),
-      ...collections().map((c) => new Option(c, 'c:' + c)),
+      ...collectionNames(prefs, books).map((c) => new Option(c, 'c:' + c)),
       ...[...new Set(books.map((b) => b.status))].map((s) => new Option(s, 's:' + s))
     );
     filter.value = selected;
@@ -109,15 +107,17 @@ export function bindShelf(main, books, app) {
     list.setAttribute('aria-pressed', !!prefs.list);
     prefs.order = order.value;
     for (const entry of entries) {
-      const { book: b, item, card } = entry;
+      const { book: b, card } = entry;
+      const item = prefs[entry.id] || {};
       card.hidden =
         !!filter.value &&
         !(
           (filter.value === 'fav' && item.favorite) ||
-          filter.value === 'c:' + item.collection ||
+          memberships(item).some((name) => filter.value === 'c:' + name) ||
           filter.value === 's:' + b.status
         );
-      card.querySelector('[data-manage]').textContent = item.favorite ? '★ •••' : '•••';
+      entry.star.setAttribute('aria-pressed', !!item.favorite);
+      entry.star.firstChild.className = (item.favorite ? 'fa-solid' : 'fa-regular') + ' fa-star';
       if (order.value === 'progress' && entry.percent == null) {
         const { total, goal } = computeProgressWordStats(b);
         entry.percent = goal ? total / goal : 0;
@@ -182,21 +182,119 @@ export function bookHome(main, book, app) {
 }
 
 export function libraryLinks(books) {
-  if (!books.length) return '';
   const prefs = readPreference(key, {});
-  const names = new Set(books.map((b) => prefs['id:' + b.id]?.collection).filter(Boolean));
+  const names = collectionNames(prefs, books);
   const button = (id, label, icon) =>
     `<button class="nav-item" data-library-filter="${esc(id)}"><i aria-hidden="true" class="fa-solid fa-${icon}"></i>${esc(label)}</button>`;
   return `<div class="nl-library-links">
     ${button('', 'Recientes', 'clock')}
     ${button('fav', 'Favoritos', 'star')}
-    <h3>Colecciones</h3>
-    ${
-      [...names]
-        .sort()
-        .map((name) => button('c:' + name, name, 'folder'))
-        .join('') || '<p>Usa ••• en una portada para crear una colección.</p>'
-    }
+    <h3>Colecciones <button data-collection="" aria-label="Crear colección" title="Crear colección">+</button></h3>
+    ${names.map((name) => `<div class="nl-folder">${button('c:' + name, name, 'folder')}<button data-collection="${esc(name)}" aria-label="Editar colección ${esc(name)}" title="Editar colección">•••</button></div>`).join('') || '<p>Pulsa + para agrupar tus libros.</p>'}
     <h3>Libros</h3>
   </div>`;
+}
+
+function memberships(item) {
+  return item?.collections ?? (item?.collection ? [item.collection] : []);
+}
+
+function collectionNames(prefs, books) {
+  return [
+    ...new Set([
+      ...(prefs.collections || []),
+      ...books.flatMap((b) => memberships(prefs['id:' + b.id])),
+    ]),
+  ].sort((a, b) => a.localeCompare(b, 'es'));
+}
+
+function organize(prefs, books, current, book, onSave) {
+  const names = collectionNames(prefs, books);
+  const options = book ? names : books.map((b) => b.id);
+  const selected = new Set(
+    book
+      ? memberships(prefs['id:' + book.id])
+      : options.filter((id) => memberships(prefs['id:' + id]).includes(current))
+  );
+  const dialog = panel(
+    book ? 'Organizar libro' : current ? 'Editar colección' : 'Crear colección',
+    `
+    <form class="nl-organizer">
+      ${book ? `<div class="nl-mini-cover">${cover(book)}<div><strong>${title(book)}</strong><p>Elige una o varias colecciones.</p></div></div>` : ''}
+      ${
+        current
+          ? `<h3>${esc(current)}</h3>`
+          : `<label>${book ? 'Nueva colección (opcional)' : 'Nombre de la colección'}
+        <input name="collection" maxlength="60" autocomplete="off" placeholder="Ej. Misterio" ${book ? '' : 'required'}></label>`
+      }
+      ${
+        options.length
+          ? `<div class="nl-pick-bar"><strong>${book ? 'Colecciones' : 'Libros'} · <output></output></strong>
+        <button type="button" data-all>Todos</button><button type="button" data-none>Ninguno</button></div>
+        <div class="nl-pick-list">${options
+          .map(
+            (id, i) => `<label>
+        <input type="checkbox" name="member" value="${esc(id)}" ${selected.has(id) ? 'checked' : ''}>
+        ${book ? '<i class="fa-solid fa-folder"></i>' : cover(books[i], i)}
+        <span>${book ? esc(id) : title(books[i])}</span></label>`
+          )
+          .join('')}</div>`
+          : `<p>${book ? 'Escribe un nombre para crear tu primera colección con este libro.' : 'Puedes añadir libros más adelante desde ••• junto a la colección.'}</p>`
+      }
+      <p>${current || book ? 'Desmarcar conserva los libros en la biblioteca. ' : ''}Solo en este navegador.</p>
+      <footer><button type="button" data-cancel>Cancelar</button>
+        <button type="submit" class="nl-gold">${current || book ? 'Guardar cambios' : 'Crear colección'}</button></footer>
+    </form>`
+  );
+  dialog.classList.add('nl-organizer-dialog');
+  const form = dialog.querySelector('.nl-organizer');
+  const input = form.elements.collection;
+  const boxes = [...form.querySelectorAll('[name=member]')];
+  const count = () => {
+    if (boxes.length)
+      form.querySelector('output').textContent =
+        boxes.filter((b) => b.checked).length + ' de ' + boxes.length;
+  };
+  count();
+  form.onchange = count;
+  form.onclick = (e) => {
+    if (e.target.matches('[data-cancel]')) dialog.close();
+    if (e.target.matches('[data-all],[data-none]')) {
+      for (const box of boxes) box.checked = e.target.hasAttribute('data-all');
+      count();
+    }
+  };
+  if (input) {
+    input.oninput = () => input.setCustomValidity('');
+    input.focus();
+  }
+  form.onsubmit = (e) => {
+    e.preventDefault();
+    const name = current || input.value.trim();
+    if (
+      !current &&
+      ((!name && (!book || !names.length)) ||
+        (name && names.some((n) => n.toLowerCase() === name.toLowerCase())))
+    ) {
+      input.setCustomValidity(
+        name ? 'Ya existe una colección con este nombre.' : 'Escribe un nombre para la colección.'
+      );
+      input.reportValidity();
+      return;
+    }
+    const checked = new Set(boxes.filter((b) => b.checked).map((b) => b.value));
+    const next = { ...prefs, collections: [...new Set([...names, name].filter(Boolean))] };
+    for (const id of book ? [book.id] : options) {
+      const key = 'id:' + id;
+      const previous = memberships(prefs[key]);
+      const collections = book
+        ? [...checked, name].filter(Boolean)
+        : [...previous.filter((n) => n !== name), ...(checked.has(id) ? [name] : [])];
+      next[key] = { ...prefs[key], collections, collection: collections[0] || '' };
+    }
+    if (!savePreference(key, next)) return;
+    Object.assign(prefs, next);
+    dialog.close();
+    onSave();
+  };
 }

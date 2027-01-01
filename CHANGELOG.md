@@ -5,6 +5,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 ## [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0)
 
 - Primera etapa del rediseño editorial. Cuatro temas revisados, fondos locales con vista previa, colecciones, favoritos e inicio por libro.
+- Estrellas en las portadas, colecciones con selección múltiple y apertura de libros en Inicio. Mejor contraste de los gráficos y más espacio para las flechas de los selectores.
 - Corregida la carga de los fondos incluidos en la versión compilada.
 - Navegación plegable con accesos fijados, búsqueda con ejemplos y coincidencias resaltadas, fichas de personajes por secciones y ayudas para empezar.
 - Escaleta adaptable, mapa con encuadre más cercano, contexto para las puntuaciones y comparación de versiones guiada. Pasos para preparar una publicación.

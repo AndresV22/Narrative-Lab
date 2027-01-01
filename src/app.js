@@ -813,7 +813,7 @@ export class App {
    */
   openBook(id) {
     this.state.bookId = id;
-    this.state.view = 'chapters';
+    this.state.view = 'bookHome';
     this.state.chapterId = null;
     this.state.sceneId = null;
     this.state.characterId = null;

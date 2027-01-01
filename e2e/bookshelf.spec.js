@@ -15,9 +15,11 @@ test('colecciones locales, favoritos, inicio y última escena por libro', async 
   }
   await p.screenshot({ path: info.outputPath('library.png') });
   await p.getByRole('button', { name: 'Organizar Compatibilidad 1.7.1 — ficticio' }).click();
-  await p.check('[name=favorite]');
+  await p.keyboard.press('Escape');
+  await p.getByRole('button', { name: /Favorito · Compatibilidad/ }).click();
+  await p.getByRole('button', { name: /Organizar Compatibilidad/ }).click();
   await p.fill('[name=collection]', 'Pruebas');
-  await p.click('dialog section form button');
+  await p.click('dialog section form [type=submit]');
   await p.click('[data-library-filter=fav]');
   await expect(p.locator('[name=shelf-filter]')).toHaveValue('fav');
   await expect(p.locator('[data-lib-open]:visible')).toHaveCount(1);
@@ -25,9 +27,55 @@ test('colecciones locales, favoritos, inicio y última escena por libro', async 
   await p.reload();
   await p.selectOption('[name=shelf-filter]', 'c:Pruebas');
   await p.click('[data-lib-open]:visible');
-  await p.click('[data-nav=bookHome]');
   await expect(p.locator('.nl-home')).toContainText('Progreso del libro');
   await p.screenshot({ path: info.outputPath('home.png') });
   await p.click('[data-continue]');
   await expect(p.locator('[data-ed-scene]')).toContainText('Compatibilidad');
+});
+
+test('colecciones múltiples, selección en bloque y compatibilidad local', async ({ page: p }) => {
+  await p.goto('/');
+  for (const name of ['El río', 'El mar']) {
+    await p.click('[data-create-book]');
+    await p.fill('#nl-name', name);
+    await p.click('[data-save-meta]');
+    await p.click('[data-back]');
+  }
+  const card = p.locator('[data-volume]').first();
+  await card.evaluate((el) =>
+    localStorage.setItem(
+      'nl_shelf',
+      JSON.stringify({ ['id:' + el.dataset.volume]: { collection: 'Anterior', favorite: true } })
+    )
+  );
+  await p.reload();
+  await expect(card.locator('[data-star]')).toHaveAttribute('aria-pressed', 'true');
+  await p.click('[data-collection=""]');
+  await p.fill('[name=collection]', 'Saga');
+  await p.click('[data-all]');
+  await p.click('.nl-organizer [type=submit]');
+  await card.locator('[data-manage]').click();
+  await expect(p.locator('[name=member]:checked')).toHaveCount(2);
+  await p.click('[data-cancel]');
+  await p.click('[data-library-filter="c:Saga"]');
+  await expect(p.locator('[data-volume]:visible')).toHaveCount(2);
+  await p.click('[data-collection=Saga]');
+  await p.click('[data-none]');
+  await p.click('.nl-organizer [type=submit]');
+  await expect(p.locator('[data-no-books]')).toBeVisible();
+  await p.click('[data-library-filter="c:Anterior"]');
+  await expect(p.locator('[data-volume]:visible')).toHaveCount(1);
+  await p.click('[data-volume]:visible [data-star]');
+  await p.click('[data-library-filter=fav]');
+  await expect(p.locator('[data-volume]:visible')).toHaveCount(0);
+  await p.reload();
+  await expect(p.locator('[data-volume]:visible')).toHaveCount(2);
+  const select = p.locator('[name=shelf-filter]');
+  await expect(select).toHaveCSS('appearance', 'none');
+  expect(
+    await select.evaluate((s) => parseFloat(getComputedStyle(s).paddingRight))
+  ).toBeGreaterThan(28);
+  await expect(p.getByText('Palabras por libro').locator('..')).toHaveClass(/nl-tile/);
+  await p.locator('[data-open-book]').first().click();
+  await expect(p.locator('.nl-home')).toBeVisible();
 });

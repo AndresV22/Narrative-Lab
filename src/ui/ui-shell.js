@@ -303,6 +303,11 @@ export function renderSidebar(app) {
     sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
       app.exportWorkspace();
     });
+    sidebar.querySelectorAll('[data-collection]').forEach(button => {
+      button.onclick = () => app.els.main.querySelector('.nl-library')?.dispatchEvent(
+        new CustomEvent('manage-collection', { detail: button.dataset.collection })
+      );
+    });
     sidebar.querySelectorAll('[data-library-filter]').forEach(button=>{
       button.onclick=()=>app.els.main.querySelector('.nl-library')?.dispatchEvent(new CustomEvent('filter-books',{detail:button.dataset.libraryFilter}));
     });

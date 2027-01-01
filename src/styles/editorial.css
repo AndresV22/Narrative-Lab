@@ -216,7 +216,7 @@
   position: relative;
   min-width: 0;
 }
-.nl-shelf article > button:last-child {
+.nl-shelf article > :is([data-manage], [data-star]) {
   position: absolute;
   top: 0.45rem;
   right: 0.45rem;
@@ -229,7 +229,7 @@
 }
 .as-list .nl-book {
   grid-template-columns: 4rem 1fr;
-  padding-right: 4.25rem;
+  padding-right: 5.75rem;
   align-items: center;
 }
 .as-list .nl-cover {
@@ -594,4 +594,169 @@
     min-height: 2rem;
     padding-block: 0.3rem;
   }
+}
+
+@media (forced-colors: none) {
+  select:not([multiple]):not([size]) {
+    appearance: none !important;
+    padding-inline-end: 2.1rem !important;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%) !important;
+    background-position:
+      right 1.05rem center,
+      right 0.75rem center !important;
+    background-size: 0.3rem 0.3rem !important;
+    background-repeat: no-repeat !important;
+    text-overflow: ellipsis;
+  }
+}
+.nl-shelf-bar select {
+  max-width: 100%;
+}
+.nl-shelf:not(.as-list) article > [data-star] {
+  left: 0.45rem;
+  right: auto;
+}
+.nl-shelf.as-list article > [data-star] {
+  right: 3.1rem;
+}
+.nl-shelf article > [data-star] {
+  width: 2rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+.nl-shelf article > [data-star][aria-pressed='true'] {
+  color: #ffda76;
+  background: #422b1b;
+  border-color: #d3a35d;
+}
+.nl-library-links h3,
+.nl-folder,
+.nl-pick-bar,
+.nl-organizer footer {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nl-library-links button[data-collection] {
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  justify-content: center;
+  flex: none;
+  margin-left: auto;
+}
+.nl-library-links button[data-collection=''] {
+  font-size: 1.25rem;
+  background: rgb(var(--nl-raised));
+  color: var(--accent);
+}
+.nl-folder button:first-child {
+  min-width: 0;
+}
+.nl-organizer-dialog {
+  width: min(30rem, 94vw);
+  padding: 1.25rem;
+}
+.nl-organizer-dialog > form {
+  position: static;
+  padding: 0;
+  border-bottom: var(--edge);
+  padding-bottom: 0.75rem;
+}
+.nl-organizer-dialog > form button {
+  font-size: 0;
+  padding: 0.4rem;
+}
+.nl-organizer-dialog > form button::after {
+  content: '×';
+  font: 1.25rem/1 sans-serif;
+}
+.nl-organizer-dialog .nl-organizer {
+  position: static;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9rem;
+}
+.nl-organizer-dialog .nl-organizer input[name='collection'] {
+  margin: 0.45rem 0 0;
+}
+.nl-organizer p {
+  color: rgb(var(--nl-muted));
+  font-size: 0.84rem;
+}
+.nl-organizer strong,
+.nl-organizer h3,
+.nl-pick-list span {
+  overflow-wrap: anywhere;
+}
+.nl-organizer .nl-mini-cover {
+  margin: 0;
+  gap: 1rem;
+}
+.nl-organizer .nl-mini-cover strong {
+  font: 600 1.35rem/1.2 var(--book-font);
+}
+.nl-organizer .nl-cover {
+  width: 2.15rem;
+  flex: none;
+}
+.nl-organizer .nl-cover-type {
+  padding: 0.15rem;
+  justify-content: center;
+}
+.nl-organizer .nl-cover-type :is(small, span) {
+  display: none;
+}
+.nl-pick-bar {
+  flex-wrap: wrap;
+}
+.nl-pick-bar strong {
+  margin-right: auto;
+}
+.nl-pick-bar button {
+  padding: 0.25rem 0.45rem;
+  font-size: 0.8rem;
+  background: none;
+}
+.nl-pick-list {
+  max-height: 32dvh;
+  overflow: auto;
+  border: var(--edge);
+  border-radius: 0.8rem;
+}
+.nl-pick-list label {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.65rem 0.8rem;
+  cursor: pointer;
+}
+.nl-pick-list label + label {
+  border-top: var(--edge);
+}
+.nl-pick-list label:hover {
+  background: rgb(var(--nl-raised));
+}
+.nl-pick-list label:has(:checked) {
+  background: rgb(var(--nl-accent) / 0.12);
+}
+.nl-pick-list input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--accent);
+  flex: none;
+}
+.nl-organizer footer {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.nl-organizer footer .nl-gold {
+  background: var(--accent);
+  color: rgb(var(--nl-bg));
 }

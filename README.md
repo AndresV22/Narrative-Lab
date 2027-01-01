@@ -169,7 +169,8 @@ Los modales usan foco atrapado, `aria-modal`, cierre con Escape y retorno de foc
 
 - **Inicio / biblioteca**: panel de **resumen del workspace** con totales (libros, palabras, páginas estimadas, capítulos, escenas, personajes, eventos), gráfico **donut** del reparto de palabras entre libros, barras por **estado** y por **categoría**, comparativa de **palabras por libro** y rejilla de **tarjetas** con carátula.
 - **Perfil de autor**: datos del workspace (accesible desde la cabecera), independientes de cada libro.
-- **Nuevo libro** abre los metadatos. Al guardarlos o abrir un libro existente se muestra **Capítulos y escenas**.
+- **Nuevo libro** abre los metadatos. Al guardarlos se muestra **Capítulos y escenas**. Los libros existentes se abren en **Inicio**.
+- La estrella de la portada alterna favoritos. El **+** junto a **Colecciones** crea grupos de libros. Pulsa **•••** para editar los miembros de una colección o las colecciones de un libro.
 
 ## Navegación por libro (barra lateral)
 
@@ -190,7 +191,7 @@ Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar 
 
 ### Espacio de escritura
 
-- **Continuar escribiendo** abre la última escena o el último texto de capítulo de este navegador. Abrir la portada sigue llevando al índice de capítulos.
+- **Continuar escribiendo** abre la última escena o el último texto de capítulo de este navegador. La portada abre **Inicio**.
 - **Papel cálido** cambia el fondo del documento y **Máquina de escribir** mantiene la línea activa centrada al cambiar de párrafo, ajustar el zoom y hacer una pausa. Ambos ajustes se recuerdan localmente. **Concentración** oculta los paneles y las herramientas hasta pulsar Esc o volver a activar el botón.
 - **Ctrl/⌘ K** busca acciones y secciones. **Ctrl/⌘ S** guarda los cambios pendientes. En escritorio se puede arrastrar el borde de los paneles o usar las flechas al enfocarlo. Un doble clic recupera el ancho inicial.
 
