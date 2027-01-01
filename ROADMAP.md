@@ -71,6 +71,25 @@ Las versiones 1.7.1 y 1.7.2 incorporaron correcciones de estabilidad, rendimient
 - **Exportación.** Generar volúmenes individuales o conjuntos, la biblia de la serie, la cronología y los informes de continuidad.
 - **Universos.** Vincular varias series, historias derivadas y libros independientes que comparten un mundo.
 
+## Modelo de monetización
+
+Las tres ediciones usarán una [licencia propietaria](LICENSE). El escritor podrá trabajar sin suscripciones, cuentas de Rinconcito ni servicios de almacenamiento remoto. Los proyectos y los respaldos permanecerán bajo su control. La versión 1.9.0 conserva su funcionamiento.
+
+| Edición | Precio en USD | Actualizaciones incluidas |
+| --- | ---: | --- |
+| Gratuita | Gratis | Correcciones y mejoras de sus funciones. |
+| Autor | US$39, pago único | Correcciones y mejoras de las funciones adquiridas, incluso en versiones mayores. |
+| Autor Vitalicio | US$99, pago único | Todas las funciones actuales y futuras de la aplicación. |
+
+**Paso de Autor a Autor Vitalicio** · Se descuentan los US$39 ya abonados. Con estos precios se pagan **US$60**.
+
+### Preparación del lanzamiento comercial
+
+- Publicar la lista de funciones de cada edición y distinguir una mejora de una herramienta nueva. Una mejora se incluye en todas las ediciones que ya ofrecen esa función.
+- Permitir que el escritor active y recupere su licencia en sus dispositivos sin iniciar sesión. Mantener los datos de licencia fuera de los respaldos de los libros.
+- Probar que cada edición permite recuperar y exportar los manuscritos. Si un proyecto contiene datos de herramientas que la edición no incluye, conservarlos al abrirlo, guardarlo y volverlo a exportar.
+- Revisar las condiciones de compra, las licencias de terceros y el alojamiento de la distribución comercial.
+
 ## Próximas fases
 
 Las versiones son objetivos de planificación. Cada fase se revisará antes de desarrollar sus funcionalidades.
@@ -80,7 +99,7 @@ Las versiones son objetivos de planificación. Cada fase se revisará antes de d
 | [11 · Construcción de mundos](#fase-11) | 1.10.0 | Crear una enciclopedia interconectada del mundo narrativo. |
 | [12 · Personajes y arcos narrativos](#fase-12) | 1.11.0 | Seguir la evolución de cada personaje y sus relaciones. |
 | [13 · Análisis narrativo avanzado](#fase-13) | 1.12.0 | Revisar ritmo, tensión, estructura y equilibrio del relato. |
-| [14 · Sincronización y respaldos en la nube](#fase-14) | 1.13.0 | Trabajar en varios dispositivos con sincronización opcional. |
+| [14 · Respaldos locales y traslado de proyectos](#fase-14) | 1.13.0 | Recuperar versiones y llevar la obra a otro dispositivo mediante archivos. |
 | [15 · Lectores beta y colaboración editorial](#fase-15) | 1.14.0 | Compartir borradores y decidir qué sugerencias incorporar. |
 | [16 · Escritorio y móvil](#fase-16) | 2.0.0 | Escribir y consultar el proyecto desde distintos dispositivos. |
 
@@ -110,28 +129,25 @@ Las versiones son objetivos de planificación. Cada fase se revisará antes de d
 - Comparar capítulos, simular tiempos de lectura y exportar informes.
 
 <a id="fase-14"></a>
-### Fase 14 · Sincronización y respaldos en la nube
+### Fase 14 · Respaldos locales y traslado de proyectos
 
-Antes de implementarla, evaluar privacidad, seguridad, costes e infraestructura. Mantener el trabajo local sin conexión.
-
-- Respaldos automáticos opcionales en Google Drive, frecuencia configurable, cifrado opcional, historial y recuperación.
-- Sincronización entre dispositivos, indicador de conexión, detección de conflictos y vista previa de su resolución.
-- Descarga completa de los datos y desconexión de la cuenta en cualquier momento.
+- Permitir respaldos automáticos en una carpeta elegida por el escritor cuando el dispositivo lo permita. Mantener la descarga manual de JSON.
+- Configurar la frecuencia, conservar un historial y ofrecer cifrado opcional para las copias.
+- Trasladar proyectos entre dispositivos mediante archivos. Detectar conflictos y mostrar una vista previa antes de restaurar o combinar cambios.
 
 <a id="fase-15"></a>
 ### Fase 15 · Lectores beta y colaboración editorial
 
-- Compartir versiones de lectura o capítulos concretos con permisos revocables y protección frente a spoilers.
-- Comentar fragmentos, aceptar o rechazar sugerencias y comparar versiones revisadas.
+- Exportar un archivo de lectura con los capítulos elegidos y la información aprobada hasta la entrega indicada. Explicar que una copia entregada no se puede revocar a distancia.
+- Recibir comentarios y sugerencias mediante un archivo de revisión. Comparar versiones y aceptar o rechazar cada cambio antes de incorporarlo al manuscrito.
 - Cuestionarios, seguimiento de lectura con consentimiento, comentarios consolidados e informes editoriales exportables.
-- Definir el acceso remoto según las decisiones de privacidad e infraestructura de la fase 14.
 
 <a id="fase-16"></a>
 ### Fase 16 · Escritorio y móvil
 
 - Aplicación instalable para Windows, macOS y Linux con apertura directa de proyectos, respaldos en carpetas locales, atajos nativos y actualizaciones automáticas.
 - Experiencia adaptada a tabletas y teléfonos para escribir, leer y capturar ideas rápidamente.
-- Notificaciones opcionales de planificación, uso sin conexión y sincronización voluntaria entre dispositivos.
+- Notificaciones opcionales de planificación, uso sin conexión e intercambio de proyectos mediante archivos compatibles entre dispositivos.
 
 ## Criterios comunes
 

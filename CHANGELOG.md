@@ -2,6 +2,11 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## Sin publicar
+
+- Licencia propietaria para nuevas distribuciones del software propio. Se conservan los permisos ya concedidos sobre copias anteriores.
+- Se documentan las ediciones previstas Gratuita, Autor y Autor Vitalicio, con pagos únicos y sin suscripciones. La hoja de ruta prioriza los respaldos locales y la colaboración mediante archivos.
+
 ## [1.9.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.9.0) — 2027-01-01
 
 - Espacio de serie con portada, entregas, tres órdenes independientes, protección de lectura y notas generales.
