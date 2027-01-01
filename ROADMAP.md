@@ -17,6 +17,122 @@ El objetivo es acompañar al escritor desde el primer borrador hasta la publicac
 
 Las fases 1 y 2 se entregaron a lo largo de las versiones 1.1.0 a 1.1.2.
 
+Las versiones 1.7.1 y 1.7.2 incorporaron correcciones de estabilidad, rendimiento y usabilidad.
+
+## Próximas fases
+
+Las versiones son objetivos de planificación. Cada fase se revisará antes de desarrollar sus funcionalidades.
+
+| Fase | Versión prevista | Resultado para el escritor |
+| --- | --- | --- |
+| [9 · Rediseño visual y experiencia de usuario](#fase-9) | 1.8.0 | Encontrar las herramientas y disponer de más espacio para escribir. |
+| [10 · Series, sagas y universos compartidos](#fase-10) | 1.9.0 | Planificar varias entregas y mantener su historia común. |
+| [11 · Construcción de mundos](#fase-11) | 1.10.0 | Crear una enciclopedia interconectada del mundo narrativo. |
+| [12 · Personajes y arcos narrativos](#fase-12) | 1.11.0 | Seguir la evolución de cada personaje y sus relaciones. |
+| [13 · Análisis narrativo avanzado](#fase-13) | 1.12.0 | Revisar ritmo, tensión, estructura y equilibrio del relato. |
+| [14 · Sincronización y respaldos en la nube](#fase-14) | 1.13.0 | Trabajar en varios dispositivos con sincronización opcional. |
+| [15 · Lectores beta y colaboración editorial](#fase-15) | 1.14.0 | Compartir borradores y decidir qué sugerencias incorporar. |
+| [16 · Escritorio y móvil](#fase-16) | 2.0.0 | Escribir y consultar el proyecto desde distintos dispositivos. |
+
+<a id="fase-9"></a>
+### Fase 9 · Rediseño visual y experiencia de usuario
+
+1. **Biblioteca.** Destacar portadas, estanterías, colecciones, favoritos y proyectos recientes. Preparar la distribución para las series.
+2. **Navegación.** Agrupar y plegar secciones, fijar favoritos y personalizar accesos.
+3. **Editor.** Organizar las herramientas por categorías, ofrecer controles contextuales y recuperar altura para el texto en ambas vistas.
+4. **Inicio del libro.** Reunir progreso, pendientes, última sesión y accesos directos sin añadir pasos para retomar la escritura.
+5. **Sistema visual.** Unificar botones, formularios, tarjetas, ventanas, espaciados y estados de interacción.
+6. **Temas.** Afinar contraste, legibilidad y jerarquía en Lino, Grafito, Brasas y Salvia.
+7. **Espacio de trabajo.** Mostrar, ocultar y reorganizar paneles.
+8. **Pestañas.** Alternar entre capítulos, fichas y documentos conservando el punto de trabajo.
+9. **Vista dividida.** Consultar un capítulo, una ficha o una nota junto al texto.
+10. **Primeros pasos.** Ofrecer un recorrido interactivo opcional.
+11. **Vistas vacías.** Explicar qué se puede hacer y ofrecer una primera acción.
+12. **Accesibilidad.** Mejorar el uso del teclado, el foco visible y la identificación de controles.
+13. **Diseño adaptable.** Mantener las acciones y el contenido accesibles en distintas resoluciones y niveles de zoom.
+14. **Rendimiento.** Verificar la fluidez con bibliotecas grandes y manuscritos extensos.
+
+<a id="fase-10"></a>
+### Fase 10 · Series, sagas y universos compartidos
+
+#### Etapa 1 · Libros y datos compartidos
+
+- **Biblioteca.** Ofrecer **Iniciar serie**, **Convertir en serie** y **Agregar a una serie existente**. Conservar la escritura independiente.
+- **Espacio de la serie.** Portada, título, descripción, género, autor, estado, configuración, sinopsis, reglas generales y notas.
+- **Libros.** Crear, incorporar, reordenar y separar entregas. Distinguir orden de publicación, cronológico y de lectura recomendado, incluidas precuelas, relatos e historias paralelas.
+- **Catálogo común.** Incorporar automáticamente personajes, lugares, objetos, relaciones, reglas y acontecimientos de cada libro. Mostrar su procedencia, reutilizar fichas y consultar el mapa conjunto.
+- **Evolución.** Separar datos permanentes de cambios por entrega. Comparar edad, ocupación, residencia, estado y relaciones sin sobrescribir el pasado.
+- **Línea de tiempo maestra.** Reunir eventos de los libros y de la serie. Filtrar por libro, lugar o personaje, comparar sucesos simultáneos y alternar entre orden narrativo y cronológico. Admitir fechas aproximadas, desconocidas y calendarios ficticios.
+- **Respaldos.** Importar libros con vista previa de conflictos y exportar tanto entregas autónomas como la serie completa en JSON.
+
+**Protección de la información**
+
+- Pedir confirmación ante posibles duplicados. Dos personajes con el mismo nombre pueden ser personas distintas.
+- Distinguir los cambios locales de los compartidos y permitir proteger entregas terminadas.
+- Al retirar una participación, conservar la ficha común. Al separar un libro, incluir los datos que necesita. Al eliminar una serie, ofrecer conservar sus libros.
+- Mantener los respaldos antiguos como libros independientes. Solicitar equivalencias para comparar calendarios incompatibles.
+- Cargar solo los datos necesarios para la vista actual, incluso con millones de palabras.
+
+#### Etapa 2 · Planificación y continuidad de la saga
+
+- **Plan global.** Preparar entregas futuras, objetivos por libro, trama principal, arcos y revelaciones.
+- **Cabos sueltos.** Registrar pistas, secretos, profecías y promesas con su origen, resolución prevista y estado.
+- **Continuidad.** Detectar posibles contradicciones de fechas, edades, estado de personajes y objetos, conocimientos, lugares, relaciones y reglas. Admitir excepciones intencionadas.
+- **Spoilers.** Limitar la información visible hasta una entrega, también al preparar documentos para terceros.
+- **Estadísticas.** Comparar palabras, avance, tiempo de escritura y lectura, apariciones, ritmo y puntos de vista.
+- **Búsqueda.** Localizar referencias en manuscritos, fichas y notas de toda la serie.
+- **Exportación.** Generar volúmenes individuales o conjuntos, la biblia de la serie, la cronología y los informes de continuidad.
+- **Universos.** Vincular varias series, historias derivadas y libros independientes que comparten un mundo.
+
+<a id="fase-11"></a>
+### Fase 11 · Construcción de mundos
+
+- Enciclopedia enlazada, menciones con `@` y plantillas de fichas personalizables para libros y series.
+- Organizaciones, facciones, jerarquías, alianzas, rivalidades, culturas, civilizaciones, religiones, política y economía.
+- Idiomas y diccionarios ficticios, monedas, unidades, especies, criaturas y sistemas de magia o tecnología con costes y límites.
+- Geografía jerárquica, mapas propios con ubicaciones enlazadas, acontecimientos históricos y eras.
+
+<a id="fase-12"></a>
+### Fase 12 · Personajes y arcos narrativos
+
+- Fichas opcionales y entrevistas guiadas sobre deseos, necesidades, miedos, conflictos, valores y dilemas.
+- Arcos de transformación, evolución emocional, decisiones y consecuencias. Seguir secretos, quién los conoce y cuándo se revelan.
+- Árbol genealógico avanzado y evolución de las relaciones por escena o capítulo.
+- Comparador de personajes, voz propia, expresiones habituales, protagonismo y tiempo de aparición.
+
+<a id="fase-13"></a>
+### Fase 13 · Análisis narrativo avanzado
+
+- Curvas de tensión, ritmo y emociones por escena o capítulo. Separar mediciones automáticas de valoraciones del autor.
+- Distribución de puntos de vista, presencia de personajes y equilibrio entre diálogo, acción y descripción.
+- Seguimiento de tramas y subtramas, posibles abandonos y escenas redundantes.
+- Estructuras opcionales como tres actos, viaje del héroe y Save the Cat. Visualizar la función de cada escena.
+- Comparar capítulos, simular tiempos de lectura y exportar informes.
+
+<a id="fase-14"></a>
+### Fase 14 · Sincronización y respaldos en la nube
+
+Antes de implementarla, evaluar privacidad, seguridad, costes e infraestructura. Mantener el trabajo local sin conexión.
+
+- Respaldos automáticos opcionales en Google Drive, frecuencia configurable, cifrado opcional, historial y recuperación.
+- Sincronización entre dispositivos, indicador de conexión, detección de conflictos y vista previa de su resolución.
+- Descarga completa de los datos y desconexión de la cuenta en cualquier momento.
+
+<a id="fase-15"></a>
+### Fase 15 · Lectores beta y colaboración editorial
+
+- Compartir versiones de lectura o capítulos concretos con permisos revocables y protección frente a spoilers.
+- Comentar fragmentos, aceptar o rechazar sugerencias y comparar versiones revisadas.
+- Cuestionarios, seguimiento de lectura con consentimiento, comentarios consolidados e informes editoriales exportables.
+- Definir el acceso remoto según las decisiones de privacidad e infraestructura de la fase 14.
+
+<a id="fase-16"></a>
+### Fase 16 · Escritorio y móvil
+
+- Aplicación instalable para Windows, macOS y Linux con apertura directa de proyectos, respaldos en carpetas locales, atajos nativos y actualizaciones automáticas.
+- Experiencia adaptada a tabletas y teléfonos para escribir, leer y capturar ideas rápidamente.
+- Notificaciones opcionales de planificación, uso sin conexión y sincronización voluntaria entre dispositivos.
+
 ## Criterios comunes
 
 - Mantener la compatibilidad de los respaldos anteriores y probar la importación y reexportación cuando cambien los datos.
