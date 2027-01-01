@@ -146,10 +146,11 @@ export function readerView(ctx) {
  <div class="grid top"><section class="panel"><div class="eyebrow">${reader ? 'Vista previa' : 'Versiones para lectores'}</div>
  ${entries.map((e, i) => `<div class="line"><div class="grow">${reader ? bookLabel(e.index) : tag(currentApproval(ctx, e) ? books.find((b) => b.id === e.visibleFromBookId).name + ' · ' + e.field : 'Requiere revisión')}<h3>${esc(e.title)}</h3><p>${esc(e.text)}</p></div>${reader ? '' : icon('pen', 'approve:' + i, 'Editar versión')}</div>`).join('') || '<p>' + (!books.length ? 'Añade una entrega para empezar.' : reader ? 'Sin material aprobado para este límite.' : 'Pulsa Aprobar texto para preparar una ficha, un objetivo o un fragmento.') + '</p>'}</section>
  <section class="panel"><h2>${esc(ctx.audience)}</h2><p>El límite se aplica a las vistas de planificación, las búsquedas de la serie, las estadísticas y los documentos. Al salir de la serie vuelves a tu biblioteca privada.</p><hr>
- ${hint('El JSON conserva secretos, notas e historial. Compártelo solo con personas de confianza.')}</section></div>`;
+ ${hint('El JSON conserva secretos, notas e historial. Compártelo solo con personas de confianza.')}<div class="row mt">${btn('Preparar documento', 'documents', 'file-arrow-down', 'main')}</div></section></div>`;
   return {
     html,
     action(a, x) {
+      if (a === 'documents') go('documents');
       if (a === 'cut') go('spoilers', { cut: books[x]?.id });
       if (a === 'approve' && !reader) edit(ctx, entries[x]);
     },

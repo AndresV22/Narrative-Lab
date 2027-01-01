@@ -1,3 +1,4 @@
+import { sortByOrder } from '../core/utils.js';
 import { sourceItem } from './saga.js';
 
 export function targetKey(t) {
@@ -68,6 +69,16 @@ export function readerProjection(ctx, cut) {
     if (!versions.has(key) || versions.get(key).index <= index) versions.set(key, { r, index });
   }
   const entries = [];
+  const positions = new Map();
+  for (const b of ctx.books || [])
+    for (const ch of sortByOrder(b.chapters, 'order')) {
+      positions.set(targetKey({ bookId: b.id, id: ch.id, kind: 'chapter' }), positions.size);
+      for (const sc of sortByOrder(ch.scenes, 'order'))
+        positions.set(
+          targetKey({ bookId: b.id, chapterId: ch.id, id: sc.id, kind: 'scene' }),
+          positions.size
+        );
+    }
   for (const { r, index } of versions.values()) {
     if (!currentApproval(ctx, r)) continue;
     const t = r.target,
@@ -76,6 +87,7 @@ export function readerProjection(ctx, cut) {
     const sourceIndex = order.indexOf(t.bookId || slot?.bookId);
     entries.push({
       kind,
+      order: positions.get(targetKey(t)) ?? 0,
       title: r.title,
       text: r.text,
       index,

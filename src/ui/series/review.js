@@ -122,7 +122,7 @@ export function reviewView(ctx) {
       'Contrasta las fuentes antes de cambiar el manuscrito.',
       btn('Registrar hecho', 'fact', 'plus', 'main')
     ) +
-    `<div class="between mb">${seg({ open: 'Por revisar · ' + (issues.length - n), except: 'Excepciones · ' + n, facts: 'Hechos · ' + plan.facts.length }, tab, 'tab')}${btn('Qué se revisa', 'rules', 'circle-question', 'link')}</div>` +
+    `<div class="between mb">${seg({ open: 'Por revisar · ' + (issues.length - n), except: 'Excepciones · ' + n, facts: 'Hechos · ' + plan.facts.length }, tab, 'tab')}${btn('Preparar informe', 'report', 'file-lines', 'link')}${btn('Qué se revisa', 'rules', 'circle-question', 'link')}</div>` +
     (tab === 'facts'
       ? `<section class="panel">${plan.facts.map((f, i) => `<div class="line"><div class="grow"><small>${predicates[f.predicate]} · ${esc(sourceText(ctx, f.at))}</small><h3>${esc(display(index.byId.get(f.subjectEntryId)))}</h3><p>${esc([f.date, f.time, f.note].filter(Boolean).join(' · '))}</p>${unknown.includes(f) ? tag('Faltan datos comparables') : ''}</div>${icon('pen', 'fact:' + i, 'Editar hecho')}</div>`).join('') || 'Registra un hecho para comparar edades, lugares o conocimientos.'}</section>`
       : !r
@@ -141,6 +141,7 @@ export function reviewView(ctx) {
   return {
     html,
     action(a, x) {
+      if (a === 'report') go('documents', { doc: 'report' });
       if (a === 'tab') go('review', { tab: x });
       if (a === 'pick') go('review', { tab, pick: x });
       if (a === 'fact') fact(ctx, plan.facts[x]);

@@ -184,3 +184,32 @@ test('estadísticas y búsqueda respetan el límite', async ({ page: p }) => {
   await q.fill('Clara');
   await expect(p.locator('.result')).toHaveCount(1);
 });
+
+import JSZip from 'jszip';
+import { readFile } from 'node:fs/promises';
+test('descargas Word y PDF con revisión y corte', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'documents');
+  const doc = p.locator('.sg-saga [name=doc]');
+  for (const type of ['bible', 'timeline', 'report', 'all']) await doc.selectOption(type);
+  await expect(p.locator('.sheet')).toContainText('La señal 2');
+  await approve(p);
+  await click(p, 'documents');
+  await expect(doc).not.toContainText('Informe');
+  await expect(p.locator('.sg-saga')).not.toContainText('Cartas a la deriva');
+  await shot(p, 'exportar');
+  for (const fmt of ['docx', 'direct']) {
+    await click(p, 'format:' + fmt);
+    await click(p, 'preview');
+    const pending = p.waitForEvent('download', { timeout: 12000 });
+    await submit(p);
+    const file = await pending;
+    const bytes = await readFile(await file.path());
+    if (fmt === 'docx') {
+      const zip = await JSZip.loadAsync(bytes);
+      const texts = await Promise.all(zip.file(/\.xml$/).map((f) => f.async('string')));
+      expect(texts.join('')).toContain('Clara vio una luz');
+      expect(texts.join('')).not.toMatch(/brújula|Juramento|niebla|Las islas del eco/);
+    } else expect(bytes.subarray(0, 4).toString()).toBe('%PDF');
+  }
+});
