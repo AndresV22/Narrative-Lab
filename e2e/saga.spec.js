@@ -162,3 +162,25 @@ test('control de spoilers antes de cambiar de vista', async ({ page: p }) => {
   await click(p, 'cut');
   await expect(p.locator('.sg-saga')).toContainText('Antes de la niebla');
 });
+
+test('estadísticas y búsqueda respetan el límite', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'stats');
+  await click(p, 'tab:pov');
+  await expect(p.locator('.statrow strong').first()).toHaveText('1');
+  await click(p, 'tab:total');
+  await shot(p, 'estadisticas');
+  await nav(p, 'search');
+  const q = p.locator('.sg-saga [name=query]');
+  await q.fill('brujula');
+  await expect(p.locator('.result mark')).toHaveCount(3);
+  await shot(p, 'busqueda');
+  await approve(p);
+  await nav(p, 'stats');
+  await expect(p.locator('.statrow')).toHaveCount(1);
+  await nav(p, 'search');
+  await q.fill('juramento');
+  await expect(p.locator('[data-results]')).toContainText('0 resultados');
+  await q.fill('Clara');
+  await expect(p.locator('.result')).toHaveCount(1);
+});

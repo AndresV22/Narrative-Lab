@@ -5,11 +5,14 @@ import { planView, threadsView } from './plan.js';
 import { reviewView } from './review.js';
 import { readerProjection } from '../../domain/saga-reader.js';
 import { limitedView, readerView } from './reader.js';
+import { searchView, statsView } from './insights.js';
 export const sagaPages = {
   plan: ['Plan global', 'route', planView],
   threads: ['Cabos sueltos', 'bookmark', threadsView],
   spoilers: ['Control de spoilers', 'eye-slash', readerView],
   review: ['Continuidad', 'shield-halved', reviewView],
+  stats: ['Estadísticas', 'chart-simple', statsView],
+  search: ['Buscar en la serie', 'magnifying-glass', searchView],
 };
 export function renderSaga(ctx, main) {
   const { s, app, state, books, save, go } = ctx;

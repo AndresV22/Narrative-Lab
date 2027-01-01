@@ -16,6 +16,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Planificación y continuidad de la saga](#planificación-y-continuidad-de-la-saga)
 - [Continuidad de la saga](#continuidad-de-la-saga)
 - [Control de spoilers](#control-de-spoilers)
+- [Estadísticas y búsqueda de la serie](#estadísticas-y-búsqueda-de-la-serie)
 - [Series y entregas](#series-y-entregas)
 - [Catálogo y evolución](#catálogo-y-evolución)
 - [Línea de tiempo de la serie](#línea-de-tiempo-de-la-serie)
@@ -220,6 +221,15 @@ En la serie, entra en **Control de spoilers → Aprobar texto**. Selecciona la f
 - Pulsa una portada para ver solo la última versión aprobada de cada campo hasta esa entrega incluida. El corte sigue el orden de publicación. El plan y los cabos privados se ocultan. Si cambia la fuente o el orden, comprueba las versiones que requieren revisión.
 - Para cambiar el límite, pulsa **Hasta el libro** en la parte superior. **Vista de autor** recupera los datos privados. El corte sirve para preparar documentos dentro de la serie. Al salir vuelves al espacio privado. No entregues el dispositivo ni un respaldo JSON a quien deba ver únicamente lo aprobado.
 - Revisa lo que escribes. Si el propio texto desvela el final, el filtro no puede adivinarlo.
+
+### Estadísticas y búsqueda de la serie
+
+Abre **Estadísticas** en la serie. **Avance** compara las palabras de prólogo, capítulos, escenas y epílogo. Solo las entregas con meta contribuyen al porcentaje. **Tiempo** suma las sesiones registradas. La lectura se estima a 200 palabras por minuto.
+
+- **Apariciones** cuenta escenas vinculadas al personaje elegido. Vincula sus fichas en el catálogo para reunir distintas entregas.
+- **Ritmo** muestra palabras por escena. **Punto de vista** agrupa por voz narrativa y permite localizar escenas sin asignar.
+
+En **Buscar en la serie**, escribe una frase, filtra por libro y elige **Manuscritos**, **Fichas** o **Notas**. Prueba «brujula» para encontrar «brújula». Pulsa un resultado para leer el contexto. Puedes abrir directamente capítulos y escenas editables. Con un límite de lectura solo intervienen textos aprobados.
 
 ### Series y entregas
 
