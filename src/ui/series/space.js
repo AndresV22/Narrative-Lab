@@ -36,6 +36,7 @@ import { addVolume, editSeries } from './library.js';
 import { catalogIndex, candidates } from '../../domain/catalog.js';
 import { catalogView, catalogActions, catalogSummary } from './catalog.js';
 import { timeView, timeSummary } from './timeline.js';
+import { sagaPages, renderSaga } from './saga.js';
 const pages = {
   home: ['Inicio de la serie', 'house'],
   books: ['Entregas', 'book-open'],
@@ -44,6 +45,7 @@ const pages = {
   evolution: ['Evolución', 'route'],
   map: ['Mapa conjunto', 'diagram-project'],
   timeline: ['Línea de tiempo', 'timeline'],
+  ...sagaPages,
   backup: ['Respaldos JSON', 'file-arrow-down'],
   settings: ['Configuración', 'gear'],
 };
@@ -56,7 +58,7 @@ ${collapsed ? '' : `<div class="rn-series"><div class="flex p-2">${cover(s, 0, '
 ${Object.entries(pages)
   .map(
     ([k, [t, i]]) =>
-      `${!collapsed && ['catalog', 'backup'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
+      `${!collapsed && ['catalog', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
   )
   .join('')}</div>`;
   el.querySelector('[data-lib]').onclick = () => app.closeBook();
@@ -138,6 +140,7 @@ export function renderSeries(app, s) {
     index,
     matches: candidates(s, index.list),
   };
+  if (sagaPages[page]) return renderSaga({ ...ctx, app }, main);
   const time = page === 'timeline' ? timeView(ctx) : null;
   let content = time?.content || '';
   if (page === 'home') {

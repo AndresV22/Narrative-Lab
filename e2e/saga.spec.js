@@ -1,0 +1,123 @@
+import { test, expect } from '@playwright/test';
+import { importBooks } from './import-books.js';
+const nav = (p, k) => p.click(`[data-nav="series-${k}"]`);
+const click = (p, a) => p.locator(`[data-sg="${a}"]`).first().click();
+const dialog = (p) => p.locator('dialog[open]').last();
+const field = (p, key) => dialog(p).locator('[name="' + key + '"]');
+const fill = (p, k, v) => field(p, k).fill(v);
+const submit = async (p) => {
+  const d = dialog(p);
+  await d.locator('button[type=submit]').click();
+  await expect(d).toHaveCount(0);
+};
+const shot = async (p, name) => {
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: 'test-results/saga-' + name + '.png' });
+};
+async function setup(p) {
+  await p.setViewportSize({ width: 1440, height: 960 });
+  await p.addInitScript(() => localStorage.setItem('nl_theme', 'salvia'));
+  await importBooks(
+    p,
+    ['La señal del faro', 'Cartas a la deriva', 'Antes de la niebla', 'Los vigías de sal'].map(
+      (name, i) => ({
+        name,
+        id: 'b' + i,
+        author: 'Eva Isla',
+        characters: [{ id: 'c', name: 'Clara', paternalSurname: 'Vidal', birthDate: '1962-03-08' }],
+        places: [{ id: 'l', name: 'Puerto Gris' }],
+        notes: [{ id: 'n', title: 'Nota privada', content: 'Juramento oculto' }],
+        chapters: [
+          {
+            id: 'ch',
+            title: 'El puerto',
+            scenes: [
+              {
+                id: 'sc',
+                title: 'La luz',
+                content:
+                  '<p><strong>Clara</strong> vuelve con la brújula.</p><p>La señal ' + i + '</p>',
+                povId: 'c',
+              },
+            ],
+          },
+        ],
+      })
+    )
+  );
+  await p.click('[data-main] [data-start-series]');
+  await fill(p, 'name', 'Las islas del eco');
+  await fill(p, 'author', 'Eva Isla');
+  await field(p, 'first').selectOption('b0');
+  await submit(p);
+  await nav(p, 'books');
+  for (const id of ['b1', 'b2']) {
+    await click(p, 'add');
+    await field(p, 'source').selectOption(id);
+    await submit(p);
+  }
+}
+test('plan, arcos, revelaciones y resolución real', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'plan');
+  await click(p, 'premise');
+  await fill(p, 'title', 'El misterio del estrecho');
+  await fill(
+    p,
+    'premise',
+    'Cada invierno una señal atraviesa las islas. Clara debe descubrir quién responde desde la otra orilla.'
+  );
+  await submit(p);
+  for (const [i, v] of [
+    'Descubrir quién encendió el faro abandonado.',
+    'Seguir las cartas hasta la isla que falta en el mapa.',
+    'Reconstruir el último viaje de Tomás.',
+  ].entries()) {
+    await click(p, 'goal:' + i);
+    await fill(p, 'objective', v);
+    await submit(p);
+  }
+  await click(p, 'future');
+  await fill(p, 'workingTitle', 'El último puerto');
+  await fill(p, 'objective', 'Decidir el destino del faro.');
+  await submit(p);
+  await click(p, 'arc');
+  await fill(p, 'title', 'El secreto del faro');
+  for (const [i, v] of [
+    'La primera señal',
+    'Una carta sin firma',
+    'El último viaje',
+    'La decisión de Clara',
+  ].entries())
+    await fill(p, 'beat' + i, v);
+  await submit(p);
+  await shot(p, 'plan');
+  await click(p, 'tab:reveals');
+  await click(p, 'reveal');
+  await fill(p, 'title', 'La clave');
+  await fill(p, 'detail', 'Clara reconoce los destellos.');
+  await submit(p);
+  await nav(p, 'threads');
+  await click(p, 'newThread');
+  await fill(p, 'title', 'La brújula sin aguja');
+  await fill(p, 'setup', 'Tomás deja su brújula bajo la puerta.');
+  await field(p, 'intended').selectOption({ label: 'El último puerto' });
+  await fill(p, 'payoff', 'Clara descubre la inscripción.');
+  await submit(p);
+  await shot(p, 'cabos');
+  const status = p.locator('[name=status]');
+  await status.selectOption('resolved');
+  await p.keyboard.press('Escape');
+  await expect(status).toHaveValue('open');
+  await nav(p, 'plan');
+  await click(p, 'goal:3');
+  await click(p, 'convert');
+  await submit(p);
+  await nav(p, 'threads');
+  await status.selectOption('resolved');
+  await expect(field(p, 'at').locator('option:checked')).toHaveText('El último puerto');
+  await submit(p);
+  await expect(status).toHaveValue('resolved');
+  await status.selectOption('active');
+  await expect(p.getByText(/Resolución anterior/)).toBeVisible();
+});

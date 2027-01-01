@@ -13,6 +13,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Distribución de paneles](#distribución-de-paneles)
 - [Recorrido de primeros pasos](#recorrido-de-primeros-pasos)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
+- [Planificación y continuidad de la saga](#planificación-y-continuidad-de-la-saga)
 - [Series y entregas](#series-y-entregas)
 - [Catálogo y evolución](#catálogo-y-evolución)
 - [Línea de tiempo de la serie](#línea-de-tiempo-de-la-serie)
@@ -189,6 +190,16 @@ En **Actividad de la biblioteca**, compara todos los libros o selecciona un subc
 - El gráfico circular muestra la proporción de cada obra con texto. Si solo una tiene palabras, verás un anillo completo. Los títulos sin palabras siguen en el recuento de libros. Las barras permiten comparar estados, categorías principales y palabras por libro. Las páginas reales dependerán del formato de impresión.
 
 Para retirar una obra, ábrela y pulsa **Eliminar libro** al pie de la barra. Confirma el título y consulta **Papelera** si quieres recuperarla.
+
+### Planificación y continuidad de la saga
+
+Abre una serie en la biblioteca y elige **Plan global**. Pulsa el lápiz para escribir la trama principal. Abre cada portada para guardar su objetivo.
+
+- Con **Planear entrega** puedes preparar un final sin crear otro libro. La tarjeta discontinua es una idea. Ábrela y elige **Convertir en entrega** para crear el libro o incorporar uno independiente. Se añade al final de los tres órdenes. Puedes moverlo en **Entregas**.
+- En **Arcos narrativos → Añadir arco**, escribe un hito por libro y elige fichas relacionadas. Por ejemplo, Clara primero desconfía de Ivo y termina confiándole el mapa.
+- En **Revelaciones → Añadir revelación**, indica cuándo el lector descubre el secreto. Puedes asociar un arco y un cabo.
+
+En **Cabos sueltos → Nuevo cabo**, registra una pista, promesa, profecía o secreto. Elige el origen y, si lo conoces, el desenlace previsto. Al pasar a **Resuelto**, confirma una entrega real y escribe cómo terminó. Si lo reabres se conserva la resolución anterior. Separar la entrega que lo resolvía devuelve el cabo a **En curso**.
 
 ### Series y entregas
 

@@ -34,14 +34,14 @@ export function editSeries(app, s = null, book = null) {
     }
   );
 }
-export function addVolume(app, s, book) {
+export function addVolume(app, s, book, idea) {
   const ws = app.workspace;
   const choices = ws.books.filter((b) => !membership(ws, b.id));
   if (!s && !ws.series.length) return editSeries(app, null, book);
   const d = dialog(
     'Añadir entrega',
     `<label class="field">Serie${s ? esc(s.name) : select('destination', Object.fromEntries(ws.series.map((x) => [x.id, x.name])), null, 'Serie')}</label>
- ${book ? `<strong>${esc(book.name)}</strong>` : `<label class="field">Libro${select('source', { '': 'Crear un libro nuevo', ...Object.fromEntries(choices.map((b) => [b.id, b.name])) }, '', 'Libro')}</label>${field('title', 'Título del nuevo libro', '', true)}`}
+ ${book ? `<strong>${esc(book.name)}</strong>` : `<label class="field">Libro${select('source', { '': 'Crear un libro nuevo', ...Object.fromEntries(choices.map((b) => [b.id, b.name])) }, '', 'Libro')}</label>${field('title', 'Título del nuevo libro', idea?.workingTitle, true)}`}
  <label class="field">Tipo de entrega${select('kind', volumes, 'novel', 'Tipo de entrega')}</label>
  <p>Se añadirá al final de los tres órdenes. Las fichas con el mismo nombre quedarán separadas hasta que las revises.</p>
  ${s ? btn('Importar JSON a la biblioteca', 'import', 'file-arrow-up', 'link') : ''}`,
@@ -52,7 +52,12 @@ export function addVolume(app, s, book) {
       const b = source || createEmptyBook({ name: v.title, author: target.author });
       addMember(ws, target, b, v.kind);
       if (!source) ws.books.push(b);
-      saveSeries(app, target, 'books');
+      if (idea) {
+        const slot = target.saga.slots.find((v) => v.id === idea.id);
+        slot.bookId = b.id;
+        delete slot.afterSlotId;
+      }
+      saveSeries(app, target, idea ? 'plan' : 'books');
     }
   );
   const input = d.querySelector('[name=source]');
