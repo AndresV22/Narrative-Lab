@@ -338,11 +338,11 @@ export function setSidebarCollapsed(collapsed) {
  */
 export function clearAllAppLocalPreferences() {
   const keys = [
-    ...Object.keys(localStorage).filter(k=>k.startsWith('nl_live_style_')),
+    ...Object.keys(localStorage).filter(k=>k.startsWith('nl_live_style_') || k.startsWith('nl_resume:')),
     'nl_width_sidebar',
     'nl_width_right',
     'nl_dictionary', 'nl_backup_minutes', 'nl_backup_last',
-    'nl_theme',
+    'nl_theme', 'nl_shelf', 'nl_ambiente', 'nl_activity', 'nl_navigation',
     'nl_resume',
     'nl_mode_paper',
     'nl_mode_typewriter',
@@ -374,15 +374,19 @@ export function clearAllAppLocalPreferences() {
 
 export function rememberWritingPosition(bookId, chapterId, sceneId = null) {
   try {
-    localStorage.setItem('nl_resume', JSON.stringify({bookId,chapterId,sceneId}));
+    const value = JSON.stringify({bookId,chapterId,sceneId});
+    localStorage.setItem('nl_resume',value);
+    localStorage.setItem('nl_resume:'+bookId,value);
+    const times = JSON.parse(localStorage.getItem('nl_activity')||'{}');
+    localStorage.setItem('nl_activity',JSON.stringify({...times,[bookId]:Date.now()}));
   } catch {
     // Una preferencia opcional no debe impedir escribir.
   }
 }
 
-export function lastWritingPosition(workspace) {
+export function lastWritingPosition(workspace, bookId) {
   try {
-    const ids=JSON.parse(localStorage.getItem('nl_resume') || 'null');
+    const ids=JSON.parse((bookId && localStorage.getItem('nl_resume:'+bookId)) || localStorage.getItem('nl_resume') || 'null');
     if (!ids) return null;
     const book=workspace.books.find(b=>b.id===ids.bookId);
     const chapter=book?.chapters.find(ch=>ch.id===ids.chapterId);

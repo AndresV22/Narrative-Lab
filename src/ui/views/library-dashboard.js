@@ -1,3 +1,4 @@
+import {shelf} from './bookshelf.js';
 /**
  * Dashboard de biblioteca — Narrative Lab
  */
@@ -183,18 +184,6 @@ export function renderLibraryDashboard(app) {
           .join('')
       : '<p class="text-xs text-nl-muted">Sin categorías asignadas.</p>';
 
-  const cards = ws.books.map((book,i) => {
-    const title=escapeHtml(book.name || 'Sin título');
-    const cover=book.coverImageDataUrl
-      ? `<img src="${escapeHtml(book.coverImageDataUrl)}" alt="" />`
-      : `<span class="nl-cover-type"><small>${escapeHtml(book.author || 'Manuscrito')}</small><strong>${title}</strong><span aria-hidden="true">✦</span></span>`;
-    return `<button type="button" data-lib-open="${escapeHtml(book.id)}" class="nl-book">
-      <span class="nl-cover" data-tint="${i%4}">${cover}</span>
-      <strong class="block truncate">${title}</strong>
-      <span class="text-xs text-nl-muted">${escapeHtml(book.status || 'Borrador')} · ${book.chapters.length} ${book.chapters.length===1?'capítulo':'capítulos'}</span>
-    </button>`;
-  }).join('');
-
   return `
     <div class="nl-view-wide space-y-10 pb-16">
       <section class="nl-library">
@@ -202,11 +191,7 @@ export function renderLibraryDashboard(app) {
           <h1 class="font-serif text-4xl text-white">Mi biblioteca</h1>
           <button class="nl-chip ml-auto" data-background><i class="fa-regular fa-image"></i> Fondo</button><button data-create-book class="rounded-lg px-4 py-2 text-sm bg-indigo-600 text-white hover:bg-indigo-500">+ Nuevo libro</button>
         </div>
-        ${last ? `<button data-resume class="block text-left rounded-lg border border-nl-border bg-nl-surface hover:bg-nl-raised w-full p-4 mb-6">
-          <span class="text-xs uppercase tracking-widest text-amber-200">Continuar escribiendo →</span>
-          <span class="block font-serif text-xl mt-1 truncate">${[last.book.name,last.chapter.title,last.scene?.title].filter(Boolean).map(escapeHtml).join(' · ')}</span>
-        </button>` : ''}
-        <div class="nl-shelf">${cards || '<p class="text-slate-300 col-span-full">Crea tu primer libro o importa un respaldo desde la barra lateral.</p>'}</div>
+        ${shelf(bookList,last)}
       </section>
       <div>
         <h2 class="text-2xl font-serif text-white mb-2">Actividad de la biblioteca</h2>

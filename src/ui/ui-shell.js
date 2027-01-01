@@ -364,7 +364,8 @@ export function renderSidebar(app) {
     <div data-session-timer></div>
     ${!collapsed ? exportReminderBanner() : ''}
     <div class="p-2 space-y-0.5 nl-scroll overflow-y-auto flex-1 min-h-0" data-sidebar-nav>
-      <p class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Plan</p>
+      ${nav('bookHome','Inicio','fa-house')}
+      <p class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Manuscrito</p>
       ${nav('prologue', 'Prólogo', 'fa-book-open')}
       ${nav('chapters', 'Capítulos y escenas', 'fa-list-ol')}
       ${nav('reader', 'Modo lectura', 'fa-book-open')}

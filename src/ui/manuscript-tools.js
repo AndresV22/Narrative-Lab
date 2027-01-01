@@ -161,7 +161,9 @@ export function bindBookTools(main, app, book) {
     bar.querySelector('[data-read]').onclick = () => continuousReading(app);
   }
   bar.querySelector('[data-trash]').onclick = () => trash(app);
-  main.firstElementChild.prepend(bar);
+  const heading=main.querySelector('.nl-library h1');
+  if(heading) heading.after(bar);
+  else main.firstElementChild.prepend(bar);
 }
 
 function historyPanel(app, scene, host) {

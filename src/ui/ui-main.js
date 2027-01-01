@@ -1,3 +1,4 @@
+import {bindShelf,bookHome} from './views/bookshelf.js';
 import { bindOrganization } from './bindings/organization.js';
 import { restructure } from '../domain/structure.js';
 import {automaticBackup} from '../application/backups.js';
@@ -377,11 +378,13 @@ export function renderMain(app) {
       return;
     }
     main.innerHTML = renderLibraryDashboard(app);
+    bindShelf(main, app.workspace.books);
     bindBookTools(main,app);
     return;
   }
 
   const v = app.state.view;
+  if (v === 'bookHome') return bookHome(main,book,app);
   if (v === 'settings') {
     main.innerHTML = renderBookSettings(book);
     bindBookSettings(main, app);
