@@ -201,15 +201,17 @@ export function renderImportModal(app) {
   const series=Array.isArray(incoming?.series)?incoming.series:[];
   const conflicts=books.filter(b=>app.workspace.books.some(x=>x.id===b?.id));
   const sameSeries=series.filter(s=>app.workspace.series.some(x=>x.id===s?.id));
+  const worlds=Array.isArray(incoming?.universes)?incoming.universes:[];
+  const sameWorld=worlds.filter(u=>app.workspace.universes?.some(x=>x.id===u?.id));
   const protectedVolumes=app.workspace.series?.some(s=>s.members.some(m=>m.protected));
-  const blocked=sameSeries.length||conflicts.some(b=>app.workspace.series.some(s=>s.members.some(m=>m.bookId===b.id)));
+  const blocked=sameWorld.length||conflicts.some(b=>app.workspace.universes?.some(u=>u.works.some(w=>w.kind==='book'&&w.id===b.id)))||sameSeries.length||conflicts.some(b=>app.workspace.series.some(s=>s.members.some(m=>m.bookId===b.id)));
   host.innerHTML = `
     <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" data-imp-backdrop>
       <div class="max-w-md w-full rounded-xl border border-nl-border bg-nl-surface p-6" role="dialog" aria-modal="true" aria-labelledby="nl-imp-title">
         <h3 id="nl-imp-title" class="text-lg font-semibold text-white mb-2">Importar workspace</h3>
-        <p class="text-sm text-nl-muted mb-4">${books.length} libros · ${series.length} series. Al fusionar se conserva tu perfil si ya está configurado.</p>
-        ${conflicts.length||sameSeries.length?`<div class="mb-4 max-h-40 overflow-auto"><strong>Identificadores coincidentes</strong>
-        ${[...conflicts,...sameSeries].map(x=>'<p>'+escapeHtml(String(x.name||'Sin título'))+'</p>').join('')}
+        <p class="text-sm text-nl-muted mb-4">${books.length} libros · ${series.length} series · ${worlds.length} universos. Al fusionar se conserva tu perfil si ya está configurado.</p>
+        ${conflicts.length||sameSeries.length||sameWorld.length?`<div class="mb-4 max-h-40 overflow-auto"><strong>Identificadores coincidentes</strong>
+        ${[...conflicts,...sameSeries,...sameWorld].map(x=>'<p>'+escapeHtml(String(x.name||'Sin título'))+'</p>').join('')}
         <p>${blocked?'Hay vínculos de serie. Elige nuevos identificadores para conservar ambas versiones.':'Fusionar por id sustituye estos libros. Con nuevos ids conservarás las dos versiones.'}</p></div>`:'<p class="text-sm mb-4">Sin coincidencias de identificador.</p>'}
         <div class="flex flex-col gap-2">
           ${protectedVolumes?'<p class="text-sm">Para reemplazar toda la biblioteca, desprotege primero las entregas en sus series.</p>':''}

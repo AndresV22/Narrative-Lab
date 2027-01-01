@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- Respaldo de planificación y universos en esquema 9, con copias compatibles en 7 y 8.
+
 - Cronología maestra con sucesos simultáneos, filtros, orden narrativo y equivalencias de calendarios ficticios.
 
 - Catálogo de seis tipos de ficha, revisión de homónimos, evolución por entrega y mapa conjunto.

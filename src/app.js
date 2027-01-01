@@ -853,6 +853,9 @@ export class App {
   async deleteCurrentBook() {
     const book = this.getCurrentBook();
     if (!book || !this.workspace) return;
+    if(this.workspace.universes?.some(u=>u.works.some(w=>w.kind==='book'&&w.id===book.id))){
+      alert('Desvincula primero el libro independiente en Universo.');return;
+    }
     if(membership(this.workspace,book.id)){
       alert('Primero separa el libro desde la serie en Entregas → ••• → Separar de la serie. Se conservarán sus fichas.');
       return;

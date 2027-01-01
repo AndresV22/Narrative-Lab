@@ -1,3 +1,4 @@
+import { unlinkWork } from '../../domain/saga.js';
 import { uuid } from '../../core/utils.js';
 import {
   syncCatalog,
@@ -83,18 +84,22 @@ ${
       )
     : ''
 }
-<small>${scope ? 'Esquema 7 · Compatible con Rinconcito 1.8.0.' : 'Esquema 8 · Requiere una versión con series.'}</small>${btn('Revisar exportación', 'export', 'download', 'main')}</div>
+<small>${scope ? 'Esquema 7 · Compatible con Rinconcito 1.8.0.' : s.saga ? 'Esquema 9 · Incluye el plan privado.' : 'Esquema 8 · Requiere una versión con series.'}</small>${btn('Revisar exportación', 'export', 'download', 'main')}</div>
 <div class="panel stack"><h2>${ic('file-arrow-up')} Importar</h2><p>Los respaldos anteriores se abren como libros independientes. Para incorporarlos, vuelve a Entregas y pulsa Añadir entrega.</p>
 <div class="detail"><h3>Antes de importar</h3><p>Revisa los identificadores coincidentes. Elige nuevos identificadores para conservar ambas versiones.</p></div>
 ${btn('Importar respaldo JSON', 'import', 'file-arrow-up')}</div></div>`
   );
 }
-function exportCopy(ws, s, b) {
+function exportCopy(ws, s, b, legacy = false) {
   dialog(
     'Revisar exportación',
-    `<h3>${esc((b || s).name)}</h3><p>${b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : 'Esquema 8 · ' + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye libros ajenos a la serie.'}</p>`,
+    `<h3>${esc((b || s).name)}</h3><p>${b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : (s.saga && !legacy ? 'Esquema 9 · Incluye secretos y material privado. ' : legacy ? 'Copia en esquema 8. Se excluyen el plan, cabos, continuidad y versiones de lectura. ' : 'Esquema 8 · ') + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye universos ni libros ajenos a la serie.'}</p>`,
     'Descargar JSON',
-    () => downloadWorkspaceJson(b ? bookBackup(b) : seriesBackup(ws, s), (b || s).name + '.json')
+    () =>
+      downloadWorkspaceJson(
+        b ? bookBackup(b) : seriesBackup(ws, legacy ? { ...s, saga: undefined } : s),
+        (b || s).name + '.json'
+      )
   );
 }
 export function renderSeries(app, s) {
@@ -122,7 +127,17 @@ export function renderSeries(app, s) {
       .join('');
   const tabs = { synopsis: 'Sinopsis', rules: 'Reglas generales', notes: 'Notas' };
   const rows = s[topic];
-  const ctx = { s, books, locked, go, save, state, index, matches: candidates(s, index.list) };
+  const ctx = {
+    s,
+    universes: ws.universes,
+    books,
+    locked,
+    go,
+    save,
+    state,
+    index,
+    matches: candidates(s, index.list),
+  };
   const time = page === 'timeline' ? timeView(ctx) : null;
   let content = time?.content || '';
   if (page === 'home') {
@@ -190,7 +205,12 @@ export function renderSeries(app, s) {
     content =
       title('Configuración') +
       `<div class="panel stack">${btn('Editar datos y portada', 'edit', 'pen') + btn('Protección de entregas', 'go:books', 'lock') + btn('Eliminar serie', 'delete', 'trash', 'danger')}</div>`;
-  if (page === 'backup') content = backup(s, books, scope);
+  if (page === 'backup')
+    content =
+      backup(s, books, scope) +
+      (s.saga && !scope
+        ? btn('Copia sin planificación (esquema 8)', 'legacy', 'download', 'top')
+        : '');
   if (page === 'read') {
     const b = map.get(state.bookId);
     const parts = fragments(b);
@@ -245,6 +265,7 @@ export function renderSeries(app, s) {
     if (a === 'topic') go('notes', { topic: x });
     if (a === 'add') addVolume(app, s);
     if (a === 'edit') editSeries(app, s);
+    if (a === 'legacy') exportCopy(ws, s, null, true);
     if (a === 'import') app.triggerImportWorkspace();
     if (a === 'export')
       exportCopy(ws, s, scope ? books[root.querySelector('[name=exportBook]').value] : null);
@@ -280,10 +301,10 @@ export function renderSeries(app, s) {
         if (action === 'copy') return exportCopy(ws, s, b);
         dialog(
           'Separar de la serie',
-          `<p>«${esc(b.name)}» quedará independiente y editable con su manuscrito, historial y fichas. El catálogo común se conserva. Los cambios futuros ya no se compartirán.</p>`,
+          `<p>«${esc(b.name)}» quedará independiente y editable con su manuscrito, historial y fichas. El catálogo común se conserva. Si tiene un objetivo, quedará como idea. Se abrirán los cabos resueltos aquí y se retirarán sus permisos de lectura. Los cambios futuros ya no se compartirán.</p>`,
           'Separar libro',
           () => {
-            separate(s, b.id);
+            separate(s, b.id, books);
             save('books', { order });
           }
         );
@@ -323,9 +344,10 @@ export function renderSeries(app, s) {
     if (a === 'delete') {
       const d = dialog(
         'Eliminar serie',
-        `<p>Se conservarán los ${books.length} libros como independientes editables. Se perderán la sinopsis de serie, las reglas generales, las notas comunes, los órdenes y los vínculos.</p>${btn('Descargar respaldo de la serie', 'download', 'download')}`,
+        `<p>Se conservarán los ${books.length} libros como independientes editables. Se perderán la sinopsis de serie, las reglas generales, las notas comunes, los órdenes, el plan y sus vínculos con universos.</p>${btn('Descargar respaldo de la serie', 'download', 'download')}`,
         'Eliminar serie y conservar libros',
         () => {
+          for (const u of ws.universes || []) unlinkWork(u, 'series:' + s.id);
           ws.series = ws.series.filter((x) => x !== s);
           app.persist();
           app.closeBook();

@@ -308,7 +308,7 @@ export function catalogActions(ctx, root) {
  <label class="panel row"><input name="decision" type="radio" value="separate" checked>Mantenerlas separadas</label><label class="panel row"><input name="decision" type="radio" value="link">Vincular con la primera ficha</label>`,
         'Confirmar decisión',
         (v) => {
-          resolveMatch(s, first, second, v.decision === 'link');
+          resolveMatch(s, first, second, v.decision === 'link', ctx.universes);
           save('catalog', { kind: first.kind });
         }
       );

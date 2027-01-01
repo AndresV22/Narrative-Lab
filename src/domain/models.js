@@ -13,7 +13,8 @@ import { normalizeCharacterRole } from './character-roles.js';
 import { uuid, deepClone, stripHtml, sortByOrder } from '../core/utils.js';
 
 import { validateSeries, localCharacter, localEvent, schemaFor } from './series.js';
-export const SCHEMA_VERSION = 8;
+import {validateUniverses} from './saga.js';
+export const SCHEMA_VERSION = 9;
 
 /** @typedef {{ kind: string, id: string }} EntityRef */
 
@@ -800,13 +801,16 @@ export function validateWorkspace(raw) {
     }
     const books = o.books.map(normalizeBook);
     if (ver<8 && o.series?.length) throw new Error('Las series requieren el esquema 8.');
+    if((o.universes!==undefined||o.series?.some(s=>s.saga!==undefined))&&o.schemaVersion!==9)throw new Error('La planificación y los universos requieren el esquema 9.');
     const series=validateSeries(o.series??[],books);
+    const universes=validateUniverses(o.universes??[],series,books);
     const apRaw = o.authorProfile && typeof o.authorProfile === 'object' ? o.authorProfile : null;
     const authorProfile = normalizeAuthorProfile(apRaw);
     return {
       ok: true,
       workspace: {
-        schemaVersion: books.length || ver < 8 || series.length ? schemaFor(books, series) : SCHEMA_VERSION,
+        schemaVersion: books.length || ver < 8 || series.length ? schemaFor(books, series,universes) : SCHEMA_VERSION,
+        ...(universes.length?{universes}:{}),
         series,
         authorProfile,
         books,

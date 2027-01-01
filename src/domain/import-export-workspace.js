@@ -2,6 +2,7 @@
  * Importar / exportar workspace JSON completo — Narrative Lab
  */
 
+import { validateUniverses, remapPlan, remapUniverse } from './saga.js';
 import { validateWorkspace, createEmptyAuthorProfile } from './models.js';
 import { membership, schemaFor, syncCatalog, validateSeries } from './series.js';
 import { deepClone, uuid } from '../core/utils.js';
@@ -18,7 +19,8 @@ export const EXPORT_FORMAT_VERSION = 1;
  */
 export function buildExportPayload(workspace) {
   return {
-    schemaVersion: schemaFor(workspace.books, workspace.series),
+    schemaVersion: schemaFor(workspace.books, workspace.series, workspace.universes),
+    ...(workspace.universes?.length ? { universes: deepClone(workspace.universes) } : {}),
     ...(workspace.series?.length
       ? {
           series: workspace.series.map((s) => {
@@ -92,7 +94,10 @@ export function mergeWorkspaces(base, incoming) {
   const books = new Map(base.books.map((b) => [b.id, b]));
   const series = new Map((base.series || []).map((s) => [s.id, s]));
   for (const b of incoming.books) {
-    if (membership(base, b.id))
+    if (
+      membership(base, b.id) ||
+      base.universes?.some((u) => u.works.some((w) => w.kind === 'book' && w.id === b.id))
+    )
       throw new Error(
         'Este libro pertenece a una serie. Conserva ambas copias para proteger sus vínculos.'
       );
@@ -105,12 +110,15 @@ export function mergeWorkspaces(base, incoming) {
   }
   return merged(base, incoming, [...books.values()], [...series.values()]);
 }
-function merged(base, incoming, books, series) {
+function merged(base, incoming, books, series, added = deepClone(incoming.universes || [])) {
+  const universes = validateUniverses([...(base.universes || []), ...added], series, books);
+  if (books.length > 500) throw new Error('La fusión superaría los 500 libros por respaldo.');
   validateSeries(series, books);
   const local = base.authorProfile;
   const profile = local && Object.values(local).some(Boolean) ? local : incoming.authorProfile;
   return {
-    schemaVersion: schemaFor(books, series),
+    schemaVersion: schemaFor(books, series, universes),
+    ...(universes.length ? { universes } : {}),
     authorProfile: deepClone(profile || createEmptyAuthorProfile()),
     books,
     series,
@@ -136,9 +144,13 @@ export function mergeWorkspacesKeepBoth(base, incoming) {
     books.push(copy);
   }
   const series = [...(base.series || [])];
+  const seriesIds = new Map();
   for (const s of deepClone(incoming.series || [])) {
+    const before = s.id;
     if (series.some((other) => other.id === s.id)) s.id = uuid();
     const replace = (id) => ids.get(id) ?? id;
+    seriesIds.set(before, s.id);
+    remapPlan(s.saga, replace);
     const history = [...s.catalog];
     for (const entry of history) {
       if (entry.origin?.bookId) entry.origin.bookId = replace(entry.origin.bookId);
@@ -149,7 +161,12 @@ export function mergeWorkspacesKeepBoth(base, incoming) {
     for (const [k, list] of Object.entries(s.orders)) s.orders[k] = list.map(replace);
     series.push(s);
   }
-  return merged(base, incoming, books, series);
+  const worlds = deepClone(incoming.universes || []);
+  for (const u of worlds) {
+    if (base.universes?.some((old) => old.id === u.id)) u.id = uuid();
+    remapUniverse(u, ids, seriesIds);
+  }
+  return merged(base, incoming, books, series, worlds);
 }
 export function parseAndValidate(raw) {
   return validateWorkspace(raw);

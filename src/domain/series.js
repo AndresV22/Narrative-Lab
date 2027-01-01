@@ -1,3 +1,4 @@
+import { validatePlan, detachSources } from './saga.js';
 import { deepClone, uuid } from '../core/utils.js';
 import { safePicture } from './story-records.js';
 import { ensureCalendars } from './series-time.js';
@@ -186,6 +187,7 @@ export function validateSeries(list, books) {
         s.equivalences.every((eq) => calendarIds.has(eq.calendarId) && Number.isFinite(eq.offset)),
       'Calendario inválido'
     );
+    validatePlan(s, books);
     for (const row of [...s.rules, ...s.notes])
       check(typeof row.title === 'string' && typeof row.content === 'string');
   }
@@ -195,6 +197,7 @@ export function validateSeries(list, books) {
 // Las copias locales siguen completas, incluso tras separar la última participación.
 export function syncCatalog(s, books) {
   const map = records(s, books);
+  detachSources(s, books);
   const members = new Set(s.members.map((m) => m.bookId));
   ensureCalendars(
     s,
@@ -232,6 +235,10 @@ export function addMember(ws, s, book, kind = 'novel') {
     !membership(ws, book.id) && Object.hasOwn(volumes, kind),
     'El libro ya pertenece a una serie'
   );
+  check(
+    !ws.universes?.some((u) => u.works.some((w) => w.kind === 'book' && w.id === book.id)),
+    'Primero desvincula este libro independiente en Universo.'
+  );
   const member = { bookId: book.id, kind, protected: false };
   // Comprobar cada referencia antes de modificar las listas de la serie.
   records({ members: [member] }, [book]);
@@ -239,7 +246,8 @@ export function addMember(ws, s, book, kind = 'novel') {
   for (const k of Object.keys(orders)) s.orders[k].push(book.id);
   syncCatalog(s, ws.books);
 }
-export function separate(s, id) {
+export function separate(s, id, books = []) {
+  detachSources(s, books, id);
   s.members = s.members.filter((m) => m.bookId !== id);
   for (const k of Object.keys(orders)) s.orders[k] = s.orders[k].filter((x) => x !== id);
   s.links = s.links.filter((l) => l.local.bookId !== id);
@@ -251,7 +259,8 @@ export function move(s, order, index, delta) {
   if (index >= 0 && index < a.length && next >= 0 && next < a.length)
     [a[index], a[next]] = [a[next], a[index]];
 }
-export function schemaFor(books, series) {
+export function schemaFor(books, series, universes) {
+  if (universes?.length || series?.some((s) => s.saga)) return 9;
   return series?.length ||
     books.some(
       (b) =>
@@ -264,7 +273,11 @@ export function schemaFor(books, series) {
 }
 export function seriesBackup(ws, s) {
   const members = new Set(s.members.map((m) => m.bookId));
-  return { schemaVersion: 8, books: ws.books.filter((b) => members.has(b.id)), series: [s] };
+  return {
+    schemaVersion: s.saga ? 9 : 8,
+    books: ws.books.filter((b) => members.has(b.id)),
+    series: [s],
+  };
 }
 const extraNames = {
   occupation: 'Ocupación',

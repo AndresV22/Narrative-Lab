@@ -245,6 +245,7 @@
 
 /**
  * @typedef {Object} Workspace
+ * @property {Array<object>} [universes]
  * @property {number} schemaVersion
  * @property {AuthorProfile} authorProfile
  * @property {Book[]} books

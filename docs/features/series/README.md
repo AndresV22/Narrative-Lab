@@ -18,3 +18,5 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 - [ui/series/library.js](../../../src/ui/series/library.js)
 - [ui/series/space.js](../../../src/ui/series/space.js)
 - [styles/series.css](../../../src/styles/series.css)
+
+Consulta [Planificación y continuidad](../saga/README.md) para los respaldos privados en esquema 9 y las copias sin planificación.

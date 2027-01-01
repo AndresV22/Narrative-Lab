@@ -1,3 +1,4 @@
+import {linkEntries} from './saga.js';
 import { normalizeSearch, uuid } from '../core/utils.js';
 import {
   createCharacter,
@@ -81,7 +82,7 @@ export function candidates(s, list) {
   }
   return out;
 }
-export function resolveMatch(s, a, b, same) {
+export function resolveMatch(s, a, b, same,universes) {
   if (a.id === b.id || a.kind !== b.kind) throw new Error('Fichas incompatibles');
   if (!same) {
     (s.distinct ??= []).push([a.id, b.id]);
@@ -104,6 +105,7 @@ export function resolveMatch(s, a, b, same) {
   for (const e of s.catalog)
     for (const k of ['characterRefs', 'placeRefs']) if (e[k]) e[k] = replace(e[k]);
   for (const ref of s.excludedRefs) if (ref.entryId === b.id) ref.entryId = a.id;
+  linkEntries(s,b.id,a.id,universes);
   s.narrativeOrder = replace(s.narrativeOrder);
   s.distinct = (s.distinct || []).map(replace).filter((ids) => ids.length === 2);
 }

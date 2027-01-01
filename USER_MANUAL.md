@@ -941,7 +941,7 @@ Primero exporta tu biblioteca actual, incluso si vas a fusionar. Vuelve a **Bibl
 
 Por ejemplo, si tu biblioteca contiene A y B y el respaldo contiene otra versión de B y un libro C, conservar ambas copias deja A, B, B importado y C. Fusionar por identificador deja A, B importado y C. Reemplazar deja solo B importado y C.
 
-Los respaldos antiguos se abren como libros independientes. Los datos compatibles con 1.8.0 se exportan en esquema 7. Las series y los campos adicionales requieren esquema 8. Si hay coincidencias de identificador con una serie, usa nuevos identificadores para conservar ambas versiones. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
+Los respaldos antiguos se abren como libros independientes. Los datos compatibles con 1.8.0 se exportan en esquema 7. Las series y los campos adicionales usan el esquema 8. Los planes y universos requieren el esquema 9. Una copia sin planificación excluye el material de la etapa 2. Para conservar los universos, exporta toda la biblioteca. Si hay coincidencias de identificador con una serie, usa nuevos identificadores para conservar ambas versiones. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
 
 ### Recuperación local y borrado
 
