@@ -181,7 +181,7 @@ export function bookHome(main, book, app) {
   };
 }
 
-export function libraryLinks(books) {
+export function libraryLinks(books, seriesSection) {
   const prefs = readPreference(key, {});
   const names = collectionNames(prefs, books);
   const button = (id, label, icon) =>
@@ -189,9 +189,9 @@ export function libraryLinks(books) {
   return `<div class="nl-library-links">
     ${button('', 'Recientes', 'clock')}
     ${button('fav', 'Favoritos', 'star')}
+    ${seriesSection}
     <h3>Colecciones <button data-collection="" aria-label="Crear colección" title="Crear colección">+</button></h3>
     ${names.map((name) => `<div class="nl-folder">${button('c:' + name, name, 'folder')}<button data-collection="${esc(name)}" aria-label="Editar colección ${esc(name)}" title="Editar colección">•••</button></div>`).join('') || '<p>Pulsa + para agrupar tus libros.</p>'}
-    <h3>Libros</h3>
   </div>`;
 }
 

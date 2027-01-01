@@ -182,6 +182,7 @@ El recorrido resalta un control visible en cada paso. Pulsa **Siguiente** o **An
 
 En **Mis libros**, alterna entre portadas y lista. Ordena por actividad reciente, título, creación o progreso. Pulsa la **estrella** de la portada para añadir o quitar un favorito. Elige **Favoritos** en la barra lateral para verlos juntos.
 
+- En **Series**, pulsa **+** para iniciar una serie o elige su nombre para abrirla. En **Libros** puedes seguir abriendo cada entrega por separado.
 - En **Colecciones**, pulsa **+**, escribe un nombre como «Misterio», marca los libros y pulsa **Crear colección**.
 - En la portada, pulsa **•••** para guardar el libro en varias colecciones o crear otra.
 - Junto a una colección, pulsa **•••** para cambiar sus libros. Desmarca los que quieras retirar o pulsa **Ninguno** para vaciarla y confirma con **Guardar cambios**. Los libros siguen en la biblioteca.
@@ -256,6 +257,7 @@ Puedes cambiar de universo con el selector superior. Guarda la biblioteca comple
 
 En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres, elige una portada y la primera entrega. También puedes pulsar **Organizar en serie** bajo una portada para **Convertir en serie** o **Agregar a una serie existente**. Un libro pertenece a una sola serie. Las colecciones se mantienen aparte.
 
+- En la barra lateral, **Series** reúne tus sagas. Pulsa **+** para iniciar otra o elige un título para abrirla. Con la barra contraída, pasa el puntero sobre cada icono de capas para leer el título.
 - En **Entregas → Añadir entrega**, crea un libro o incorpora uno independiente. Elige novela, precuela, relato o historia paralela.
 - Selecciona **Publicación**, **Cronología** o **Lectura recomendada** y usa las flechas. Una precuela puede ser la tercera publicación y la primera en la cronología. Cada orden se guarda por separado.
 - Pulsa **Proteger** para conservar la entrega en modo de solo lectura. Pulsa **Protegida** para volver a editarla. Para regresar desde el libro, usa **Volver a la serie**.

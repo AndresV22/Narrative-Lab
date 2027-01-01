@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- La barra lateral de la biblioteca reúne las series en una sección propia con un botón **+** para iniciarlas. Cada entrega también sigue disponible en **Libros**.
+
 - El Manual de usuario se abre desde el pie de la barra de la serie. Al cerrarlo se conservan la vista y el límite de lectura.
 
 - En Universo, al seleccionar una isla o una fila de Obras vinculadas se conserva el foco y se actualizan sus conexiones sin volver al inicio.

@@ -76,6 +76,41 @@ async function download(p) {
   for await (const part of stream) data += part;
   return JSON.parse(data);
 }
+test('la sección Series permite iniciar y abrir una serie sin ocultar sus libros', async ({
+  page: p,
+}) => {
+  await importBooks(p, books);
+  const sidebar = p.locator('[data-sidebar]');
+  const section = sidebar.getByRole('region', { name: 'Series' });
+  const create = section.getByRole('button', { name: 'Iniciar serie' });
+  await expect(sidebar).toHaveAccessibleName('Navegación de la biblioteca');
+  await expect(section).toContainText('Pulsa +');
+  await create.press('Enter');
+  await p.keyboard.press('Escape');
+  await expect(create).toBeFocused();
+  await expect(section.locator('[data-series-index]')).toHaveCount(0);
+  await create.click();
+  const name = 'Las islas del eco y las cartas de una viajera';
+  await p.fill('dialog [name=name]', name);
+  await p.selectOption('dialog [name=first]', 'b0');
+  await submit(p);
+  await p.click('[data-lib]');
+  await p.reload();
+  const item = section.getByRole('button', { name, exact: true });
+  await expect(item).toHaveAttribute('title', name);
+  await expect(section.locator('[data-open-book], [data-collection]')).toHaveCount(0);
+  await expect(sidebar.locator('[data-open-book]')).toHaveCount(books.length);
+  await expect(sidebar.getByRole('button', { name: 'Crear colección' })).toBeVisible();
+  await item.press('Enter');
+  await expect(sidebar).toHaveAccessibleName('Navegación de la serie');
+  await expect(p.locator('[data-main] h1')).toHaveText(name);
+  await p.click('[data-lib]');
+  await sidebar.locator('[data-sidebar-collapse]').click();
+  await expect(create).toBeVisible();
+  await item.click();
+  await expect(p.locator('[data-main] h1')).toHaveText(name);
+});
+
 test('órdenes, protección, lectura, respaldo y separación', async ({ page: p }, info) => {
   await setup(p);
   await click(p, 'order:chronological');

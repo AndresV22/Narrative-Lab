@@ -4,6 +4,7 @@
 
 En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres, elige una portada y la primera entrega. También puedes pulsar **Organizar en serie** bajo una portada para **Convertir en serie** o **Agregar a una serie existente**. Un libro pertenece a una sola serie. Las colecciones se mantienen aparte.
 
+- En la barra lateral, **Series** reúne tus sagas. Pulsa **+** para iniciar otra o elige un título para abrirla. Con la barra contraída, pasa el puntero sobre cada icono de capas para leer el título.
 - En **Entregas → Añadir entrega**, crea un libro o incorpora uno independiente. Elige novela, precuela, relato o historia paralela.
 - Selecciona **Publicación**, **Cronología** o **Lectura recomendada** y usa las flechas. Una precuela puede ser la tercera publicación y la primera en la cronología. Cada orden se guarda por separado.
 - Pulsa **Proteger** para conservar la entrega en modo de solo lectura. Pulsa **Protegida** para volver a editarla. Para regresar desde el libro, usa **Volver a la serie**.
@@ -17,6 +18,7 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 - [domain/series.js](../../../src/domain/series.js)
 - [ui/series/library.js](../../../src/ui/series/library.js)
 - [ui/series/space.js](../../../src/ui/series/space.js)
+- [ui/ui-shell.js](../../../src/ui/ui-shell.js)
 - [styles/series.css](../../../src/styles/series.css)
 
 Consulta [Planificación y continuidad](../saga/README.md) para los respaldos privados en esquema 9 y las copias sin planificación.

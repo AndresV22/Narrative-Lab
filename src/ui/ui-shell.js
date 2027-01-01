@@ -242,6 +242,7 @@ export function renderSidebar(app) {
     )}</span></button>`;
 
   const series=currentSeries(app);
+  sidebar.setAttribute('aria-label', series ? 'Navegación de la serie' : app.state.bookId ? 'Navegación del libro' : 'Navegación de la biblioteca');
   if(series){
     seriesNav(app,series,collapsed,nav);
     bindSidebarCollapseToggle(sidebar,app);
@@ -304,12 +305,13 @@ export function renderSidebar(app) {
         ${nav('appSettings','Ajustes','fa-gear','app-settings')}
       </div>`;
 
+    const seriesSection = librarySidebar(app, collapsed);
     sidebar.innerHTML = `
       ${libHeader}
       ${!collapsed ? exportReminderBanner() : ''}
       <div class="p-2 flex-1 min-h-0 nl-scroll overflow-y-auto" data-sidebar-nav>
-        ${librarySidebar(app,collapsed)}
-        ${!collapsed && app.state.view==='library'?libraryLinks(ws.books):''}
+        ${!collapsed && app.state.view === 'library' ? libraryLinks(ws.books, seriesSection) : seriesSection}
+        ${collapsed ? '' : '<div class="nl-library-links"><h3>Libros</h3></div>'}
         <ul class="space-y-1">
           ${bookRows}
         </ul>

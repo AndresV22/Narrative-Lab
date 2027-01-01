@@ -81,8 +81,19 @@ export function librarySeries(app) {
     : '';
 }
 export function librarySidebar(app, collapsed) {
-  return `<button class="nav-item w-full text-left text-sm rounded-lg hover:bg-nl-raised px-3" data-start-series title="Iniciar serie">${ic('layer-group')}<span class="sidebar-nav-label"> Iniciar serie</span></button>
-${collapsed ? '' : (app.workspace.series || []).map((s, i) => `<button class="nav-item w-full text-sm text-left px-3 truncate" data-series-index="${i}">${ic('book-bookmark')} ${esc(s.name)}</button>`).join('')}`;
+  const series = app.workspace.series || [];
+  const start = `<button type="button" data-start-series title="Iniciar serie" aria-label="Iniciar serie">${collapsed ? ic('layer-group') + ic('plus') : '+'}</button>`;
+  const rows = series
+    .map(
+      (s, i) => `<button type="button" class="nav-item" data-series-index="${i}" title="${esc(s.name)}" aria-label="${esc(s.name)}">
+        ${ic('layer-group')}<span class="sidebar-nav-label truncate">${esc(s.name)}</span>
+      </button>`
+    )
+    .join('');
+  return `<section class="nl-library-links nl-series-links" aria-label="Series">
+    ${collapsed ? start : `<h3><span>Series</span>${start}</h3>`}
+    ${rows || (collapsed ? '' : '<p>Pulsa + para iniciar una serie.</p>')}
+  </section>`;
 }
 export function bindLibrarySeries(app, root) {
   root.querySelectorAll('[data-start-series]').forEach((b) => (b.onclick = () => editSeries(app)));
