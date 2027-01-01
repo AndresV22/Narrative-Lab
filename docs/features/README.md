@@ -8,6 +8,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Paneles y navegación](navegacion/README.md)
 - [Pestañas del libro](pestanas/README.md)
 - [Vista dividida](vista-dividida/README.md)
+- [Distribución de paneles](paneles/README.md)
 - [Biblioteca y actividad](biblioteca/README.md)
 - [Inicio del libro](inicio-libro/README.md)
 - [Fondos personalizados](fondos/README.md)

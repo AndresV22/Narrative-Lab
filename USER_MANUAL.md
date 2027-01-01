@@ -10,6 +10,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Paneles y navegación](#paneles-y-navegación)
 - [Pestañas del libro](#pestañas-del-libro)
 - [Vista dividida](#vista-dividida)
+- [Distribución de paneles](#distribución-de-paneles)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
 - [Inicio del libro](#inicio-del-libro)
 - [Fondos personalizados](#fondos-personalizados)
@@ -132,11 +133,11 @@ La versión publicada puede funcionar sin conexión tras la primera carga. Ábre
 
 ### Paneles y navegación
 
-La barra izquierda cambia según estés en la biblioteca o dentro de un libro. **Biblioteca** vuelve al conjunto de obras. En un libro, pulsa el título de un grupo para plegarlo. Manuscrito, Universo, Planificación, Recursos, Revisión, Publicación y Guía agrupan las tareas. En la barra expandida, pasa el cursor sobre una herramienta o recórrela con Tab. Pulsa la chincheta para fijar un acceso bajo Inicio. Para quitarlo, pulsa la chincheta junto al acceso fijado o en su grupo original. El botón **×** del aviso de respaldo lo oculta durante 14 días sin registrar una descarga.
+La barra de navegación cambia según estés en la biblioteca o dentro de un libro. **Biblioteca** vuelve al conjunto de obras. En un libro, pulsa el título de un grupo para plegarlo. Manuscrito, Universo, Planificación, Recursos, Revisión, Publicación y Guía agrupan las tareas. En la barra expandida, pasa el cursor sobre una herramienta o recórrela con Tab. Pulsa la chincheta para fijar un acceso bajo Inicio. Para quitarlo, pulsa la chincheta junto al acceso fijado o en su grupo original. El botón **×** del aviso de respaldo lo oculta durante 14 días sin registrar una descarga.
 
 - **Cabecera.** Busca contenido, cambia de tema, abre acciones rápidas, comprueba el guardado o entra en Ajustes y Autor. Con un libro abierto también puedes guardar una versión del libro.
 - **Centro.** Aquí se abre la sección elegida. Si un formulario ofrece **Guardar**, úsalo antes de cambiar de vista. Guardar el espacio de trabajo no confirma un formulario pendiente.
-- **Laterales.** En ventanas estrechas la barra izquierda se contrae automáticamente. Usa las flechas para desplegarla o volver a los iconos. Al ampliar la ventana se recupera tu preferencia de escritorio. En escritorio, arrastra el separador o enfócalo y usa las flechas. Un doble clic recupera el ancho inicial. El panel derecho depende del espacio y del libro abierto.
+- **Laterales.** En ventanas estrechas la barra izquierda se contrae automáticamente. Usa las flechas para desplegarla o volver a los iconos. Al ampliar la ventana se recupera tu preferencia de escritorio. En escritorio, arrastra el separador o enfócalo y usa las flechas. Un doble clic recupera el ancho inicial. El panel de información depende del espacio y del libro abierto. Con **Paneles** puedes intercambiar los lados.
 - **Teclado.** Tab y Mayús + Tab recorren los controles. En los diálogos usa el botón de cierre o Esc. Si quieres conservar una edición, confírmala antes de cerrar.
 
 Si no encuentras una herramienta, abre las acciones rápidas con **Ctrl o ⌘ + K**, escribe parte del nombre, recorre las opciones con las flechas y confirma con Enter. Puedes guardar, descargar el respaldo actual o la versión anterior, buscar en la biblioteca y abrir Ajustes. Con un libro abierto también aparecen sus secciones y, al escribir, los modos del editor.
@@ -154,6 +155,12 @@ La lista se conserva por libro en la pestaña del navegador, incluso al recargar
 Dentro de un libro pulsa **Vista dividida** y elige otro documento por nombre o tipo. Por ejemplo, escribe «La tormenta» mientras consultas la ficha de Ana. Usa **Cambiar** para consultar otra referencia sin salir del editor. Al elegir un capítulo verás su texto y sus escenas en orden.
 
 El panel **Consulta** es de solo lectura y se desplaza por separado. Pulsa **Abrir ficha** o **Abrir documento** para editarlo. Si estabas en otro documento, ambos intercambian su lugar. Cierra la consulta con **×** o con Esc desde el panel. Al salir del libro se cierra.
+
+### Distribución de paneles
+
+Abre un libro y pulsa **Paneles** sobre el documento. Elige **Izquierda** o **Derecha** para situar la navegación. La consulta y el panel de progreso o comentarios quedan al otro lado. Desmarca **Mostrar navegación** para ampliar el espacio de escritura. Confirma con **Aplicar**. Recupera la barra con el botón de tres líneas o vuelve a **Paneles**.
+
+En escritorio arrastra el borde de cada panel o usa Tab y las flechas sobre el separador. Un doble clic recupera ese ancho. **Restablecer** y **Aplicar** devuelven todos los anchos y la navegación a su posición inicial. Esc sale sin aplicar los cambios del diálogo. Las preferencias se guardan en el navegador y la biblioteca conserva su propia navegación.
 
 ### Biblioteca y actividad
 

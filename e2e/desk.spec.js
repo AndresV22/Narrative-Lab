@@ -98,3 +98,45 @@ test('consulta un capítulo completo, cambia de referencia y vuelve al manuscrit
   await expect(pane).toBeHidden();
   await expect(p.locator('[data-split]')).toBeFocused();
 });
+
+test('paneles reversibles y recuperables sin ocultar la biblioteca', async ({ page: p }) => {
+  await start(p);
+  const nav = p.locator('[data-sidebar]'),
+    ref = p.locator('[data-reference]');
+  await p.click('[data-split]');
+  await pick(p, 'sinopsis');
+  await p.click('[data-layout]');
+  await p.getByLabel('Derecha', { exact: true }).check();
+  await p.click('[data-apply-layout]');
+  await expect.poll(async () => (await nav.boundingBox()).x).toBeGreaterThan(800);
+  expect((await ref.boundingBox()).x).toBe(0);
+  const handle = p.getByRole('separator', { name: 'Ancho de consulta' });
+  await handle.focus();
+  await p.keyboard.press('ArrowRight');
+  await expect(handle).toHaveAttribute('aria-valuenow', '358');
+  await p.click('[data-layout]');
+  await p.uncheck('[name=navigation]');
+  await p.click('[data-apply-layout]');
+  await expect(nav).toBeHidden();
+  await p.reload();
+  await expect(nav).toBeVisible();
+  await p.click('[data-lib-open]');
+  await expect(nav).toBeHidden();
+  await p.click('[data-layout]');
+  await p.click('[data-reset-layout]');
+  await p.keyboard.press('Escape');
+  await expect(nav).toBeHidden();
+  await p.click('[data-layout]');
+  await p.click('[data-reset-layout]');
+  await p.click('[data-apply-layout]');
+  await expect(nav).toBeVisible();
+  expect((await nav.boundingBox()).x).toBe(0);
+  await p.click('[data-split]');
+  await pick(p, 'sinopsis');
+  await expect(handle).toHaveAttribute('aria-valuenow', '350');
+  await p.click('[data-layout]');
+  await p.uncheck('[name=navigation]');
+  await p.click('[data-apply-layout]');
+  await p.click('[data-show-nav]');
+  await expect(nav).toBeVisible();
+});

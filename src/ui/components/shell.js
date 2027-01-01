@@ -46,9 +46,11 @@ export function shellMarkup() {
       <aside data-sidebar class="w-64 shrink-0 border-r border-nl-border bg-nl-surface flex flex-col nl-scroll overflow-y-auto transition-[width] duration-200 ease-out" aria-label="Navegación del libro"></aside>
       <div class="nl-center">
         <nav data-desk-bar hidden aria-label="Espacio de trabajo">
+          <button data-show-nav hidden title="Mostrar navegación" aria-label="Mostrar navegación"><i class="fa-solid fa-bars" aria-hidden="true"></i></button>
           <div data-tabs class="nl-scroll"></div>
           <button data-open-document aria-label="Abrir en pestaña" title="Abrir en pestaña"><i class="fa-solid fa-plus" aria-hidden="true"></i> Abrir</button>
           <button data-split aria-label="Vista dividida" aria-pressed="false" title="Consultar otro documento en paralelo"><i class="fa-solid fa-table-columns" aria-hidden="true"></i> <span>Vista dividida</span></button>
+          <button data-layout aria-label="Paneles" title="Paneles"><i class="fa-solid fa-sliders" aria-hidden="true"></i> <span>Paneles</span></button>
         </nav>
         <main data-main class="flex-1 min-w-0 flex flex-col bg-nl-bg nl-scroll overflow-y-auto" role="main" aria-label="Editor y vistas"></main>
       </div>

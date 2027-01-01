@@ -288,3 +288,78 @@
   outline-offset: 3px;
   border-radius: 0.4rem;
 }
+
+[data-workspace][data-reversed] {
+  flex-direction: row-reverse;
+}
+[data-reversed] :is([data-sidebar-collapse], [data-sidebar-expand], [data-right-panel-collapse]) i {
+  transform: rotate(180deg);
+}
+#app-root [data-hide-navigation] :is([data-sidebar], .nl-divider-sidebar) {
+  display: none;
+}
+[data-reversed] [data-sidebar] {
+  border-left: var(--edge);
+  border-right: none;
+}
+[data-reversed] [data-right]:not(.w-0) {
+  border-right: var(--edge);
+  border-left: none;
+}
+#app-root [data-reversed] [data-right]:not(.w-0) {
+  left: 0;
+  right: auto;
+}
+#app-root [data-reversed] [data-sidebar][data-expanded] {
+  right: 0;
+  left: auto;
+}
+.nl-layout :is(fieldset, footer) {
+  display: flex;
+  gap: 1rem;
+}
+.nl-layout p {
+  color: rgb(var(--nl-muted));
+  font-size: 0.9rem;
+}
+.nl-layout fieldset label {
+  flex: 1;
+  cursor: pointer;
+  text-align: center;
+  border: var(--edge);
+  border-radius: 0.65rem;
+  padding: 0.7rem;
+}
+.nl-layout fieldset label:has(:checked) {
+  background: rgb(var(--nl-accent) / 0.08);
+  border-color: var(--accent);
+}
+.nl-layout label span {
+  display: flex;
+  gap: 0.25rem;
+  height: 4rem;
+  margin-bottom: 0.5rem;
+}
+.nl-layout label:nth-of-type(2) span {
+  flex-direction: row-reverse;
+}
+.nl-layout label :is(i, b) {
+  border-radius: 0.3rem;
+  background: rgb(var(--nl-control) / 0.4);
+  width: 20%;
+}
+.nl-layout label i:first-child {
+  background: var(--accent);
+}
+.nl-layout label b {
+  flex: 1;
+  background: rgb(var(--nl-raised));
+  border: var(--edge);
+}
+.nl-layout [data-apply-layout] {
+  margin-left: auto;
+  background: var(--accent);
+  color: var(--surface);
+  padding: 0.5rem 1.1rem;
+  font-weight: 600;
+}
