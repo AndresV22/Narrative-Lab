@@ -2,14 +2,18 @@ import { showToast } from './toast.js';
 
 const key = 'nl_ambiente';
 const defaults = {
-  library: 'library',
+  library: 'theme',
   editor: 'none',
   blur: 1,
   light: 90,
   opacity: 85,
   focus: true,
 };
+const themed = { grafito: 'library', lino: 'patio', brasas: 'hearth', salvia: 'forest' };
 const names = {
+  theme: 'Según el tema',
+  patio: 'Patio de luz',
+  hearth: 'Chimenea',
   library: 'Biblioteca',
   desk: 'Escritorio',
   forest: 'Bosque',
@@ -39,11 +43,11 @@ function paint(p) {
   // Al compilar, el CSS se sirve desde assets/ y las fotos desde la raíz de la aplicación.
   const base = new URL(import.meta.env.BASE_URL, document.baseURI);
   for (const area of ['library', 'editor']) {
-    const mode = p[area];
+    const mode = p[area] === 'theme' ? themed[root.dataset.theme] : p[area];
     const src =
       mode === 'custom' && /^data:image\/jpeg;base64,[\w+/=]+$/.test(p.image)
         ? 'url("' + p.image + '")'
-        : ['library', 'desk', 'forest'].includes(mode)
+        : ['library', 'desk', 'forest', 'patio', 'hearth'].includes(mode)
           ? `url("${new URL(`backgrounds/${mode}.jpg`, base).href}")`
           : 'none';
     root.style.setProperty('--scene-' + area, src);
@@ -68,13 +72,14 @@ async function shrink(file) {
 export function bindAppearance() {
   const settings = () => ({ ...defaults, ...readPreference(key, {}) });
   paint(settings());
+  document.addEventListener('nl-theme-change', () => paint(settings()));
   document.addEventListener('click', (e) => {
     if (!e.target.closest('[data-background]')) return;
     const draft = settings();
     const dialog = document.createElement('dialog');
     dialog.className = 'nl-ambience';
     dialog.innerHTML = `<form method="dialog"><h2>Fondo del espacio de trabajo</h2>
-    <p>Elige un ambiente. Se guarda solo en este navegador.</p>
+    <p>«Según el tema» cambia de fondo con la paleta. Ahora corresponde a ${names[themed[document.documentElement.dataset.theme]]}.</p>
     <div class="nl-sample"></div>
     ${[
       ['library', 'Biblioteca e inicio'],

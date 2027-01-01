@@ -4,6 +4,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0)
 
+- Fondos según el tema con Patio de luz para Lino, Chimenea para Brasas, Biblioteca para Grafito y Bosque para Salvia. Se conservan los fondos que ya habías elegido.
 - Primera etapa del rediseño editorial. Cuatro temas revisados, fondos locales con vista previa, colecciones, favoritos e inicio por libro.
 - Nuevo logo de libro, pluma y estrella para la aplicación instalada. La cabecera y la pestaña del navegador adaptan sus colores al tema elegido.
 - Estrellas en las portadas, colecciones con selección múltiple y apertura de libros en Inicio. Mejor contraste de los gráficos y más espacio para las flechas de los selectores.

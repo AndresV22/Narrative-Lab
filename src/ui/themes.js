@@ -96,6 +96,7 @@ export function applyTheme(id) {
   const root = document.documentElement;
   root.dataset.theme = key;
   updateFavicon();
+  document.dispatchEvent(new Event('nl-theme-change'));
   root.style.colorScheme = theme.scheme;
   for (const [role, hex] of Object.entries(theme)) {
     if (!hex.startsWith('#')) continue;

@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 
-test('los tres fondos cargan como imágenes desde la raíz de la aplicación', async ({ page }) => {
+test('los cinco fondos cargan como imágenes desde la raíz de la aplicación', async ({ page }) => {
   await page.goto('./');
-  for (const name of ['library', 'desk', 'forest']) {
+  for (const name of ['library', 'desk', 'forest', 'patio', 'hearth']) {
     if (name !== 'library') {
       await page.click('[data-background]');
       await page.locator('.nl-ambience select[name=library]').selectOption(name);
@@ -36,4 +36,32 @@ test('fondos independientes, previsualización, imagen propia y cancelación', a
   await page.keyboard.press('Escape');
   await page.click('[data-background]');
   await expect(dialog.locator('select[name=library]')).toHaveValue('custom');
+});
+
+test('el fondo automático sigue la paleta y respeta una elección fija', async ({ page }) => {
+  await page.goto('/');
+  const html = page.locator('html');
+  for (const [theme, file] of Object.entries({
+    lino: 'patio',
+    brasas: 'hearth',
+    salvia: 'forest',
+    grafito: 'library',
+  })) {
+    await page.click('[popovertarget=theme-picker]');
+    await page.click('#theme-picker [data-theme-id=' + theme + ']');
+    await expect(html).toHaveCSS(
+      '--scene-library',
+      'url("' + new URL('backgrounds/' + file + '.jpg', page.url()).href + '")'
+    );
+    await expect(html).toHaveCSS('--scene-editor', 'none');
+  }
+  await page.click('[data-background]');
+  await page.selectOption('dialog [name=library]', 'desk');
+  await page.selectOption('dialog [name=editor]', 'theme');
+  await page.click('dialog [value=save]');
+  await page.click('[popovertarget=theme-picker]');
+  await page.click('#theme-picker [data-theme-id=lino]');
+  await page.reload();
+  await expect(html).toHaveCSS('--scene-library', /desk\.jpg/);
+  await expect(html).toHaveCSS('--scene-editor', /patio\.jpg/);
 });
