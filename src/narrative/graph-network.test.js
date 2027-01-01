@@ -175,3 +175,21 @@ it('separa hermanos, parejas y otras familias de la misma generación', () => {
       if (a !== b && a.y === b.y) expect(Math.abs(a.x - b.x)).toBeGreaterThan(88);
     }
 });
+
+it('traza los tres vínculos de Mara con carriles y salidas independientes', () => {
+  const book = createEmptyBook();
+  const chars = ['Mara','Ivo','Nara','Elian'].map(name => createCharacter({name}));
+  book.characters.push(...chars);
+  ['hermano','novios','mejores_amigos'].forEach((role, i) =>
+    linkCharacterToCharacter(book, chars[0].id, chars[i+1].id, {role}));
+  const {nodes, drawEdges, height} = buildCharacterNetworkLayout(book, chars[0].id);
+  expect(drawEdges).toHaveLength(3);
+  expect(new Set(drawEdges.map(d => d.points[1][1])).size).toBe(3);
+  const root = nodes.get(chars[0].id);
+  const exits = drawEdges.map(({points}) => points.find(([x]) => Math.abs(x-root.x)<44)[0]);
+  expect(new Set(exits).size).toBe(3);
+  for (const edge of drawEdges) {
+    expect(edge.labelPosition[1]).toBeGreaterThan(root.y+20);
+    expect(edge.points[1][1]).toBeLessThan(height);
+  }
+});

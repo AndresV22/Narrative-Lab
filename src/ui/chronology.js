@@ -82,11 +82,11 @@ export function showChronology(app, book, main, back) {
  <h2>Cronología visual</h2>
  <p>Elige una escena o evento para abrirlo. Cada columna reúne inicios del mismo periodo. Los calendarios se ordenan por separado.</p>
  <div class="nl-actions">
- <select aria-label="Orden"><option value="time">Orden cronológico</option><option value="story">Orden narrativo</option></select>
- <select aria-label="Zoom temporal"><option value="month">Meses</option><option value="day" selected>Días</option><option value="hour">Horas</option></select>
- <select aria-label="Personaje">${options(chars, '', 'Todos los personajes')}</select>
- <select aria-label="Lugar">${options(book.places, '', 'Todos los lugares')}</select>
- <select aria-label="Trama">${options(book.plots, '', 'Todas las tramas')}</select>
+ <select name="nl-chronology-order" aria-label="Orden"><option value="time">Orden cronológico</option><option value="story">Orden narrativo</option></select>
+ <select name="nl-chronology-zoom" aria-label="Zoom temporal"><option value="month">Meses</option><option value="day" selected>Días</option><option value="hour">Horas</option></select>
+ <select name="nl-chronology-character" aria-label="Personaje">${options(chars, '', 'Todos los personajes')}</select>
+ <select name="nl-chronology-place" aria-label="Lugar">${options(book.places, '', 'Todos los lugares')}</select>
+ <select name="nl-chronology-plot" aria-label="Trama">${options(book.plots, '', 'Todas las tramas')}</select>
  </div><p data-help class="mt-3"></p>
  <div class="nl-chronology" tabindex="0" role="region" aria-label="Escenas y eventos"></div></div>`;
   main.querySelector('[data-events]').onclick = back;

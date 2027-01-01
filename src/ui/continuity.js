@@ -27,7 +27,7 @@ function card(issue, n) {
    .join('')}
  <div class="nl-actions">${event ? '<button data-event>Ver evento</button>' : ''}
  <details><summary>Descartar o marcar como intencional</summary>
- <label>Justificación opcional<input data-reason></label>
+ <label>Justificación opcional<input name="nl-reason" data-reason></label>
  <div class="nl-actions"><button data-decision="ignore">Descartar</button><button data-decision="intent">Es intencional</button></div>
  </details></div></article>`;
 }
@@ -48,11 +48,11 @@ export function showContinuity(app, book, main) {
  <p>Incluye todos los avisos del libro y las decisiones anteriores, independientemente de los filtros.</p>
  <div class="nl-actions"><button data-report="pdf">Imprimir / PDF</button><button data-report="docx">Word (DOCX)</button><button data-report="csv">CSV</button></div></details>
  </div>
- <label class="text-sm"><input type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label>
+ <label class="text-sm"><input name="nl-enable-alerts" type="checkbox" data-enable-alerts ${alertsEnabled() ? 'checked' : ''}> Mostrar avisos en el editor</label>
  <div class="nl-actions nl-tabs" data-counts></div>
  <div class="nl-actions">
- <select aria-label="Personaje">${options(people(book), '', 'Todos los personajes')}</select>
- <select aria-label="Capítulo">${options(book.chapters, '', 'Todos los capítulos')}</select>
+ <select name="nl-continuity-person" aria-label="Personaje">${options(people(book), '', 'Todos los personajes')}</select>
+ <select name="nl-continuity-chapter" aria-label="Capítulo">${options(book.chapters, '', 'Todos los capítulos')}</select>
  </div>
  <p role="status" class="mt-3"></p><div data-results></div><button hidden data-load>Mostrar más avisos</button>
  <details data-history></details>
