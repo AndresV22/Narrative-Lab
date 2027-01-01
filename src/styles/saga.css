@@ -323,6 +323,7 @@
   }
   .chart {
     position: relative;
+    width: 100%;
     aspect-ratio: 1000/360;
     min-height: 300px;
     background: radial-gradient(ellipse at 40% 45%, #285755, #143d42 65%, #0b3034);
@@ -509,8 +510,10 @@ dialog.rn-series .foot {
   }
   .chart button span {
     overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    text-wrap: balance;
   }
   .trail button[data-sg='scope'] {
     padding: 6px 12px;

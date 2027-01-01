@@ -311,6 +311,40 @@ async function download(p, selector) {
   return readFile(await (await file).path());
 }
 
+test('el mapa con tres obras se ajusta al espacio disponible al ampliar la vista', async ({
+  page: p,
+}) => {
+  await example(p);
+  await click(p, 'series:0');
+  await nav(p, 'universe');
+  const islands = p.locator('.sg-saga .chart button');
+  await expect(islands).toHaveCount(3);
+  for (const [width, height] of [
+    [1022, 664],
+    [818, 531],
+    [681, 443],
+    [1032, 1376],
+    [1376, 1032],
+  ]) {
+    await p.setViewportSize({ width, height });
+    await p.evaluate(() => document.fonts.ready);
+    expect(
+      await p.locator('[data-main]').evaluate((el) => el.scrollWidth - el.clientWidth)
+    ).toBeLessThan(2);
+    const boxes = await islands.evaluateAll((els) =>
+      els.map((b) => b.getBoundingClientRect().toJSON())
+    );
+    for (const [i, a] of boxes.entries()) {
+      expect(a.left).toBeGreaterThanOrEqual(0);
+      expect(a.right).toBeLessThanOrEqual(width);
+      for (const b of boxes.slice(i + 1))
+        expect(
+          a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top
+        ).toBe(true);
+    }
+  }
+});
+
 test('PDF y Word de saga sin páginas de relleno ni metadatos privados del autor', async ({
   page: p,
 }) => {

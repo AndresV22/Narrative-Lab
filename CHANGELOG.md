@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- El mapa de Universo se ajusta al espacio disponible al ampliar la página y permite leer los nombres de las islas en varias líneas.
+
 - Los PDF y Word de la serie ya no intercalan páginas en blanco para empezar cada sección en página impar. Se mantiene esa opción en Publicación.
 
 - Plan global con entregas futuras, objetivos, arcos, revelaciones y seguimiento de cabos sueltos.
