@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- Los PDF y Word de la serie ya no intercalan páginas en blanco para empezar cada sección en página impar. Se mantiene esa opción en Publicación.
+
 - Plan global con entregas futuras, objetivos, arcos, revelaciones y seguimiento de cabos sueltos.
 
 - Revisión de continuidad entre libros con evidencias y excepciones intencionadas. Versiones para lectores por orden de publicación.

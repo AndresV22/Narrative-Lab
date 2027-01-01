@@ -32,6 +32,8 @@ export function sagaDocument(ctx, type, volume, format) {
     format,
     titlePage: false,
     toc: false,
+    // Las secciones de la saga no necesitan empezar siempre en página impar.
+    right: false,
     numbers: 'none',
     sceneTitles: true,
   };

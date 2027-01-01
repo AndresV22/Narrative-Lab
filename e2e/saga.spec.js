@@ -291,29 +291,73 @@ test('cuatro temas, navegación por teclado y manual de saga', async ({ page: p 
   }
 });
 
-test('ejemplo v9 completo, recarga, exportación compatible y segunda saga independiente', async ({
-  page: p,
-}) => {
+const examplePath = 'docs/ejemplo-saga-v9.json';
+async function upload(p, file = examplePath) {
+  const choose = p.waitForEvent('filechooser');
+  await p.click('[data-act=import-ws]');
+  await (await choose).setFiles(file);
+}
+async function example(p) {
   await p.setViewportSize({ width: 1440, height: 960 });
   await p.addInitScript(() => localStorage.setItem('nl_theme', 'salvia'));
   await p.goto('/');
-  const path = 'docs/ejemplo-saga-v9.json';
-  const original = JSON.parse(await readFile(path, 'utf8'));
-  async function upload() {
-    const choose = p.waitForEvent('filechooser');
-    await p.click('[data-act=import-ws]');
-    await (await choose).setFiles(path);
-  }
-  async function download(selector) {
-    const file = p.waitForEvent('download');
-    await p.click(selector);
-    return JSON.parse(await readFile(await (await file).path(), 'utf8'));
-  }
-  await upload();
+  await upload(p);
   await p.click('[data-imp=merge]');
   await expect(p.locator('[data-volume]')).toHaveCount(5);
+}
+async function download(p, selector) {
+  const file = p.waitForEvent('download');
+  await p.click(selector);
+  return readFile(await (await file).path());
+}
+
+test('PDF y Word de saga sin páginas de relleno ni metadatos privados del autor', async ({
+  page: p,
+}) => {
+  const { PDFDocument } = await import('pdf-lib');
+  await example(p);
+  await click(p, 'series:0');
+  await nav(p, 'documents');
+  for (const [limit, type, count] of [
+    [0, 'all', 6],
+    [0, 'timeline', 3],
+    [0, 'report', 3],
+    [1, 'bible', 5],
+    [2, 'all', 2],
+    [3, 'timeline', 3],
+  ]) {
+    await p.locator('.sg-saga [name=limit]').selectOption(String(limit));
+    await p.locator('.sg-saga [name=doc]').selectOption(type);
+    for (const format of ['direct', 'docx']) {
+      await click(p, 'format:' + format);
+      await click(p, 'preview');
+      const title = await dialog(p).locator('form > h3').innerText();
+      const data = await download(p, 'dialog[open] button[type=submit]');
+      if (format === 'direct') {
+        const pdf = await PDFDocument.load(data, { updateMetadata: false });
+        expect(pdf.getPageCount()).toBe(count);
+        expect(pdf.getTitle()).toBe(title);
+        expect(pdf.getAuthor()).toBe(limit ? '' : 'Eva Isla');
+      } else {
+        const zip = await JSZip.loadAsync(data);
+        const xml = await zip.file('word/document.xml').async('string');
+        const meta = await zip.file('docProps/core.xml').async('string');
+        expect(xml).not.toContain('oddPage');
+        expect(meta).toContain(title);
+        if (limit) expect(meta).not.toMatch(/Eva Isla|Las islas del eco/);
+        else expect(meta).toContain('Eva Isla');
+      }
+    }
+  }
+});
+
+test('ejemplo v9 completo, recarga, exportación compatible y segunda saga independiente', async ({
+  page: p,
+}) => {
+  const original = JSON.parse(await readFile(examplePath, 'utf8'));
+  await example(p);
   await p.reload();
-  const first = await download('[data-act=export-ws]');
+  const first = JSON.parse(await download(p, '[data-act=export-ws]'));
   for (const k of ['series', 'books', 'universes']) expect(first[k]).toEqual(original[k]);
   await click(p, 'series:0');
   for (const k of [
@@ -337,16 +381,16 @@ test('ejemplo v9 completo, recarga, exportación compatible y segunda saga indep
   await expect(p.locator('.metrics')).toContainText('1 h 00 min');
   await nav(p, 'backup');
   await click(p, 'legacy');
-  const legacy = await download('dialog[open] button[type=submit]');
+  const legacy = JSON.parse(await download(p, 'dialog[open] button[type=submit]'));
   expect(legacy.schemaVersion).toBe(8);
   expect(legacy.series[0].saga).toBeUndefined();
   expect(legacy.books).toEqual(original.books.slice(0, 3));
   await click(p, 'library');
-  await upload();
+  await upload(p);
   await expect(p.locator('[data-imp=replace]')).toBeDisabled();
   await p.click('[data-imp=merge-new]');
   await expect(p.locator('[data-volume]')).toHaveCount(10);
-  const second = await download('[data-act=export-ws]');
+  const second = JSON.parse(await download(p, '[data-act=export-ws]'));
   expect(second.universes[1].works[0].id).toBe(second.series[2].id);
   expect(second.universes[1].works[2].id).toBe(second.books[9].id);
   await click(p, 'series:2');
