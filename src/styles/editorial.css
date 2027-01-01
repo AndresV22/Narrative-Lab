@@ -599,13 +599,13 @@
 @media (forced-colors: none) {
   select:not([multiple]):not([size]) {
     appearance: none !important;
-    padding-inline-end: 2.1rem !important;
+    padding-inline-end: 2rem !important;
     background-image:
       linear-gradient(45deg, transparent 50%, currentColor 50%),
       linear-gradient(135deg, currentColor 50%, transparent 50%) !important;
     background-position:
-      right 1.05rem center,
-      right 0.75rem center !important;
+      right 1rem center,
+      right 0.7rem center !important;
     background-size: 0.3rem 0.3rem !important;
     background-repeat: no-repeat !important;
     text-overflow: ellipsis;

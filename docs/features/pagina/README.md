@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#vista-de-página-y-concentración) · [Todas las funciones](../../../docs/features/README.md)
 
-Las flechas de los extremos de la barra desplazan las herramientas sin mover el manuscrito. En ventanas pequeñas el panel derecho se abre sobre el texto. Pulsa **Contraer panel** para cerrarlo antes de seguir escribiendo.
+Si ves la barra compacta, abre **Página** para acceder a los márgenes, tamaño de hoja, zoom, exportación y pantalla completa. En ventanas pequeñas el panel derecho se abre sobre el texto. Pulsa **Contraer panel** para cerrarlo antes de seguir escribiendo.
 
 Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas. Puedes cambiar de vista y seguir escribiendo donde dejaste el cursor.
 

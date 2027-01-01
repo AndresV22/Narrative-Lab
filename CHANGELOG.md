@@ -11,7 +11,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 - Corregida la carga de los fondos incluidos en la versión compilada.
 - Navegación plegable con accesos fijados, búsqueda con ejemplos y coincidencias resaltadas, fichas de personajes por secciones y ayudas para empezar.
 - Escaleta adaptable, mapa con encuadre más cercano, contexto para las puntuaciones y comparación de versiones guiada. Pasos para preparar una publicación.
-- Barra de herramientas desplazable y paneles adaptables para conservar espacio al escribir. Las preferencias visuales se guardan fuera del JSON.
+- Barra del editor en filas con grupos de herramientas y cuatro categorías en ventanas estrechas. Paneles adaptables para conservar espacio al escribir. Las preferencias visuales se guardan fuera del JSON.
 
 ## [1.7.2](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.2) — 2027-01-01
 

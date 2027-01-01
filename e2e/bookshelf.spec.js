@@ -72,9 +72,8 @@ test('colecciones múltiples, selección en bloque y compatibilidad local', asyn
   await expect(p.locator('[data-volume]:visible')).toHaveCount(2);
   const select = p.locator('[name=shelf-filter]');
   await expect(select).toHaveCSS('appearance', 'none');
-  expect(
-    await select.evaluate((s) => parseFloat(getComputedStyle(s).paddingRight))
-  ).toBeGreaterThan(28);
+  await expect(select).toHaveCSS('padding-right', '32px');
+  await expect(select).toHaveCSS('background-position', /11\.2px/);
   await expect(p.getByText('Palabras por libro').locator('..')).toHaveClass(/nl-tile/);
   await p.locator('[data-open-book]').first().click();
   await expect(p.locator('.nl-home')).toBeVisible();

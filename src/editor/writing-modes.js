@@ -7,10 +7,12 @@ export function bindWritingModes(host, toolbar) {
   const controls = card.querySelector('[data-writing-controls]');
   const abort = new AbortController();
   const options = { signal: abort.signal };
-  for (const button of card.querySelectorAll('[data-pan-tools]')) {
+  const choices = toolbar.querySelectorAll('[data-tools-show]');
+  for (const button of choices) {
     button.addEventListener('mousedown', (event) => event.preventDefault(), options);
     button.addEventListener('click', () => {
-      toolbar.scrollBy({ left: Number(button.dataset.panTools) * toolbar.clientWidth * 0.8 });
+      toolbar.dataset.activeTools = button.dataset.toolsShow;
+      for (const item of choices) item.setAttribute('aria-pressed', String(item === button));
     }, options);
   }
   let frame;

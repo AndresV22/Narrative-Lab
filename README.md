@@ -141,6 +141,8 @@ El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting es
 
 ## Calidad de código
 
+[Plan de pruebas manuales de la primera etapa del rediseño 1.8.0](docs/pruebas-1.8.0-etapa-1.md)
+
 - `npm run lint` — ESLint
 - `npm test` — Vitest (una pasada)
 - `npm run test:watch` — Vitest en modo observación
@@ -274,7 +276,7 @@ Dentro de una cita, **Enter** continúa en la misma cita. Pulsa **Enter** en la 
 
 ### Notas y extras
 
-En **Notas del autor**, el área de escritura aprovecha la altura de la ventana. Usa **Guardar nota** o **Guardar extra** en la parte superior para volver a la lista. Si la barra de formato ocupa varias filas y falta espacio, puedes desplazarte dentro de ella.
+En **Notas del autor**, el área de escritura aprovecha la altura de la ventana. Usa **Guardar nota** o **Guardar extra** en la parte superior para volver a la lista. Las herramientas se distribuyen en filas. Cuando queda poco ancho, elige **Texto**, **Párrafo**, **Revisión** o **Página**.
 
 ### Tramas y lugares
 

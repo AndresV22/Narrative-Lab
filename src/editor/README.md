@@ -2,7 +2,7 @@
 
 [Manual de usuario](../../USER_MANUAL.md#editor-de-texto) · [Todas las funciones](../../docs/features/README.md)
 
-Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Si la ventana es estrecha, desplázate dentro de la barra de formato para ver más controles. En la fila superior puedes desplazarte hacia los lados.
+Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Las herramientas se agrupan en filas. En ventanas estrechas pulsa **Texto** para cambiar la letra, **Párrafo** para usar citas o listas, **Revisión** para comentar o guardar frases y **Página** para ajustar la hoja, el zoom o exportar.
 
 Pasa el puntero sobre un botón de alineación para ver una muestra del primer bloque. Pulsa para aplicar. La alineación se aplica al bloque completo y conserva los saltos de línea dentro de citas y párrafos.
 

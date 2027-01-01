@@ -422,7 +422,7 @@ En **Capítulos y escenas → Banco**, busca la escena, elige el capítulo de de
 
 ### Editor de texto
 
-Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Si la ventana es estrecha, desplázate dentro de la barra de formato para ver más controles. En la fila superior puedes desplazarte hacia los lados.
+Abre un fragmento y coloca el cursor donde quieras escribir. Selecciona caracteres para cambiar su aspecto o deja el cursor dentro de un párrafo para modificar el bloque. Puedes seleccionar varios párrafos de una vez. La barra permanece visible al desplazar el documento. Las herramientas se agrupan en filas. En ventanas estrechas pulsa **Texto** para cambiar la letra, **Párrafo** para usar citas o listas, **Revisión** para comentar o guardar frases y **Página** para ajustar la hoja, el zoom o exportar.
 
 Pasa el puntero sobre un botón de alineación para ver una muestra del primer bloque. Pulsa para aplicar. La alineación se aplica al bloque completo y conserva los saltos de línea dentro de citas y párrafos.
 
@@ -449,7 +449,7 @@ Las anotaciones siguen en el original. Para señalar la copia vuelve a seleccion
 
 ### Vista de página y concentración
 
-Las flechas de los extremos de la barra desplazan las herramientas sin mover el manuscrito. En ventanas pequeñas el panel derecho se abre sobre el texto. Pulsa **Contraer panel** para cerrarlo antes de seguir escribiendo.
+Si ves la barra compacta, abre **Página** para acceder a los márgenes, tamaño de hoja, zoom, exportación y pantalla completa. En ventanas pequeñas el panel derecho se abre sobre el texto. Pulsa **Contraer panel** para cerrarlo antes de seguir escribiendo.
 
 Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas. Puedes cambiar de vista y seguir escribiendo donde dejaste el cursor.
 
