@@ -1,3 +1,7 @@
+import {seriesNav} from './series/space.js';
+import {currentSeries,enter} from './series/shared.js';
+import {librarySidebar,bindLibrarySeries} from './series/library.js';
+import {membership} from '../domain/series.js';
 import { bindTour } from './guided-tour.js';
 import { documentTabs } from './document-tabs.js';
 import {groupNavigation} from './navigation.js';
@@ -237,6 +241,13 @@ export function renderSidebar(app) {
       label
     )}</span></button>`;
 
+  const series=currentSeries(app);
+  if(series){
+    seriesNav(app,series,collapsed,nav);
+    bindSidebarCollapseToggle(sidebar,app);
+    restoreSidebarScroll();
+    return;
+  }
   if (!app.state.bookId) {
     const libHeader = collapsed
       ? `
@@ -297,6 +308,7 @@ export function renderSidebar(app) {
       ${libHeader}
       ${!collapsed ? exportReminderBanner() : ''}
       <div class="p-2 flex-1 min-h-0 nl-scroll overflow-y-auto" data-sidebar-nav>
+        ${librarySidebar(app,collapsed)}
         ${!collapsed && app.state.view==='library'?libraryLinks(ws.books):''}
         <ul class="space-y-1">
           ${bookRows}
@@ -305,6 +317,7 @@ export function renderSidebar(app) {
       ${libFooter}
     `;
     sidebar.querySelector('[data-nav="userManual"]').onclick = () => app.setView('userManual');
+    bindLibrarySeries(app,sidebar);
     sidebar.querySelector('[data-act="library-home"]')?.addEventListener('click', () => {
       app.goLibraryHome();
     });
@@ -377,6 +390,7 @@ export function renderSidebar(app) {
 
   sidebar.innerHTML = `
     ${bookHeader}
+    ${membership(ws,book.id)?nav('seriesHome','Volver a la serie','fa-layer-group','series-back'):''}
     <div data-session-timer></div>
     ${!collapsed ? exportReminderBanner() : ''}
     <div class="p-2 space-y-0.5 nl-scroll overflow-y-auto flex-1 min-h-0" data-sidebar-nav>
@@ -429,6 +443,7 @@ export function renderSidebar(app) {
   `;
 
   groupNavigation(sidebar);
+  sidebar.querySelector('[data-act="series-back"]')?.addEventListener('click',()=>enter(app,membership(ws,book.id)));
   sidebar.querySelector('[data-back]')?.addEventListener('click', () => app.closeBook());
   sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
     app.exportWorkspace();

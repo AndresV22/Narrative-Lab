@@ -1,3 +1,4 @@
+import { membership,protectedBook } from './domain/series.js';
 import { formatHighlightSource } from './editor/highlight-source.js';
 import { createWritingTracker } from './application/writing-tracker.js';
 import { archive, checkpoint } from './domain/recovery.js';
@@ -763,6 +764,11 @@ export class App {
 
   refresh() {
     if (!this.els || !this.workspace) return;
+    if (this.state.bookId && protectedBook(this.workspace,this.state.bookId)){
+      this.state.series={id:membership(this.workspace,this.state.bookId).id,page:'read',bookId:this.state.bookId};
+      this.state.bookId=null;
+      this.state.view='series';
+    }
     this.writingTracker.sync(this.getCurrentBook());
     renderSidebar(this);
     renderMain(this);
@@ -847,6 +853,10 @@ export class App {
   async deleteCurrentBook() {
     const book = this.getCurrentBook();
     if (!book || !this.workspace) return;
+    if(membership(this.workspace,book.id)){
+      alert('Primero separa el libro desde la serie en Entregas → ••• → Separar de la serie. Se conservarán sus fichas.');
+      return;
+    }
     const ok = await showConfirmModal(this, {
       title: 'Eliminar libro',
       message: `¿Eliminar «${book.name}»? Podrás restaurarlo desde la papelera.`,

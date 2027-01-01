@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- Espacio de serie con portada, entregas, tres órdenes independientes, protección de lectura y notas generales.
+
 - Respaldos de series en esquema 8, lectura de esquemas anteriores y revisión de coincidencias antes de fusionar.
 
 - Eliminar una colección conserva sus libros, favoritos y otras colecciones.

@@ -1,3 +1,6 @@
+import {currentSeries} from './series/shared.js';
+import {renderSeries} from './series/space.js';
+import {bindLibrarySeries} from './series/library.js';
 import {bindShelf,bookHome} from './views/bookshelf.js';
 import { bindOrganization } from './bindings/organization.js';
 import { restructure } from '../domain/structure.js';
@@ -350,6 +353,8 @@ export function renderMain(app) {
 function renderView(app) {
   const { main } = app.els;
   app.disposeEditor();
+  const series=currentSeries(app);
+  if(series)return renderSeries(app,series);
 
   if (app.state.view === 'userManual') {
     main.innerHTML = '<p class="nl-view" role="status">Abriendo el manual…</p>';
@@ -385,6 +390,7 @@ function renderView(app) {
     }
     main.innerHTML = renderLibraryDashboard(app);
     bindShelf(main, app.workspace.books,app);
+    bindLibrarySeries(app,main);
     bindBookTools(main,app);
     return;
   }
@@ -710,6 +716,7 @@ export function bindMainInteractions(app) {
       const last = lastWritingPosition(app.workspace);
       if (!last) return;
       app.openBook(last.book.id);
+      if (!app.state.bookId) return;
       app.state.chapterId = last.chapter.id;
       app.state.sceneId = last.scene?.id ?? null;
       app.setView(last.scene ? 'scene' : 'chapterText');

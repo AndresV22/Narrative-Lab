@@ -13,6 +13,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Distribución de paneles](#distribución-de-paneles)
 - [Recorrido de primeros pasos](#recorrido-de-primeros-pasos)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
+- [Series y entregas](#series-y-entregas)
 - [Inicio del libro](#inicio-del-libro)
 - [Fondos personalizados](#fondos-personalizados)
 - [Perfil de autor](#perfil-de-autor)
@@ -186,6 +187,18 @@ En **Actividad de la biblioteca**, compara todos los libros o selecciona un subc
 - El gráfico circular muestra la proporción de cada obra con texto. Si solo una tiene palabras, verás un anillo completo. Los títulos sin palabras siguen en el recuento de libros. Las barras permiten comparar estados, categorías principales y palabras por libro. Las páginas reales dependerán del formato de impresión.
 
 Para retirar una obra, ábrela y pulsa **Eliminar libro** al pie de la barra. Confirma el título y consulta **Papelera** si quieres recuperarla.
+
+### Series y entregas
+
+En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres, elige una portada y la primera entrega. También puedes pulsar **Organizar en serie** bajo una portada para **Convertir en serie** o **Agregar a una serie existente**. Un libro pertenece a una sola serie. Las colecciones se mantienen aparte.
+
+- En **Entregas → Añadir entrega**, crea un libro o incorpora uno independiente. Elige novela, precuela, relato o historia paralela.
+- Selecciona **Publicación**, **Cronología** o **Lectura recomendada** y usa las flechas. Una precuela puede ser la tercera publicación y la primera en la cronología. Cada orden se guarda por separado.
+- Pulsa **Proteger** para conservar la entrega en modo de solo lectura. Pulsa **Protegida** para volver a editarla. Para regresar desde el libro, usa **Volver a la serie**.
+- En **Sinopsis y notas**, escribe el resumen, las reglas generales y las notas que pertenecen a la serie.
+- En **Respaldos JSON**, revisa la exportación de la serie completa o elige **Libro autónomo**. La copia autónoma incluye las fichas del libro y convierte los campos nuevos en una nota compatible con 1.8.0. Para recuperar los vínculos necesitas la serie completa.
+
+**Antes de separar o eliminar**, descarga la serie. En **Entregas → ••• → Separar de la serie**, el libro vuelve a ser independiente y editable, con sus fichas e historial. En **Configuración → Eliminar serie**, se conservan todos los libros y se pierden los vínculos, los órdenes y el material exclusivo de la serie.
 
 ### Inicio del libro
 
