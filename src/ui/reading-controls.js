@@ -29,6 +29,21 @@ const options = [
 
 export function readingControls(dialog) {
   dialog.classList.add('nl-reader');
+  const outside = (event) => {
+    if (event.target !== dialog || dialog.classList.contains('nl-expanded')) return false;
+    const { left, top, right, bottom } = dialog.getBoundingClientRect();
+    return (
+      event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom
+    );
+  };
+  let startedOutside = false;
+  dialog.addEventListener('pointerdown', (event) => {
+    startedOutside = event.button === 0 && outside(event);
+  });
+  dialog.addEventListener('click', (event) => {
+    if (startedOutside && outside(event)) dialog.close();
+    startedOutside = false;
+  });
   const form = dialog.querySelector('form');
   const article = dialog.querySelector('article');
   form.querySelector('button').insertAdjacentHTML(

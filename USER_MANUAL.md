@@ -492,7 +492,7 @@ Pulsa **Ir al origen** para recuperar el contexto. Si el fragmento original camb
 
 ### Modo lectura
 
-Abre **Manuscrito → Modo lectura** o **Lectura continua** desde Capítulos. El índice agrupa las escenas debajo de cada capítulo. Pulsa el destino, vuelve con **↑ Índice** o usa **Desde el inicio**. Al cerrar puedes retomar la posición en ese navegador. En obras largas, espera a que aparezca el índice o pulsa **Cerrar** para interrumpir la preparación.
+Abre **Manuscrito → Modo lectura** o **Lectura continua** desde Capítulos. El índice agrupa las escenas debajo de cada capítulo. Pulsa el destino, vuelve con **↑ Índice** o usa **Desde el inicio**. Pulsa **Cerrar**, Esc o haz clic fuera del lector para salir. Al cerrar puedes retomar la posición en ese navegador. En obras largas, espera a que aparezca el índice o pulsa **Cerrar** para interrumpir la preparación.
 
 **Configurar la lectura con Aa**
 

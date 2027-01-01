@@ -275,3 +275,12 @@ test('los controles de pantalla completa quedan fuera del borde de la ventana', 
   await clickAtCenter('Salir de pantalla completa');
   await expect.poll(() => p.evaluate(() => !document.fullscreenElement)).toBe(true);
 });
+
+test('el lector se cierra pulsando fuera y permite seleccionar dentro', async ({ page: p }) => {
+  await read(p);
+  const reader = p.locator('dialog.nl-reader');
+  await reader.locator('article p').first().click();
+  await expect(reader).toBeVisible();
+  await p.mouse.click(2, 2);
+  await expect(reader).toHaveCount(0);
+});
