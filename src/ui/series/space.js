@@ -32,6 +32,7 @@ import {
   saveSeries,
 } from './shared.js';
 import { addVolume, editSeries } from './library.js';
+import { openSeriesManual } from '../manual.js';
 
 import { catalogIndex, candidates } from '../../domain/catalog.js';
 import { catalogView, catalogActions, catalogSummary } from './catalog.js';
@@ -60,9 +61,15 @@ ${Object.entries(pages)
     ([k, [t, i]]) =>
       `${!collapsed && ['catalog', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
   )
-  .join('')}</div>`;
+  .join('')}</div>
+<div class="shrink-0 p-2 border-t border-nl-border">
+  ${nav('userManual', 'Manual de usuario', 'fa-book-bookmark')}
+</div>`;
   el.querySelector('[data-lib]').onclick = () => app.closeBook();
-  for (const b of el.querySelectorAll('[data-nav]')) {
+  const manual = el.querySelector('[data-nav="userManual"]');
+  manual.setAttribute('aria-haspopup', 'dialog');
+  manual.onclick = openSeriesManual;
+  for (const b of el.querySelectorAll('[data-nav^="series-"]')) {
     const page = b.dataset.nav.slice(7);
     if (page === app.state.series.page) {
       b.classList.add('bg-nl-raised');

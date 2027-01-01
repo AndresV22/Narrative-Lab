@@ -1,5 +1,6 @@
 import {currentSeries} from './series/shared.js';
 import {renderSeries} from './series/space.js';
+import { loadManual } from './manual.js';
 import {bindLibrarySeries} from './series/library.js';
 import {bindShelf,bookHome} from './views/bookshelf.js';
 import { bindOrganization } from './bindings/organization.js';
@@ -357,13 +358,7 @@ function renderView(app) {
   if(series)return renderSeries(app,series);
 
   if (app.state.view === 'userManual') {
-    main.innerHTML = '<p class="nl-view" role="status">Abriendo el manual…</p>';
-    const loading = main.firstElementChild;
-    import('./views/user-manual.js').then(({ showManual }) => {
-      if (main.contains(loading)) showManual(main);
-    }).catch(() => {
-      if (main.contains(loading)) loading.textContent = 'No se pudo abrir el manual. Recarga la aplicación e inténtalo de nuevo.';
-    });
+    loadManual(main);
     return;
   }
 

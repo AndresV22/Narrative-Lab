@@ -311,6 +311,49 @@ async function download(p, selector) {
   return readFile(await (await file).path());
 }
 
+test('el manual de la serie conserva la pantalla, el foco y el límite de lectura', async ({
+  page: p,
+}) => {
+  await example(p);
+  await p.setViewportSize({ width: 1022, height: 664 });
+  await click(p, 'series:0');
+  await nav(p, 'stats');
+  await click(p, 'tab:pace');
+  const trigger = p.getByRole('button', { name: 'Manual de usuario', exact: true });
+  const manual = p.getByRole('dialog', { name: 'Manual de usuario' });
+  const search = manual.getByRole('searchbox');
+  await expect(trigger).toBeInViewport();
+  await shot(p, 'acceso-manual');
+  await trigger.press('Enter');
+  await expect(search).toBeFocused();
+  await search.fill('ritmo');
+  const topic = manual.getByRole('button', { name: 'Estadísticas y búsqueda de la serie' });
+  await topic.press('Enter');
+  await expect(manual.locator('article')).toContainText('palabras por escena');
+  await shot(p, 'manual');
+  await manual.getByText('← Volver al índice').click();
+  await expect(search).toHaveValue('ritmo');
+  await expect(topic).toBeFocused();
+  await p.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(p.locator('[data-sg="tab:pace"]')).toHaveClass(/active/);
+
+  await nav(p, 'spoilers');
+  await click(p, 'cut:0');
+  await nav(p, 'stats');
+  await p.click('[data-sidebar-collapse]');
+  await trigger.click();
+  await expect(search).toBeFocused();
+  await manual.getByRole('button', { name: 'Volver a la serie' }).click();
+  await expect(manual).toHaveCount(0);
+  await expect(p.locator('[data-sg=scope]')).toContainText('Hasta el libro 1');
+  await expect(p.locator('.metrics h2').first()).toHaveText('7');
+  await trigger.press('Enter');
+  await search.fill('equivalencia');
+  await search.press('Escape');
+  await expect(trigger).toBeFocused({ timeout: 1000 });
+});
+
 test('los cuatro respaldos conservan íntegros los datos de su alcance al reimportar', async ({
   page: p,
   browser,

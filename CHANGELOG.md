@@ -4,6 +4,8 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- El Manual de usuario se abre desde el pie de la barra de la serie. Al cerrarlo se conservan la vista y el límite de lectura.
+
 - En Universo, al seleccionar una isla o una fila de Obras vinculadas se conserva el foco y se actualizan sus conexiones sin volver al inicio.
 
 - El mapa de Universo se ajusta al espacio disponible al ampliar la página y permite leer los nombres de las islas en varias líneas.

@@ -12,7 +12,7 @@ En desarrollo · [Series y entregas](docs/features/series/README.md), [catálogo
 
 Puedes [comparar versiones de una escena](docs/features/versiones/README.md) y [vincular varios personajes a un evento](docs/features/linea-tiempo/README.md). Cada evento admite una fecha civil y otra narrativa a la vez. En el [mapa de relaciones](docs/features/mapa/README.md), las líneas entre personajes de una misma generación tienen carriles separados.
 
-El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. También puedes abrirlo en la biblioteca o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
+El [manual de usuario](USER_MANUAL.md) explica cómo empezar, organizar el manuscrito y recuperar tus datos. Ábrelo en la barra lateral de la biblioteca o de una serie, o en **Guía → Manual de usuario** dentro de un libro. Busca por título o contenido y pulsa un tema para leerlo.
 
 El [índice de funcionalidades](docs/features/README.md) enlaza cada README con sus instrucciones y módulos de implementación.
 
