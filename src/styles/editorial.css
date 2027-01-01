@@ -5,6 +5,16 @@
   --accent: rgb(var(--nl-accent));
   --book-font: 'Crimson Pro', Georgia, serif;
 }
+.nl-logo {
+  --paper: transparent;
+  flex: none;
+  width: 2rem;
+}
+.nl-logo svg {
+  display: block;
+  width: 100%;
+  transform: scale(1.5);
+}
 .nl-brand {
   font: 600 1.45rem var(--book-font);
 }

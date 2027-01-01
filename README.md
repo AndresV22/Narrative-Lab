@@ -189,7 +189,7 @@ Agrupada en secciones:
 
 ### Apariencia
 
-Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar entre Lino, Grafito, Brasas y Salvia. La elección se guarda en este navegador. Consulta las [paletas y sus mediciones de contraste](docs/temas.md).
+Usa el icono de paleta de la cabecera o **Ajustes → Apariencia** para cambiar entre Lino, Grafito, Brasas y Salvia. El logo de la cabecera y la pestaña adopta el color del tema. La elección se guarda en este navegador. Consulta las [paletas y sus mediciones de contraste](docs/temas.md).
 
 ### Espacio de escritura
 

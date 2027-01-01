@@ -77,11 +77,25 @@ export const themes = {
   },
 };
 
+// La pestaña usa el mismo dibujo que la cabecera, con fondo propio para conservar el contraste.
+export function updateFavicon() {
+  const icon = document.querySelector('link[rel="icon"]');
+  const logo = document.querySelector('.nl-logo svg')?.cloneNode(true);
+  if (!icon || !logo) return;
+  const theme = themes[document.documentElement.dataset.theme] ?? themes.grafito;
+  // La pestaña pequeña no necesita el margen de recorte del icono instalable.
+  logo.setAttribute('viewBox', '-3 -3 70 70');
+  logo.style.setProperty('--paper', theme.surface);
+  logo.style.setProperty('--accent', theme.accent);
+  icon.href = 'data:image/svg+xml,' + encodeURIComponent(logo.outerHTML);
+}
+
 export function applyTheme(id) {
   const key = Object.hasOwn(themes, id) ? id : 'grafito';
   const theme = themes[key];
   const root = document.documentElement;
   root.dataset.theme = key;
+  updateFavicon();
   root.style.colorScheme = theme.scheme;
   for (const [role, hex] of Object.entries(theme)) {
     if (!hex.startsWith('#')) continue;

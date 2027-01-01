@@ -8,6 +8,7 @@ import { continuousReading } from './manuscript-tools.js';
  * Shell, barra lateral y panel derecho — Narrative Lab
  */
 
+import { updateFavicon } from './themes.js';
 import { shellMarkup } from './components/shell.js';
 import { escapeHtml } from '../core/utils.js';
 import {
@@ -120,6 +121,7 @@ function exportReminderBanner() {
 export function mountShell(root, app) {
   root.className = 'h-full flex flex-col min-h-0';
   root.innerHTML = shellMarkup();
+  updateFavicon();
   const sidebar = /** @type {HTMLElement} */ (root.querySelector('[data-sidebar]'));
   const main = /** @type {HTMLElement} */ (root.querySelector('[data-main]'));
   const right = /** @type {HTMLElement} */ (root.querySelector('[data-right]'));

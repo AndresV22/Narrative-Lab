@@ -56,7 +56,7 @@ test('descartar el aviso, quitar accesos con el grupo plegado y conservar el log
   await p.click('[data-lib-open]');
   await expect(p.locator('.nl-pinned button')).toHaveCount(0);
   await p.setViewportSize({ width: 375, height: 600 });
-  await expect(p.locator('header .fa-book-open').first()).toBeInViewport();
+  await expect(p.locator('header .nl-logo svg').first()).toBeInViewport();
   await expect(p.locator('header [data-action=toggle-right]')).toBeInViewport();
   await p.click('[data-sidebar-expand]');
   expect(await p.locator('[data-sidebar-nav]').evaluate((n) => n.clientHeight)).toBeGreaterThan(
