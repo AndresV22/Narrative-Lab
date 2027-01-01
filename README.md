@@ -145,7 +145,7 @@ El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting es
 
 ## Calidad de código
 
-[Plan de pruebas manuales de la primera etapa del rediseño 1.8.0](docs/pruebas-1.8.0-etapa-1.md)
+Pruebas manuales del rediseño 1.8.0 · [Primera etapa](docs/pruebas-1.8.0-etapa-1.md) · [Segunda etapa](docs/pruebas-1.8.0-etapa-2.md)
 
 - `npm run lint` — ESLint
 - `npm test` — Vitest (una pasada)
