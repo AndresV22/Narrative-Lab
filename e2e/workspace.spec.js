@@ -64,6 +64,7 @@ test('guarda, recupera la versión previa y protege otra pestaña', async ({ pag
   const backup = JSON.parse(await readFile(await (await pending).path(), 'utf8'));
   expect(backup.schemaVersion).toBe(7);
   expect(backup.books[0].chapters[0].scenes[0].content).toBe('<p>En la isla</p>');
+  await other.click('[data-nav=chapters]');
   await other.click('[data-add-ch]');
   await other.click('[data-save-status]');
   await expect(other.locator('[data-save-error]')).toContainText('Otra pestaña');
