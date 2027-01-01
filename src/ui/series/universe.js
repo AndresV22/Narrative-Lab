@@ -2,10 +2,10 @@ import { uuid } from '../../core/utils.js';
 import { workKey, unlinkWork, validateUniverses, snapshotUniverses } from '../../domain/saga.js';
 import { membership, kinds, label } from '../../domain/series.js';
 import { display, kindNames } from '../../domain/catalog.js';
-import { esc, ic, btn, title, dialog, field, icon, enter } from './shared.js';
+import { esc, ic, btn, title, dialog, field, icon, enter, bind } from './shared.js';
 import { choice, hint } from './saga-controls.js';
 
-function chart(works, u, pick) {
+function chart(works, u) {
   if (!works.length) return hint('Vincula una obra para comenzar el mapa.');
   const positions = [
     [40, 47],
@@ -34,7 +34,7 @@ function chart(works, u, pick) {
       [a, b] = point(c.to);
     return `<path d="M${10 * x} ${(y * height) / 100} Q${5 * (x + a)} ${((b + y) * height) / 200 + (b > y ? 92 : -92)} ${10 * a} ${(b * height) / 100}" stroke="#e8c483" fill="none" stroke-width="2" stroke-dasharray="${c.kind === 'sharedWorld' ? '6 6' : 'none'}"/>`;
   });
-  return `<div class="chart" style="aspect-ratio:1000/${height};min-height:${height}px"><svg aria-hidden="true" viewBox="0 0 1000 ${height}" preserveAspectRatio="none"><defs><pattern id="lat" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#92b8ac" opacity=".24"/></pattern></defs><rect width="1000" height="${height}" fill="url(#lat)"/>${islands.join('')}${paths.join('')}<g transform="translate(91 80)" stroke="#d9c496" fill="none"><circle r="34"/><circle r="29"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((i) => `<path transform="rotate(${i})" d="M-6 -6L0 -${i % 90 ? 24 : 43}L6 -6Z" fill="#d9c496" fill-opacity=".45"/>`).join('')}</g></svg>${works.map((w, i) => `<button data-sg="work:${i}" style="left:${pts[i][0]}%;top:${pts[i][1]}%" class="${pick === w ? 'chosen' : ''}">${ic(w.icon)}<span>${esc(w.data.name)}</span></button>`).join('')}</div>`;
+  return `<div class="chart" style="aspect-ratio:1000/${height};min-height:${height}px"><svg aria-hidden="true" viewBox="0 0 1000 ${height}" preserveAspectRatio="none"><defs><pattern id="lat" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" fill="none" stroke="#92b8ac" opacity=".24"/></pattern></defs><rect width="1000" height="${height}" fill="url(#lat)"/>${islands.join('')}${paths.join('')}<g transform="translate(91 80)" stroke="#d9c496" fill="none"><circle r="34"/><circle r="29"/>${[0, 45, 90, 135, 180, 225, 270, 315].map((i) => `<path transform="rotate(${i})" d="M-6 -6L0 -${i % 90 ? 24 : 43}L6 -6Z" fill="#d9c496" fill-opacity=".45"/>`).join('')}</g></svg>${works.map((w, i) => `<button data-sg="work:${i}" style="left:${pts[i][0]}%;top:${pts[i][1]}%">${ic(w.icon)}<span>${esc(w.data.name)}</span></button>`).join('')}</div>`;
 }
 export function universeView({ app, s, go, state, save }) {
   const ws = app.workspace,
@@ -55,7 +55,7 @@ export function universeView({ app, s, go, state, save }) {
   const byKey = (key) => all.find((w) => w.key === key);
   const works = (u?.works || []).map((w) => byKey(workKey(w)));
   const available = all.filter((w) => !works.includes(w));
-  const pick = works[state.pick] || works[0];
+  let selection;
 
   const choices = (list) => list.map((w) => w.type + ' · ' + w.data.name);
   function apply(next, extra = {}) {
@@ -76,9 +76,6 @@ export function universeView({ app, s, go, state, save }) {
         String(current)
       )
     : '';
-  const selected = works.indexOf(pick);
-  const related = u?.connections.filter((c) => c.from === pick?.key || c.to === pick?.key) || [];
-  const shared = u?.identities.filter((i) => i.refs.some((r) => r.work === pick?.key)) || [];
   const html =
     `<div class="between mb">${picker}${btn('Crear universo', 'create', 'plus')}</div>` +
     (!u
@@ -89,11 +86,28 @@ export function universeView({ app, s, go, state, save }) {
           u.description || 'Un universo compartido por series y libros independientes.',
           btn('Vincular obra', 'link', 'plus', 'main')
         ) +
-        chart(works, u, pick) +
-        `<div class="grid top"><div class="panel"><h2>Obras vinculadas</h2>${works.map((w, i) => `<button class="result" data-sg="work:${i}"><span class="badge">${ic(w.icon)}</span><div class="grow"><strong>${esc(w.data.name)}</strong><p>${w.type}</p></div>${ic(w === pick ? 'circle-check' : 'chevron-right')}</button>`).join('')}</div>
- <section class="panel">${
-   pick
-     ? `<div class="eyebrow">${pick.type}</div><h2 class="mt">${esc(pick.data.name)}</h2><p>${esc(pick.data.description || pick.data.author)}</p><hr><strong>Referencias del universo</strong>
+        chart(works, u) +
+        `<div class="grid top"><div class="panel"><h2>Obras vinculadas</h2>${works.map((w, i) => `<button class="result" data-sg="work:${i}"><span class="badge">${ic(w.icon)}</span><div class="grow"><strong>${esc(w.data.name)}</strong><p>${w.type}</p></div><span data-indicator></span></button>`).join('')}</div>
+ <section class="panel" data-work-details aria-live="polite"></section></div>
+ <div class="row mt">${btn('Editar universo', 'edit', 'pen', 'link')}${btn('Eliminar universo', 'deleteWorld', 'trash', 'danger')}</div>`);
+  // Actualizar solo la ficha evita perder el foco o volver al inicio del mapa.
+  function selectWork(root, selected) {
+    const pick = works[selected];
+    const related = pick
+      ? u.connections.filter((c) => c.from === pick.key || c.to === pick.key)
+      : [];
+    const shared = pick ? u.identities.filter((i) => i.refs.some((r) => r.work === pick.key)) : [];
+    selection = { selected, pick, related, shared };
+    if (!pick) return;
+    for (const button of root.querySelectorAll('[data-sg^="work:"]')) {
+      const active = button.dataset.sg === 'work:' + selected;
+      if (button.getAttribute('aria-pressed') === String(active)) continue;
+      button.setAttribute('aria-pressed', String(active));
+      const indicator = button.querySelector('[data-indicator]');
+      if (indicator) indicator.innerHTML = ic(active ? 'circle-check' : 'chevron-right');
+    }
+    const panel = root.querySelector('[data-work-details]');
+    panel.innerHTML = `<div class="eyebrow">${pick.type}</div><h2 class="mt">${esc(pick.data.name)}</h2><p>${esc(pick.data.description || pick.data.author)}</p><hr><strong>Referencias del universo</strong>
  ${related.map((c) => `<p>${c.kind === 'sharedWorld' ? 'Mundo común' : pick.key === c.from ? 'Deriva de' : 'Da origen a'} · ${esc(byKey(c.from === pick.key ? c.to : c.from).data.name)} ${esc(c.note)}</p>`).join('')}
  ${shared
    .map(
@@ -106,10 +120,9 @@ export function universeView({ app, s, go, state, save }) {
        )}${i.refs.some((r) => r.detached) ? ' · Referencia anterior' : ''}</p>${icon('xmark', 'forget:' + u.identities.indexOf(i), 'Retirar referencia')}</div>`
    )
    .join('')}
- <div class="row mt">${btn(pick.kind === 'series' ? 'Ver plan global' : 'Abrir libro', 'open', 'book-open', 'link')}${works.length > 1 ? btn('Conectar fichas', 'identity', 'link', 'link') : ''}${btn('Desvincular obra', 'unlink', 'link-slash', 'link')}</div>`
-     : ''
- }</section></div>
- <div class="row mt">${btn('Editar universo', 'edit', 'pen', 'link')}${btn('Eliminar universo', 'deleteWorld', 'trash', 'danger')}</div>`);
+ <div class="row mt">${btn(pick.kind === 'series' ? 'Ver plan global' : 'Abrir libro', 'open', 'book-open', 'link')}${works.length > 1 ? btn('Conectar fichas', 'identity', 'link', 'link') : ''}${btn('Desvincular obra', 'unlink', 'link-slash', 'link')}</div>`;
+    bind(panel, action);
+  }
   function entries(w) {
     return w.kind === 'series'
       ? w.data.catalog.map((e) => ({
@@ -122,7 +135,14 @@ export function universeView({ app, s, go, state, save }) {
         );
   }
   function action(a, x) {
-    if (a === 'work') go('universe', { world: current, pick: Number(x) });
+    const { selected, pick, related, shared } = selection;
+    if (a === 'work') {
+      if (selected !== Number(x)) {
+        state.pick = Number(x);
+        selectWork(app.els.main, state.pick);
+      }
+      return;
+    }
     if (a === 'open')
       return pick.kind === 'series' ? enter(app, pick.data, 'plan') : app.openBook(pick.id);
     if (a === 'create' || a === 'edit') {
@@ -275,6 +295,7 @@ export function universeView({ app, s, go, state, save }) {
     html,
     action,
     mount(root) {
+      selectWork(root, works[state.pick] ? state.pick : 0);
       const select = root.querySelector('[name=universe]');
       if (select) select.onchange = () => go('universe', { world: Number(select.value) });
     },

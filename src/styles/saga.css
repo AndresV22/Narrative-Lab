@@ -343,8 +343,10 @@
     background: #13383b;
     color: #fff4d9;
     border-color: #99b1a5;
+    /* Al invertir el contraste, el fondo y el texto deben cambiar a la vez. */
+    transition: none;
   }
-  .chart button.chosen,
+  .chart button[aria-pressed='true'],
   .chart button:hover {
     background: #f5e5bd;
     color: #153838;

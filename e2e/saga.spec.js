@@ -474,6 +474,47 @@ test('las tres lecturas filtran también los selectores y las herramientas priva
   }
 });
 
+test('Universo conserva el foco y el desplazamiento al elegir una isla o una fila', async ({
+  page: p,
+}) => {
+  await example(p);
+  await p.setViewportSize({ width: 1022, height: 664 });
+  await click(p, 'series:0');
+  await nav(p, 'universe');
+  const main = p.locator('[data-main]');
+  const buttons = main.locator('[data-sg^="work:"]');
+  const names = ['Las islas del eco', 'Crónicas de sal', 'Un verano en Bruma'];
+  await expect(buttons).toHaveCount(6);
+  await p.locator('[data-sg=link]').focus();
+  for (let i = 0; i < 6; i++) {
+    await p.keyboard.press('Tab');
+    const button = buttons.nth(i);
+    await expect(button).toBeFocused();
+    const before = await main.evaluate((el) => el.scrollTop);
+    await p.keyboard.press(i < 3 ? 'Enter' : 'Space');
+    await expect(button).toBeFocused({ timeout: 1000 });
+    await expect(button).toBeInViewport();
+    // Una ficha más corta puede reducir el desplazamiento máximo al final del panel.
+    const after = await main.evaluate((el) => ({
+      top: el.scrollTop,
+      max: el.scrollHeight - el.clientHeight,
+    }));
+    expect(after.top).toBe(Math.min(before, after.max));
+    await expect(main.locator('section.panel h2')).toHaveText(names[i % 3]);
+    await expect(main.locator('[data-sg^="work:"][aria-pressed=true]')).toHaveCount(2);
+    await expect(main.locator(`[data-sg="work:${i % 3}"][aria-pressed=true]`)).toHaveCount(2);
+  }
+  await p.keyboard.press('Shift+Tab');
+  await expect(buttons.nth(4)).toBeFocused();
+  await p.keyboard.press('Enter');
+  await expect(buttons.nth(4)).toBeFocused();
+  await expect(main.locator('section.panel')).toContainText('Deriva de · Las islas del eco');
+  await click(p, 'unlink');
+  await expect(dialog(p)).toContainText('Crónicas de sal');
+  await p.keyboard.press('Escape');
+  await expect(main.locator('[data-sg=unlink]')).toBeFocused();
+});
+
 test('el mapa con tres obras se ajusta al espacio disponible al ampliar la vista', async ({
   page: p,
 }) => {
