@@ -76,6 +76,11 @@ export function updateHeaderBookToolsVisibility(app) {
  */
 function bindRightPanelCollapse(right, app) {
   right.querySelector('[data-right-panel-collapse]')?.addEventListener('click', () => {
+    if (app.state.rightPanelMode === 'comments') {
+      setEditorCommentsPanelOpen(false);
+      app.state.rightPanelMode = 'stats';
+      renderRightPanel(app);
+    }
     app.state.rightOpen = false;
     applyRightPanelLayout(app);
   });
@@ -128,11 +133,15 @@ export function mountShell(root, app) {
   });
   root.querySelector('[data-action="toggle-right"]')?.addEventListener('click', () => {
     if (!app.state.bookId || app.state.view === 'appSettings') return;
+    if (app.state.rightOpen && app.state.rightPanelMode === 'comments') {
+      right.querySelector('[data-right-panel-collapse]')?.click();
+      return;
+    }
     app.state.rightOpen = !app.state.rightOpen;
     applyRightPanelLayout(app);
   });
 
-  const narrow = window.matchMedia('(max-width: 640px)');
+  const narrow = window.matchMedia('(max-width: 900px)');
   narrow.addEventListener('change', () => {
     sidebar.removeAttribute('data-expanded');
     app.refreshSidebar();
@@ -421,6 +430,7 @@ export function renderSidebar(app) {
   sidebar.querySelector('[data-act="writing-guide"]')?.addEventListener('click', () => app.openWritingGuide(null));
   sidebar.querySelectorAll('[data-nav]').forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (app.els.narrow.matches) sidebar.removeAttribute('data-expanded');
       const v = btn.getAttribute('data-nav');
       if (v === 'reader') {
         continuousReading(app);

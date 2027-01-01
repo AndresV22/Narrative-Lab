@@ -1,0 +1,129 @@
+/* La barra se desplaza por separado y conserva una altura estable al abrir paneles. */
+.nl-tool-strip {
+  display: flex;
+  flex: none;
+  border-bottom: var(--edge);
+  min-width: 0;
+}
+.nl-tool-strip:has([data-nl-toolbar][hidden]) {
+  display: none;
+}
+.nl-tool-strip [data-nl-toolbar],
+.nl-editor-card [data-writing-controls] {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  min-width: 0;
+  max-height: none;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  flex-shrink: 0;
+}
+.nl-tool-strip [data-nl-toolbar] {
+  flex: 1 1 auto;
+  border: none;
+  padding: 0.42rem;
+}
+.nl-tool-strip [data-nl-toolbar] > * {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+.nl-tool-strip .nl-toolbar-label {
+  display: none;
+}
+[data-pan-tools] {
+  color: var(--accent);
+  font-size: 1.45rem;
+  width: 2rem;
+  flex: none;
+}
+[data-pan-tools]:hover {
+  background: rgb(var(--nl-raised));
+}
+.nl-toolbar :focus-visible {
+  outline-offset: -2px;
+}
+.nl-editor-card [data-writing-controls] button {
+  font-size: 0.8rem;
+  min-height: 1.8rem;
+}
+.nl-editor-desk .nl-editor-zoom-wrap {
+  width: calc(100% / max(1, var(--nl-editor-zoom, 1)));
+}
+.nl-editor-page-mode .nl-editor-zoom-wrap {
+  min-width: max-content;
+}
+#app-root [data-header-book-only] button {
+  gap: 0.4rem;
+  align-items: center;
+}
+#app-root [data-header-book-only] i {
+  display: none;
+}
+@media (max-width: 1150px) {
+  #app-root [data-header-book-only]:not(.hidden) {
+    display: flex;
+  }
+  #app-root [data-header-book-only] span {
+    display: none;
+  }
+  #app-root [data-header-book-only] i {
+    display: block;
+  }
+  #app-root [data-header-book-only] button {
+    min-height: 2rem;
+    min-width: 2rem;
+    justify-content: center;
+  }
+  #app-root header [data-action='search'] span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+@media (max-width: 1099px) {
+  #app-root > div:has(> [data-main]) {
+    position: relative;
+  }
+  #app-root [data-right]:not(.w-0) {
+    position: absolute;
+    inset: 0 0 0 auto;
+    z-index: 15;
+    max-width: 92vw;
+    min-width: 0;
+    box-shadow: -12px 0 22px #0003;
+    background: var(--surface);
+  }
+}
+@media (max-width: 900px) {
+  #app-root [data-sidebar][data-expanded] {
+    position: absolute;
+    inset: 0 auto 0 0;
+    z-index: 16;
+    box-shadow: 10px 0 24px #0005;
+  }
+  #app-root [data-sidebar]:not([data-expanded]) {
+    width: 3.6rem;
+  }
+  .nl-sidebar-collapsed .sidebar-section-title {
+    display: none;
+  }
+}
+@media (max-width: 520px) {
+  #app-root > header > div > div:last-child {
+    gap: 0.15rem;
+  }
+  #app-root > header [data-header-book-only] {
+    gap: 0.1rem;
+  }
+  #app-root > header [data-action='search'] {
+    padding: 0.3rem;
+  }
+}
+[data-right] > div:first-child > div:first-child,
+[data-nl-comments-list] .flex {
+  flex-wrap: wrap;
+}
+.nl-editor-desk .nl-editor-zoom-wrap{transform-origin:var(--nl-zoom-origin)}
+.nl-editor-page-mode .nl-editor-zoom-wrap{transform-origin:top left}

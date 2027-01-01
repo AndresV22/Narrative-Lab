@@ -30,8 +30,8 @@ export function shellMarkup() {
           </button>
           <button type="button" data-action="author-profile" class="px-2 py-1.5 rounded-lg border border-nl-border text-xs text-slate-300 hover:bg-nl-raised" title="Perfil de autor">Autor</button>
           <div data-header-book-only class="hidden lg:flex items-center gap-2">
-            <button type="button" data-action="save-snapshot" class="inline-flex px-2 py-1.5 rounded-lg border border-nl-border text-xs text-slate-300 hover:bg-nl-raised disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none" title="Guardar snapshot del libro actual">Guardar snapshot</button>
-            <button type="button" data-action="toggle-right" class="inline-flex px-2 py-1.5 rounded-lg border border-nl-border text-xs text-slate-300 hover:bg-nl-raised" title="Mostrar u ocultar panel de progreso">Panel de progreso</button>
+            <button type="button" data-action="save-snapshot" class="inline-flex px-2 py-1.5 rounded-lg border border-nl-border text-xs text-slate-300 hover:bg-nl-raised disabled:opacity-40 disabled:cursor-not-allowed disabled:pointer-events-none" title="Guardar snapshot del libro actual" aria-label="Guardar snapshot"><i class="fa-solid fa-camera" aria-hidden="true"></i><span>Guardar snapshot</span></button>
+            <button type="button" data-action="toggle-right" class="inline-flex px-2 py-1.5 rounded-lg border border-nl-border text-xs text-slate-300 hover:bg-nl-raised" title="Mostrar u ocultar panel de progreso" aria-label="Panel de progreso"><i class="fa-solid fa-chart-line" aria-hidden="true"></i><span>Panel de progreso</span></button>
           </div>
         </div>
       </div>

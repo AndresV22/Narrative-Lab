@@ -775,6 +775,7 @@ function syncToolbarToSelection(toolbarEl, editor) {
 function applyZoomVisual(desk, zoomWrap, zoomLabel, pct) {
   const z = clampZoom(pct) / 100;
   zoomWrap.style.setProperty('--nl-editor-zoom', String(z));
+  zoomWrap.style.setProperty('--nl-zoom-origin', z < 1 ? 'top center' : 'top left');
   zoomWrap.style.transform = `scale(${z})`;
   if (zoomLabel) zoomLabel.textContent = `${clampZoom(pct)}%`;
 }
@@ -1510,7 +1511,11 @@ export function editorCardWithHost(hostAttrs) {
           <button data-writing-mode="typewriter" title="Mantener la línea activa centrada"><i class="fa-solid fa-align-center"></i> Máquina de escribir</button>
           <button data-writing-mode="focus" title="Pulsa Esc para salir"><i class="fa-solid fa-expand"></i> Concentración</button>
         </div>
-        ${toolbarHtml()}
+        <div class="nl-tool-strip">
+          <button type="button" data-pan-tools="-1" aria-label="Herramientas anteriores">‹</button>
+          ${toolbarHtml()}
+          <button type="button" data-pan-tools="1" aria-label="Más herramientas">›</button>
+        </div>
         <div class="flex flex-1 min-h-0 flex-col min-w-0">
           ${editorFrameHtml(hostAttrs)}
         </div>

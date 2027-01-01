@@ -7,6 +7,12 @@ export function bindWritingModes(host, toolbar) {
   const controls = card.querySelector('[data-writing-controls]');
   const abort = new AbortController();
   const options = { signal: abort.signal };
+  for (const button of card.querySelectorAll('[data-pan-tools]')) {
+    button.addEventListener('mousedown', (event) => event.preventDefault(), options);
+    button.addEventListener('click', () => {
+      toolbar.scrollBy({ left: Number(button.dataset.panTools) * toolbar.clientWidth * 0.8 });
+    }, options);
+  }
   let frame;
   function center() {
     if (!desk.classList.contains('nl-typewriter') || frame) return;
