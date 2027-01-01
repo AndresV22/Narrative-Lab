@@ -78,3 +78,34 @@ test('colecciones múltiples, selección en bloque y compatibilidad local', asyn
   await p.locator('[data-open-book]').first().click();
   await expect(p.locator('.nl-home')).toBeVisible();
 });
+
+test('eliminar una colección conserva el libro, sus favoritos y otras colecciones', async ({
+  page: p,
+}, info) => {
+  await p.goto('/');
+  await p.click('[data-create-book]');
+  await p.click('[data-save-meta]');
+  await p.click('[data-back]');
+  await p.click('[data-star]');
+  for (const name of ['Mar', 'Faro', 'Vacía']) {
+    await p.click('[data-collection=""]');
+    await p.fill('[name=collection]', name);
+    if (name !== 'Vacía') await p.click('[data-all]');
+    await p.click('.nl-organizer [type=submit]');
+  }
+  await p.click('[data-library-filter="c:Mar"]');
+  for (const name of ['Mar', 'Vacía']) {
+    await p.click(`[data-collection="${name}"]`);
+    await p.click('[data-delete-collection]');
+    if (name === 'Mar') await p.screenshot({ path: info.outputPath('eliminar-coleccion.png') });
+    await p.click('[data-keep]');
+    await expect(p.locator(`[data-collection="${name}"]`)).toHaveCount(1);
+    await p.click('[data-delete-collection]');
+    await p.click('[data-remove]');
+    await expect(p.locator('[data-volume]')).toBeVisible();
+  }
+  await p.reload();
+  await expect(p.locator('[data-collection=Mar],[data-collection="Vacía"]')).toHaveCount(0);
+  await p.click('[data-library-filter="c:Faro"]');
+  await expect(p.locator('[data-star]')).toHaveAttribute('aria-pressed', 'true');
+});

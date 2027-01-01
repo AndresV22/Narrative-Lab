@@ -1,3 +1,4 @@
+import { membership,protectedBook } from './domain/series.js';
 import { formatHighlightSource } from './editor/highlight-source.js';
 import { createWritingTracker } from './application/writing-tracker.js';
 import { archive, checkpoint } from './domain/recovery.js';
@@ -763,6 +764,11 @@ export class App {
 
   refresh() {
     if (!this.els || !this.workspace) return;
+    if (this.state.bookId && protectedBook(this.workspace,this.state.bookId)){
+      this.state.series={id:membership(this.workspace,this.state.bookId).id,page:'read',bookId:this.state.bookId};
+      this.state.bookId=null;
+      this.state.view='series';
+    }
     this.writingTracker.sync(this.getCurrentBook());
     renderSidebar(this);
     renderMain(this);
@@ -847,6 +853,13 @@ export class App {
   async deleteCurrentBook() {
     const book = this.getCurrentBook();
     if (!book || !this.workspace) return;
+    if(this.workspace.universes?.some(u=>u.works.some(w=>w.kind==='book'&&w.id===book.id))){
+      alert('Desvincula primero el libro independiente en Universo.');return;
+    }
+    if(membership(this.workspace,book.id)){
+      alert('Primero separa el libro desde la serie en Entregas → ••• → Separar de la serie. Se conservarán sus fichas.');
+      return;
+    }
     const ok = await showConfirmModal(this, {
       title: 'Eliminar libro',
       message: `¿Eliminar «${book.name}»? Podrás restaurarlo desde la papelera.`,
@@ -1191,8 +1204,13 @@ export class App {
       if (this.autosave.dirty) return;
     }
     const incoming = result.workspace;
+    const previousWorkspace = this.workspace;
     const trash = this.workspace.trash;
     if (mode === 'replace') {
+      if (this.workspace.series?.some(s=>s.members.some(m=>m.protected))) {
+        alert('Desprotege primero las entregas para reemplazar la biblioteca.');
+        return;
+      }
       const okReplace = await showConfirmModal(this, {
         title: 'Reemplazar workspace',
         message: '¿Reemplazar todos los datos del workspace actual? Esta acción no se puede deshacer.',
@@ -1201,13 +1219,23 @@ export class App {
       });
       if (!okReplace) return;
       this.workspace = incoming;
-    } else if (mode === 'merge') {
-      this.workspace = mergeWorkspaces(/** @type {any} */(this.workspace), incoming);
     } else {
-      this.workspace = mergeWorkspacesKeepBoth(/** @type {any} */(this.workspace), incoming);
+      try {
+        this.workspace = mode === 'merge' ? mergeWorkspaces(this.workspace,incoming) : mergeWorkspacesKeepBoth(this.workspace,incoming);
+      } catch (error) {
+        alert(error.message);
+        return;
+      }
     }
     if (trash) this.workspace.trash=trash;
-    await this.persistImmediate();
+    try {
+      await this.persistImmediate();
+    } catch {
+      this.autosave.cancel();
+      this.workspace = previousWorkspace;
+      alert('No se pudo guardar la importación. Se conserva la biblioteca anterior.');
+      return;
+    }
     this.state.bookId = null;
     this.state.view = 'library';
     this.refresh();
