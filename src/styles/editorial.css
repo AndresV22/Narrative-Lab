@@ -115,12 +115,18 @@
   filter: var(--scene-filter);
   opacity: var(--scene-alpha);
 }
-[data-main]:has(.nl-library, .nl-home),
-.nl-editor-desk {
+/* El fondo se queda en el marco mientras se desplaza su contenido. */
+.nl-center:has(.nl-library, .nl-home),
+.nl-editor-frame {
+  position: relative;
   isolation: isolate;
+  background: rgb(var(--nl-bg));
 }
-[data-main]:has(.nl-library, .nl-home)::before,
-.nl-editor-desk::before {
+[data-main]:has(.nl-library, .nl-home) {
+  background-color: transparent;
+}
+.nl-center:has(.nl-library, .nl-home)::before,
+.nl-editor-frame::before {
   content: '';
   position: absolute;
   inset: 0;
@@ -128,18 +134,16 @@
   z-index: -1;
   background: var(--scene-library) center/cover;
   filter: var(--scene-filter);
+  clip-path: inset(0);
   opacity: var(--scene-alpha);
-}
-[data-main]:has(.nl-library, .nl-home)::before {
-  position: fixed;
 }
 .nl-editor-desk {
   position: relative;
 }
-.nl-editor-desk::before {
+.nl-editor-frame::before {
   background-image: var(--scene-editor);
 }
-[data-plain-focus] .nl-focus .nl-editor-desk::before {
+[data-plain-focus] .nl-focus .nl-editor-frame::before {
   display: none;
 }
 .nl-library + div,

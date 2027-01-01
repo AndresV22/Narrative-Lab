@@ -165,7 +165,7 @@ En escritorio arrastra el borde de cada panel o usa Tab y las flechas sobre el s
 
 ### Recorrido de primeros pasos
 
-Pulsa **Primeros pasos** en **Mi biblioteca** para localizar la creación de libros, los fondos y las copias de seguridad. Dentro de un libro, abre **Inicio → Primeros pasos** o **Guía → Primeros pasos** para descubrir las pestañas, la vista dividida y los paneles.
+Pulsa **Primeros pasos** en **Mi biblioteca** para localizar la creación de libros, los fondos y las copias de seguridad. Dentro de un libro, abre **Inicio → Primeros pasos** o **Guía → Primeros pasos** para descubrir las pestañas, la vista dividida y los paneles. En «Alterna entre documentos», el marco señala **+ Abrir**. Sal del recorrido para usar el botón.
 
 El recorrido resalta un control visible en cada paso. Pulsa **Siguiente** o **Anterior** o usa las flechas derecha e izquierda. Sal con **Salir**, **Terminar** o Esc. Puedes repetirlo cuando quieras. No ejecuta las acciones que muestra ni cambia el manuscrito.
 
@@ -194,7 +194,7 @@ Desde un libro, pulsa **Inicio**. Verás el progreso del manuscrito, tu meta dia
 
 Al empezar, **Biblioteca e inicio** usa **Según el tema** y **Escritura** queda sin fondo. Al cambiar la paleta verás Patio de luz con Lino, Biblioteca con Grafito, Chimenea con Brasas y Bosque con Salvia. Abre **Fondo** en Mi biblioteca o **Ajustes → Fondo del espacio de trabajo**. Puedes activar **Según el tema**, fijar uno de los cinco ambientes, incluido Escritorio, o elegir **Sin fondo** por separado en cada espacio. Si ya tenías una imagen elegida, se conserva. Para usar tu propia foto selecciona **Imagen propia** y carga un JPG, PNG o WebP de hasta 12 MB. Se conserva una copia reducida local compartida por ambos espacios.
 
-Ajusta desenfoque, luminosidad y opacidad con la vista previa. Puedes ocultar el fondo en concentración. **Aplicar** guarda en este navegador. **Cancelar** descarta los cambios. **Restablecer** y después **Aplicar** recupera los fondos iniciales y elimina la copia de la imagen personalizada. Los fondos no se incluyen en los respaldos ni en la exportación del libro.
+Ajusta desenfoque, luminosidad y opacidad con la vista previa. En **Escritura**, la imagen permanece fija detrás del papel mientras desplazas el texto, tanto en vista continua como en modo página. Puedes ocultar el fondo en concentración. **Aplicar** guarda en este navegador. **Cancelar** descarta los cambios. **Restablecer** y después **Aplicar** recupera los fondos iniciales y elimina la copia de la imagen personalizada. Los fondos no se incluyen en los respaldos ni en la exportación del libro.
 
 ### Perfil de autor
 
@@ -483,7 +483,7 @@ Si ves la barra compacta, abre **Página** para acceder a los márgenes, tamaño
 
 Activa el icono de hoja para ver el documento paginado. Vuelve a pulsarlo para escribir en una superficie continua. El texto es el mismo en las dos vistas. Puedes cambiar de vista y seguir escribiendo donde dejaste el cursor.
 
-- **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Pulsa Enter en un campo de margen para volver al punto donde escribías. Espera a que cargue la fuente antes de valorar los cortes.
+- **Hoja.** Elige Carta, A4, Legal o A5. Los márgenes horizontales ajustan ambos lados y los verticales ajustan arriba y abajo. Se expresan en centímetros y actúan dentro de la hoja. Usa Tab para pasar al siguiente control sin perder la selección del texto. Las hojas se reajustan tras una breve pausa. Pulsa Enter en un campo de margen para volver al punto donde escribías. Espera a que cargue la fuente antes de valorar los cortes.
 - **Zoom.** Acerca o aleja la vista para trabajar con comodidad. El zoom cambia la representación en pantalla. Para cambiar el tamaño real de las letras utiliza el control de fuente.
 - **Papel cálido** suaviza el fondo. **Máquina de escribir** mantiene la línea del cursor en el centro al escribir, al pulsar Enter y al hacer una pausa. Funciona en vista continua y en modo página, incluso si cambias el zoom. El navegador recuerda estas preferencias.
 - **Concentración** esconde paneles y herramientas. Usa Esc o vuelve a pulsar el control para recuperarlos. **Pantalla completa** amplía el editor y permite volver con el mismo botón.

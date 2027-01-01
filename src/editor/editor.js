@@ -3,7 +3,7 @@
  */
 
 import { copySelection, pasteFormatted } from './clipboard.js';
-import { selectedRuns, rememberSelection, historyPosition } from './selection.js';
+import { selectedRuns, rememberSelection, rememberTextRange, historyPosition } from './selection.js';
 import { bindWritingModes } from './writing-modes.js';
 import { handleQuoteBreak } from './quote-break.js';
 import { debounce, stripHtml } from '../core/utils.js';
@@ -974,17 +974,21 @@ export function bindToolbar(toolbarEl, editor, hooks = {}) {
       debouncedPageLayout();
       return;
     }
-    if (toolbarEl.contains(document.activeElement)) {
-      toolbarEl.addEventListener('focusout', schedulePageLayout, { once: true });
-      return;
-    }
     const dialog = document.querySelector('dialog.nl-manuscript[open]');
     if (dialog) {
       dialog.addEventListener('close', schedulePageLayout, { once: true });
       return;
     }
     if (getEditorPageMode() && editor.host.classList.contains('nl-editor-page-layout')) {
+      // Al pasar de márgenes a zoom con Tab, la barra puede conservar el foco
+      // indefinidamente. Repaginar sin perder la selección guardada.
+      const recover = toolbarEl.contains(document.activeElement) &&
+        rememberTextRange(editor.host, savedToolbarRange);
       reflow();
+      if (recover) {
+        savedToolbarRange = recover() ?? null;
+        refreshPinnedHighlight();
+      }
     }
   }, 450);
   // Las fuentes web pueden cambiar el número de líneas después de la primera medición.

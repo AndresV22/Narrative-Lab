@@ -32,27 +32,46 @@ export function wrapText(node) {
 export function rememberSelection(host) {
   const selection = window.getSelection();
   if (!selection?.rangeCount || selection.isCollapsed) return;
-  const range = selection.getRangeAt(0);
-  if (!host.contains(range.commonAncestorContainer)) return;
+  const recover = rememberTextRange(host, selection.getRangeAt(0));
+  if (!recover) return;
+  return () => {
+    const range = recover();
+    if (!range) return;
+    selection.removeAllRanges();
+    selection.addRange(range);
+  };
+}
+
+// Recuperar el rango sin mover el foco de los controles de la barra.
+export function rememberTextRange(host, range) {
+  if (!range || !host.contains(range.commonAncestorContainer)) return;
   const prefix = range.cloneRange();
   prefix.selectNodeContents(host);
   prefix.setEnd(range.startContainer, range.startOffset);
   const start = prefix.toString().length;
   const end = start + range.toString().length;
-  if (start === end) return;
+  if (start === end && !range.collapsed) return;
+  // El principio de un párrafo y el final del anterior comparten índice.
+  // Un párrafo vacío tampoco tiene caracteres que pueda recorrer el walker.
+  const atStart = range.collapsed && range.startOffset === 0;
+  const empty = atStart && !range.startContainer.textContent ? range.startContainer : null;
   return () => {
     const walker = document.createTreeWalker(host, NodeFilter.SHOW_TEXT);
     const next = document.createRange();
+    if (empty && host.contains(empty)) {
+      next.setStart(empty, 0);
+      next.collapse(true);
+      return next;
+    }
     let offset = 0;
     while (walker.nextNode()) {
       const text = walker.currentNode;
       const limit = offset + text.length;
       if (start >= offset && start < limit) next.setStart(text, start - offset);
-      if (end <= limit) {
+      if (end < limit || (end === limit && !atStart)) {
         next.setEnd(text, end - offset);
-        selection.removeAllRanges();
-        selection.addRange(next);
-        return;
+        if (start === end) next.collapse(false);
+        return next;
       }
       offset = limit;
     }

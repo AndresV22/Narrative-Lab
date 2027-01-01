@@ -200,7 +200,6 @@ mark.nl-search-hit {
 }
 
 .nl-editor-desk.nl-editor-page-mode {
-  background: rgb(var(--nl-bg));
   padding: 0.25rem 1rem 2.5rem;
 }
 
@@ -503,7 +502,7 @@ span.nl-highlight-mark::before {
 .nl-view-editor:not(.nl-view-grow) .nl-editor-fullscreen-root:not(:fullscreen) {
   height: clamp(28rem, 78dvh, 58rem);
 }
-.nl-editor-desk {overscroll-behavior:contain;container-type:size;background:rgb(var(--nl-bg))}
+.nl-editor-desk {overscroll-behavior:contain;container-type:size}
 .nl-editor-desk:not(.nl-editor-page-mode) .nl-editor-sheet {max-width:49rem;margin-block:1rem;min-height:calc(100cqh - 3rem);background:rgb(var(--nl-page));border-radius:.5rem}
 .nl-editor-desk.nl-paper :is(.nl-page,.nl-editor-sheet:not(.nl-editor-sheet--page)) {background:#f7efdd;border-color:#d8c9ac;color:#382f26}
 .nl-paper .nl-editor,.nl-paper .nl-editor :is(p,h1,h2,h3,li,blockquote){color:#382f26}
