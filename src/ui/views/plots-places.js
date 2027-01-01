@@ -193,9 +193,9 @@ export function renderPlotEditor(book, plot) {
     .map(
       (m) => `
     <li class="flex flex-wrap items-center gap-2 p-2 rounded border border-nl-border bg-nl-bg/50">
-      <input type="text" data-mile-title="${m.id}" class="flex-1 min-w-[8rem] bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm text-white" value="${escapeHtml(m.title)}" placeholder="Hito" />
+      <input name="nl-mile-title" aria-label="Título del hito" type="text" data-mile-title="${m.id}" class="flex-1 min-w-[8rem] bg-nl-raised border border-nl-border rounded px-2 py-1 text-sm text-white" value="${escapeHtml(m.title)}" placeholder="Hito" />
       <label class="flex items-center gap-1 text-xs text-nl-muted shrink-0">
-        <input type="checkbox" data-mile-done="${m.id}" class="rounded border-nl-border" ${m.completed ? 'checked' : ''} />
+        <input name="nl-mile-done" type="checkbox" data-mile-done="${m.id}" class="rounded border-nl-border" ${m.completed ? 'checked' : ''} />
         Hecho
       </label>
       <button type="button" data-mile-del="${m.id}" class="text-xs text-red-400 hover:text-red-300 shrink-0">Quitar</button>
@@ -206,17 +206,17 @@ export function renderPlotEditor(book, plot) {
     <div class="nl-view-editor">
     <div class="w-full max-w-3xl mx-auto space-y-6">
       <button type="button" data-back-plots class="text-sm text-indigo-400 hover:text-indigo-300">← Tramas</button>
-      <input data-plot-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white" value="${escapeHtml(plot.title)}" />
+      <input name="nl-plot-title" aria-label="Título de la trama" data-plot-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white" value="${escapeHtml(plot.title)}" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <label class="text-xs text-nl-muted flex flex-col gap-1">Tipo
-          <select data-plot-kind class="bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+          <select name="nl-plot-kind" data-plot-kind class="bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
             <option value="principal" ${plot.plotKind === 'principal' ? 'selected' : ''}>Principal</option>
             <option value="secundaria" ${plot.plotKind === 'secundaria' ? 'selected' : ''}>Secundaria</option>
             <option value="subtrama" ${plot.plotKind === 'subtrama' ? 'selected' : ''}>Subtrama</option>
           </select>
         </label>
         <label class="text-xs text-nl-muted flex flex-col gap-1">Estado
-          <select data-plot-status class="bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+          <select name="nl-plot-status" data-plot-status class="bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
             <option value="no_iniciada" ${plot.status === 'no_iniciada' ? 'selected' : ''}>No iniciada</option>
             <option value="en_desarrollo" ${plot.status === 'en_desarrollo' ? 'selected' : ''}>En desarrollo</option>
             <option value="resuelta" ${plot.status === 'resuelta' ? 'selected' : ''}>Resuelta</option>
@@ -224,14 +224,14 @@ export function renderPlotEditor(book, plot) {
         </label>
       </div>
       <label class="text-xs text-nl-muted flex flex-col gap-1">Objetivo de la trama
-        <textarea data-plot-goal rows="2" class="w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">${escapeHtml(plot.narrativeGoal)}</textarea>
+        <textarea name="nl-plot-goal" data-plot-goal rows="2" class="w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">${escapeHtml(plot.narrativeGoal)}</textarea>
       </label>
       <label class="text-xs text-nl-muted flex flex-col gap-1">Conflicto principal
-        <textarea data-plot-conflict rows="2" class="w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">${escapeHtml(plot.mainConflict)}</textarea>
+        <textarea name="nl-plot-conflict" data-plot-conflict rows="2" class="w-full bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">${escapeHtml(plot.mainConflict)}</textarea>
       </label>
       <div class="flex flex-wrap items-end gap-3">
         <label class="text-xs text-nl-muted flex flex-col gap-1">Progreso (%)
-          <input type="number" min="0" max="100" data-plot-progress class="w-24 bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200 tabular-nums" value="${plot.progressPercent}" />
+          <input name="nl-plot-progress" type="number" min="0" max="100" data-plot-progress class="w-24 bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200 tabular-nums" value="${plot.progressPercent}" />
         </label>
       </div>
       <div>
@@ -252,7 +252,7 @@ export function renderPlotEditor(book, plot) {
           <p class="text-[10px] text-nl-muted uppercase tracking-wide">Añadir vínculo</p>
           <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
             <label class="flex-1 min-w-0 text-xs text-nl-muted flex flex-col gap-1">Personaje
-              <select data-plot-sel-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+              <select name="nl-plot-sel-char" data-plot-sel-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
                 <option value="">— Elegir —</option>${charOpts}
               </select>
             </label>
@@ -260,7 +260,7 @@ export function renderPlotEditor(book, plot) {
           </div>
           <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
             <label class="flex-1 min-w-0 text-xs text-nl-muted flex flex-col gap-1">Evento
-              <select data-plot-sel-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+              <select name="nl-plot-sel-ev" data-plot-sel-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
                 <option value="">— Elegir —</option>${evOpts}
               </select>
             </label>
@@ -268,7 +268,7 @@ export function renderPlotEditor(book, plot) {
           </div>
           <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
             <label class="flex-1 min-w-0 text-xs text-nl-muted flex flex-col gap-1">Capítulo
-              <select data-plot-sel-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+              <select name="nl-plot-sel-ch" data-plot-sel-ch class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
                 <option value="">— Elegir —</option>${chOpts}
               </select>
             </label>
@@ -338,9 +338,9 @@ export function renderPlaceEditor(book, place) {
     <div class="nl-view-editor">
     <div class="w-full max-w-3xl mx-auto space-y-6">
       <button type="button" data-back-places class="text-sm text-indigo-400 hover:text-indigo-300">← Lugares</button>
-      <input data-place-name class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white" value="${escapeHtml(place.name)}" placeholder="Nombre del lugar" />
+      <input aria-label="Nombre del lugar" name="place-name" data-place-name class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white" value="${escapeHtml(place.name)}" placeholder="Nombre del lugar" />
       <label class="text-xs text-nl-muted flex flex-col gap-1 max-w-xs">Tipo
-        <select data-place-kind class="bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+        <select name="place-kind" data-place-kind class="bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
           <option value="ciudad" ${place.placeKind === 'ciudad' ? 'selected' : ''}>Ciudad</option>
           <option value="pueblo" ${place.placeKind === 'pueblo' ? 'selected' : ''}>Pueblo</option>
           <option value="pais" ${place.placeKind === 'pais' ? 'selected' : ''}>País</option>
@@ -359,7 +359,7 @@ export function renderPlaceEditor(book, place) {
           <p class="text-[10px] text-nl-muted uppercase tracking-wide">Añadir vínculo</p>
           <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
             <label class="flex-1 min-w-0 text-xs text-nl-muted flex flex-col gap-1">Personaje
-              <select data-place-sel-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+              <select name="place-sel-char" data-place-sel-char class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
                 <option value="">— Elegir —</option>${charOpts}
               </select>
             </label>
@@ -367,7 +367,7 @@ export function renderPlaceEditor(book, place) {
           </div>
           <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
             <label class="flex-1 min-w-0 text-xs text-nl-muted flex flex-col gap-1">Trama
-              <select data-place-sel-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+              <select name="place-sel-plot" data-place-sel-plot class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
                 <option value="">— Elegir —</option>${plotOpts}
               </select>
             </label>
@@ -375,7 +375,7 @@ export function renderPlaceEditor(book, place) {
           </div>
           <div class="flex flex-col sm:flex-row gap-2 sm:items-end">
             <label class="flex-1 min-w-0 text-xs text-nl-muted flex flex-col gap-1">Evento
-              <select data-place-sel-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+              <select name="place-sel-ev" data-place-sel-ev class="w-full bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
                 <option value="">— Elegir —</option>${evOpts}
               </select>
             </label>

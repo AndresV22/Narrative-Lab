@@ -15,8 +15,8 @@ export function showTrends(body, plan) {
   body.append(article);
   article.innerHTML = `<h3>Tendencias de escritura</h3>
  <div class="nl-actions">
- <label>Periodo <select data-period-days><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option></select></label>
- <label>Medida <select data-measure><option value="typed">Escritas</option><option value="net">Netas</option><option value="pasted">Pegadas</option><option value="deleted">Eliminadas</option><option value="ms">Minutos</option></select></label>
+ <label>Periodo <select name="nl-period-days" data-period-days><option value="7">Últimos 7 días</option><option value="30">Últimos 30 días</option><option value="90">Últimos 90 días</option></select></label>
+ <label>Medida <select name="nl-measure" data-measure><option value="typed">Escritas</option><option value="net">Netas</option><option value="pasted">Pegadas</option><option value="deleted">Eliminadas</option><option value="ms">Minutos</option></select></label>
  </div><div data-trends aria-live="polite"></div>`;
   const period = article.querySelector('[data-period-days]'),
     metric = article.querySelector('[data-measure]');

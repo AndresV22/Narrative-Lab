@@ -205,3 +205,42 @@ test('el lector indica el avance y permite ampliar sin la API de pantalla comple
   await expect(reader).toBeVisible();
   await expect(reader.getByText('Pantalla completa', { exact: true })).toBeVisible();
 });
+
+test('capítulo, escena y exportación identifican los campos antes de recargar', async ({
+  page,
+}) => {
+  const missing = page.locator(':is(input,textarea,select):not([id],[name])');
+  const profile = page.getByLabel('Perfil de publicación', { exact: true });
+  await book(page);
+  await expect(page.getByLabel('Título de escena', { exact: true })).toHaveValue('Marea');
+  await expect(missing).toHaveCount(0);
+  await page.click('[data-export-fragment]');
+  for (const scope of ['fragment', 'chapter', 'book']) {
+    await page.selectOption('[data-export-scope]', scope);
+    await expect(profile).toHaveValue('');
+    await expect(missing).toHaveCount(0);
+  }
+  await page.keyboard.press('Escape');
+  await page.click('[data-back-sc]');
+  await expect(page.getByLabel('Título del capítulo')).toHaveValue('Puerto');
+  const goal = page.getByLabel('Objetivo del capítulo', { exact: true });
+  await page.locator('label[for="chapter-goal"]').click();
+  await expect(goal).toBeFocused();
+  await goal.fill('Descubrir quién encendió el faro.');
+  await goal.press('Tab');
+  const states = page.locator('select[data-state]');
+  await expect(states).toHaveCount(2);
+  await states.first().selectOption('planned');
+  await states.last().selectOption('writing');
+  await page.getByText('Exportar capítulo completo', { exact: true }).click();
+  await expect(profile).toHaveValue('');
+  await expect(missing).toHaveCount(0);
+  await page.click('[data-nav=export]');
+  await expect(profile).toHaveValue('');
+  await expect(missing).toHaveCount(0);
+  await page.click('[data-nav=chapters]');
+  await page.click('[data-open-ch]');
+  await expect(states.first()).toHaveValue('planned');
+  await expect(states.last()).toHaveValue('writing');
+  await expect(goal).toHaveValue('Descubrir quién encendió el faro.');
+});

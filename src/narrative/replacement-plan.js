@@ -2,7 +2,7 @@ import { checkpoint } from '../domain/recovery.js';
 import { createSnapshot } from '../domain/models.js';
 
 const fields = new Set(
-  'name title synopsis historicalContext worldRules prologue epilogue extras content chapterGoal description narrativeGoal mainConflict body excerpt personality likes dislikes goals conflicts narrativeArc birthPlace dateLabel paternalSurname maternalSurname'.split(
+  'name title synopsis historicalContext worldRules prologue epilogue extras content chapterGoal description narrativeGoal mainConflict body excerpt personality likes dislikes goals conflicts narrativeArc birthPlace dateLabel narrativeDate paternalSurname maternalSurname'.split(
     ' '
   )
 );

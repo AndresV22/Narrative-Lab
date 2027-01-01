@@ -2,7 +2,8 @@
  * Panel de análisis — Narrative Lab
  */
 
-import { escapeHtml } from '../../core/utils.js';
+import { computeProgressWordStats } from '../../narrative/export.js';
+import { wordCountFromHtml, escapeHtml } from '../../core/utils.js';
 import {
   detectNarrativeIssues,
   getBookHealth,
@@ -16,6 +17,18 @@ import {
 export function renderAnalysisPanel(book) {
   const health = getBookHealth(book);
   const stats = getBookStats(book);
+  const progress = computeProgressWordStats(book);
+  const chapters = progress.chapters.reduce((n, c) => n + c.words, 0);
+  const count = (items = []) => items.reduce((n, item) => n + wordCountFromHtml(item.content), 0);
+  const totals = {
+    'Prólogo y epílogo': progress.total - chapters,
+    'Capítulos y escenas': chapters,
+    Sinopsis: wordCountFromHtml(book.synopsis),
+    Reglas: book.rules?.length ? count(book.rules) : wordCountFromHtml(book.worldRules),
+    Extras: book.extraBlocks?.length ? count(book.extraBlocks) : wordCountFromHtml(book.extras),
+    Eventos: count(book.events),
+    Notas: count(book.notes),
+  };
   const narrativeOnly = detectNarrativeIssues(book);
   const timelineIssues = getTimelineConflicts(book);
 
@@ -46,8 +59,14 @@ export function renderAnalysisPanel(book) {
       </section>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Resumen</h3>
+        <details><summary>Progreso del manuscrito · ${progress.total.toLocaleString()} palabras · Ver desglose</summary>
+          <p>Progreso suma prólogo, capítulos, escenas y epílogo. Análisis incluye también los materiales de apoyo indicados abajo.</p>
+          <ul>${Object.entries(totals)
+            .map(([label, n]) => '<li>' + label + ' · ' + n.toLocaleString() + '</li>')
+            .join('')}</ul>
+        </details>
         <dl class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-          <div><dt class="text-nl-muted">Palabras</dt><dd class="text-white tabular-nums">${stats.totalWords.toLocaleString()}</dd></div>
+          <div><dt class="text-nl-muted">Palabras del libro y material de apoyo</dt><dd class="text-white tabular-nums">${stats.totalWords.toLocaleString()}</dd></div>
           <div><dt class="text-nl-muted">Capítulos</dt><dd class="text-white tabular-nums">${stats.chapterCount}</dd></div>
           <div><dt class="text-nl-muted">Escenas</dt><dd class="text-white tabular-nums">${stats.sceneCount}</dd></div>
           <div><dt class="text-nl-muted">Personajes</dt><dd class="text-white tabular-nums">${stats.characterCount}</dd></div>

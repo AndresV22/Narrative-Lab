@@ -105,7 +105,7 @@ export function renderAppSettingsPanel() {
         <h3 class="text-sm font-medium text-slate-200">Corrector ortográfico del navegador</h3>
         <p class="text-xs text-nl-muted">Subraya posibles errores según el idioma del sistema (no sustituye texto automáticamente).</p>
         <label class="flex items-start gap-3 text-sm text-slate-300 cursor-pointer">
-          <input type="checkbox" class="mt-1 rounded border-nl-border" data-app-spellcheck ${sc ? 'checked' : ''} />
+          <input type="checkbox" class="mt-1 rounded border-nl-border" name="app-spellcheck" data-app-spellcheck ${sc ? 'checked' : ''} />
           <span>Activar subrayado ortográfico nativo en los editores</span>
         </label>
         <p class="text-xs text-nl-muted">Se aplica al guardar o al volver a abrir un editor.</p>
@@ -113,14 +113,14 @@ export function renderAppSettingsPanel() {
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Guardado automático</h3>
         <p class="text-xs text-nl-muted">Frecuencia con la que se guarda el workspace en el navegador (IndexedDB).</p>
-        <select data-app-autosave class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200">
+        <select aria-label="Frecuencia de guardado automático" name="app-autosave" data-app-autosave class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200">
           ${opts.map((v) => `<option value="${v}" ${ms === v ? 'selected' : ''}>Cada ${v / 1000} s</option>`).join('')}
         </select>
       </section>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <h3 class="text-sm font-medium text-slate-200">Snapshots automáticos</h3>
         <p class="text-xs text-nl-muted">Crea un snapshot del libro abierto cada cierto tiempo (igual que el botón de la barra superior).</p>
-        <select data-app-snapshot-interval class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200">
+        <select aria-label="Frecuencia de snapshots" name="app-snapshot-interval" data-app-snapshot-interval class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200">
           ${snapOpts.map((m) => {
             const label = m === 0 ? 'Desactivado' : `Cada ${m} min`;
             return `<option value="${m}" ${snapMin === m ? 'selected' : ''}>${label}</option>`;
@@ -141,7 +141,7 @@ export function renderAppSettingsPanel() {
       </section>
       <section class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <label class="block text-sm">Descargar respaldos JSON automáticamente
-        <select data-auto-backup class="ml-2 rounded bg-nl-raised p-2">
+        <select name="auto-backup" data-auto-backup class="ml-2 rounded bg-nl-raised p-2">
           <option value="0">Desactivado</option><option value="15">Cada 15 minutos</option><option value="60">Cada hora</option><option value="1440">Cada día</option>
         </select></label>
         <p class="text-xs text-nl-muted">Al activar se descarga una copia. Después se descarga otra al guardar cambios una vez transcurrido el intervalo. Permite las descargas en el navegador.</p>
@@ -197,7 +197,7 @@ export function renderNoteEditor(note, _app) {
         <button type="button" data-back-notes class="text-sm text-indigo-400 hover:text-indigo-300">← Notas</button>
         <button type="button" data-save-note class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm hover:bg-indigo-500">Guardar nota</button>
       </div>
-      <input data-note-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white" value="${escapeHtml(note.title)}" />
+      <input aria-label="Título de la nota" name="note-title" data-note-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white" value="${escapeHtml(note.title)}" />
       ${editorCardWithHost('data-ed-note class="nl-editor min-h-[200px]"')}
     </div>
   `;
@@ -259,12 +259,12 @@ export function renderHighlightEditor(book, h) {
         <blockquote class="text-slate-200 text-sm border-l-2 border-indigo-500/50 pl-3">${escapeHtml(h.excerpt)}</blockquote>
         <p class="text-[11px] text-nl-muted">Origen: <span class="text-slate-400">${escapeHtml(src)}</span></p>
         <div class="space-y-1">
-          <label class="text-[10px] text-nl-muted">Descripción / nota</label>
-          <textarea data-hl-desc="${escapeHtml(h.id)}" rows="3" class="w-full text-sm bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-slate-200">${escapeHtml(h.description || '')}</textarea>
+          <label for="hl-desc-${escapeHtml(h.id)}" class="text-[10px] text-nl-muted">Descripción / nota</label>
+          <textarea id="hl-desc-${escapeHtml(h.id)}" name="hl-desc" data-hl-desc="${escapeHtml(h.id)}" rows="3" class="w-full text-sm bg-nl-bg border border-nl-border rounded px-2 py-1.5 text-slate-200">${escapeHtml(h.description || '')}</textarea>
         </div>
         <div class="space-y-1">
-          <label class="text-[10px] text-nl-muted">Personaje (opcional)</label>
-          <select data-hl-char="${escapeHtml(h.id)}" class="w-full max-w-md bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
+          <label for="hl-char-${escapeHtml(h.id)}" class="text-[10px] text-nl-muted">Personaje (opcional)</label>
+          <select id="hl-char-${escapeHtml(h.id)}" name="hl-char" data-hl-char="${escapeHtml(h.id)}" class="w-full max-w-md bg-nl-raised border border-nl-border rounded px-2 py-1.5 text-sm text-slate-200">
             <option value="">— Ninguno —</option>
             ${charOptions}
           </select>

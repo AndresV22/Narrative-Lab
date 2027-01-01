@@ -21,7 +21,7 @@ export function openEditorExport({ app, book, kind, id, chapterId, html }) {
       <button aria-label="Cerrar" class="px-2 text-slate-300">✕</button>
     </form>
     <label class="text-sm">Contenido
-      <select data-export-scope class="block w-full mt-2 p-2 bg-nl-raised border border-nl-border rounded">
+      <select name="exportScope" data-export-scope class="block w-full mt-2 p-2 bg-nl-raised border border-nl-border rounded">
         <option value="fragment">${isScene ? 'Solo esta escena' : chapter ? 'Solo el texto del capítulo' : 'Solo este fragmento'}</option>
         ${chapter ? '<option value="chapter">Capítulo completo con sus escenas</option>' : ''}
         <option value="book">Libro completo</option>

@@ -17,7 +17,7 @@ export function journal(body, plan, date, persist, close) {
   body.innerHTML = `<article><h3>Diario de escritura</h3>
  <p>Deja una nota por día. El siguiente paso de tu última entrada aparecerá en el resumen.</p>
  <form class="nl-fields">
- <label>Fecha de la entrada<input type="date" required max="${localDay()}" value="${date}"></label>
+ <label>Fecha de la entrada<input name="nl-journal-date" type="date" required max="${localDay()}" value="${date}"></label>
  <label class="wide">¿Cómo fue la sesión?<textarea name="note" rows="4" placeholder="Encontré la voz del narrador en la escena del puerto.">${esc(entry?.note)}</textarea></label>
  <label class="wide">Siguiente paso<textarea name="next" rows="2" placeholder="Retomar la conversación con Clara.">${esc(entry?.next)}</textarea></label>
  <div class="wide nl-actions"><button class="nl-primary">Guardar entrada</button>${entry ? '<button type="button" data-remove-entry>Eliminar entrada</button>' : ''}</div>

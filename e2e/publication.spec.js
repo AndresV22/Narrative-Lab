@@ -50,8 +50,11 @@ test('KDP, navegación, márgenes y portada en un manuscrito extenso', async ({ 
 });
 test('perfil, selección y archivos de edición', async ({ page: p }) => {
   await open(p);
-  p.once('dialog', (d) => d.accept('Revisión'));
   await p.click('[data-copy]');
+  const dialog = p.getByRole('dialog', { name: 'Duplicar perfil' });
+  await dialog.getByLabel('Nombre del perfil').fill('Revisión');
+  await dialog.getByRole('button', { name: 'Crear copia' }).click();
+  await expect(p.locator('[data-profile] option:checked')).toHaveText('Revisión');
   await p.click('[data-group=content] summary');
   await p.click('.pub-settings [data-all="0"]');
   await expect(p.locator('[data-publish]')).toBeDisabled();
@@ -237,4 +240,25 @@ test('historial de libro y PDF directo de escena guardados tras recargar', async
   await expect(history.locator('li').first()).toContainText('Sin perfil · 18 palabras');
   await expect(history.locator('li').last()).toContainText('Texto · Libro completo');
   await expect(history.locator('li').last()).toContainText('Mi edición · 18 palabras');
+});
+
+test('duplicar y renombrar perfil valida el nombre y permite cancelar sin modificar el original', async ({page}) => {
+  await open(page);
+  const names = page.locator('[data-profile] option');
+  const original = await names.first().innerText();
+  await page.click('[data-copy]');
+  const input = page.getByLabel('Nombre del perfil');
+  await input.fill(original);
+  await input.press('Enter');
+  await expect(page.locator('[data-profile-form] [role=alert]')).toContainText('diferente');
+  await page.keyboard.press('Escape');
+  await expect(names).toHaveCount(1);
+  await page.click('[data-copy]');
+  await input.fill('Lectores');
+  await input.press('Enter');
+  await expect(names).toHaveText([original, 'Lectores']);
+  await page.click('[data-rename]');
+  await input.fill('Lectores de prueba');
+  await input.press('Enter');
+  await expect(names).toHaveText([original,'Lectores de prueba']);
 });

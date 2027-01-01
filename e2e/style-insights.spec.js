@@ -114,3 +114,15 @@ for (const paged of [false, true])
       expect(await page.evaluate(() => CSS.highlights.has('nl-advice'))).toBe(false);
     }
   );
+
+test('un capítulo vacío queda fuera de la comparación y permite ir al texto',async ({page})=>{
+  await page.goto('/');
+  await page.click('[data-create-book]');
+  await page.click('[data-save-meta]');
+  await page.click('[data-add-ch]');
+  await page.click('[data-nav=styleReview]');
+  await page.click('[data-tab=stats]');
+  await expect(page.locator('[data-rhythm] progress')).toHaveCount(0);
+  await page.locator('[data-rhythm] button').first().click();
+  await expect(page.locator('[data-ed-chapter]')).toBeVisible();
+});

@@ -76,7 +76,7 @@ function sample() {
     ],
   };
 }
-async function open(page, view) {
+async function open(page, view, data = sample()) {
   await page.goto('/');
   const chooser = page.waitForEvent('filechooser');
   await page.click('[data-act=import-ws]');
@@ -85,7 +85,7 @@ async function open(page, view) {
   ).setFiles({
     name: 'anterior.json',
     mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify(sample())),
+    buffer: Buffer.from(JSON.stringify(data)),
   });
   await page.click('[data-imp=replace]');
   await page.click('[data-cf-ok]');
@@ -110,7 +110,7 @@ test('Eventos conserva el borrador al vincular y quitar personajes', async ({ pa
   await page.click('[data-timeline-ev=e1]');
   await page.fill('[data-ev-title]', 'Niebla gris');
   await page.fill('[data-ev-body]', 'El puerto');
-  await page.selectOption('[data-ev-pick-char]', 'p0');
+  await page.check('[data-person][value=p0]');
   await page.click('[data-ev-link-char]');
   await page.click('[data-ev-unlink-char]');
   await expect(page.locator('[data-ev-title]')).toHaveValue('Niebla gris');
@@ -284,4 +284,208 @@ test('Teclado del asistente mantiene el foco dentro y lo devuelve al cerrar', as
   await page.keyboard.press('Escape');
   await expect(page.locator('[data-rel-modal]')).toBeHidden();
   await expect(opener).toBeFocused();
+});
+
+test('guardado de fichas al navegar', async ({page}) => {
+  await open(page, 'characters');
+  await page.click('[data-open-char=p0]');
+  await page.fill('[data-f=name]', 'Vera');
+  await page.fill('[data-f=description]', 'Piloto');
+  await page.click('[data-nav=places]');
+  await page.click('[data-add-place]');
+  await page.fill('[data-place-name]', 'Nadir');
+  await page.click('[data-nav=characters]');
+  await page.keyboard.press('ControlOrMeta+s');
+  await expect(page.locator('[data-save-status]')).toHaveAttribute('data-state','saved');
+  await page.reload();
+  await page.click('[data-open-book=libro]');
+  await page.click('[data-nav=characters]');
+  await page.click('[data-open-char=p0]');
+  await expect(page.locator('[data-f=name]')).toHaveValue('Vera');
+  await expect(page.locator('[data-f=description]')).toHaveValue('Piloto');
+  await page.click('[data-nav=places]');
+  await page.click('[data-open-place]');
+  await expect(page.locator('[data-place-name]')).toHaveValue('Nadir');
+});
+test('intervalos y selección múltiple de personajes', async ({page}) => {
+  await open(page,'timeline');
+  await page.click('[data-add-ev]');
+  await expect(page.locator('[data-ev-title]')).toBeFocused();
+  await page.fill('[data-ev-title]', 'Faro');
+  await page.fill('[data-ev-date]', '1990-05-24');
+  await page.fill('[data-hour]', '03:16');
+  await page.fill('[data-until]', '1990-05-26');
+  await page.fill('[data-stop]', '14:30');
+  await page.fill('[data-filter-person]', 'Clara');
+  await page.check('[data-person][value=p0]');
+  await page.fill('[data-filter-person]', 'Tomás');
+  await page.check('[data-person][value=p1]');
+  await page.click('[data-ev-link-char]');
+  await expect(page.locator('[data-ev-unlink-char]')).toHaveCount(2);
+  await expect(page.locator('[data-person][value=p0]')).toHaveCount(0);
+  await page.click('[data-save-ev]');
+  const card = page.locator('[data-timeline-ev]').filter({hasText:'Faro'});
+  await expect(card).toBeFocused();
+  await expect(card).toContainText('24/05/1990 03:16 → 26/05/1990 14:30');
+  await card.click();
+  await page.fill('[data-until]', '1990-05-23');
+  await page.click('[data-save-ev]');
+  await expect(page.locator('[data-invalid-period]')).toBeVisible();
+  await page.click('[data-nav=characters]');
+  await page.click('[data-nav=timeline]');
+  await expect(card).toContainText('24/05/1990 03:16 → 26/05/1990 14:30');
+});
+
+test('análisis explica el material auxiliar y las relaciones permiten abrir fichas', async ({page})=>{
+  await open(page,'analysis');
+  await page.click('main details summary');
+  await expect(page.locator('main details').first()).toContainText('Notas · 2');
+  const link = page.locator('[data-person-card=p0]').first();
+  if(await page.locator('[data-right]').evaluate(el => !el.clientWidth)) await page.click('[data-action=toggle-right]');
+  await expect(page.locator('[data-right]')).not.toContainText('character_character');
+  await link.click();
+  await expect(page.locator('[data-f=name]')).toHaveValue('Clara');
+});
+
+test('fechas civil y narrativa independientes después de recargar', async ({ page }) => {
+  await open(page, 'timeline');
+  await page.click('[data-timeline-ev=e0]');
+  await page.fill('[data-ev-date]', '2200-05-10');
+  await page.fill('[data-story-label]', 'Primera marea');
+  await page.click('[data-save-ev]');
+  const card = page.locator('[data-timeline-ev=e0]');
+  await expect(card).toContainText('Primera marea');
+  await expect(card).toContainText('10/05/2200', {timeout:1200});
+  await page.click('[data-nav=characters]');
+  await page.keyboard.press('ControlOrMeta+s');
+  await expect(page.locator('[data-save-status]')).toHaveAttribute('data-state', 'saved');
+  await page.reload();
+  await page.click('[data-open-book=libro]');
+  await page.click('[data-nav=timeline]');
+  await card.click();
+  await expect(page.locator('[data-story-label]')).toHaveValue('Primera marea');
+  await page.fill('[data-story-label]', '');
+  await expect(page.locator('[data-ev-date]')).toHaveValue('2200-05-10');
+  await page.click('[data-save-ev]');
+  await expect(card).not.toContainText('Primera marea');
+  await page.click('[data-timeline-ev=e1]');
+  await page.fill('[data-ev-date]', '2200-05-11');
+  await expect(page.locator('[data-story-label]')).toHaveValue('Invierno');
+  await page.fill('[data-ev-date]', '');
+  await page.click('[data-save-ev]');
+  await expect(page.locator('[data-timeline-ev=e1]')).toContainText('Invierno');
+});
+
+test('filtro del evento oculta las casillas ajenas y explica la selección anterior', async ({ page }) => {
+  await open(page, 'timeline');
+  await page.click('[data-timeline-ev=e0]');
+  await page.click('[data-ev-unlink-char]');
+  const visible = page.locator('[data-person]:visible');
+  await page.fill('[data-filter-person]', 'zzz');
+  await expect(visible).toHaveCount(0, {timeout:1200});
+  await expect(page.locator('[data-ev-link-char]')).toBeDisabled();
+  await page.fill('[data-filter-person]', 'ursula');
+  await expect(visible).toHaveCount(1);
+  await visible.check();
+  await page.fill('[data-filter-person]', 'Tomás');
+  await expect(visible).toHaveCount(1);
+  await expect(page.locator('[data-person-count]')).toContainText('Úrsula');
+  await visible.check();
+  await page.click('[data-ev-link-char]');
+  await expect(page.locator('[data-ev-unlink-char]')).toHaveCount(2);
+  await expect(page.locator('[data-event-form] :is(input,textarea,select):not([id],[name])')).toHaveCount(0);
+});
+
+test('mapa de Mara separa las tres rutas y mantiene los extremos en dos aumentos', async ({ page }) => {
+  const data = sample();
+  const book = data.books[0];
+  book.characters = ['Mara','Ivo','Nara','Elian'].map((name,i) => ({id:'p'+i,name}));
+  book.relationships = ['hermano','novios','mejores_amigos'].map((role,i) => ({
+    id:'r'+i,type:'character_character',meta:{role},
+    from:{kind:'character', id:'p0'},to:{kind:'character', id:'p'+(i+1)},
+  }));
+  await open(page,'graph',data);
+  await page.selectOption('[data-graph-root]', 'p0');
+  const svg = page.locator('.nl-graph-pan-zoom svg');
+  await expect(svg.locator('.nl-graph-edges text')).toHaveCount(3);
+  for (let n = 0; n <= 2; n++) {
+    if (n) await page.click('[title="Acercar"]');
+    const bounds = await svg.boundingBox();
+    const boxes = await svg.locator('rect, .nl-graph-edges text').evaluateAll(els =>
+      els.map(el => el.getBoundingClientRect().toJSON()));
+    for (const a of boxes) {
+      expect(a.left).toBeGreaterThanOrEqual(bounds.x);
+      expect(a.right).toBeLessThanOrEqual(bounds.x + bounds.width);
+      expect(a.top).toBeGreaterThanOrEqual(bounds.y);
+      expect(a.bottom).toBeLessThanOrEqual(bounds.y + bounds.height);
+      for (const b of boxes) if (a !== b)
+        expect(a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top).toBe(true);
+    }
+  }
+  await page.click('[title="Ajustar vista al grafo completo"]');
+  await expect(page.locator('[data-graph-root]')).toHaveAttribute('name', 'graphRoot');
+});
+
+test('los formularios de fichas, relaciones y ajustes identifican sus controles en Chrome', async ({ page }) => {
+  await open(page, 'characters');
+  const missing = page.locator('main :is(input,textarea,select):not([id],[name])');
+  await page.click('[data-open-char=p0]');
+  await expect(page.getByLabel('Nombre', {exact:true})).toHaveValue('Clara');
+  expect(await page.locator('main label').evaluateAll(labels => labels.every(label => label.control))).toBe(true);
+  await expect(missing).toHaveCount(0);
+  await page.click('[data-nav=places]');
+  await page.click('[data-add-place]');
+  await expect(missing).toHaveCount(0);
+  await page.click('[data-nav=relations]');
+  await expect(missing).toHaveCount(0);
+  await page.click('[data-action=app-settings]');
+  await expect(page.getByText('Versión 1.7.2')).toBeVisible();
+  await expect(missing).toHaveCount(0);
+});
+
+test('Metadatos persiste sin Guardar cambios, con guardado global y automático', async ({ page }) => {
+  await page.goto('/');
+  await page.click('[data-create-book]');
+  await page.getByLabel('Nombre', { exact: true }).fill('Retest final ficticio');
+  await page.getByLabel('Categoría', { exact: true }).selectOption('Otra');
+  await page.getByLabel('Categoría personalizada').fill('Ficción marítima');
+  await page.getByLabel('Tipo de narrador').fill('Primera persona');
+  await page.getByLabel('Estado', {exact:true}).selectOption('En revisión');
+  await page.getByLabel('Meta de palabras').fill('12345');
+  await page.keyboard.press('ControlOrMeta+s');
+  const saved = page.locator('[data-save-status]');
+  await expect(saved).toHaveAttribute('data-state','saved');
+  await page.reload();
+  await page.click('[data-open-book]');
+  await page.click('[data-nav=settings]');
+  await expect(page.getByLabel('Nombre', {exact:true})).toHaveValue('Retest final ficticio');
+  await expect(page.getByLabel('Categoría personalizada')).toHaveValue('Ficción marítima');
+  await expect(page.getByLabel('Tipo de narrador')).toHaveValue('Primera persona');
+  await expect(page.getByLabel('Estado', {exact:true})).toHaveValue('En revisión');
+  await expect(page.getByLabel('Meta de palabras')).toHaveValue('12345');
+  await page.fill('[data-f=name]', 'La isla');
+  await page.click('[data-nav=chapters]');
+  await expect(saved).toHaveAttribute('data-state','saved',{timeout:15000});
+  await page.reload();
+  await expect(page.getByText('La isla',{exact:true}).first()).toBeVisible();
+});
+
+test('formularios de la barra lateral con identificadores y etiquetas asociadas', async ({page}) => {
+  await open(page, 'settings');
+  const views = await page.locator('[data-nav]').evaluateAll(nodes => nodes.map(n => n.dataset.nav));
+  expect(views).toContain('settings');
+  for (const view of new Set(views)) {
+    const button = page.locator('[data-nav="' + view + '"]').first();
+    await button.click();
+    if (view === 'reader') await page.locator('dialog.nl-reader').waitFor();
+    if (view === 'publication') await page.locator('[data-copy]').waitFor();
+    if (view === 'userManual') await page.getByLabel('Buscar en el manual').waitFor();
+    const problems = await page.locator('body').evaluate(main => {
+      const controls = [...main.querySelectorAll('input,select,textarea')].filter(el => !el.name && !el.id);
+      const labels = [...main.querySelectorAll('label')].filter(el => !el.control);
+      return [...controls,...labels].map(el => el.outerHTML.slice(0,100));
+    });
+    expect.soft(problems,view).toEqual([]);
+    if (view === 'reader') await page.keyboard.press('Escape');
+  }
 });

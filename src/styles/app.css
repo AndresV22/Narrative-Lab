@@ -935,3 +935,29 @@ details[open]>summary.nl-branch:before{transform:rotate(90deg)}
 .nl-reader section:not(.paged) :is(h2,h3):focus + .nl-prose {
   content-visibility: visible;
 }
+
+[data-history] del { color: #861b24; background: #ffe3df; text-decoration: line-through; }
+[data-history] ins { color: #145331; background: #daf5df; text-decoration: underline; }
+[data-history] [data-spacing]::before { content: attr(data-spacing); font-weight: 600; }
+[data-history] .nl-active-change { outline: 2px solid currentColor; outline-offset: 1px; }
+[data-history] pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 42vh; overflow: auto; }
+[data-event-form] input:is([type=date],[type=time]) { background: rgb(var(--nl-raised)); padding: .35rem; border-radius: .4rem; }
+[data-timeline-ev]:focus { outline: 2px solid rgb(var(--nl-accent)); }
+
+.nl-alignment-preview {
+  margin: 0;
+  position: fixed;
+  inset: auto;
+  width: min(24rem, 92vw);
+  max-height: 28vh;
+  padding: .8rem;
+  color: rgb(var(--nl-ink));
+  background: rgb(var(--nl-surface));
+  border: 1px solid rgb(var(--nl-border));
+  border-radius: .7rem;
+  box-shadow: 0 8px 25px #0003;
+  pointer-events: none;
+  overflow: hidden;
+}
+.nl-alignment-preview strong { font-size: .8rem; }
+.nl-alignment-preview div { white-space: pre-wrap; overflow-wrap: anywhere; font: 1.12rem/1.4 'Crimson Pro',serif; }

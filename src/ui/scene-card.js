@@ -88,7 +88,6 @@ export function sceneCard(app, book, chapter, scene, host) {
     if (tension.value) scene.tension = Number(tension.value);
     else delete scene.tension;
     scene.title = scene.title || 'Sin título';
-    scene.stateId = dialog.querySelector('[data-state]').value;
     const checked = (name) =>
       [...dialog.querySelectorAll('[name=' + name + ']:checked')].map((input) => input.value);
     scene.plotIds = checked('plots');

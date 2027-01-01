@@ -62,7 +62,7 @@ export function showStyleReview(app, book, main) {
   const hits = [];
   main.innerHTML = `<div class="nl-view nl-organize nl-continuity nl-style">
 <h2>Revisión de estilo</h2>
-<p>Busca patrones que podrían distraer al leer. Cada aviso es una sugerencia. Elige qué conservar y qué cambiar.</p>
+<p>Busca patrones que podrían distraer al leer. Cada aviso es una sugerencia. Si cambian las palabras de un aviso o su contexto inmediato, su decisión se vuelve a revisar. Elige qué conservar y qué cambiar.</p>
 <div class="nl-actions nl-tabs"><button data-tab="summary">Resumen</button><button data-tab="review">Revisar</button><button data-tab="stats">Estadísticas</button><button data-tab="comments">Comentarios</button><button data-tab="settings">Configuración</button></div>
 <details hidden data-export-style><summary>Exportar informe</summary><p>Incluye estadísticas, avisos, decisiones y comentarios pendientes del manuscrito. Revisa el contenido antes de compartirlo.</p><div class="nl-actions"><button data-format="pdf">Imprimir / PDF</button><button data-format="docx">Word (DOCX)</button><button data-format="csv">CSV</button></div></details>
 <p role="status"></p><section></section></div>`;
@@ -128,7 +128,15 @@ export function showStyleReview(app, book, main) {
       done.length +
       ' decisiones';
     root.querySelector('[data-export-style]').hidden = false;
-    if (state.tab === 'stats') return statistics(body, stats);
+    if (state.tab === 'stats')
+      return statistics(body, stats, (item) =>
+        app.openHighlightSource({
+          bookId: book.id,
+          sourceKind: item.kind,
+          sourceId: item.id,
+          chapterId: item.chapterId,
+        })
+      );
     if (state.tab === 'comments')
       return commentsPanel(
         body,
@@ -161,12 +169,13 @@ export function showStyleReview(app, book, main) {
           );
     state.position = Math.max(0, Math.min(list.length - 1, state.position));
     const hit = list[state.position];
-    body.innerHTML = `<div class="nl-actions"><select aria-label="Filtrar observaciones"><option value="">Todos los pendientes</option>${categories.map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}<option value="done">Decisiones</option></select></div>`;
+    body.innerHTML = `<div class="nl-actions"><select name="nl-review-filter" aria-label="Filtrar observaciones"><option value="">Todos los pendientes</option>${categories.map(([key, label]) => `<option value="${key}">${label}</option>`).join('')}<option value="done">Decisiones</option></select></div>`;
     const filter = body.querySelector('select');
     filter.value = state.filter;
     filter.onchange = () => review(filter.value);
     if (state.filter !== 'done') {
       const priorityFilter = document.createElement('select');
+      priorityFilter.name = 'review-priority';
       priorityFilter.setAttribute('aria-label', 'Prioridad');
       priorityFilter.add(new Option('Todas las prioridades', ''));
       for (const level of ['Posible error', 'Recomendación', 'Informativa'])
@@ -186,6 +195,16 @@ export function showStyleReview(app, book, main) {
     const [priority, reason, example, exception] = guidance[rule];
     const selected = state.selected?.key === hit.key ? matches?.[state.selected.index] : null;
     const { item, left, right, sample, size } = selected || hit;
+    const active = selected || hit;
+    const candidates = state.filter === 'done' ? done : pending;
+    const related = [];
+    candidates.forEach((other, i) => {
+      if (other === hit) return;
+      const overlaps = (m) => m.item === item &&
+        m.start < active.start + size && active.start < m.start + m.size;
+      const index = other.matches?.findIndex(overlaps) ?? -1;
+      if (index >= 0 || overlaps(other)) related.push({ other, i, index });
+    });
     const description = matches
       ? hit.detail.split(' · ')[0] +
         ' · ' +
@@ -200,8 +219,28 @@ export function showStyleReview(app, book, main) {
     body.append(card);
     card.innerHTML = `<small>${state.position + 1} de ${list.length} · ${esc(chapter ? chapter.title + ' › ' : '')}${esc(item.title)}</small>
 <strong class="nl-priority">${priority}</strong>
-<h3>${rules[rule]}</h3><p>${esc(description)}</p>
-${matches ? `<div class="nl-actions"><label>Aparición <select data-occurrence>${matches.map((m, i) => `<option value="${i}" ${m === selected || (!selected && m.start === hit.start && m.item === hit.item) ? 'selected' : ''}>${i + 1} · ${esc(m.sample)} · ${esc(m.item.title)}</option>`).join('')}</select></label></div>` : ''}
+<h3>${rules[rule]}</h3>
+${
+  related.length
+    ? '<details><summary>Otros avisos en el mismo pasaje (' +
+      related.length +
+      ')</summary>' +
+      related
+        .map(
+          ({ other, i }) =>
+            '<button data-related="' +
+            i +
+            '">' +
+            esc(rules[other.rule]) +
+            ' · ' +
+            esc(other.sample) +
+            '</button>'
+        )
+        .join('') +
+      '</details>'
+    : ''
+}<p>${esc(description)}</p>
+${matches ? `<div class="nl-actions"><label>Aparición <select name="nl-occurrence" data-occurrence>${matches.map((m, i) => `<option value="${i}" ${m === selected || (!selected && m.start === hit.start && m.item === hit.item) ? 'selected' : ''}>${i + 1} · ${esc(m.sample)} · ${esc(m.item.title)}</option>`).join('')}</select></label></div>` : ''}
 <blockquote>${esc(left)}<mark>${esc(sample)}${size > sample.length ? '…' : ''}</mark>${esc(right)}</blockquote>
 ${matches?.length > 1 ? `<details><summary>Ver todas las apariciones</summary><ol>${matches.map((m, i) => `<li><button data-match="${i}">${i + 1}. ${esc(m.left)}<mark>${esc(m.sample)}</mark>${esc(m.right)}</button></li>`).join('')}</ol></details>` : ''}
 <p>${reason} ${example} ${exception}</p>
@@ -217,6 +256,18 @@ ${hit.fix !== undefined ? '<button data-preview>Vista previa</button>' : ''}`
 }</div>
 <div data-change></div>
 <div class="nl-actions"><button data-prev ${state.position ? '' : 'disabled'}>Anterior</button><button data-next ${state.position + 1 < list.length ? '' : 'disabled'}>Siguiente</button></div>`;
+    card.querySelectorAll('[data-related]').forEach((btn) => {
+      btn.onclick = () => {
+        const target = related.find(({ i }) => i === Number(btn.dataset.related));
+        if (state.filter !== 'done') {
+          state.filter = '';
+          state.priority = '';
+        }
+        state.position = target.i;
+        state.selected = target.index < 0 ? null : { key: target.other.key, index: target.index };
+        render();
+      };
+    });
     const click = (key, fn) =>
       card.querySelector('[data-' + key + ']')?.addEventListener('click', fn);
     card.querySelector('[data-occurrence]')?.addEventListener('change', (e) => {

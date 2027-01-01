@@ -29,22 +29,22 @@ export function renderAuthorProfileForm(profile) {
       <div class="flex flex-col sm:flex-row gap-6">
         <div class="flex flex-col items-center sm:items-start gap-3 shrink-0">
           ${preview}
-          <input type="file" accept="image/*" data-author-photo class="text-xs text-nl-muted w-full max-w-[200px]" />
+          <input name="nl-author-photo" aria-label="Foto del autor" type="file" accept="image/*" data-author-photo class="text-xs text-nl-muted w-full max-w-[200px]" />
         </div>
         <div class="flex-1 space-y-4">
           <div>
-            <label class="block text-xs text-nl-muted mb-1">Nombre</label>
-            <input data-f="author-name" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(profile.name)}" />
+            <label for="nl-author-name" class="block text-xs text-nl-muted mb-1">Nombre</label>
+            <input id="nl-author-name" data-f="author-name" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(profile.name)}" />
           </div>
           <div>
-            <label class="block text-xs text-nl-muted mb-1">Fecha de nacimiento</label>
-            <input type="date" data-f="author-birth" lang="es" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(profile.birthDate)}" />
+            <label for="nl-author-birth" class="block text-xs text-nl-muted mb-1">Fecha de nacimiento</label>
+            <input type="date" id="nl-author-birth" data-f="author-birth" lang="es" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm" value="${escapeHtml(profile.birthDate)}" />
             ${birthFormatLine}
             <p class="text-xs text-nl-muted mt-1">Edad: ${ageLine}</p>
           </div>
           <div>
-            <label class="block text-xs text-nl-muted mb-1">Biografía</label>
-            <textarea data-f="author-bio" rows="6" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">${escapeHtml(profile.bio)}</textarea>
+            <label for="nl-author-bio" class="block text-xs text-nl-muted mb-1">Biografía</label>
+            <textarea id="nl-author-bio" data-f="author-bio" rows="6" class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">${escapeHtml(profile.bio)}</textarea>
           </div>
         </div>
       </div>

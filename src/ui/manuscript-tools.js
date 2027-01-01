@@ -1,4 +1,6 @@
 import { escapeHtml, stripHtml } from '../core/utils.js';
+import { createCharacter, createPlace, createNote } from '../domain/models.js';
+import { comparisonText, compareWords } from '../narrative/word-comparison.js';
 import { checkpoint, restore, restoreVersion } from '../domain/recovery.js';
 import { setupReader } from './reader.js';
 import { replacementPlan, applyPlan } from '../narrative/replacement-plan.js';
@@ -78,7 +80,7 @@ function replace(app, book) {
   const dialog = panel(
     'Buscar y reemplazar',
     `<p>Coincidencias exactas, respetando mayúsculas. Selecciona los campos que quieras cambiar.</p>
-    <input placeholder="Buscar" aria-label="Buscar"><input placeholder="Reemplazar por" aria-label="Reemplazar por">
+    <input placeholder="Buscar" name="query" aria-label="Buscar"><input placeholder="Reemplazar por" name="replacement" aria-label="Reemplazar por">
     <button data-preview>Revisar coincidencias</button><div data-list></div><button data-apply hidden>Aplicar y guardar snapshot</button>`
   );
   const [query, next] = dialog.querySelectorAll('input');
@@ -98,7 +100,7 @@ function replace(app, book) {
           (
             change,
             i
-          ) => `<label class="nl-entry"><input type="checkbox" checked value="${i}"> ${escapeHtml(change.location)} · ${change.count}
+          ) => `<label class="nl-entry"><input type="checkbox" checked name="replaceLocations" value="${i}"> ${escapeHtml(change.location)} · ${change.count}
       <p>${escapeHtml(change.preview)} → ${escapeHtml(change.preview.split(query.value).join(next.value))}</p></label>`
         )
         .join('') || 'Sin cambios.';
@@ -117,13 +119,21 @@ export function continuousReading(app) {
   if (app.editor) app.setView('chapters');
   const book = app.getCurrentBook();
   if (!book) return;
-  const dialog = panel('Modo lectura', '<nav class="nl-reading" aria-label="Índice del manuscrito"><ol></ol></nav><article></article>');
+  const dialog = panel(
+    'Modo lectura',
+    '<nav class="nl-reading" aria-label="Índice del manuscrito"><ol></ol></nav><article></article>'
+  );
   readingControls(dialog);
   setupReader(dialog, app, book);
   const review = app.els.main.querySelector('.nl-style');
-  if (review) dialog.addEventListener('close', () => {
-    if (review.isConnected) review.dispatchEvent(new Event('reader-closed'));
-  }, { once: true });
+  if (review)
+    dialog.addEventListener(
+      'close',
+      () => {
+        if (review.isConnected) review.dispatchEvent(new Event('reader-closed'));
+      },
+      { once: true }
+    );
 }
 
 export function bindBookTools(main, app, book) {
@@ -131,11 +141,14 @@ export function bindBookTools(main, app, book) {
   bar.className = 'nl-book-tools';
   bar.innerHTML = '<button data-trash>Papelera</button>';
   if (!book) {
-    const last = app.workspace.books.find(b => b.id === localStorage.getItem('nl-last-reader'));
+    const last = app.workspace.books.find((b) => b.id === localStorage.getItem('nl-last-reader'));
     if (last) {
       const resume = document.createElement('button');
       resume.textContent = 'Continuar leyendo · ' + last.name;
-      resume.onclick = () => { app.openBook(last.id); continuousReading(app); };
+      resume.onclick = () => {
+        app.openBook(last.id);
+        continuousReading(app);
+      };
       bar.prepend(resume);
     }
   }
@@ -160,20 +173,118 @@ function historyPanel(app, scene, host) {
   const content = dialog.querySelector('[data-history]');
   function render() {
     content.innerHTML = scene.versions?.length
-      ? `<select aria-label="Versión">${scene.versions.map((v, i) => `<option value="${i}">${new Date(v.date).toLocaleString('es')} · ${escapeHtml(v.title)}</option>`).join('')}</select><div class="nl-compare"><section><strong>Versión elegida</strong><pre></pre></section><section><strong>Actual</strong><pre></pre></section></div><button data-revert>Restaurar versión</button>`
+      ? `<select aria-label="Versión" name="sceneVersion">${scene.versions.map((v, i) => `<option value="${i}">${new Date(v.date).toLocaleString('es')} · ${escapeHtml(v.title)}</option>`).join('')}</select><div class="nl-compare"><section><strong>Versión elegida</strong><pre></pre></section><section><strong>Actual</strong><pre></pre></section></div><button data-revert>Restaurar versión</button>`
       : 'Aún no hay versiones guardadas.';
     const select = content.querySelector('select');
     if (!select) return;
     const [before, now] = content.querySelectorAll('pre');
-    const plain = (html) => stripHtml(html.replace(/<br\s*\/?>|<\/p>/gi, '\n'));
-    now.textContent = plain(scene.content);
-    select.onchange = () => (before.textContent = plain(scene.versions[select.value].content));
+    select.insertAdjacentHTML(
+      'afterend',
+      `
+      <div class="nl-actions">
+        <button data-prev-change>Anterior</button><span aria-live="polite" data-count></span>
+        <button data-next-change>Siguiente</button>
+        <label><input type="checkbox" data-full-text name="showFullText"> Texto completo</label>
+      </div><p data-legend>Rojo tachado para eliminaciones y verde subrayado para incorporaciones. <span hidden>· indica espacio, ↵ salto de línea y ⇥ tabulación.</span></p>`
+    );
+    const full = content.querySelector('[data-full-text]');
+    const prev = content.querySelector('[data-prev-change]');
+    const next = content.querySelector('[data-next-change]');
+    const changes = [];
+    let position;
+    function move(step) {
+      const count = changes.length;
+      for (const mark of changes[position] || []) mark.classList.remove('nl-active-change');
+      position = Math.max(0, Math.min(position + step, count - 1));
+      prev.disabled = position === 0;
+      next.disabled = position >= count - 1;
+      content.querySelector('[data-count]').textContent = full.checked
+        ? 'Texto completo'
+        : count
+          ? position + 1 + ' de ' + count
+          : 'Sin diferencias de texto';
+      for (const mark of changes[position] || []) {
+        mark.classList.add('nl-active-change');
+        mark.scrollIntoView({ block: 'nearest' });
+      }
+    }
+    select.onchange = full.onchange = () => {
+      const old = comparisonText(scene.versions[select.value].content);
+      const current = comparisonText(scene.content);
+      before.replaceChildren();
+      now.replaceChildren();
+      changes.length = 0;
+      position = 0;
+      if (full.checked) {
+        before.textContent = old;
+        now.textContent = current;
+      } else {
+        for (const [left, right] of compareWords(old, current)) {
+          if (left === right) {
+            before.append(left);
+            now.append(right);
+            continue;
+          }
+          const marks = [];
+          for (const [column, tag, value] of [
+            [before, 'del', left],
+            [now, 'ins', right],
+          ]) {
+            if (!value) continue;
+            const mark = document.createElement(tag);
+            mark.dataset.difference = '';
+            if (value.trim()) {
+              mark.textContent = value;
+            } else {
+              // Las etiquetas ins y del no admiten nombre accesible. Nombrar el símbolo.
+              const symbol = document.createElement('span');
+              symbol.setAttribute('role', 'img');
+              const chars = Array.from(value);
+              symbol.dataset.spacing = chars
+                .map((c) => (c === '\n' ? '↵' : c === '\t' ? '⇥' : '·'))
+                .join('');
+              const description = chars
+                .map((c) => (c === '\n' ? 'salto de línea' : c === '\t' ? 'tabulación' : 'espacio'))
+                .join(', ');
+              symbol.setAttribute('aria-label', description);
+              symbol.title = description;
+              symbol.textContent = value;
+              mark.append(symbol);
+            }
+            marks.push(mark);
+            column.append(mark);
+          }
+          changes.push(marks);
+        }
+      }
+      const legend = content.querySelector('[data-legend]');
+      legend.hidden = !changes.length;
+      legend.querySelector('span').hidden = !content.querySelector('[data-spacing]');
+      move(0);
+    };
+    prev.onclick = () => move(-1);
+    next.onclick = () => move(1);
     select.onchange();
     content.querySelector('[data-revert]').onclick = () => {
-      restoreVersion(scene, scene.versions[select.value]);
-      dialog.close();
-      app.persist();
-      app.refresh();
+      const version = scene.versions[select.value];
+      const confirmation = panel(
+        'Restaurar versión',
+        `<p>Se reemplazarán el título y el texto de «${escapeHtml(scene.title)}» por la versión
+          «${escapeHtml(version.title)}» del ${new Date(version.date).toLocaleString('es')}.</p>
+         <p>Se conservará una copia del estado actual. Las demás escenas no cambiarán.</p>
+         <div class="nl-actions"><button data-cancel>Cancelar</button>
+           <button data-confirm-restore>Restaurar escena</button></div>`
+      );
+      const cancel = confirmation.querySelector('[data-cancel]');
+      cancel.focus();
+      cancel.onclick = () => confirmation.close();
+      confirmation.querySelector('[data-confirm-restore]').onclick = () => {
+        confirmation.close();
+        restoreVersion(scene, version);
+        dialog.close();
+        app.persist();
+        app.refresh();
+      };
     };
   }
   render();
@@ -185,7 +296,7 @@ function historyPanel(app, scene, host) {
   };
 }
 
-function references(book, host, query = '') {
+function references(app, book, host, query = '') {
   const groups = {
     Personajes: book.characters.map((c) => [
       formatCharacterDisplayName(c),
@@ -198,7 +309,7 @@ function references(book, host, query = '') {
   };
   const dialog = panel(
     'Consulta',
-    `<nav><button data-return>Manuscrito</button>${Object.keys(groups)
+    `<button data-return class="mb-4">← Volver al manuscrito</button><nav>${Object.keys(groups)
       .map((name) => `<button data-tab="${name}">${name}</button>`)
       .join('')}<button data-tab="Diccionario">Diccionario</button></nav><div data-items></div>`,
     host
@@ -212,7 +323,7 @@ function references(book, host, query = '') {
       .forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tab === name)));
     if (name === 'Diccionario') {
       items.innerHTML =
-        '<label>Palabras que el corrector debe omitir, una por línea<textarea rows="7"></textarea></label><button>Guardar diccionario</button>';
+        '<label>Palabras que el corrector debe omitir, una por línea<textarea rows="7" name="dictionary"></textarea></label><button>Guardar diccionario</button>';
       const input = items.querySelector('textarea');
       input.value = dictionary().join('\n');
       items.querySelector('button').onclick = () => {
@@ -222,7 +333,26 @@ function references(book, host, query = '') {
       };
       return;
     }
-    items.innerHTML = '<input aria-label="Filtrar fichas" placeholder="Filtrar fichas"><div></div>';
+    if (!groups[name].length) {
+      const [label, create, list, view, key] = {
+        Personajes: ['personaje', createCharacter, 'characters', 'character', 'characterId'],
+        Lugares: ['lugar', createPlace, 'places', 'place', 'placeId'],
+        Notas: ['nota', createNote, 'notes', 'note', 'noteId'],
+      }[name];
+      items.innerHTML =
+        '<p>Aún no hay ' + name.toLowerCase() + '.</p><button>Crear ' + label + '</button>';
+      items.querySelector('button').onclick = () => {
+        dialog.dispatchEvent(new Event('return-to-editor'));
+        const card = create(view === 'note' ? { title: 'Nueva nota' } : { name: 'Nuevo ' + label });
+        book[list].push(card);
+        app.state[key] = card.id;
+        app.persist();
+        app.setView(view);
+      };
+      return;
+    }
+    items.innerHTML =
+      '<input aria-label="Filtrar fichas" name="cardSearch" placeholder="Filtrar fichas"><div></div>';
     const filter = items.querySelector('input');
     filter.value = query;
     filter.oninput = () => {
@@ -266,8 +396,11 @@ export function bindManuscriptTools(app, book, kind, id, chapterId) {
   button.dataset.consult = '';
   controls.prepend(button);
   button.onmousedown = (e) => e.preventDefault();
-  button.onclick = () => references(book, host);
-  for (const [action, label] of [['note', 'Nueva nota'], ['journal', 'Diario']]) {
+  button.onclick = () => references(app, book, host);
+  for (const [action, label] of [
+    ['note', 'Nueva nota'],
+    ['journal', 'Diario'],
+  ]) {
     const capture = document.createElement('button');
     capture.type = 'button';
     capture.dataset.capture = action;
@@ -304,18 +437,19 @@ export function bindManuscriptTools(app, book, kind, id, chapterId) {
       applyDictionary(e.inputType === 'insertParagraph' ? host : block || host);
     }
     button.textContent = character ? '@' + character.name : 'Consultar';
-    button.onclick = () => references(book, host, character?.name || '');
+    button.onclick = () => references(app, book, host, character?.name || '');
   };
   host.addEventListener('input', consult);
   let disposeLive;
-  let disposed=false;
-  if (['chapter','scene','prologue','epilogue'].includes(kind)) {
-    import('../editor/style-live.js').then(({bindLive})=>{
-      if (!disposed && host.isConnected) disposeLive=bindLive(app,book,controls,kind,id,panel);
+  let disposed = false;
+  if (['chapter', 'scene', 'prologue', 'epilogue'].includes(kind)) {
+    import('../editor/style-live.js').then(({ bindLive }) => {
+      if (!disposed && host.isConnected)
+        disposeLive = bindLive(app, book, controls, kind, id, panel);
     });
   }
   return () => {
-    disposed=true;
+    disposed = true;
     disposeLive?.();
     host.removeEventListener('input', consult);
   };

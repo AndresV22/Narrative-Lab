@@ -30,7 +30,7 @@ export function renderSearchModal(app) {
     <div class="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-sm" data-close-modal>
       <div class="w-full max-w-lg rounded-xl border border-nl-border bg-nl-surface shadow-xl p-4" data-stop role="dialog" aria-modal="true" aria-labelledby="nl-search-title">
         <h2 id="nl-search-title" class="sr-only">Búsqueda global</h2>
-        <input type="search" data-q class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm mb-3" placeholder="Buscar en sinopsis, prólogo, capítulos, escenas, notas, eventos, extras…" autofocus />
+        <input name="nl-q" aria-label="Buscar en el libro" type="search" data-q class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm mb-3" placeholder="Buscar en sinopsis, prólogo, capítulos, escenas, notas, eventos, extras…" autofocus />
         <ul data-results class="max-h-64 overflow-y-auto nl-scroll text-sm space-y-2"></ul>
       </div>
     </div>
@@ -354,7 +354,7 @@ export function showEditorCommentBodyModal(app, opts) {
         <div class="w-full max-w-lg rounded-xl border border-nl-border bg-nl-surface shadow-xl p-4" data-ec-panel role="dialog" aria-modal="true" aria-labelledby="nl-ec-title">
           <h2 id="nl-ec-title" class="text-sm font-semibold text-white mb-2">${escapeHtml(title)}</h2>
           ${hint ? `<p class="text-xs text-nl-muted mb-2">${escapeHtml(hint)}</p>` : ''}
-          <textarea data-ec-ta class="w-full min-h-[120px] bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200 mb-3 nl-scroll" placeholder="Escribe el comentario…"></textarea>
+          <textarea name="nl-ec-ta" aria-label="Comentario" data-ec-ta class="w-full min-h-[120px] bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm text-slate-200 mb-3 nl-scroll" placeholder="Escribe el comentario…"></textarea>
           <div class="flex justify-end gap-2">
             <button type="button" data-ec-cancel class="px-3 py-1.5 rounded-lg border border-nl-border text-sm text-slate-300 hover:bg-nl-raised">Cancelar</button>
             <button type="button" data-ec-ok class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-sm text-white">${escapeHtml(okLabel)}</button>

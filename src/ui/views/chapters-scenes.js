@@ -43,10 +43,10 @@ export function renderChapterOverview(ch) {
       <div class="flex items-start gap-3">
         <button type="button" data-back-ch class="text-sm text-indigo-400 hover:text-indigo-300 shrink-0">← Capítulos</button>
       </div>
-      <input data-ch-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white focus:outline-none focus:border-indigo-500 pb-2" value="${escapeHtml(ch.title)}" />
+      <input name="chapterTitle" aria-label="Título del capítulo" data-ch-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white focus:outline-none focus:border-indigo-500 pb-2" value="${escapeHtml(ch.title)}" />
       <div>
-        <label class="text-xs text-nl-muted">Objetivo del capítulo</label>
-        <textarea data-ch-goal rows="2" class="mt-1 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">${escapeHtml(ch.chapterGoal)}</textarea>
+        <label for="chapter-goal" class="text-xs text-nl-muted">Objetivo del capítulo</label>
+        <textarea id="chapter-goal" name="chapterGoal" data-ch-goal rows="2" class="mt-1 w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm">${escapeHtml(ch.chapterGoal)}</textarea>
       </div>
       <div>
         <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-3">
@@ -93,7 +93,7 @@ export function renderSceneEditor(ch, sc) {
   return `
     <div class="nl-view-editor nl-view-grow gap-3">
       <button type="button" data-back-sc class="text-sm text-indigo-400 w-fit">← ${escapeHtml(ch.title)}</button>
-      <input data-sc-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white focus:outline-none focus:border-indigo-500 pb-2" value="${escapeHtml(sc.title)}" />
+      <input name="sceneTitle" aria-label="Título de escena" data-sc-title class="text-xl font-semibold bg-transparent border-b border-nl-border w-full text-white focus:outline-none focus:border-indigo-500 pb-2" value="${escapeHtml(sc.title)}" />
       ${editorCardWithHost('data-ed-scene class="nl-editor min-h-[280px]"')}
     </div>
   `;
@@ -150,19 +150,19 @@ export function renderActEditor(book, act) {
       </div>
       <div class="p-4 rounded-xl border border-nl-border bg-nl-surface space-y-3">
         <div class="flex flex-wrap justify-between gap-2 items-center">
-          <input data-act-title="${act.id}" class="flex-1 min-w-[160px] bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm text-white font-medium" value="${escapeHtml(act.title)}" placeholder="Título del acto" />
+          <input name="nl-act-title" aria-label="Título del acto" data-act-title="${act.id}" class="flex-1 min-w-[160px] bg-nl-raised border border-nl-border rounded px-3 py-2 text-sm text-white font-medium" value="${escapeHtml(act.title)}" placeholder="Título del acto" />
           <button type="button" data-del-act-editor="${act.id}" class="text-xs text-red-400 hover:text-red-300 px-2">Eliminar acto</button>
         </div>
         <div class="space-y-1">
-          <label class="text-[10px] text-nl-muted uppercase tracking-wider">Descripción del acto</label>
-          <textarea data-act-desc="${act.id}" rows="3" class="w-full text-sm bg-nl-bg border border-nl-border rounded px-3 py-2 text-slate-200" placeholder="Qué ocurre o qué quieres cubrir en este acto…">${escapeHtml(act.description || '')}</textarea>
+          <label for="nl-act-desc" class="text-[10px] text-nl-muted uppercase tracking-wider">Descripción del acto</label>
+          <textarea id="nl-act-desc" data-act-desc="${act.id}" rows="3" class="w-full text-sm bg-nl-bg border border-nl-border rounded px-3 py-2 text-slate-200" placeholder="Qué ocurre o qué quieres cubrir en este acto…">${escapeHtml(act.description || '')}</textarea>
         </div>
         <p class="text-xs text-nl-muted">Capítulos en este acto:</p>
         <div class="flex flex-wrap gap-x-4 gap-y-2">
           ${chapters.map((ch) => {
             const checked = (act.chapterIds || []).includes(ch.id);
             return `<label class="flex items-center gap-2 text-sm text-slate-300 cursor-pointer select-none">
-              <input type="checkbox" data-act-ch="${act.id}" data-ch-id="${ch.id}" ${checked ? 'checked' : ''} class="rounded border-nl-border" />
+              <input name="nl-act-ch" type="checkbox" data-act-ch="${act.id}" data-ch-id="${ch.id}" ${checked ? 'checked' : ''} class="rounded border-nl-border" />
               ${escapeHtml(ch.title)}
             </label>`;
           }).join('')}
