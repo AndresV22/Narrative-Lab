@@ -2,7 +2,7 @@
  * Importar / exportar workspace JSON completo — Narrative Lab
  */
 
-import { validateUniverses, remapPlan, remapUniverse } from './saga.js';
+import { snapshotUniverses, validateUniverses, remapPlan, remapUniverse } from './saga.js';
 import { validateWorkspace, createEmptyAuthorProfile } from './models.js';
 import { membership, schemaFor, syncCatalog, validateSeries } from './series.js';
 import { deepClone, uuid } from '../core/utils.js';
@@ -20,7 +20,7 @@ export const EXPORT_FORMAT_VERSION = 1;
 export function buildExportPayload(workspace) {
   return {
     schemaVersion: schemaFor(workspace.books, workspace.series, workspace.universes),
-    ...(workspace.universes?.length ? { universes: deepClone(workspace.universes) } : {}),
+    ...(workspace.universes?.length ? { universes: snapshotUniverses(workspace) } : {}),
     ...(workspace.series?.length
       ? {
           series: workspace.series.map((s) => {
@@ -111,7 +111,7 @@ export function mergeWorkspaces(base, incoming) {
   return merged(base, incoming, [...books.values()], [...series.values()]);
 }
 function merged(base, incoming, books, series, added = deepClone(incoming.universes || [])) {
-  const universes = validateUniverses([...(base.universes || []), ...added], series, books);
+  const universes = validateUniverses([...snapshotUniverses(base), ...added], series, books);
   if (books.length > 500) throw new Error('La fusión superaría los 500 libros por respaldo.');
   validateSeries(series, books);
   const local = base.authorProfile;

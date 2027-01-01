@@ -500,3 +500,30 @@ dialog.rn-series .field select {
 dialog.rn-series .foot {
   flex-wrap: wrap;
 }
+
+.rn-series.sg-saga {
+  .chart button {
+    max-width: 27%;
+    padding: 10px;
+    min-width: 0;
+  }
+  .chart button span {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .trail button[data-sg='scope'] {
+    padding: 6px 12px;
+    gap: 7px;
+    border-radius: 20px;
+  }
+  .sheet img {
+    max-width: 100%;
+  }
+  .sheet h2 {
+    overflow-wrap: anywhere;
+  }
+  .trail .grow {
+    min-width: 4px;
+  }
+}

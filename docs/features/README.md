@@ -16,6 +16,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Control de spoilers](spoilers/README.md)
 - [Estadísticas y búsqueda de la serie](estadisticas-saga/README.md)
 - [Exportar la serie](exportar-saga/README.md)
+- [Universos compartidos](universos/README.md)
 - [Series y entregas](series/README.md)
 - [Catálogo y evolución](catalogo/README.md)
 - [Línea de tiempo de la serie](cronologia-serie/README.md)

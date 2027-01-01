@@ -7,6 +7,7 @@ import { readerProjection } from '../../domain/saga-reader.js';
 import { limitedView, readerView } from './reader.js';
 import { searchView, statsView } from './insights.js';
 import { documentView } from './documents.js';
+import { universeView } from './universe.js';
 export const sagaPages = {
   plan: ['Plan global', 'route', planView],
   threads: ['Cabos sueltos', 'bookmark', threadsView],
@@ -15,6 +16,7 @@ export const sagaPages = {
   stats: ['Estadísticas', 'chart-simple', statsView],
   documents: ['Exportar', 'file-arrow-down', documentView],
   search: ['Buscar en la serie', 'magnifying-glass', searchView],
+  universe: ['Universo', 'globe', universeView],
 };
 export function renderSaga(ctx, main) {
   const { s, app, state, books, save, go } = ctx;

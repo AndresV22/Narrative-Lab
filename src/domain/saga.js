@@ -286,6 +286,7 @@ export function validateUniverses(list, series, books) {
       for (const r of i.refs) {
         check(works.has(r.work));
         const w = available.get(r.work);
+        if (r.detached === true) continue;
         check(
           r.work.startsWith('series:')
             ? w.catalog.some((e) => e.id === r.entryId && e.kind === i.kind)
@@ -314,4 +315,19 @@ export function remapUniverse(u, books, series) {
     c.to = keys.get(c.to);
   }
   for (const i of u.identities) for (const r of i.refs) r.work = keys.get(r.work);
+}
+
+// Conservar la referencia histórica si desaparece una ficha independiente.
+export function snapshotUniverses(ws) {
+  const list = structuredClone(ws.universes || []);
+  if (!list.length) return list;
+  const books = new Map(ws.books.map((b) => ['book:' + b.id, b]));
+  for (const u of list)
+    for (const identity of u.identities)
+      for (const r of identity.refs) {
+        const book = books.get(r.work);
+        if (book && !book[sourceKinds[identity.kind]]?.some((item) => item.id === r.entryId))
+          r.detached = true;
+      }
+  return list;
 }

@@ -18,6 +18,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Control de spoilers](#control-de-spoilers)
 - [Estadísticas y búsqueda de la serie](#estadísticas-y-búsqueda-de-la-serie)
 - [Exportar la serie](#exportar-la-serie)
+- [Universos compartidos](#universos-compartidos)
 - [Series y entregas](#series-y-entregas)
 - [Catálogo y evolución](#catálogo-y-evolución)
 - [Línea de tiempo de la serie](#línea-de-tiempo-de-la-serie)
@@ -239,6 +240,16 @@ Abre **Exportar** dentro de la serie. Elige **Libro individual** o **Volumen con
 1. Para compartir, elige **Mostrar información hasta**. Solo se incluyen redacciones aprobadas. Para los manuscritos aprueba cada capítulo o escena que quieras incluir. En la cronología comprueba la fecha pública del suceso.
 2. Elige **PDF** o **Word**. Pulsa **Revisar documento** y lee la selección. El diseño final varía según el formato.
 3. Pulsa **Descargar**. Para conservar tus datos editables, usa además **Respaldos JSON**. Esos respaldos son privados.
+
+### Universos compartidos
+
+Abre **Universo → Crear universo** en una serie y ponle nombre. Se incluye la serie actual. En **Vincular obra**, elige otra serie o un libro independiente. Indica si comparten mundo o si la nueva obra deriva de la elegida.
+
+- Selecciona una isla o una obra de la lista para ver sus conexiones. Una línea discontinua indica mundo común y una continua indica una derivación.
+- Con **Conectar fichas** puedes confirmar que dos lugares son el mismo faro. El vínculo mantiene los datos propios de cada obra. Puedes retirarlo con la cruz junto al nombre.
+- En **Desvincular obra**, revisa las conexiones afectadas antes de confirmar. Desvincula un libro independiente antes de añadirlo a una serie. **Eliminar universo** conserva los libros y series.
+
+Puedes cambiar de universo con el selector superior. Guarda la biblioteca completa en JSON para conservar las relaciones entre obras.
 
 ### Series y entregas
 

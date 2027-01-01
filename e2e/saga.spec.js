@@ -213,3 +213,78 @@ test('descargas Word y PDF con revisión y corte', async ({ page: p }) => {
     } else expect(bytes.subarray(0, 4).toString()).toBe('%PDF');
   }
 });
+
+test('universo, derivación, identidad compartida y cancelación', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'universe');
+  await click(p, 'create');
+  await fill(p, 'name', 'Archipiélago de Bruma');
+  await fill(p, 'description', 'Historias de la costa y sus fareros.');
+  await submit(p);
+  await click(p, 'link');
+  await field(p, 'kind').selectOption('spinOffOf');
+  await fill(p, 'note', 'Faro del Estrecho');
+  await submit(p);
+  await click(p, 'identity');
+  await fill(p, 'label', 'Clara Vidal');
+  await submit(p);
+  await expect(p.locator('.sg-saga')).toContainText('Clara Vidal');
+  await shot(p, 'universo');
+  await click(p, 'unlink');
+  await p.keyboard.press('Escape');
+  await expect(p.locator('.chart button')).toHaveCount(2);
+  await click(p, 'unlink');
+  await submit(p);
+  await expect(p.locator('.chart button')).toHaveCount(1);
+  await click(p, 'deleteWorld');
+  await submit(p);
+  await click(p, 'library');
+  await expect(p.locator('[data-volume]')).toHaveCount(4);
+});
+test('cuatro temas, navegación por teclado y manual de saga', async ({ page: p }) => {
+  await setup(p);
+  for (const [i, theme] of ['salvia', 'grafito', 'brasas', 'lino'].entries()) {
+    await p.setViewportSize(i % 2 ? { width: 1032, height: 1376 } : { width: 1376, height: 1032 });
+    await p.getByRole('button', { name: 'Cambiar tema' }).click();
+    await p.click('#theme-picker [data-theme-id=' + theme + ']');
+    for (const k of [
+      'plan',
+      'threads',
+      'review',
+      'spoilers',
+      'stats',
+      'search',
+      'documents',
+      'universe',
+    ]) {
+      await p.locator('[data-nav=series-' + k + ']').press('Enter');
+      await expect(p.locator('.sg-saga h1')).toBeVisible();
+      expect(
+        await p.locator('[data-main]').evaluate((el) => el.scrollWidth - el.clientWidth)
+      ).toBeLessThan(2);
+    }
+  }
+  await nav(p, 'plan');
+  await p.locator('[data-sg=future]').press('Enter');
+  await p.keyboard.press('Tab');
+  await p.keyboard.press('Shift+Tab');
+  await p.keyboard.press('Escape');
+  await expect(p.locator('[data-sg=future]')).toBeFocused();
+  await click(p, 'library');
+  await p.getByRole('button', { name: 'Manual de usuario' }).click();
+  const q = p.getByRole('searchbox', { name: 'Buscar en el manual' });
+  for (const [term, name] of [
+    ['Planear entrega', 'Planificación y continuidad de la saga'],
+    ['aprendizaje', 'Continuidad de la saga'],
+    ['aprobar texto', 'Control de spoilers'],
+    ['brujula', 'Estadísticas y búsqueda de la serie'],
+    ['Volumen conjunto', 'Exportar la serie'],
+    ['Conectar fichas', 'Universos compartidos'],
+  ]) {
+    await q.fill(term);
+    await p.getByRole('button', { name, exact: true }).click();
+    await expect(p.locator('.nl-manual article h1')).toHaveText(name);
+    await p.getByText('← Volver al índice').click();
+    await expect(q).toHaveValue(term);
+  }
+});
