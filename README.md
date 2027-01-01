@@ -2,23 +2,7 @@
 
 Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito completo desde el navegador. Puedes trabajar sin conexión después de la primera carga. Los libros se guardan en este dispositivo. Para llevarlos a otro equipo, descarga un respaldo JSON.
 
-[Ediciones y precios](#ediciones-y-precios) · [Recorrido visual](#recorrido-visual) · [Más herramientas](#más-herramientas) · [Instalación](#requisitos) · [Hoja de ruta](ROADMAP.md) · [Historial de cambios](CHANGELOG.md) · [Licencia](#licencia)
-
-## Ediciones y precios
-
-Rinconcito narrativo funcionará sin suscripción ni cuenta obligatoria. El siguiente modelo comercial está previsto para próximas versiones. La versión 1.9.0 sigue funcionando como hasta ahora, sin compras ni activación.
-
-| Edición | Precio en USD | Qué incluye |
-| --- | ---: | --- |
-| Gratuita | Gratis | Las funciones de la edición gratuita y todas las correcciones y mejoras de esas funciones. |
-| Autor | US$39, pago único | Las funciones adquiridas y todas sus correcciones y mejoras, aunque cambie el número de versión. |
-| Autor Vitalicio | US$99, pago único | Todas las funciones actuales y futuras de Rinconcito narrativo. |
-
-Si ya tienes **Autor**, puedes pasar a **Autor Vitalicio** pagando la diferencia de **US$60**. La licencia de Autor no caduca si prefieres mantenerla.
-
-Por ejemplo, si tu edición incluye el editor, también recibes las mejoras del editor. Si más adelante se publica una herramienta independiente para escribir guiones, Autor Vitalicio la incluye desde su lanzamiento. Antes de iniciar las ventas publicaremos la lista de funciones de cada edición.
-
-En todas las ediciones mantienes el control de tus textos. Puedes trabajar sin conexión, recuperar tus proyectos mediante respaldos JSON y vender tus obras sin pagar regalías a Rinconcito. Los manuscritos se guardan en tu dispositivo. Conserva una copia de seguridad fuera del navegador.
+[Recorrido visual](#recorrido-visual) · [Más herramientas](#más-herramientas) · [Instalación](#requisitos) · [Hoja de ruta](ROADMAP.md) · [Historial de cambios](CHANGELOG.md)
 
 ## Ayuda
 
@@ -161,7 +145,7 @@ npm run build
 npm run preview
 ```
 
-El resultado queda en **`dist/`**. Para despliegues autorizados, `base` está configurado como `./` para que funcione también en subcarpetas.
+El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting estático. `base` está configurado como `./` para que funcione también en subcarpetas.
 
 ## Calidad de código
 
@@ -428,6 +412,4 @@ public/data/templates.json
 
 ## Licencia
 
-© 2027 Andrés Alcaíno. Rinconcito narrativo es software propietario de código cerrado. La [licencia de uso](LICENSE) permite escribir, publicar y comercializar tus obras en cualquier edición. El titular del software conserva los derechos sobre el código propio.
-
-Las copias distribuidas anteriormente conservan los permisos que recibieron, incluidos los de Apache License 2.0 cuando corresponda. Los componentes de terceros se rigen por sus propias licencias.
+Uso libre para tus proyectos personales y educativos.
