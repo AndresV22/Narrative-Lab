@@ -144,6 +144,8 @@ async function approve(p) {
   await field(p, 'target').selectOption({
     label: 'Texto · La señal del faro · El puerto · La luz',
   });
+  await dialog(p).locator('[data-origin] summary').click();
+  await expect(dialog(p).locator('[data-origin] p')).toContainText('brújula');
   await fill(p, 'title', 'La carta de Clara');
   await fill(p, 'text', 'Clara vio una luz en el puerto.');
   await submit(p);
@@ -287,4 +289,69 @@ test('cuatro temas, navegación por teclado y manual de saga', async ({ page: p 
     await p.getByText('← Volver al índice').click();
     await expect(q).toHaveValue(term);
   }
+});
+
+test('ejemplo v9 completo, recarga, exportación compatible y segunda saga independiente', async ({
+  page: p,
+}) => {
+  await p.setViewportSize({ width: 1440, height: 960 });
+  await p.addInitScript(() => localStorage.setItem('nl_theme', 'salvia'));
+  await p.goto('/');
+  const path = 'docs/ejemplo-saga-v9.json';
+  const original = JSON.parse(await readFile(path, 'utf8'));
+  async function upload() {
+    const choose = p.waitForEvent('filechooser');
+    await p.click('[data-act=import-ws]');
+    await (await choose).setFiles(path);
+  }
+  async function download(selector) {
+    const file = p.waitForEvent('download');
+    await p.click(selector);
+    return JSON.parse(await readFile(await (await file).path(), 'utf8'));
+  }
+  await upload();
+  await p.click('[data-imp=merge]');
+  await expect(p.locator('[data-volume]')).toHaveCount(5);
+  await p.reload();
+  const first = await download('[data-act=export-ws]');
+  for (const k of ['series', 'books', 'universes']) expect(first[k]).toEqual(original[k]);
+  await click(p, 'series:0');
+  for (const k of [
+    'plan',
+    'threads',
+    'review',
+    'spoilers',
+    'stats',
+    'search',
+    'documents',
+    'universe',
+  ]) {
+    await nav(p, k);
+    if (k === 'search') await p.locator('.sg-saga [name=query]').fill('brujula');
+    if (k === 'documents') await p.locator('.sg-saga [name=doc]').selectOption('bible');
+    await shot(p, 'ejemplo-' + k);
+  }
+  await nav(p, 'review');
+  await expect(p.locator('.choices button')).toHaveCount(2);
+  await nav(p, 'stats');
+  await expect(p.locator('.metrics')).toContainText('1 h 00 min');
+  await nav(p, 'backup');
+  await click(p, 'legacy');
+  const legacy = await download('dialog[open] button[type=submit]');
+  expect(legacy.schemaVersion).toBe(8);
+  expect(legacy.series[0].saga).toBeUndefined();
+  expect(legacy.books).toEqual(original.books.slice(0, 3));
+  await click(p, 'library');
+  await upload();
+  await expect(p.locator('[data-imp=replace]')).toBeDisabled();
+  await p.click('[data-imp=merge-new]');
+  await expect(p.locator('[data-volume]')).toHaveCount(10);
+  const second = await download('[data-act=export-ws]');
+  expect(second.universes[1].works[0].id).toBe(second.series[2].id);
+  expect(second.universes[1].works[2].id).toBe(second.books[9].id);
+  await click(p, 'series:2');
+  await nav(p, 'spoilers');
+  await click(p, 'cut:0');
+  await expect(p.locator('.sg-saga')).toContainText('Aprendiz en Puerto Gris');
+  await expect(p.locator('.sg-saga')).not.toContainText('guardiana del código');
 });

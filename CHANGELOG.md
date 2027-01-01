@@ -4,6 +4,12 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
 ## Sin publicar
 
+- Plan global con entregas futuras, objetivos, arcos, revelaciones y seguimiento de cabos sueltos.
+
+- Revisión de continuidad entre libros con evidencias y excepciones intencionadas. Versiones para lectores por orden de publicación.
+
+- Estadísticas y búsqueda transversal, documentos PDF y Word y universos compartidos entre obras independientes y series.
+
 - Respaldo de planificación y universos en esquema 9, con copias compatibles en 7 y 8.
 
 - Cronología maestra con sucesos simultáneos, filtros, orden narrativo y equivalencias de calendarios ficticios.
