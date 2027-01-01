@@ -60,6 +60,65 @@ it('reactiva la excepción si cambia la edad declarada', () => {
   plan.facts[0].value = '28';
   expect(review().issues[0].exception).toBeUndefined();
 });
+it.each([
+  ['state', 'state'],
+  ['rule', 'action'],
+  ['heldBy', 'heldBy'],
+  ['relation', 'relation'],
+])('descarta coincidencias, fechas imprecisas y horas separadas en %s', (left, right) => {
+  const { review, add, plan } = sample();
+  add(left, 'a');
+  add(right, 'a');
+  expect(review().issues).toHaveLength(0);
+  const [first, second] = plan.facts;
+  second.value = 'b';
+  second.time = '21:01';
+  expect(review().issues).toHaveLength(0);
+  first.endTime = '21:30';
+  expect(review().issues.map((x) => x.ruleId)).toEqual([left]);
+  for (const precision of ['approximate', 'unknown']) {
+    first.precision = precision;
+    expect(review()).toEqual({ issues: [], unknown: [first] });
+  }
+});
+
+it('mide el trayecto entre días desde el fin de la estancia y acepta el mínimo exacto', () => {
+  const { review, add, plan } = sample();
+  add('location', 'a', '22:30');
+  add('location', 'b', '00:59');
+  plan.facts[0].endTime = '23:00';
+  Object.assign(plan.facts[1], { date: '13/10/1986', min: '120' });
+  expect(review().issues.map((x) => x.ruleId)).toEqual(['location']);
+  plan.facts[1].time = '01:00';
+  expect(review().issues).toHaveLength(0);
+});
+
+it('cambia la edad el día del cumpleaños y distingue una fecha anterior al nacimiento', () => {
+  const { review, add, plan } = sample();
+  add('age', '23');
+  const fact = plan.facts[0];
+  fact.date = '07/03/1986';
+  expect(review().issues).toHaveLength(0);
+  fact.date = '08/03/1986';
+  expect(review().issues[0].pair[0].detail).toContain('24 años');
+  fact.value = '24';
+  expect(review().issues).toHaveLength(0);
+  fact.date = '07/03/1962';
+  expect(review().issues[0].pair[0].detail).toContain('Antes de nacer');
+});
+
+it('distingue el aprendizaje simultáneo del uso sin aprendizaje conocido', () => {
+  const { review, add, plan } = sample();
+  add('use', 'r');
+  expect(review().unknown).toMatchObject([
+    { id: plan.facts[0].id, predicate: 'use', originalValue: 'r', value: 'La clave' },
+  ]);
+  add('learn', 'r');
+  expect(review()).toEqual({ issues: [], unknown: [] });
+  plan.facts[1].time = '21:01';
+  expect(review().issues.map((x) => x.ruleId)).toEqual(['use']);
+});
+
 it('compara conocimiento con el primer aprendizaje y excluye aproximaciones', () => {
   const { review, add, plan } = sample();
   add('learn', 'r');

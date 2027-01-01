@@ -311,6 +311,169 @@ async function download(p, selector) {
   return readFile(await (await file).path());
 }
 
+test('los cuatro respaldos conservan íntegros los datos de su alcance al reimportar', async ({
+  page: p,
+  browser,
+}) => {
+  const original = JSON.parse(await readFile(examplePath, 'utf8'));
+  await example(p);
+  const complete = await download(p, '[data-act=export-ws]');
+  await click(p, 'series:0');
+  await nav(p, 'backup');
+  const exportFile = async (action) => {
+    await click(p, action);
+    return download(p, 'dialog[open] button[type=submit]');
+  };
+  const series = await exportFile('export');
+  const legacy = await exportFile('legacy');
+  await p.check('[name=scope][value="1"]');
+  const book = await exportFile('export');
+  const first = original.series[0];
+  const old = structuredClone(first);
+  delete old.saga;
+  const single = structuredClone(original.books[0]);
+  delete single.characters[0].occupation;
+  single.notes.push({
+    id: expect.any(String),
+    title: 'Datos adicionales de la entrega',
+    content: 'Clara Vidal<br>Ocupación · Cartógrafa',
+  });
+  for (const [buffer, schema, books, sagas, universes] of [
+    [complete, 9, original.books, original.series, original.universes],
+    [series, 9, original.books.slice(0, 3), [first], undefined],
+    [legacy, 8, original.books.slice(0, 3), [old], undefined],
+    [book, 7, [single], undefined, undefined],
+  ]) {
+    const data = JSON.parse(buffer);
+    expect(data.schemaVersion).toBe(schema);
+    expect(data.books).toEqual(books);
+    expect(data.series).toEqual(sagas);
+    expect(data.universes).toEqual(universes);
+    const other = await browser.newPage();
+    try {
+      await other.goto(p.url());
+      await upload(other, { name: 'copia.json', mimeType: 'application/json', buffer });
+      await other.click('[data-imp=merge]');
+      await expect(other.locator('[data-volume]')).toHaveCount(books.length);
+      await other.reload();
+      const result = JSON.parse(await download(other, '[data-act=export-ws]'));
+      expect(result).toEqual({ ...data, exportedAt: expect.any(String) });
+    } finally {
+      await other.close();
+    }
+  }
+});
+
+for (const reuse of [false, true]) {
+  test(
+    'convertir, resolver, separar y conservar el libro ' + (reuse ? 'existente' : 'nuevo'),
+    async ({ page: p }) => {
+      const original = JSON.parse(await readFile(examplePath, 'utf8'));
+      const plan = original.series[0].saga;
+      const snapshot = async () => {
+        await expect(p.locator('[data-save-status]')).toHaveAttribute('data-state', 'saved');
+        await p.reload();
+        return JSON.parse(await download(p, '[data-act=export-ws]'));
+      };
+      await example(p);
+      await click(p, 'series:0');
+      if (reuse) {
+        await nav(p, 'universe');
+        await click(p, 'work:2');
+        await click(p, 'unlink');
+        await submit(p);
+      }
+      await nav(p, 'plan');
+      await click(p, 'goal:3');
+      await click(p, 'convert');
+      if (reuse) await field(p, 'source').selectOption(original.books[4].id);
+      await submit(p);
+      const converted = await snapshot();
+      const book = converted.books.at(-1);
+      expect(converted.books).toHaveLength(reuse ? 5 : 6);
+      expect(converted.books.slice(0, 5)).toEqual(original.books);
+      expect(book.name).toBe(reuse ? 'Un verano en Bruma' : 'El último puerto');
+      plan.slots[3].bookId = book.id;
+      expect(converted.series[0].saga).toEqual(plan);
+      for (const order of Object.values(converted.series[0].orders))
+        expect(order.at(-1)).toBe(book.id);
+      await click(p, 'series:0');
+      await nav(p, 'threads');
+      await p.locator('[name=status]').selectOption('resolved');
+      await expect(field(p, 'at').locator('option:checked')).toHaveText(book.name);
+      await fill(p, 'text', 'Clara encontró la aguja.');
+      await submit(p);
+      await nav(p, 'books');
+      await click(p, 'more:3');
+      await click(p, 'detach');
+      await submit(p);
+      const separated = await snapshot();
+      const saga = separated.series[0].saga;
+      expect(separated.books).toEqual(converted.books);
+      expect(saga.slots[3]).toMatchObject({
+        bookId: null,
+        workingTitle: book.name,
+        objective: plan.slots[3].objective,
+      });
+      expect(saga.threads[0]).toMatchObject({
+        status: 'active',
+        history: [{ at: { slotId: 'p3' }, text: 'Clara encontró la aguja.' }],
+      });
+      expect(saga.threads[0].resolution).toBeUndefined();
+      await click(p, 'series:0');
+      await nav(p, 'settings');
+      await click(p, 'delete');
+      await submit(p);
+      const remaining = await snapshot();
+      expect(remaining.books).toEqual(converted.books);
+      expect(remaining.series).toEqual([original.series[1]]);
+      expect(remaining.universes[0].connections).toEqual([]);
+      expect(remaining.universes[0].identities).toEqual([]);
+    }
+  );
+}
+
+test('las tres lecturas filtran también los selectores y las herramientas privadas', async ({
+  page: p,
+}) => {
+  await example(p);
+  await click(p, 'series:0');
+  const pages = await p
+    .locator('[data-nav^=series-]')
+    .evaluateAll((els) => els.map((el) => el.dataset.nav.slice(7)));
+  expect(pages).toContain('backup');
+  for (const i of [2, 0, 1]) {
+    await nav(p, 'spoilers');
+    await click(p, 'cut:' + i);
+    const root = p.locator('.sg-saga');
+    await expect(root).toContainText(i ? 'guardiana del código' : 'Aprendiz en Puerto Gris');
+    for (const page of pages) {
+      await nav(p, page);
+      await expect(root.locator('[data-sg=scope]').first()).toContainText(
+        'Hasta el libro ' + (i + 1)
+      );
+      if (!['plan', 'threads', 'spoilers', 'stats', 'search', 'documents'].includes(page))
+        await expect(root).toContainText('Solo en vista de autor');
+      if (page === 'stats')
+        await expect(root.locator('.metrics h2').first()).toHaveText(String([7, 14, 19][i]));
+      if (page === 'search') {
+        await expect(root.locator('[data-row]')).toHaveCount([6, 9, 12][i]);
+        await root.locator('[name=query]').fill('tinta roja');
+        await expect(root.locator('[data-row]')).toHaveCount(0);
+      }
+      if (page === 'documents')
+        await expect(root.locator('[name=doc]')).not.toContainText('Informe');
+      const text = await root.textContent();
+      expect(text).not.toMatch(
+        /tinta roja|giró hacia el norte|El último puerto|La clave de los fareros/i
+      );
+      if (i < 2) expect(text).not.toMatch(/El juramento|Antes de la niebla|Tomás/);
+      if (!i) expect(text).not.toMatch(/guardiana|Cartas a la deriva|La carta cerrada/);
+      else expect(text).not.toContain('Aprendiz en Puerto Gris');
+    }
+  }
+});
+
 test('el mapa con tres obras se ajusta al espacio disponible al ampliar la vista', async ({
   page: p,
 }) => {
@@ -425,8 +588,29 @@ test('ejemplo v9 completo, recarga, exportación compatible y segunda saga indep
   await p.click('[data-imp=merge-new]');
   await expect(p.locator('[data-volume]')).toHaveCount(10);
   const second = JSON.parse(await download(p, '[data-act=export-ws]'));
-  expect(second.universes[1].works[0].id).toBe(second.series[2].id);
-  expect(second.universes[1].works[2].id).toBe(second.books[9].id);
+  const keys = ['books', 'series', 'universes'];
+  const ids = new Map();
+  const used = new Set(keys.flatMap((k) => original[k].map((row) => row.id)));
+  for (const key of keys) {
+    const n = original[key].length;
+    expect(second[key]).toHaveLength(2 * n);
+    expect(second[key].slice(0, n)).toEqual(original[key]);
+    for (const [i, copy] of second[key].slice(n).entries()) {
+      expect(used.has(copy.id)).toBe(false);
+      used.add(copy.id);
+      ids.set(original[key][i].id, copy.id);
+    }
+  }
+  // Una referencia antigua pasaría inadvertida si solo normalizáramos los ids de la copia.
+  for (const key of keys) {
+    const expected = JSON.stringify(original[key], (_, value) => {
+      if (typeof value !== 'string') return value;
+      const ref = /^(book|series):(.+)$/.exec(value);
+      if (ref) return ref[1] + ':' + ids.get(ref[2]);
+      return ids.get(value) ?? value;
+    });
+    expect(second[key].slice(original[key].length)).toEqual(JSON.parse(expected));
+  }
   await click(p, 'series:2');
   await nav(p, 'spoilers');
   await click(p, 'cut:0');

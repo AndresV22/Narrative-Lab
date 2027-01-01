@@ -12,6 +12,25 @@ Usa exclusivamente [la biblioteca ficticia de esta etapa](ejemplo-saga-v9.json).
 
 Realiza los casos 1 a 7 antes de alterar los datos de referencia. Al terminar cada caso con un límite activo, vuelve a **Control de spoilers → Vista de autor**.
 
+## Retest breve de las correcciones
+
+Con el ejemplo recién importado en A, comprueba estos puntos antes de editar textos o cambiar el orden. Si solo revisas las correcciones, basta con este bloque.
+
+1. **PDF de la serie.** En Las islas del eco → Exportar, descarga los documentos de la tabla. Cuenta las páginas, incluidas las que pudieran estar en blanco. Todas deben tener contenido. Comprueba que la numeración avanza de uno en uno y que la primera y la última sección coinciden con la vista previa.
+
+   | Selección | Autor | Hasta libro 1 | Hasta libro 2 | Hasta libro 3 |
+   |---|---:|---:|---:|---:|
+   | Libro individual, por cada entrega disponible | 1 | 1 | 1 | 1 |
+   | Volumen conjunto | 6 | 1 | 2 | 3 |
+   | Biblia de la serie | 11 | 5 | 7 | 9 |
+   | Cronología | 3 | 1 | 2 | 3 |
+   | Informe de continuidad | 3 | Oculto | Oculto | Oculto |
+
+2. **Word y propiedades.** Abre en Word la biblia limitada al libro 1 y el volumen de autor. Las secciones deben comenzar en la página siguiente sin forzar impares. El número de páginas puede depender del programa y de las fuentes. En PDF y Word verifica que los documentos limitados indiquen el límite en el título y omitan el nombre de la autora, el título privado de la serie y «tinta roja». El volumen de autor debe identificar a Eva Isla y conservar las tres primeras frases en negrita.
+3. **Publicación de un libro.** En vista de autor, abre una entrega editable y añade un segundo capítulo breve. En **Publicación → Capítulos y escenas**, activa **Comenzar en página derecha**. Comprueba que allí sí se respeta el inicio en página impar. Usa un perfil aparte si vas a continuar con el ejemplo original.
+4. **Mapa con datos.** En Universo, abre Archipiélago de Bruma con sus tres islas. Repite a 1022 × 664, 1032 × 1376 y 1376 × 1032, con zoom de Chrome al 100 %, 125 % y 150 %. Las tres islas deben caber sin desplazamiento horizontal, con botones separados. Elige cada una con el teclado y comprueba las conexiones en la ficha. Contrasta con la lista de obras y prueba los cuatro temas.
+5. **Dispositivos.** Cuando estén disponibles, repite el mapa y la revisión de documentos en Windows y en una tableta grande real. En la tableta cambia la orientación, selecciona las islas con el dedo y abre y cierra el teclado virtual al editar una idea. Indica por separado los resultados de cada equipo.
+
 ## Recorrido con los datos originales
 
 1. **Plan global.** Abre Las islas del eco. Verifica la trama, las tres portadas y la tarjeta discontinua de El último puerto. Abre los dos arcos, comprueba sus cuatro hitos y cancela. En Revelaciones debe aparecer La clave de los fareros. Pulsa Planear entrega, escribe un título, pulsa Esc y recarga. Siguen existiendo cinco libros y una sola idea.
