@@ -2,12 +2,14 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0)
+## [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0) — 2027-01-01
 
 - Pestañas para alternar entre textos y fichas de un libro y retomar la escritura.
 - Vista dividida para consultar capítulos, escenas, fichas y notas junto al manuscrito.
 - Distribución personalizable con navegación a izquierda o derecha, paneles ajustables y opción de restablecer.
 - Recorrido opcional de primeros pasos en la biblioteca y dentro del libro.
+- El fondo de Inicio deja visibles los botones de la barra durante el recorrido. El de Escritura permanece detrás del papel hasta el final del texto en ambas vistas.
+- Las páginas se reajustan al cambiar los márgenes aunque el foco siga en la barra, sin perder la selección al pasar al zoom.
 - Fondos según el tema con Patio de luz para Lino, Chimenea para Brasas, Biblioteca para Grafito y Bosque para Salvia. Se conservan los fondos que ya habías elegido.
 - Primera etapa del rediseño editorial. Cuatro temas revisados, fondos locales con vista previa, colecciones, favoritos e inicio por libro.
 - Nuevo logo de libro, pluma y estrella para la aplicación instalada. La cabecera y la pestaña del navegador adaptan sus colores al tema elegido.
@@ -17,7 +19,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 - El gráfico de palabras dibuja el anillo completo cuando una sola obra reúne el 100 % y adapta la leyenda al espacio disponible.
 - Corregida la carga de los fondos incluidos en la versión compilada.
 - Navegación plegable con accesos fijados, búsqueda con ejemplos y coincidencias resaltadas, fichas de personajes por secciones y ayudas para empezar.
-- Al recorrer la Escaleta con el teclado, la columna Acciones deja a la vista el campo seleccionado.
+- La Escaleta muestra «Palabras» completa al abrir y ordenar las columnas predeterminadas. Al recorrerla con el teclado, Acciones deja a la vista el campo seleccionado.
 - Escaleta adaptable, mapa con encuadre más cercano, contexto para las puntuaciones y comparación de versiones guiada. Pasos para preparar una publicación.
 - Barra del editor en filas con grupos de herramientas y cuatro categorías en ventanas estrechas. Paneles adaptables para conservar espacio al escribir. Las preferencias visuales se guardan fuera del JSON.
 
