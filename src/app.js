@@ -1204,6 +1204,10 @@ export class App {
     const previousWorkspace = this.workspace;
     const trash = this.workspace.trash;
     if (mode === 'replace') {
+      if (this.workspace.series?.some(s=>s.members.some(m=>m.protected))) {
+        alert('Desprotege primero las entregas para reemplazar la biblioteca.');
+        return;
+      }
       const okReplace = await showConfirmModal(this, {
         title: 'Reemplazar workspace',
         message: '¿Reemplazar todos los datos del workspace actual? Esta acción no se puede deshacer.',

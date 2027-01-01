@@ -35,7 +35,14 @@ it('mantiene separados homónimos hasta confirmar y nunca cambia un libro proteg
   withdraw(s, e.rows[1].link);
   expect(index().byId.get(a.id).rows).toHaveLength(2);
   expect(ws.books[1].characters).toHaveLength(1);
-  expect(parseAndValidate(JSON.parse(serializeWorkspace(ws))).ok).toBe(true);
+  const saved = parseAndValidate(JSON.parse(serializeWorkspace(ws))).workspace;
+  const copy = saved.series[0];
+  const restored = catalogIndex(copy, syncCatalog(copy, saved.books));
+  const prior = reuse(copy, restored, restored.byId.get(a.id), saved.books[1]);
+  expect(prior.age).toBe('22');
+  expect(saved.books[1].characters).toHaveLength(1);
+  expect(copy.excludedRefs).toEqual([]);
+  expect(parseAndValidate(JSON.parse(serializeWorkspace(saved))).ok).toBe(true);
 });
 it('recuerda la decisión de no fusionar y rechaza destinos con ficha previa', () => {
   const { s, index, ws } = setup();

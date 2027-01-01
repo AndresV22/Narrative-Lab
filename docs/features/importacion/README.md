@@ -6,7 +6,7 @@ Primero exporta tu biblioteca actual, incluso si vas a fusionar. Vuelve a **Bibl
 
 - **Fusionar (nuevos ids si hay conflicto)** conserva los libros locales y agrega los importados. Si uno coincide, crea otra copia. Elige esta opción si quieres comparar dos versiones sin perder ninguna.
 - **Fusionar (por id)** conserva los libros que solo estaban en tu biblioteca, añade los nuevos y sustituye íntegramente cada libro coincidente por el del archivo. No combina párrafos ni decide cuál versión es más reciente.
-- **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo.
+- **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo. Para evitar perder una entrega protegida, esta opción queda desactivada mientras haya alguna en la biblioteca.
 
 **Atención al perfil.** Al fusionar, se conserva tu perfil si ya lo configuraste. Si está vacío, se carga el del respaldo. La papelera local se mantiene aparte.
 

@@ -1,5 +1,6 @@
 import { deepClone, uuid } from '../core/utils.js';
 import { safePicture } from './story-records.js';
+import { ensureCalendars } from './series-time.js';
 import { validCalendar } from './story-calendar.js';
 import { formatCharacterDisplayName } from './character-display.js';
 
@@ -143,6 +144,8 @@ export function validateSeries(list, books) {
         )
     );
     for (const e of s.catalog) {
+      check(e.sources === undefined || Array.isArray(e.sources));
+      check(Number.isSafeInteger(e.revision) && e.revision >= 0);
       check(
         Object.hasOwn(kinds, e.kind) &&
           e.common &&
@@ -169,7 +172,10 @@ export function validateSeries(list, books) {
           Array.isArray(l.localFields),
         'Vínculo de catálogo inválido'
       );
-    for (const r of s.excludedRefs) check(available.delete(key(r)), 'Participación inválida');
+    for (const r of s.excludedRefs) {
+      check(available.delete(key(r)), 'Participación inválida');
+      if (r.entryId) check(entries.get(r.entryId)?.kind === r.kind);
+    }
     for (const id of ids(s.narrativeOrder))
       check(entries.get(id)?.kind === 'event', 'Suceso desconocido');
     const calendarIds = ids(s.calendars.map((c) => c.id));
@@ -189,6 +195,11 @@ export function validateSeries(list, books) {
 // Las copias locales siguen completas, incluso tras separar la última participación.
 export function syncCatalog(s, books) {
   const map = records(s, books);
+  const members = new Set(s.members.map((m) => m.bookId));
+  ensureCalendars(
+    s,
+    books.filter((b) => members.has(b.id))
+  );
   const claimed = new Set();
   s.links = s.links.filter((l) => map.has(key(l.local)));
   s.excludedRefs = s.excludedRefs.filter((r) => map.has(key(r)));
@@ -245,7 +256,8 @@ export function schemaFor(books, series) {
     books.some(
       (b) =>
         b.characters?.some((c) => localCharacter.some((k) => k in c)) ||
-        b.events?.some((e) => localEvent.some((k) => k in e))
+        b.events?.some((e) => localEvent.some((k) => k in e)) ||
+        b.snapshots?.some((s) => s.payload && schemaFor([s.payload]) === 8)
     )
     ? 8
     : 7;
@@ -254,9 +266,31 @@ export function seriesBackup(ws, s) {
   const members = new Set(s.members.map((m) => m.bookId));
   return { schemaVersion: 8, books: ws.books.filter((b) => members.has(b.id)), series: [s] };
 }
-export function bookBackup(book) {
-  const copy = deepClone(book),
-    notes = [];
+const extraNames = {
+  occupation: 'Ocupación',
+  residenceLabel: 'Residencia',
+  residencePlaceId: 'Lugar de residencia',
+  lifeStatus: 'Situación',
+  precision: 'Precisión',
+  calendarId: 'Calendario',
+  characterIds: 'Personajes',
+  placeIds: 'Lugares',
+};
+function compatibleNotes(copy) {
+  const notes = [];
+  for (const snapshot of copy.snapshots || []) compatibleNotes(snapshot.payload);
+  const place = (id) => copy.places.find((p) => p.id === id)?.name || id;
+  const character = (id) => {
+    const person = copy.characters.find((c) => c.id === id);
+    return person ? label('character', person) : id;
+  };
+  const format = {
+    precision: (v) =>
+      ({ exact: 'Exacta', approximate: 'Aproximada', unknown: 'Desconocida' })[v] || v,
+    residencePlaceId: place,
+    placeIds: (ids) => ids.map(place).join(', '),
+    characterIds: (ids) => ids.map(character).join(', '),
+  };
   for (const [items, keys, kind] of [
     [copy.characters, localCharacter, 'character'],
     [copy.events, localEvent, 'event'],
@@ -264,7 +298,8 @@ export function bookBackup(book) {
     for (const item of items) {
       const lines = [];
       for (const k of keys) {
-        if (item[k]?.length) lines.push(k + ' · ' + String(item[k]));
+        if (item[k]?.length)
+          lines.push(extraNames[k] + ' · ' + (format[k] ? format[k](item[k]) : item[k]));
         delete item[k];
       }
       if (lines.length) notes.push(label(kind, item) + '\n' + lines.join('\n'));
@@ -280,5 +315,9 @@ export function bookBackup(book) {
         .replaceAll('<', '&lt;')
         .replaceAll('\n', '<br>'),
     });
+}
+export function bookBackup(book) {
+  const copy = deepClone(book);
+  compatibleNotes(copy);
   return { schemaVersion: 7, books: [copy] };
 }

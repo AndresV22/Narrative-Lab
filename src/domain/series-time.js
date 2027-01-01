@@ -69,8 +69,8 @@ export function timeline(s, index, books, filter = {}) {
       [b, a],
     ])
       if (x.kind === 'event') {
-        if (!related.has(x)) related.set(x, new Set());
-        related.get(x).add(y.id);
+        if (!related.has(x)) related.set(x, new Map());
+        related.get(x).set(y.id, y);
       }
   }
   const rows = [];
@@ -92,6 +92,7 @@ export function timeline(s, index, books, filter = {}) {
       calendars.get(source?.book.id) || s.calendars.find((c) => c.id === e.calendarId);
     rows.push({
       entry: e,
+      related: refs ? [...refs.values()] : [],
       ev,
       calendar,
       source,

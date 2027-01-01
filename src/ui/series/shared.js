@@ -34,7 +34,7 @@ export function cover(b, i = 0, c = '') {
   return `<div class="cover ${c}" style="--cloth:${cloth[i % 4]}">${safePicture(b.coverImageDataUrl) ? `<img class="custom" alt="" src="${esc(b.coverImageDataUrl)}">` : art(i) + `<div>${esc(b.name)}<span>${esc(b.author)}</span></div>`}</div>`;
 }
 export function hero(s, buttons, library = false) {
-  return `<div class="hero">${safePicture(s.coverImageDataUrl) ? `<img class="art custom" alt="" src="${esc(s.coverImageDataUrl)}">` : art(0, true)}<div class="eyebrow">${library ? 'Serie · ' + s.members.length + ' entregas' : esc([s.category || 'Serie', s.status].join(' · '))}</div><h1>${esc(s.name)}</h1><p>${esc(library ? s.author : s.description || s.author)}</p><div class="row">${buttons}</div></div>`;
+  return `<div class="hero">${safePicture(s.coverImageDataUrl) ? `<img class="art custom" alt="" src="${esc(s.coverImageDataUrl)}">` : art(0, true)}<div class="eyebrow">${library ? 'Serie · ' + s.members.length + (s.members.length === 1 ? ' entrega' : ' entregas') : esc([s.category || 'Serie', s.status].join(' · '))}</div><h1>${esc(s.name)}</h1><p>${esc(library ? s.author : s.description || s.author)}</p><div class="row">${buttons}</div></div>`;
 }
 export function dialog(t, body, cta, save) {
   const d = document.createElement('dialog');

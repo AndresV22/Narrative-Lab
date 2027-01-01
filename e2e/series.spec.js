@@ -139,6 +139,8 @@ test('catálogo, homónimos, cambios locales y comunes, mapa y persistencia', as
   await expect(p.locator('thead .cover')).toHaveCount(2);
   await expect(p.locator('thead select')).toHaveCount(2);
   await p.screenshot({ path: info.outputPath('evolucion.png') });
+  await p.selectOption('[name=left]', '1');
+  await expect(p.locator('[name=right]')).toHaveValue('0');
   await click(p, 'shared:0');
   await p.fill('dialog[open] [name=birthPlace]', 'El faro');
   await p.check('dialog[open] [name=target][value="1"]');
@@ -172,6 +174,9 @@ test('línea de tiempo, filtros, simultaneidad y orden narrativo', async ({ page
   await p.locator('dialog [name=placeRefs]').first().check();
   await submit(p);
   await expect(p.locator('.event')).toHaveCount(4);
+  await expect(p.locator('.event').filter({ hasText: 'Ivo recibe' })).toContainText(
+    'Faro del Estrecho'
+  );
   await p.screenshot({ path: info.outputPath('tiempo.png') });
   await click(p, 'sim:1');
   await expect(p.locator('dialog[open] .panel')).toHaveCount(2);
@@ -189,4 +194,110 @@ test('línea de tiempo, filtros, simultaneidad y orden narrativo', async ({ page
   await nav(p, 'timeline');
   await click(p, 'mode:narrative');
   await expect(p.locator('.event h3').first()).toHaveText('Llega la primera carta');
+});
+test('importa la serie en limpio y conserva ambas copias ante un conflicto', async ({
+  page: p,
+  browser,
+}) => {
+  await setup(p);
+  await click(p, 'lock:0');
+  await submit(p);
+  await nav(p, 'backup');
+  await click(p, 'export');
+  const backup = await download(p);
+  const fresh = await browser.newPage();
+  try {
+    await fresh.goto(p.url());
+    const upload = async () => {
+      const chooser = fresh.waitForEvent('filechooser');
+      await fresh.click('[data-act=import-ws]');
+      await (
+        await chooser
+      ).setFiles({
+        name: 'serie.json',
+        mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify(backup)),
+      });
+    };
+    await upload();
+    await fresh.click('[data-imp=merge]');
+    await click(fresh, 'series:0');
+    await nav(fresh, 'backup');
+    await click(fresh, 'export');
+    const restored = await download(fresh);
+    expect(restored.books).toEqual(backup.books);
+    expect(restored.series).toEqual(backup.series);
+    await click(fresh, 'library');
+    await upload();
+    await expect(fresh.locator('[data-imp=merge]')).toBeDisabled();
+    await expect(fresh.locator('[data-imp=replace]')).toBeDisabled();
+    await fresh.click('[data-imp=merge-new]');
+    await expect(fresh.locator('[data-volume]')).toHaveCount(6);
+    await click(fresh, 'series:1');
+    await nav(fresh, 'backup');
+    await click(fresh, 'export');
+    const copy = await download(fresh);
+    expect(copy.series[0].id).not.toBe(backup.series[0].id);
+    expect(copy.series[0].orders.publication).toEqual(copy.books.map((b) => b.id));
+    expect(copy.books.map((b) => b.name)).toEqual(books.map((b) => b.name));
+    expect(copy.series[0].members[0].protected).toBe(true);
+    expect(copy.books.some((b) => books.some((x) => x.id === b.id))).toBe(false);
+  } finally {
+    await fresh.close();
+  }
+});
+test('serie con teclado, temas, tableta grande y búsqueda del manual', async ({
+  page: p,
+}, info) => {
+  await setup(p);
+  for (const [i, theme] of ['salvia', 'grafito', 'brasas', 'lino'].entries()) {
+    await p.setViewportSize(i % 2 ? { width: 1032, height: 1376 } : { width: 1376, height: 1032 });
+    await p.getByRole('button', { name: 'Cambiar tema' }).click();
+    await p.click('#theme-picker [data-theme-id=' + theme + ']');
+    await p.locator('[data-nav=series-home]').focus();
+    await p.keyboard.press('Enter');
+    await expect(p.locator('.rn-page .book')).toHaveCount(3);
+    await expect
+      .poll(() => p.locator('.rn-page .hero img').evaluate((el) => el.naturalWidth))
+      .toBeGreaterThan(0);
+    expect(
+      await p.locator('[data-main]').evaluate((el) => el.scrollWidth - el.clientWidth)
+    ).toBeLessThan(2);
+    await p.screenshot({ path: info.outputPath(theme + '.png') });
+  }
+  await click(p, 'library');
+  await p.getByRole('button', { name: 'Manual de usuario' }).click();
+  await p.getByRole('searchbox', { name: 'Buscar en el manual' }).fill('equivalencia');
+  await p.getByRole('button', { name: 'Línea de tiempo de la serie' }).click();
+  await expect(p.locator('.nl-manual article')).toContainText('Bruma');
+});
+test('convertir desde lista, crear una precuela y restaurar una versión sin desvincular el libro', async ({
+  page: p,
+}) => {
+  const prior = { ...books[0], id: 'anterior', name: 'El faro antiguo' };
+  await importBooks(p, [
+    { ...books[0], snapshots: [{ id: 'snap', label: 'Anterior', payload: prior }] },
+  ]);
+  await p.click('[data-list]');
+  await p.click('.as-list .nl-series-action');
+  await click(p, 'convert');
+  await p.fill('dialog[open] [name=name]', 'Las islas');
+  await submit(p);
+  await nav(p, 'books');
+  await click(p, 'add');
+  await p.selectOption('dialog[open] [name=kind]', 'prequel');
+  await p.fill('dialog[open] [name=title]', 'Los primeros días');
+  await submit(p);
+  await expect(p.locator('tbody tr')).toHaveCount(2);
+  await click(p, 'book:0');
+  await p.click('[data-nav=snapshots]');
+  await p.click('[data-restore]');
+  await p.click('[data-cf-ok]');
+  await p.click('[data-act=series-back]');
+  await expect(p.locator('.rn-page .book').first()).toContainText('El faro antiguo');
+  await nav(p, 'backup');
+  await click(p, 'export');
+  const backup = await download(p);
+  expect(backup.books[0].id).toBe('b0');
+  expect(backup.series[0].members[1].kind).toBe('prequel');
 });

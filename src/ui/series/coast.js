@@ -37,7 +37,15 @@ ${k === 0 || k === 3 ? `<path d="M845 79L495 26V118Z" fill="#ffe6a3" opacity=".1
 const landscapes = new Map();
 export function art(i = 0, wide = false) {
   const key = wide ? 'wide' : i % 4;
-  if (!landscapes.has(key))
-    landscapes.set(key, 'data:image/svg+xml,' + encodeURIComponent(coast(i % 4, wide)));
+  if (!landscapes.has(key)) {
+    // Las cinco ilustraciones se comparten entre portadas durante toda la sesión.
+    const svg = coast(i % 4, wide);
+    landscapes.set(
+      key,
+      URL.createObjectURL
+        ? URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }))
+        : 'data:image/svg+xml,' + encodeURIComponent(svg)
+    );
+  }
   return '<img alt="" class="art" src="' + landscapes.get(key) + '">';
 }

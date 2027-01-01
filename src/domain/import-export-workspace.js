@@ -139,12 +139,12 @@ export function mergeWorkspacesKeepBoth(base, incoming) {
   for (const s of deepClone(incoming.series || [])) {
     if (series.some((other) => other.id === s.id)) s.id = uuid();
     const replace = (id) => ids.get(id) ?? id;
-    for (const r of [
-      ...s.members,
-      ...s.excludedRefs,
-      ...s.links.map((l) => l.local),
-      ...s.catalog.map((e) => e.origin),
-    ])
+    const history = [...s.catalog];
+    for (const entry of history) {
+      if (entry.origin?.bookId) entry.origin.bookId = replace(entry.origin.bookId);
+      if (Array.isArray(entry.sources)) history.push(...entry.sources);
+    }
+    for (const r of [...s.members, ...s.excludedRefs, ...s.links.map((l) => l.local)])
       if (r.bookId) r.bookId = replace(r.bookId);
     for (const [k, list] of Object.entries(s.orders)) s.orders[k] = list.map(replace);
     series.push(s);

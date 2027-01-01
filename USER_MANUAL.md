@@ -198,7 +198,7 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 - Selecciona **Publicación**, **Cronología** o **Lectura recomendada** y usa las flechas. Una precuela puede ser la tercera publicación y la primera en la cronología. Cada orden se guarda por separado.
 - Pulsa **Proteger** para conservar la entrega en modo de solo lectura. Pulsa **Protegida** para volver a editarla. Para regresar desde el libro, usa **Volver a la serie**.
 - En **Sinopsis y notas**, escribe el resumen, las reglas generales y las notas que pertenecen a la serie.
-- En **Respaldos JSON**, revisa la exportación de la serie completa o elige **Libro autónomo**. La copia autónoma incluye las fichas del libro y convierte los campos nuevos en una nota compatible con 1.8.0. Para recuperar los vínculos necesitas la serie completa.
+- En **Respaldos JSON**, revisa la exportación de la serie completa o elige **Libro autónomo**. La copia autónoma incluye las fichas del libro y convierte los campos nuevos en una nota compatible con 1.8.0. Para recuperar los vínculos necesitas la serie completa. Si hay entregas protegidas, **Reemplazar todo** queda desactivado. Usa **Fusionar (nuevos ids si hay conflicto)** para mantener ambas copias.
 
 **Antes de separar o eliminar**, descarga la serie. En **Entregas → ••• → Separar de la serie**, el libro vuelve a ser independiente y editable, con sus fichas e historial. En **Configuración → Eliminar serie**, se conservan todos los libros y se pierden los vínculos, los órdenes y el material exclusivo de la serie.
 
@@ -206,8 +206,8 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 
 Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lugares, objetos, relaciones, reglas y sucesos. Busca una ficha por nombre y revisa su procedencia.
 
-1. Pulsa **coincidencias por revisar** si dos entregas tienen fichas con el mismo nombre. Elige **Mantenerlas separadas** si son homónimos o **Vincular con la primera ficha** si son la misma. Vincular conserva los datos locales.
-2. En **Ver ficha**, elige otra entrega y pulsa **Reutilizar ficha**. Se crea una copia local vinculada con los datos comunes. Para una relación, primero incorpora sus dos extremos. **Retirar** desvincula la participación y conserva ambas fichas.
+1. Pulsa **Revisar coincidencias** si dos entregas tienen fichas con el mismo nombre. Elige **Mantenerlas separadas** si son homónimos o **Vincular con la primera ficha** si son la misma. Vincular conserva los datos locales.
+2. En **Ver ficha**, elige otra entrega y pulsa **Reutilizar ficha**. Se crea una copia local vinculada con los datos comunes. Para una relación, primero incorpora sus dos extremos. **Retirar** desvincula la participación y conserva ambas fichas. Si vuelves a elegir esa entrega, **Reutilizar ficha** recupera el vínculo con sus datos locales.
 3. En **Evolución**, elige un personaje y dos libros. **Editar solo aquí** permite que Clara sea cartógrafa a los 24 años y capitana a los 27. Puedes indicar su residencia y situación. Las relaciones proceden de cada libro.
 4. Con **Editar datos comunes**, marca solo las entregas a actualizar y revisa los valores anteriores antes de confirmar. Las entregas protegidas quedan fuera. Un cambio local nunca se propaga por su cuenta.
 5. En **Mapa conjunto**, elige una ficha central. Pulsa una conexión para consultar su procedencia o un nombre de la lista inferior para cambiar el centro.
@@ -216,7 +216,7 @@ Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lu
 
 Entra en **Línea de tiempo** desde una serie. Aquí se reúnen los sucesos de sus libros. Con **Añadir suceso** puedes registrar algo que aún no pertenece a una entrega. Por ejemplo, la señal del faro y su recepción en otra isla pueden ocurrir el 12/10/1986 a las 21:00.
 
-- Elige fecha exacta, aproximada o sin fecha. Usa **Personajes y lugares** para enlazar fichas. En sucesos de libros pulsa el icono de enlace. Edita la fecha original en la entrega.
+- Elige fecha exacta, aproximada o sin fecha. Usa **Personajes y lugares** para enlazar fichas. En sucesos de libros pulsa el icono de enlace. Verás los nombres asociados bajo el título del suceso. Edita la fecha original en la entrega.
 - Filtra por origen, personaje o lugar. **Simultáneos** compara instantes e intervalos con hora precisa. Las fechas aproximadas no se tratan como coincidencias exactas.
 - En **Narrativo**, quita los filtros y mueve sucesos con las flechas. **Cronológico** vuelve a ordenarlos por fecha.
 - Si un libro usa un calendario ficticio, pulsa **Calendarios**. Indica un día de ese calendario y su equivalente civil, por ejemplo «3 Bruma 12» y «12/10/1986». Usa esta opción solo si ambos días duran lo mismo. Sin equivalencia los calendarios se muestran por separado.
@@ -935,7 +935,7 @@ Primero exporta tu biblioteca actual, incluso si vas a fusionar. Vuelve a **Bibl
 
 - **Fusionar (nuevos ids si hay conflicto)** conserva los libros locales y agrega los importados. Si uno coincide, crea otra copia. Elige esta opción si quieres comparar dos versiones sin perder ninguna.
 - **Fusionar (por id)** conserva los libros que solo estaban en tu biblioteca, añade los nuevos y sustituye íntegramente cada libro coincidente por el del archivo. No combina párrafos ni decide cuál versión es más reciente.
-- **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo.
+- **Reemplazar todo** sustituye el espacio de trabajo actual por el archivo tras una confirmación adicional. Los libros ausentes del archivo desaparecen del espacio activo. Usa esta opción únicamente si quieres restaurar el conjunto completo. Para evitar perder una entrega protegida, esta opción queda desactivada mientras haya alguna en la biblioteca.
 
 **Atención al perfil.** Al fusionar, se conserva tu perfil si ya lo configuraste. Si está vacío, se carga el del respaldo. La papelera local se mantiene aparte.
 

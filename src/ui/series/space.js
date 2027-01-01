@@ -109,15 +109,17 @@ export function renderSeries(app, s) {
   const go = (p, extra) => enter(app, s, p, extra);
   const save = (p, extra) => saveSeries(app, s, p, extra);
   const next = books.filter((b) => !locked(b));
-  const last = lastWritingPosition({ books: next });
+  const last = page === 'home' && lastWritingPosition({ books: next });
   const active = last?.book || next.find((b) => b.status !== 'Publicado') || next[0];
   const empty = `<div class="panel"><h3>Empieza tu serie</h3><p class="mb">Crea una entrega o incorpora un libro que ya hayas escrito.</p>${btn('Añadir entrega', 'add', 'plus', 'main')}</div>`;
-  const cards = books
-    .map(
-      (b, i) =>
-        `<button class="book" data-sg="book:${i}">${cover(b, i)}<div class="grow"><div class="eyebrow">${String(i + 1).padStart(2, '0')} · ${volumes[s.members.find((m) => m.bookId === b.id).kind]}</div><h3>${esc(b.name)}</h3>${tag(b.status, locked(b) ? 'lock' : '')}</div></button>`
-    )
-    .join('');
+  const cards =
+    page === 'home' &&
+    books
+      .map(
+        (b, i) =>
+          `<button class="book" data-sg="book:${i}">${cover(b, i)}<div class="grow"><div class="eyebrow">${String(i + 1).padStart(2, '0')} · ${volumes[s.members.find((m) => m.bookId === b.id).kind]}</div><h3>${esc(b.name)}</h3>${tag(b.status, locked(b) ? 'lock' : '')}</div></button>`
+      )
+      .join('');
   const tabs = { synopsis: 'Sinopsis', rules: 'Reglas generales', notes: 'Notas' };
   const rows = s[topic];
   const ctx = { s, books, locked, go, save, state, index, matches: candidates(s, index.list) };

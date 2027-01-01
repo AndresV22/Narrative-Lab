@@ -825,9 +825,6 @@ dialog.rn-series {
 [data-volume] .nl-series-action:hover {
   text-decoration: underline;
 }
-.nl-shelf.as-list [data-volume] .nl-series-action {
-  display: none;
-}
 .rn-series .hero .art {
   object-fit: fill;
 }

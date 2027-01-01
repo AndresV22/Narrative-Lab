@@ -103,6 +103,7 @@ export function resolveMatch(s, a, b, same) {
   const replace = (ids) => [...new Set(ids.map((id) => (id === b.id ? a.id : id)))];
   for (const e of s.catalog)
     for (const k of ['characterRefs', 'placeRefs']) if (e[k]) e[k] = replace(e[k]);
+  for (const ref of s.excludedRefs) if (ref.entryId === b.id) ref.entryId = a.id;
   s.narrativeOrder = replace(s.narrativeOrder);
   s.distinct = (s.distinct || []).map(replace).filter((ids) => ids.length === 2);
 }
@@ -125,7 +126,7 @@ export function setShared(s, e, changes, targets) {
 }
 export function withdraw(s, link) {
   s.links = s.links.filter((l) => l !== link);
-  s.excludedRefs.push(link.local);
+  s.excludedRefs.push({ ...link.local, entryId: link.entryId });
 }
 export function reuse(s, index, e, b) {
   if (
@@ -133,6 +134,19 @@ export function reuse(s, index, e, b) {
     e.rows.some((r) => r.book === b)
   )
     throw new Error('Elige otra entrega editable.');
+  const prior = s.excludedRefs.find((r) => r.entryId === e.id && r.bookId === b.id);
+  if (prior) {
+    const item = b[kinds[e.kind]].find((x) => x.id === prior.id);
+    if (!item) throw new Error('La ficha local ya no existe.');
+    s.excludedRefs = s.excludedRefs.filter((r) => r !== prior);
+    s.links.push({
+      entryId: e.id,
+      local: { bookId: b.id, kind: e.kind, id: item.id },
+      acceptedRevision: 0,
+      localFields: [],
+    });
+    return item;
+  }
   const from = e.rows[0];
   const match = (ref) => {
     const other = from && index.find(from.book.id, ref);

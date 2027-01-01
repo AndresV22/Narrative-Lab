@@ -54,7 +54,10 @@ it('no modifica el original al crear una copia v7 y conserva los datos v8', () =
     precision: 'approximate',
     characterIds: ['p'],
   });
+  ws.books[0].snapshots.push(createSnapshot('Antes', structuredClone(ws.books[0])));
   const copy = round(bookBackup(ws.books[0]));
+  expect(copy.books[0].notes[0].content).toContain('Personajes · Clara');
+  expect(copy.books[0].snapshots[0].payload.notes[0].content).toContain('Precisión · Aproximada');
   expect(copy.schemaVersion).toBe(7);
   expect(copy.books[0].notes[0].content).toContain('Piloto');
   expect(round(ws).books[0].characters[0].occupation).toBe('Piloto');
@@ -63,6 +66,7 @@ it('no modifica el original al crear una copia v7 y conserva los datos v8', () =
 it('reasigna referencias de las copias y protege los vínculos al fusionar', () => {
   const { ws, s } = example();
   ws.books[0].snapshots.push(createSnapshot('Antes', ws.books[0]));
+  s.catalog[0].sources = [{ origin: { bookId: 'A', label: 'A' } }];
   s.members[0].protected = true;
   expect(() => mergeWorkspaces(ws, ws)).toThrow();
   const copy = round(mergeWorkspacesKeepBoth(ws, ws));
@@ -71,6 +75,7 @@ it('reasigna referencias de las copias y protege los vínculos al fusionar', () 
   expect(copy.series[1].orders.publication[0]).toBe(id);
   expect(copy.series[1].links[0].local.bookId).toBe(id);
   expect(copy.books[3].snapshots[0].payload.id).toBe(id);
+  expect(copy.series[1].catalog[0].sources[0].origin.bookId).toBe(id);
   expect(s.orders.publication[0]).toBe('A');
 });
 it('detecta referencias rotas e indexa altas y bajas sin leer las escenas', () => {
@@ -83,4 +88,18 @@ it('detecta referencias rotas e indexa altas y bajas sin leer las escenas', () =
   expect(parseAndValidate(ws).ok).toBe(true);
   s.orders.publication.push('A');
   expect(parseAndValidate(ws).ok).toBe(false);
+});
+it('el catálogo conserva el calendario de la serie y no accede al manuscrito', () => {
+  const { ws, s } = example();
+  ws.books[0].storyCalendar = { name: 'Mar', months: [{ name: 'Bruma', days: 30 }] };
+  ws.books[2].storyCalendar = { name: 'Otro', months: [{ name: 'Sol', days: 7 }] };
+  for (const b of ws.books)
+    Object.defineProperty(b, 'chapters', {
+      get() {
+        throw Error('Lectura de manuscrito');
+      },
+    });
+  syncCatalog(s, ws.books);
+  syncCatalog(s, ws.books);
+  expect(s.calendars.map((c) => c.name)).toEqual(['Mar']);
 });

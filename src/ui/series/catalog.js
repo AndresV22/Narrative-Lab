@@ -79,7 +79,7 @@ ${
     .slice(0, 2)
     .map(
       (e) =>
-        `<div class="line">${avatar(e)}<div class="grow"><strong>${esc(display(e))}</strong><br><small>${esc(e.origin.label)} · ${e.rows.length} entregas</small></div>${icon('chevron-right', linkTo(list, e), display(e))}</div>`
+        `<div class="line">${avatar(e)}<div class="grow"><strong>${esc(display(e))}</strong><br><small>${esc(e.origin.label)} · ${e.rows.length} ${e.rows.length === 1 ? 'entrega' : 'entregas'}</small></div>${icon('chevron-right', linkTo(list, e), display(e))}</div>`
     )
     .join('') || '<p>Añade fichas en tus libros para reunirlas aquí.</p>'
 }</div>`;
@@ -141,7 +141,7 @@ function evolution(ctx, e) {
       'Comparar ' + (name === 'left' ? 'primera' : 'segunda') + ' entrega'
     );
   return (
-    `<div class="between mb"><h2>Evolución</h2>${select('character', characters, String(id), 'Personaje')}</div><div class="panel row">${avatar(e, 'big')}<div class="grow"><div class="eyebrow">Personaje · ${rows.length} entregas</div><h1>${esc(display(e))}</h1><p>${esc(hint(e))}</p></div>${btn('Editar datos comunes', 'shared:' + id, 'pen')}</div>
+    `<div class="between mb"><h2>Evolución</h2>${select('character', characters, String(id), 'Personaje')}</div><div class="panel row">${avatar(e, 'big')}<div class="grow"><div class="eyebrow">Personaje · ${rows.length} ${rows.length === 1 ? 'entrega' : 'entregas'}</div><h1>${esc(display(e))}</h1><p>${esc(hint(e))}</p></div>${btn('Editar datos comunes', 'shared:' + id, 'pen')}</div>
  <div class="between top mb">${btn('Ver participaciones', linkTo(list, e), 'book-open', 'link')}${btn('Ver mapa', 'center:' + id, 'diagram-project', 'link')}</div>
  ${rows.length < 2 ? '<p class="info mb">Reutiliza el personaje en otra entrega o revisa las coincidencias del catálogo para comparar su evolución.</p>' : ''}` +
     (rows.length
@@ -206,7 +206,7 @@ export function catalogView(ctx) {
       btn('Ver mapa', 'go:map', 'diagram-project')
     ) +
     seg(kindNames, kind, 'kind', 'tabs') +
-    `<div class="between mb top"><input name="filter" type="search" placeholder="Buscar en ${kindNames[kind].toLowerCase()}…" aria-label="Filtrar fichas">${matches.length ? btn(matches.length + ' coincidencias por revisar', 'match', 'clone') : tag('Sin coincidencias pendientes', 'check')}</div>` +
+    `<div class="between mb top"><input name="filter" type="search" placeholder="Buscar en ${kindNames[kind].toLowerCase()}…" aria-label="Filtrar fichas">${matches.length ? btn('Revisar coincidencias (' + matches.length + ')', 'match', 'clone') : tag('Sin coincidencias pendientes', 'check')}</div>` +
     (entries.length
       ? tbl(
           ['Ficha', 'Procedencia', ''],
@@ -285,9 +285,13 @@ export function catalogActions(ctx, root) {
     el.onchange = () => go(state.page, { entry: Number(el.value) });
   for (const el of root.querySelectorAll('[name=left],[name=right]'))
     el.onchange = () => {
-      const [left, right] = ['left', 'right'].map((k) =>
+      let [left, right] = ['left', 'right'].map((k) =>
         Number(root.querySelector('[name=' + k + ']')?.value)
       );
+      if (left === right) {
+        if (el.name === 'left') right = state.left ?? 0;
+        else left = state.right ?? 1;
+      }
       go('evolution', { entry: state.entry, left, right });
     };
   function act(a, x) {
@@ -351,10 +355,16 @@ export function catalogActions(ctx, root) {
    available.length
      ? `<label class="field">Reutilizar en otra entrega${select(
          'dest',
-         available.map((b) => b.name),
+         available.map(
+           (b) =>
+             b.name +
+             (s.excludedRefs.some((r) => r.entryId === e.id && r.bookId === b.id)
+               ? ' · Volver a vincular'
+               : '')
+         ),
          '0',
          'Entrega de destino'
-       )}</label><p>Se creará una ficha local con los datos comunes. Completa su estado en el libro.</p>`
+       )}</label><p>Se creará una ficha local con los datos comunes. Si ya la retiraste, se volverá a vincular con sus datos intactos.</p>`
      : '<p>No hay otras entregas editables.</p>'
  }`,
         available.length ? 'Reutilizar ficha' : '',
