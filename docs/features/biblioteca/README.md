@@ -13,7 +13,7 @@ Cada portada abre **Inicio**. También puedes elegir el libro en la barra latera
 En **Actividad de la biblioteca**, compara todos los libros o selecciona un subconjunto con las casillas. Prueba a marcar solo los volúmenes de una saga. El filtro cambia las estadísticas y mantiene el resto de las obras en la biblioteca.
 
 - Consulta el total de libros, palabras, páginas estimadas, capítulos, escenas, personajes y eventos.
-- El gráfico circular reparte las palabras entre las obras. Las barras permiten comparar estados, categorías principales y palabras por libro. Las páginas reales dependerán del formato de impresión.
+- El gráfico circular muestra la proporción de cada obra con texto. Si solo una tiene palabras, verás un anillo completo. Los títulos sin palabras siguen en el recuento de libros. Las barras permiten comparar estados, categorías principales y palabras por libro. Las páginas reales dependerán del formato de impresión.
 
 Para retirar una obra, ábrela y pulsa **Eliminar libro** al pie de la barra. Confirma el título y consulta **Papelera** si quieres recuperarla.
 

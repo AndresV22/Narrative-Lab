@@ -8,6 +8,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 - Estrellas en las portadas, colecciones con selección múltiple y apertura de libros en Inicio. Mejor contraste de los gráficos y más espacio para las flechas de los selectores.
 - Barra lateral compacta, accesos que se pueden desfijar desde Inicio, aviso de respaldo descartable y logo visible en ventanas estrechas.
 - Modo lectura se cierra al pulsar fuera de la ventana.
+- El gráfico de palabras dibuja el anillo completo cuando una sola obra reúne el 100 % y adapta la leyenda al espacio disponible.
 - Corregida la carga de los fondos incluidos en la versión compilada.
 - Navegación plegable con accesos fijados, búsqueda con ejemplos y coincidencias resaltadas, fichas de personajes por secciones y ayudas para empezar.
 - Escaleta adaptable, mapa con encuadre más cercano, contexto para las puntuaciones y comparación de versiones guiada. Pasos para preparar una publicación.

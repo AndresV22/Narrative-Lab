@@ -1,11 +1,11 @@
 import { test, expect } from '@playwright/test';
+import { importBooks } from './import-books.js';
 import { readFile } from 'node:fs/promises';
 
 test('biblioteca v6 de 50 libros y 150.000 palabras conserva los textos y el orden al exportar', async ({
   page,
 }, info) => {
   await page.setViewportSize({ width: 1536, height: 960 });
-  await page.goto('/');
   const content = '<p>Clara cruzó la estación mientras Ivo miraba hacia el cielo.</p>'.repeat(50);
   const books = Array.from({ length: 50 }, (_, i) => ({
     id: 'b' + i,
@@ -23,18 +23,7 @@ test('biblioteca v6 de 50 libros y 150.000 palabras conserva los textos y el ord
       content,
     })),
   }));
-  const chooser = page.waitForEvent('filechooser');
-  await page.click('[data-act=import-ws]');
-  await (
-    await chooser
-  ).setFiles({
-    name: 'Biblioteca ficticia.json',
-    mimeType: 'application/json',
-    buffer: Buffer.from(JSON.stringify({ schemaVersion: 6, books })),
-  });
-  await page.click('[data-imp=replace]');
-  await page.click('[data-cf-ok]');
-  await expect(page.locator('[data-volume]')).toHaveCount(50);
+  await importBooks(page, books);
   await page.selectOption('[name=shelf-order]', 'progress');
   await expect(page.locator('[data-lib-open]').first()).toHaveAttribute('data-lib-open', 'b0');
   await page.click('[data-lib-open=b0]');

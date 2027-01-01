@@ -7,6 +7,9 @@ import { escapeHtml } from '../../core/utils.js';
 import { getDashboardBookFilter, lastWritingPosition } from '../../infrastructure/prefs.js';
 import { aggregateWorkspaceStats } from '../../narrative/workspace-stats.js';
 
+const chartColors = ['accent', 'success', 'danger', 'muted', 'warning', 'control']
+  .map(role => `rgb(var(--nl-${role}))`);
+
 /** @param {number} cx @param {number} cy @param {number} r @param {number} angleRad */
 function polar(cx, cy, r, angleRad) {
   return { x: cx + r * Math.cos(angleRad), y: cy + r * Math.sin(angleRad) };
@@ -21,11 +24,14 @@ function donutSvg(segments) {
   const cy = 72;
   const rOuter = 56;
   const rInner = 34;
-  const colors = ['accent','success','danger','muted','warning','control'].map(role=>`rgb(var(--nl-${role}))`);
   let angle = -Math.PI / 2;
   const paths = segments.map((seg, i) => {
     const sweep = seg.fraction * Math.PI * 2;
     if (sweep <= 0) return '';
+    // Un arco SVG con inicio y fin coincidentes no dibuja el círculo completo.
+    if (seg.fraction === 1) {
+      return `<circle cx="${cx}" cy="${cy}" r="${(rOuter + rInner) / 2}" fill="none" stroke="${chartColors[i]}" stroke-width="${rOuter - rInner}"/>`;
+    }
     const a0 = angle;
     const a1 = angle + sweep;
     angle = a1;
@@ -34,7 +40,7 @@ function donutSvg(segments) {
     const p3 = polar(cx, cy, rInner, a1);
     const p4 = polar(cx, cy, rInner, a0);
     const large = sweep > Math.PI ? 1 : 0;
-    return `<path d="M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${large} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${large} 0 ${p4.x} ${p4.y} Z" fill="${colors[i % colors.length]}" opacity="0.92"/>`;
+    return `<path d="M ${p1.x} ${p1.y} A ${rOuter} ${rOuter} 0 ${large} 1 ${p2.x} ${p2.y} L ${p3.x} ${p3.y} A ${rInner} ${rInner} 0 ${large} 0 ${p4.x} ${p4.y} Z" fill="${chartColors[i]}" opacity="0.92"/>`;
   });
   return `<svg viewBox="0 0 144 144" class="w-40 h-40 shrink-0" aria-hidden="true">${paths.join('')}</svg>`;
 }
@@ -115,7 +121,7 @@ export function renderLibraryDashboard(app) {
   let donutSegments = [];
   if (totalW > 0 && agg.perBook.length > 0) {
     const maxSeg = 5;
-    const top = agg.perBook.slice(0, maxSeg);
+    const top = agg.perBook.filter(book => book.words > 0).slice(0, maxSeg);
     const used = top.reduce((s, x) => s + x.words, 0);
     const rest = totalW - used;
     for (const r of top) {
@@ -129,15 +135,16 @@ export function renderLibraryDashboard(app) {
   const donutBlock =
     totalW > 0 && donutSegments.length > 0
       ? `
-        <div class="flex flex-col sm:flex-row gap-6 items-center">
+        <div class="flex flex-wrap justify-center gap-6 items-center">
           ${donutSvg(donutSegments)}
-          <ul class="text-xs space-y-2 text-slate-400 flex-1 min-w-0">
+          <ul class="text-xs space-y-2 text-slate-400 grow basis-60 min-w-0">
             ${donutSegments
               .map(
-                (s) => `
-              <li class="flex justify-between gap-2">
-                <span class="truncate">${escapeHtml(s.label)}</span>
-                <span class="shrink-0 tabular-nums">${s.words.toLocaleString('es-ES')} (${Math.round(s.fraction * 100)}%)</span>
+                (s, i) => `
+              <li class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" aria-hidden="true" style="background-color:${chartColors[i]}"></span>
+                <span class="min-w-0 break-words">${escapeHtml(s.label)}</span>
+                <span class="shrink-0 ml-auto tabular-nums">${s.words.toLocaleString('es-ES')} (${Math.round(s.fraction * 100)}%)</span>
               </li>`
               )
               .join('')}
