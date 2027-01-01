@@ -4,7 +4,7 @@
 
 ## Preparación
 
-Usa Chrome con dos perfiles temporales sin sesión, A y B. Comprueba que la vista local corresponde a `feature/series-sagas`. Si está activa la vista habitual del proyecto, abre [la aplicación local](http://127.0.0.1:5198/). Anota la revisión, el sistema, el tamaño de ventana y el zoom. La versión visible en Ajustes sigue siendo 1.8.0 y por sí sola no identifica la revisión.
+Usa Chrome con dos perfiles temporales sin sesión, A y B. Comprueba que la vista local corresponde a la etiqueta [1.9.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.9.0). Si está activa la vista habitual del proyecto, abre [la aplicación local](http://127.0.0.1:5198/). Anota la revisión, el sistema, el tamaño de ventana y el zoom. En **Ajustes** debe aparecer **Versión 1.9.0**. Si no has podido comprobar el commit, anótalo en el informe.
 
 Usa exclusivamente [la biblioteca ficticia de esta etapa](ejemplo-saga-v9.json). En A, entra en **Importar workspace…**, elige el archivo y pulsa **Fusionar (por id)**. Espera a que termine el guardado. Conserva el archivo original para repetir casos en un perfil limpio. No importes nada en la biblioteca habitual. No publiques ni envíes los documentos.
 

@@ -1,6 +1,6 @@
 # Pruebas manuales · Fase 10, etapa 1
 
-Usa la vista local de la rama `feature/series-sagas` y dos perfiles de Chrome temporales sin sesión. Trabaja solo con datos ficticios. Nunca uses la biblioteca habitual, ni siquiera para exportar. Registra la revisión, el sistema, el tamaño de ventana y el zoom.
+Usa la vista local de la versión [1.9.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.9.0) y dos perfiles de Chrome temporales sin sesión. Comprueba que **Ajustes** muestre **Versión 1.9.0**. Trabaja solo con datos ficticios. Nunca uses la biblioteca habitual, ni siquiera para exportar. Registra la revisión, el sistema, el tamaño de ventana y el zoom.
 
 ## Preparación
 

@@ -15,6 +15,7 @@ El objetivo es acompañar al escritor desde el primer borrador hasta la publicac
 | 7 · Planificación de la escritura | Publicada en [1.6.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.6.0) | Metas, plazos, plan semanal, previsiones, sesiones, historial y balance de palabras. Calendario mensual y anual, temporizador, rachas opcionales, gráficos, diario e hitos. |
 | 8 · Preparación para publicar | Publicada en [1.7.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.0) | Preparar perfiles, maquetar el interior, revisar la portada y el índice, exportar PDF, EPUB o Word y consultar el historial por libro. |
 | [9 · Rediseño visual y experiencia de usuario](#fase-9) | Publicada en [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0) | Organizar la biblioteca, personalizar el espacio de trabajo y alternar entre documentos con pestañas y vista dividida. |
+| [10 · Series, sagas y universos compartidos](#fase-10) | Publicada en [1.9.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.9.0) | Organizar entregas, compartir fichas y cronologías, planificar la saga y revisar su continuidad y sus revelaciones. |
 
 Las fases 1 y 2 se entregaron a lo largo de las versiones 1.1.0 a 1.1.2.
 
@@ -37,20 +38,6 @@ Las versiones 1.7.1 y 1.7.2 incorporaron correcciones de estabilidad, rendimient
 12. **Accesibilidad.** Mejorar el uso del teclado, el foco visible y la identificación de controles.
 13. **Diseño adaptable.** Mantener las acciones y el contenido accesibles en distintas resoluciones y niveles de zoom.
 14. **Rendimiento.** Verificar la fluidez con bibliotecas grandes y manuscritos extensos.
-
-## Próximas fases
-
-Las versiones son objetivos de planificación. Cada fase se revisará antes de desarrollar sus funcionalidades.
-
-| Fase | Versión prevista | Resultado para el escritor |
-| --- | --- | --- |
-| [10 · Series, sagas y universos compartidos](#fase-10) | 1.9.0 | Planificar varias entregas y mantener su historia común. |
-| [11 · Construcción de mundos](#fase-11) | 1.10.0 | Crear una enciclopedia interconectada del mundo narrativo. |
-| [12 · Personajes y arcos narrativos](#fase-12) | 1.11.0 | Seguir la evolución de cada personaje y sus relaciones. |
-| [13 · Análisis narrativo avanzado](#fase-13) | 1.12.0 | Revisar ritmo, tensión, estructura y equilibrio del relato. |
-| [14 · Sincronización y respaldos en la nube](#fase-14) | 1.13.0 | Trabajar en varios dispositivos con sincronización opcional. |
-| [15 · Lectores beta y colaboración editorial](#fase-15) | 1.14.0 | Compartir borradores y decidir qué sugerencias incorporar. |
-| [16 · Escritorio y móvil](#fase-16) | 2.0.0 | Escribir y consultar el proyecto desde distintos dispositivos. |
 
 <a id="fase-10"></a>
 ### Fase 10 · Series, sagas y universos compartidos
@@ -83,6 +70,19 @@ Las versiones son objetivos de planificación. Cada fase se revisará antes de d
 - **Búsqueda.** Localizar referencias en manuscritos, fichas y notas de toda la serie.
 - **Exportación.** Generar volúmenes individuales o conjuntos, la biblia de la serie, la cronología y los informes de continuidad.
 - **Universos.** Vincular varias series, historias derivadas y libros independientes que comparten un mundo.
+
+## Próximas fases
+
+Las versiones son objetivos de planificación. Cada fase se revisará antes de desarrollar sus funcionalidades.
+
+| Fase | Versión prevista | Resultado para el escritor |
+| --- | --- | --- |
+| [11 · Construcción de mundos](#fase-11) | 1.10.0 | Crear una enciclopedia interconectada del mundo narrativo. |
+| [12 · Personajes y arcos narrativos](#fase-12) | 1.11.0 | Seguir la evolución de cada personaje y sus relaciones. |
+| [13 · Análisis narrativo avanzado](#fase-13) | 1.12.0 | Revisar ritmo, tensión, estructura y equilibrio del relato. |
+| [14 · Sincronización y respaldos en la nube](#fase-14) | 1.13.0 | Trabajar en varios dispositivos con sincronización opcional. |
+| [15 · Lectores beta y colaboración editorial](#fase-15) | 1.14.0 | Compartir borradores y decidir qué sugerencias incorporar. |
+| [16 · Escritorio y móvil](#fase-16) | 2.0.0 | Escribir y consultar el proyecto desde distintos dispositivos. |
 
 <a id="fase-11"></a>
 ### Fase 11 · Construcción de mundos

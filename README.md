@@ -6,7 +6,9 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
-En desarrollo · [Series y entregas](docs/features/series/README.md), [catálogo común](docs/features/catalogo/README.md) y [cronología maestra](docs/features/cronologia-serie/README.md). Los respaldos con series usan el esquema 8 y los de [planificación de saga](docs/features/saga/README.md) o universos el 9. [Compatibilidad e importación](docs/features/importacion/README.md) · [Plan de pruebas de series](docs/pruebas-fase-10-etapa-1.md) · [Pruebas de planificación y continuidad](docs/pruebas-fase-10-etapa-2.md) · [Biblioteca ficticia de saga](docs/ejemplo-saga-v9.json).
+**1.9.0** incorpora [series y entregas](docs/features/series/README.md), [catálogo común](docs/features/catalogo/README.md) y [cronología maestra](docs/features/cronologia-serie/README.md). Desde **Series** en la biblioteca puedes [planificar la saga](docs/features/saga/README.md), [revisar la continuidad](docs/features/continuidad-saga/README.md), [limitar las revelaciones](docs/features/spoilers/README.md), [consultar estadísticas y buscar](docs/features/estadisticas-saga/README.md), [exportar documentos](docs/features/exportar-saga/README.md) y [vincular universos](docs/features/universos/README.md).
+
+Los respaldos de series sin planificación usan el esquema 8. Para incluir la planificación o los universos se usa el esquema 9. Los libros autónomos se pueden exportar en esquema 7. Consulta [compatibilidad e importación](docs/features/importacion/README.md).
 
 **1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. El fondo de escritura permanece fijo al desplazarte por el texto. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
 
@@ -146,6 +148,8 @@ npm run preview
 El resultado queda en **`dist/`**; despliega esa carpeta en cualquier hosting estático. `base` está configurado como `./` para que funcione también en subcarpetas.
 
 ## Calidad de código
+
+Pruebas de series y sagas 1.9.0 · [Series y entregas](docs/pruebas-fase-10-etapa-1.md) · [Planificación y continuidad](docs/pruebas-fase-10-etapa-2.md) · [Biblioteca ficticia de saga](docs/ejemplo-saga-v9.json)
 
 Pruebas manuales del rediseño 1.8.0 · [Primera etapa](docs/pruebas-1.8.0-etapa-1.md) · [Segunda etapa](docs/pruebas-1.8.0-etapa-2.md) · [Verificación de correcciones](docs/retest-1.8.0-etapa-2.md)
 

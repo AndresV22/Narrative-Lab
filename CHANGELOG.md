@@ -2,34 +2,21 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## Sin publicar
-
-- La barra lateral de la biblioteca reúne las series en una sección propia con un botón **+** para iniciarlas. Cada entrega también sigue disponible en **Libros**.
-
-- El Manual de usuario se abre desde el pie de la barra de la serie. Al cerrarlo se conservan la vista y el límite de lectura.
-
-- En Universo, al seleccionar una isla o una fila de Obras vinculadas se conserva el foco y se actualizan sus conexiones sin volver al inicio.
-
-- El mapa de Universo se ajusta al espacio disponible al ampliar la página y permite leer los nombres de las islas en varias líneas.
-
-- Los PDF y Word de la serie ya no intercalan páginas en blanco para empezar cada sección en página impar. Se mantiene esa opción en Publicación.
-
-- Plan global con entregas futuras, objetivos, arcos, revelaciones y seguimiento de cabos sueltos.
-
-- Revisión de continuidad entre libros con evidencias y excepciones intencionadas. Versiones para lectores por orden de publicación.
-
-- Estadísticas y búsqueda transversal, documentos PDF y Word y universos compartidos entre obras independientes y series.
-
-- Respaldo de planificación y universos en esquema 9, con copias compatibles en 7 y 8.
-
-- Cronología maestra con sucesos simultáneos, filtros, orden narrativo y equivalencias de calendarios ficticios.
-
-- Catálogo de seis tipos de ficha, revisión de homónimos, evolución por entrega y mapa conjunto.
+## [1.9.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.9.0) — 2027-01-01
 
 - Espacio de serie con portada, entregas, tres órdenes independientes, protección de lectura y notas generales.
-
+- La barra lateral de la biblioteca reúne las series en una sección propia con un botón **+** para iniciarlas. Cada entrega también sigue disponible en **Libros**.
+- Catálogo de seis tipos de ficha, revisión de homónimos, evolución por entrega y mapa conjunto.
+- Cronología maestra con sucesos simultáneos, filtros, orden narrativo y equivalencias de calendarios ficticios.
+- Plan global con entregas futuras, objetivos, arcos, revelaciones y seguimiento de cabos sueltos.
+- Revisión de continuidad entre libros con evidencias y excepciones intencionadas. Versiones para lectores por orden de publicación.
+- Estadísticas y búsqueda transversal, documentos PDF y Word y universos compartidos entre obras independientes y series.
+- Los PDF y Word de la serie ya no intercalan páginas en blanco para empezar cada sección en página impar. Se mantiene esa opción en Publicación.
+- El mapa de Universo se ajusta al espacio disponible al ampliar la página y permite leer los nombres de las islas en varias líneas.
+- En Universo, al seleccionar una isla o una fila de Obras vinculadas se conserva el foco y se actualizan sus conexiones sin volver al inicio.
+- El Manual de usuario se abre desde el pie de la barra de la serie. Al cerrarlo se conservan la vista y el límite de lectura.
 - Respaldos de series en esquema 8, lectura de esquemas anteriores y revisión de coincidencias antes de fusionar.
-
+- Respaldo de planificación y universos en esquema 9, con copias compatibles en 7 y 8.
 - Eliminar una colección conserva sus libros, favoritos y otras colecciones.
 
 ## [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0) — 2027-01-01
