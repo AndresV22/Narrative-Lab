@@ -354,3 +354,18 @@
 .nl-meter progress{height:.55rem;appearance:none}
 .nl-meter progress::-webkit-progress-bar{background:rgb(var(--nl-control)/.4);border-radius:1rem}
 .nl-meter progress::-webkit-progress-value{background:var(--accent);border-radius:1rem}
+.nl-mini-cover{display:flex;gap:.8rem;align-items:center;font:600 1.35rem/1.1 var(--book-font);margin:1rem 0 .5rem;overflow-wrap:anywhere}
+.nl-mini-cover .nl-cover{width:4rem;flex:none}
+.nl-mini-cover small,.nl-mini-cover [aria-hidden]{display:none}
+.nl-mini-cover .nl-cover-type{justify-content:center}
+.nl-nav-group{border-top:var(--edge);padding:.2rem 0}
+.nl-nav-group summary{display:flex;align-items:center;justify-content:space-between;cursor:pointer;color:rgb(var(--nl-muted));text-transform:uppercase;font-size:.77rem;letter-spacing:.07em;font-weight:600;padding:.7rem .65rem}
+.nl-nav-group summary:after{content:'›';font-size:1rem}
+.nl-nav-group[open] summary:after{transform:rotate(90deg)}
+.nl-nav-row{display:flex;align-items:center}
+.nl-nav-row .nav-item{min-width:0;overflow-wrap:anywhere}
+.nl-pin{flex:none;width:1.8rem;height:2rem;color:rgb(var(--nl-muted))}
+.nl-pin[aria-pressed=true]{color:var(--accent)}
+@media(hover:hover){.nl-nav-row:not(:hover,:focus-within) .nl-pin[aria-pressed=false]{opacity:0}}
+[data-act=del-book]{border-color:transparent;font-weight:400}
+[data-hit] mark{background:rgb(var(--nl-accent));color:rgb(var(--nl-bg));border-radius:.15rem}

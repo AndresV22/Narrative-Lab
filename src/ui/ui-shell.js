@@ -1,3 +1,5 @@
+import {groupNavigation} from './navigation.js';
+import {cover} from './views/bookshelf.js';
 import { indexLabels, relTypeLabel } from './bindings/relationship-list.js';
 import { characterLinkCanonicalPhrase } from '../narrative/relations.js';
 import { progress as writingProgress } from '../domain/writing-plan.js';
@@ -42,6 +44,7 @@ const RIGHT_PANEL_BASE_CLASS =
 export function applyRightPanelLayout(app) {
   const right = app.els?.right;
   if (!right) return;
+  right.inert = !app.state.rightOpen || !app.state.bookId || app.state.view === "appSettings";
   const disabled = !app.state.bookId || app.state.view === 'appSettings';
   if (disabled) {
     app.state.rightOpen = false;
@@ -101,9 +104,8 @@ function exportReminderBanner() {
       : `Llevas ${d} días sin registrar una exportación (aviso tras ${EXPORT_REMINDER_DAYS} días).`;
   return `
     <div class="px-3 py-2 mb-2 rounded-lg border border-amber-500/30 bg-amber-500/10 text-xs text-amber-100/90" role="status">
-      <strong class="block text-amber-200 mb-1">Copia de seguridad</strong>
-      <p class="mb-1">${lead}</p>
-      <button type="button" data-download-reminder class="mt-2 block text-indigo-300 hover:text-indigo-200 underline">Descargar respaldo</button>
+      <details><summary>Copia de seguridad</summary><p>${lead}</p></details>
+      <button type="button" data-download-reminder class="mt-1 block text-indigo-300 hover:text-indigo-200 underline">Descargar respaldo</button>
     </div>
   `;
 }
@@ -345,7 +347,7 @@ export function renderSidebar(app) {
         <button type="button" data-back class="flex items-center gap-1.5 text-xs text-indigo-400 hover:text-indigo-300 min-w-0 flex-1 text-left"><i class="fa-solid fa-arrow-left text-[10px] shrink-0" aria-hidden="true"></i><span class="truncate">Biblioteca</span></button>
         <button type="button" data-sidebar-collapse class="inline-flex items-center justify-center w-8 h-8 shrink-0 rounded-lg border border-nl-border text-slate-300 hover:bg-nl-raised" title="Contraer barra lateral" aria-label="Contraer barra lateral"><i class="fa-solid fa-angles-left" aria-hidden="true"></i></button>
       </div>
-      <p class="font-medium text-white truncate text-sm">${escapeHtml(book.name)}</p>
+      <div class="nl-mini-cover">${cover(book)}<strong>${escapeHtml(book.name)}</strong></div>
       <p class="text-xs text-nl-muted truncate">${escapeHtml(book.author || 'Sin autor')}</p>
     </div>`;
 
@@ -369,10 +371,9 @@ export function renderSidebar(app) {
       ${nav('prologue', 'Prólogo', 'fa-book-open')}
       ${nav('chapters', 'Capítulos y escenas', 'fa-list-ol')}
       ${nav('reader', 'Modo lectura', 'fa-book-open')}
-      ${nav('writingPlan', 'Planificación', 'fa-calendar-days')}
       ${nav('acts', 'Actos', 'fa-layer-group')}
       ${nav('epilogue', 'Epílogo', 'fa-book-bookmark')}
-      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Notas del autor</p>
+      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Universo</p>
       ${nav('synopsis', 'Sinopsis', 'fa-file-lines')}
       ${nav('historicalContext', 'Contexto', 'fa-landmark')}
       ${nav('worldRules', 'Reglas', 'fa-gavel')}
@@ -381,21 +382,25 @@ export function renderSidebar(app) {
       ${nav('places', 'Lugares', 'fa-map-location-dot')}
       ${nav('objects', 'Objetos', 'fa-box-open')}
       ${nav('timeline', 'Línea de tiempo', 'fa-clock')}
+      ${nav('graph', 'Mapa / grafo', 'fa-diagram-project')}
+      ${nav('relations', 'Relaciones', 'fa-link')}
+      <p class="sidebar-section-title">Planificación</p>
+      ${nav('writingPlan', 'Planificación', 'fa-calendar-days')}
       <button type="button" data-nav="kanban" title="Kanban" aria-label="Kanban" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'kanban' || app.state.view === 'kanbanBoard' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }"><i class="fa-solid fa-table-columns w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Kanban</span></button>
+      <p class="sidebar-section-title">Recursos</p>
       ${nav('extras', 'Extras', 'fa-puzzle-piece')}
       ${nav('notes', 'Notas', 'fa-note-sticky')}
-      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Herramientas</p>
+      <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Revisión</p>
       ${nav('highlights', 'Frases destacadas', 'fa-star')}
       ${nav('styleReview', 'Revisión de estilo', 'fa-spell-check')}
       ${nav('continuity', 'Continuidad', 'fa-code-branch')}
       <button type="button" data-nav="analysis" title="Análisis" aria-label="Análisis" class="nav-item w-full flex items-center gap-2.5 justify-between px-3 py-2 rounded-lg text-sm ${
         app.state.view === 'analysis' ? 'bg-nl-raised text-white' : 'text-slate-300 hover:bg-nl-raised/60'
       }"><span class="flex items-center gap-2.5 min-w-0"><i class="fa-solid fa-chart-line w-4 shrink-0 text-center text-nl-muted" aria-hidden="true"></i><span class="sidebar-nav-label min-w-0">Análisis</span></span>${analysisBadge}</button>
-      ${nav('graph', 'Mapa / grafo', 'fa-diagram-project')}
       ${nav('snapshots', 'Historial / snapshots', 'fa-clock-rotate-left')}
-      ${nav('relations', 'Relaciones', 'fa-link')}
+      <p class="sidebar-section-title">Publicación</p>
       ${nav('publication', 'Publicación', 'fa-book')}
       ${nav('export', 'Exportar libro', 'fa-file-export')}
       ${nav('settings', 'Metadatos del libro', 'fa-sliders')}
@@ -408,6 +413,7 @@ export function renderSidebar(app) {
     ${delBlock}
   `;
 
+  groupNavigation(sidebar);
   sidebar.querySelector('[data-back]')?.addEventListener('click', () => app.closeBook());
   sidebar.querySelector('[data-download-reminder]')?.addEventListener('click', () => {
     app.exportWorkspace();
