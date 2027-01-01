@@ -15,6 +15,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Biblioteca y actividad](#biblioteca-y-actividad)
 - [Planificación y continuidad de la saga](#planificación-y-continuidad-de-la-saga)
 - [Continuidad de la saga](#continuidad-de-la-saga)
+- [Control de spoilers](#control-de-spoilers)
 - [Series y entregas](#series-y-entregas)
 - [Catálogo y evolución](#catálogo-y-evolución)
 - [Línea de tiempo de la serie](#línea-de-tiempo-de-la-serie)
@@ -211,6 +212,14 @@ En una serie, abre **Continuidad**. Se comparan las fechas de sucesos vinculados
 - Para comprobar si Clara usa una clave antes de aprenderla, crea una revelación en el plan. Registra **Aprendizaje** y **Uso de conocimiento** con la misma ficha y revelación.
 
 En **Hechos**, revisa las fuentes y los datos insuficientes. La revisión depende de hechos registrados y de fechas comparables. En **Por revisar**, contrasta las dos evidencias. Si la contradicción es deliberada, pulsa **Marcar como intencionado** y escribe el motivo. En **Excepciones** puedes elegir **Volver a revisar**. Un cambio de valor o fecha puede reactivar el aviso.
+
+### Control de spoilers
+
+En la serie, entra en **Control de spoilers → Aprobar texto**. Selecciona la fuente y la primera entrega desde la que se puede compartir. Escribe un título y una redacción seguros. Por ejemplo, para el campo Ocupación de Clara puedes aprobar «Aprendiz» desde el primer libro y «Capitana» desde el tercero.
+
+- Pulsa una portada para ver solo la última versión aprobada de cada campo hasta esa entrega incluida. El corte sigue el orden de publicación. El plan y los cabos privados se ocultan. Si cambia la fuente o el orden, comprueba las versiones que requieren revisión.
+- Para cambiar el límite, pulsa **Hasta el libro** en la parte superior. **Vista de autor** recupera los datos privados. El corte sirve para preparar documentos dentro de la serie. Al salir vuelves al espacio privado. No entregues el dispositivo ni un respaldo JSON a quien deba ver únicamente lo aprobado.
+- Revisa lo que escribes. Si el propio texto desvela el final, el filtro no puede adivinarlo.
 
 ### Series y entregas
 

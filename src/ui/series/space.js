@@ -140,7 +140,7 @@ export function renderSeries(app, s) {
     index,
     matches: candidates(s, index.list),
   };
-  if (sagaPages[page]) return renderSaga({ ...ctx, app }, main);
+  if (state.cut || sagaPages[page]) return renderSaga({ ...ctx, app }, main);
   const time = page === 'timeline' ? timeView(ctx) : null;
   let content = time?.content || '';
   if (page === 'home') {

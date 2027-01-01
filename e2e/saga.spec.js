@@ -137,3 +137,28 @@ test('continuidad, excepciones y revisión de evidencia', async ({ page: p }) =>
   await click(p, 'except');
   await expect(p.getByText('Posible contradicción')).toBeVisible();
 });
+
+async function approve(p) {
+  await nav(p, 'spoilers');
+  await click(p, 'approve');
+  await field(p, 'target').selectOption({
+    label: 'Texto · La señal del faro · El puerto · La luz',
+  });
+  await fill(p, 'title', 'La carta de Clara');
+  await fill(p, 'text', 'Clara vio una luz en el puerto.');
+  await submit(p);
+  await click(p, 'cut:0');
+}
+test('control de spoilers antes de cambiar de vista', async ({ page: p }) => {
+  await setup(p);
+  await approve(p);
+  await expect(p.locator('.sg-saga')).not.toContainText('Antes de la niebla');
+  await shot(p, 'spoilers');
+  await nav(p, 'plan');
+  await expect(p.locator('.sg-saga')).not.toContainText('Cartas a la deriva');
+  await nav(p, 'review');
+  await expect(p.getByText('Solo en vista de autor')).toBeVisible();
+  await click(p, 'scope');
+  await click(p, 'cut');
+  await expect(p.locator('.sg-saga')).toContainText('Antes de la niebla');
+});

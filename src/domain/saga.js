@@ -173,6 +173,7 @@ export function validatePlan(s, books) {
   for (const r of p.readerEntries) {
     const { target: t } = r;
     check(text(r.title) && text(r.text) && text(r.sourceRevision) && text(r.field) && t);
+    check(!r.through || Array.isArray(r.through));
     if (r.detached) continue;
     check(members.has(r.visibleFromBookId));
     if (t.kind === 'entry') check(entries.has(t.id));
@@ -209,6 +210,7 @@ export function remapPlan(p, replace) {
   for (const x of points(p)) if (x.source) x.source.bookId = replace(x.source.bookId);
   for (const r of p.readerEntries) {
     r.visibleFromBookId = replace(r.visibleFromBookId);
+    if (r.through) r.through = r.through.map(replace);
     if (r.target.bookId) r.target.bookId = replace(r.target.bookId);
   }
 }

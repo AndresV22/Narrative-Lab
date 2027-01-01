@@ -80,7 +80,9 @@ export function bind(root, fn) {
 export function enter(app, s, page = 'home', extra = {}) {
   app.disposeEditor();
   app.state.bookId = null;
-  app.state.series = { id: s.id, page, ...extra };
+  const cut =
+    app.state.view === 'series' && app.state.series?.id === s.id ? app.state.series.cut : undefined;
+  app.state.series = { id: s.id, page, cut, ...extra };
   app.setView('series');
   app.els.main.scrollTop = 0;
 }
