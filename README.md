@@ -6,7 +6,7 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
-En desarrollo · [Series y entregas](docs/features/series/README.md), [catálogo común](docs/features/catalogo/README.md) y [cronología maestra](docs/features/cronologia-serie/README.md). Los respaldos con series usan el esquema 8. [Compatibilidad e importación](docs/features/importacion/README.md).
+En desarrollo · [Series y entregas](docs/features/series/README.md), [catálogo común](docs/features/catalogo/README.md) y [cronología maestra](docs/features/cronologia-serie/README.md). Los respaldos con series usan el esquema 8. [Compatibilidad e importación](docs/features/importacion/README.md) · [Plan de pruebas de series](docs/pruebas-fase-10-etapa-1.md).
 
 **1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. El fondo de escritura permanece fijo al desplazarte por el texto. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
 
@@ -178,7 +178,7 @@ Los modales usan foco atrapado, `aria-modal`, cierre con Escape y retorno de foc
 - **Inicio / biblioteca**: panel de **resumen del workspace** con totales (libros, palabras, páginas estimadas, capítulos, escenas, personajes, eventos), gráfico **donut** del reparto de palabras entre libros, barras por **estado** y por **categoría**, comparativa de **palabras por libro** y rejilla de **tarjetas** con carátula.
 - **Perfil de autor**: datos del workspace (accesible desde la cabecera), independientes de cada libro.
 - **Nuevo libro** abre los metadatos. Al guardarlos se muestra **Capítulos y escenas**. Los libros existentes se abren en **Inicio**.
-- La estrella de la portada alterna favoritos. El **+** junto a **Colecciones** crea grupos de libros. Pulsa **•••** para editar los miembros de una colección o las colecciones de un libro.
+- La estrella de la portada alterna favoritos. El **+** junto a **Colecciones** crea grupos de libros. Pulsa **•••** para editar los miembros de una colección o las colecciones de un libro. Para borrar el grupo sin perder sus libros, pulsa **••• → Eliminar colección** junto a su nombre.
 
 ## Navegación por libro (barra lateral)
 

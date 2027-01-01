@@ -81,7 +81,7 @@ test('colecciones múltiples, selección en bloque y compatibilidad local', asyn
 
 test('eliminar una colección conserva el libro, sus favoritos y otras colecciones', async ({
   page: p,
-}) => {
+}, info) => {
   await p.goto('/');
   await p.click('[data-create-book]');
   await p.click('[data-save-meta]');
@@ -97,6 +97,7 @@ test('eliminar una colección conserva el libro, sus favoritos y otras coleccion
   for (const name of ['Mar', 'Vacía']) {
     await p.click(`[data-collection="${name}"]`);
     await p.click('[data-delete-collection]');
+    if (name === 'Mar') await p.screenshot({ path: info.outputPath('eliminar-coleccion.png') });
     await p.click('[data-keep]');
     await expect(p.locator(`[data-collection="${name}"]`)).toHaveCount(1);
     await p.click('[data-delete-collection]');
