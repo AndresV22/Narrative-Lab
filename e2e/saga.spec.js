@@ -121,3 +121,19 @@ test('plan, arcos, revelaciones y resolución real', async ({ page: p }) => {
   await status.selectOption('active');
   await expect(p.getByText(/Resolución anterior/)).toBeVisible();
 });
+test('continuidad, excepciones y revisión de evidencia', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'review');
+  await click(p, 'fact');
+  await fill(p, 'value', '29');
+  await fill(p, 'date', '12/10/1986');
+  await fill(p, 'note', 'Clara cumple años en el puerto.');
+  await submit(p);
+  await click(p, 'tab:open');
+  await shot(p, 'continuidad');
+  await click(p, 'except');
+  await fill(p, 'reason', 'La protagonista miente sobre su edad.');
+  await submit(p);
+  await click(p, 'except');
+  await expect(p.getByText('Posible contradicción')).toBeVisible();
+});

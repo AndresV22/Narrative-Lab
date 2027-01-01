@@ -12,6 +12,7 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Recorrido de primeros pasos](recorrido/README.md)
 - [Biblioteca y actividad](biblioteca/README.md)
 - [Planificación y continuidad de la saga](saga/README.md)
+- [Continuidad de la saga](continuidad-saga/README.md)
 - [Series y entregas](series/README.md)
 - [Catálogo y evolución](catalogo/README.md)
 - [Línea de tiempo de la serie](cronologia-serie/README.md)

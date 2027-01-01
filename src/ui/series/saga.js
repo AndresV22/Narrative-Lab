@@ -2,9 +2,11 @@ import '../../styles/saga.css';
 import { esc, ic, btn, bind } from './shared.js';
 import { draftPlan, orderedSlots, validatePlan } from '../../domain/saga.js';
 import { planView, threadsView } from './plan.js';
+import { reviewView } from './review.js';
 export const sagaPages = {
   plan: ['Plan global', 'route', planView],
   threads: ['Cabos sueltos', 'bookmark', threadsView],
+  review: ['Continuidad', 'shield-halved', reviewView],
 };
 export function renderSaga(ctx, main) {
   const { s, app, state, books, save, go } = ctx;

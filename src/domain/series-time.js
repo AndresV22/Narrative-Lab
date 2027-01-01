@@ -23,7 +23,7 @@ export function equivalence(calendar, fiction, civil) {
     throw new Error('Comprueba ambas fechas y los nombres de los meses.');
   return { calendarId: calendar.id, fiction, civil, offset: b.day - a.day };
 }
-function position(ev, calendar, eq, source) {
+export function position(ev, calendar, eq, source) {
   const unknown = { group: '~', day: Infinity, from: null, until: null };
   if (ev.precision === 'unknown') return unknown;
   const slot = interval({ ...ev, storyDate: ev.dateLabel, storyTime: ev.startTime }, calendar);

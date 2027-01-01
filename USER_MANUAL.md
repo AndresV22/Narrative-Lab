@@ -14,6 +14,7 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Recorrido de primeros pasos](#recorrido-de-primeros-pasos)
 - [Biblioteca y actividad](#biblioteca-y-actividad)
 - [Planificación y continuidad de la saga](#planificación-y-continuidad-de-la-saga)
+- [Continuidad de la saga](#continuidad-de-la-saga)
 - [Series y entregas](#series-y-entregas)
 - [Catálogo y evolución](#catálogo-y-evolución)
 - [Línea de tiempo de la serie](#línea-de-tiempo-de-la-serie)
@@ -200,6 +201,16 @@ Abre una serie en la biblioteca y elige **Plan global**. Pulsa el lápiz para es
 - En **Revelaciones → Añadir revelación**, indica cuándo el lector descubre el secreto. Puedes asociar un arco y un cabo.
 
 En **Cabos sueltos → Nuevo cabo**, registra una pista, promesa, profecía o secreto. Elige el origen y, si lo conoces, el desenlace previsto. Al pasar a **Resuelto**, confirma una entrega real y escribe cómo terminó. Si lo reabres se conserva la resolución anterior. Separar la entrega que lo resolvía devuelve el cabo a **En curso**.
+
+### Continuidad de la saga
+
+En una serie, abre **Continuidad**. Se comparan las fechas de sucesos vinculados. Para otras comprobaciones pulsa **Registrar hecho**. Selecciona la ficha y el origen. Usa una fecha exacta o elige una escena fechada.
+
+- Para la edad, indica cuántos años tiene el personaje en esa fecha. Necesita una fecha de nacimiento.
+- Para estados, relaciones y objetos, registra valores excluyentes con hora. En una regla compara el valor permitido con la acción observada. En un viaje indica los minutos mínimos al registrar el destino.
+- Para comprobar si Clara usa una clave antes de aprenderla, crea una revelación en el plan. Registra **Aprendizaje** y **Uso de conocimiento** con la misma ficha y revelación.
+
+En **Hechos**, revisa las fuentes y los datos insuficientes. La revisión depende de hechos registrados y de fechas comparables. En **Por revisar**, contrasta las dos evidencias. Si la contradicción es deliberada, pulsa **Marcar como intencionado** y escribe el motivo. En **Excepciones** puedes elegir **Volver a revisar**. Un cambio de valor o fecha puede reactivar el aviso.
 
 ### Series y entregas
 
