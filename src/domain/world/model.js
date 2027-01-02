@@ -41,6 +41,13 @@ export const dimensions = { money: 'Monedas', length: 'Longitud', mass: 'Masa' }
 export const group = (k) => k === 'organization' || k === 'faction';
 export const key = (r) => JSON.stringify([r.kind, r.id]);
 export const ref = (id, kind = 'entry') => ({ id, kind });
+// Leer prosa importada sin activar recursos ni estilos del fragmento.
+export function worldText(html) {
+  if (!html) return '';
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  return template.content.textContent.replaceAll('\u200b', '');
+}
 export const populated = (w) => !!w && Object.values(w).some((v) => v?.length);
 export const hasWorld = (b) =>
   populated(b.world) || b.snapshots?.some((s) => s.payload && hasWorld(s.payload));
@@ -178,6 +185,17 @@ function validateLinks(w, resolve) {
     for (const k of path) done.add(k);
   }
 }
+export function mentionSource(owner, source) {
+  const chapter = owner.chapters.find(
+    (c) => c.id === (source.kind === 'chapter' ? source.id : source.chapterId)
+  );
+  const item =
+    source.kind === 'chapter'
+      ? chapter
+      : chapter?.scenes.find((x) => x.id === source.id) ||
+        owner.sceneBank?.find((x) => x.scene.id === source.id)?.scene;
+  return { chapter, item };
+}
 export function validateWorld(owner, books = []) {
   if (owner.world === undefined) return;
   const w = draft(owner);
@@ -313,20 +331,23 @@ export function validateWorld(owner, books = []) {
     );
     if (m.state === 'detached') continue;
     resolve(m.target);
-    const ch = owner.chapters.find(
-      (c) => c.id === (m.source.kind === 'chapter' ? m.source.id : m.source.chapterId)
-    );
-    const item =
-      m.source.kind === 'chapter'
-        ? ch
-        : ch?.scenes.find((x) => x.id === m.source.id) ||
-          owner.sceneBank?.find((b) => b.scene.id === m.source.id)?.scene;
+    const { item } = mentionSource(owner, m.source);
     check(item || m.state === 'review', 'Falta la escena de una mención activa.');
   }
 }
 export function validateWorlds(books, series) {
   const visit = (b) => {
     validateWorld(b);
+    const texts = new Map();
+    for (const m of b.world?.mentions || []) {
+      if (m.state !== 'active') continue;
+      const { item } = mentionSource(b, m.source);
+      if (!texts.has(item)) texts.set(item, worldText(item.content));
+      check(
+        texts.get(item).slice(m.start, m.end) === m.text,
+        'Mención activa sin texto coincidente en ' + b.name + ' · ' + item.title + '.'
+      );
+    }
     for (const s of b.snapshots || []) visit(s.payload);
   };
   books.forEach(visit);

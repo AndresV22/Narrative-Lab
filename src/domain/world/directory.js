@@ -1,5 +1,5 @@
-import { normalizeSearch, stripHtml } from '../../core/utils.js';
-import { native, kinds, key, ref, version } from './model.js';
+import { normalizeSearch } from '../../core/utils.js';
+import { native, kinds, key, ref, version, worldText } from './model.js';
 
 export const labels = {
   ...kinds,
@@ -21,7 +21,7 @@ export function directory(owner, w) {
   function add(kind, r, x) {
     const name = [x.name, x.paternalSurname, x.maternalSurname].filter(Boolean).join(' ');
     const title = name || x.title || x.label || x.type || labels[kind];
-    const summary = stripHtml(x.description || x.summary || x.content || x.notes || '').slice(
+    const summary = worldText(x.description || x.summary || x.content || x.notes || '').slice(
       0,
       220
     );

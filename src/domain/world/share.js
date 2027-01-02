@@ -1,5 +1,5 @@
 import { uuid } from '../../core/utils.js';
-import { blank, draft, ref, version, validateWorld, key, targets } from './model.js';
+import { blank, draft, ref, version, validateWorld, key, targets, worldText } from './model.js';
 
 // La revisión se prepara sin tocar el catálogo ni las entregas originales.
 export function prepareShare(series, books, entryId, selected, replace = []) {
@@ -127,11 +127,7 @@ export function reconcileWorlds(ws) {
           m.state = 'review';
           continue;
         }
-        if (!texts.has(item)) {
-          const content = document.createElement('template');
-          content.innerHTML = item.content || '';
-          texts.set(item, content.content.textContent.replaceAll('\u200b', ''));
-        }
+        if (!texts.has(item)) texts.set(item, worldText(item.content));
         if (texts.get(item).slice(m.start, m.end) !== m.text) m.state = 'review';
       }
     }

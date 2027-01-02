@@ -1,5 +1,5 @@
-import { uuid, stripHtml } from '../../core/utils.js';
-import { blank, populated } from './model.js';
+import { uuid } from '../../core/utils.js';
+import { blank, populated, worldText } from './model.js';
 
 export const clean = (text) => text.replaceAll('\u200b', '');
 export const sameSource = (m, s) => m.source.kind === s.kind && m.source.id === s.id;
@@ -35,8 +35,8 @@ function diff(a, b, at) {
 export function adjustMentions(book, source, oldHtml, html, pending, at) {
   const prior = book.world?.mentions?.filter((m) => sameSource(m, source)) || [];
   if (!prior.length && !pending) return;
-  const before = clean(stripHtml(oldHtml)),
-    after = clean(stripHtml(html));
+  const before = worldText(oldHtml),
+    after = worldText(html);
   if (before === after && !pending) return;
   const cut = diff(before, after, at);
   const next = prior.map((m) => reanchor(m, before, after, cut));

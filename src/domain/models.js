@@ -14,7 +14,7 @@ import { uuid, deepClone, stripHtml, sortByOrder } from '../core/utils.js';
 
 import { validateSeries, localCharacter, localEvent, schemaFor } from './series.js';
 import {validateUniverses} from './saga.js';
-import {validateWorlds,hasWorld} from './world/model.js'
+import {validateWorlds,hasWorld,populated} from './world/model.js'
 export const SCHEMA_VERSION = 10;
 
 /** @typedef {{ kind: string, id: string }} EntityRef */
@@ -805,7 +805,7 @@ export function validateWorkspace(raw) {
     if (ver<8 && o.series?.length) throw new Error('Las series requieren el esquema 8.');
     if((o.universes!==undefined||o.series?.some(s=>s.saga!==undefined))&&![9,10].includes(o.schemaVersion))throw new Error('La planificación y los universos requieren el esquema 9.');
     const series=validateSeries(o.series??[],books);
-    if ((books.some(hasWorld)||series.some(s=>s.world!==undefined))&&o.schemaVersion!==10)throw Error('La enciclopedia requiere el esquema 10.')
+    if ((books.some(hasWorld)||series.some(s=>populated(s.world)))&&o.schemaVersion!==10)throw Error('La enciclopedia requiere el esquema 10.')
     validateWorlds(books,series);
     const universes=validateUniverses(o.universes??[],series,books);
     const apRaw = o.authorProfile && typeof o.authorProfile === 'object' ? o.authorProfile : null;

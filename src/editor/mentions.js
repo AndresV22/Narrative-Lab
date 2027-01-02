@@ -48,9 +48,16 @@ export function bindMentions(app, host, book, source) {
     { signal } = controller;
   const on = (el, event, action, capture = false) =>
     el.addEventListener(event, action, { signal, capture });
-  const w = draft(book),
-    rows = directory(book, w).filter((x) => !x.detached);
-  const lookup = (r) => rows.find((x) => key(x.r) === key(r));
+  // No cargar las fichas al abrir cada escena. Se consultan al usar una mención.
+  let w, rows;
+  function options() {
+    if (!rows) {
+      w = draft(book);
+      rows = directory(book, w).filter((x) => !x.detached);
+    }
+    return rows;
+  }
+  const lookup = (r) => options().find((x) => key(x.r) === key(r));
   const marks = () =>
     book.world?.mentions?.filter((m) => m.state === 'active' && sameSource(m, source)) || [];
   const menu = document.createElement('div');
@@ -89,6 +96,8 @@ export function bindMentions(app, host, book, source) {
     CSS.highlights.set('rn-mention', new Highlight(...ranges.map((x) => x.r)));
   }
   const observer = new MutationObserver(() => {
+    if (!book.world?.mentions?.length && !globalThis.CSS?.highlights?.get('rn-mention')?.size)
+      return;
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(paint);
   });
@@ -190,7 +199,9 @@ export function bindMentions(app, host, book, source) {
     }
     token = { start: c.pos - 1 - q.length, end: c.pos, raw: '@' + q };
     if (dismissed === token.start) return;
-    choices = rows.filter((x) => matches(x, q)).slice(0, 8);
+    choices = options()
+      .filter((x) => matches(x, q))
+      .slice(0, 8);
     if (!choices.length) return;
     const rect = c.range.getBoundingClientRect();
     menu.innerHTML = `<small>Fichas del libro · ↑ ↓ y Enter · Esc para omitir</small>${choices.map((e, i) => `<button type="button" tabindex="-1" class="entity" role="option" id="rn-option-${i}" aria-selected="false">${seal(e.kind)}<span class="grow"><strong>${esc(e.title)}</strong><small>${esc(e.category)}</small></span>${ic('arrow-turn-down')}</button>`).join('')}`;

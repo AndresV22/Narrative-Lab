@@ -104,6 +104,7 @@ it.each([
       to: ref('order'),
     }),
   (w) => (w.books[1].world.templates = []),
+  (w) => (w.books[1].world.mentions[0].text = 'Clara Vídal'),
   (w) => (w.books[1].world.mentions[0].target.id = 'no existe'),
 ])('rechaza referencias rotas, ciclos y versiones incoherentes', (mutate) => {
   const data = structuredClone(fixture);
