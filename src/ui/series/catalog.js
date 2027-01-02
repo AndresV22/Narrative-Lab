@@ -1,3 +1,4 @@
+import { removeCatalogItem } from '../../domain/series-removal.js';
 import { normalizeSearch, stripHtml } from '../../core/utils.js';
 import {
   kindNames,
@@ -297,6 +298,7 @@ export function catalogActions(ctx, root) {
   function act(a, x) {
     const i = Number(x),
       e = list[i];
+    if (a === 'dropEntry') return confirmCatalog(ctx, e, 'catalog');
     if (a === 'kind') go('catalog', { kind: x });
     if (a === 'center') go('map', { entry: i });
     if (a === 'compare') go('evolution', { entry: i });
@@ -350,7 +352,7 @@ export function catalogActions(ctx, root) {
         `<div class="detail">${esc(hint(e))}</div><div class="eyebrow">Procedencia · ${esc(e.origin.label)}</div>
  ${e.rows.map(({ book, item }, j) => `<div class="between"><div><strong>${esc(book.name)}</strong><p>${esc(label(e.kind, item))}</p></div>${locked(book) ? tag('Protegida', 'lock') : btn('Retirar', 'withdraw:' + j, 'link-slash', 'link')}</div>`).join('')}
  ${e.kind === 'character' ? btn('Ver evolución', 'compare:' + i, 'route') : ''}
- ${btn('Editar datos comunes', 'shared:' + i, 'pen') + btn('Explorar mapa', 'center:' + i, 'diagram-project')}
+ ${btn('Editar datos comunes', 'shared:' + i, 'pen') + btn('Explorar mapa', 'center:' + i, 'diagram-project') + btn('Eliminar del catálogo', 'dropEntry:' + i, 'trash')}
  ${
    available.length
      ? `<label class="field">Reutilizar en otra entrega${select(
@@ -390,4 +392,18 @@ export function catalogActions(ctx, root) {
     }
   }
   return act;
+}
+
+export function confirmCatalog(ctx, e, page) {
+  return dialog(
+    'Eliminar del catálogo',
+    '<p>Se quitará «' +
+      esc(display(e)) +
+      '» de la serie. Se conservarán las fichas propias de los libros.</p>',
+    'Eliminar',
+    () => {
+      removeCatalogItem(ctx, e.id);
+      ctx.save(page);
+    }
+  );
 }

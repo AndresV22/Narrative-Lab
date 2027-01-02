@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#planificación-y-continuidad-de-la-saga) · [Todas las funciones](../README.md)
 
+Abre una idea o un arco y elige **Eliminar idea** o **Eliminar arco**. Una revelación tiene papelera. Para retirar un cabo, selecciónalo y pulsa **Eliminar cabo**. Reasigna antes cualquier hito o hecho que necesite la entrada. Los manuscritos se conservan.
+
 Abre una serie en la biblioteca y elige **Plan global**. Pulsa el lápiz para escribir la trama principal. Abre cada portada para guardar su objetivo.
 
 - Con **Planear entrega** puedes preparar un final sin crear otro libro. La tarjeta discontinua es una idea. Ábrela y elige **Convertir en entrega** para crear el libro o incorporar uno independiente. Se añade al final de los tres órdenes. Puedes moverlo en **Entregas**.

@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#catálogo-y-evolución) · [Todas las funciones](../README.md)
 
+En una ficha común, **Eliminar del catálogo** quita la ficha compartida y conserva las copias de cada libro. Revisa antes dependencias, protecciones y vínculos del universo.
+
 Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lugares, objetos, relaciones, reglas y sucesos. Busca una ficha por nombre y revisa su procedencia.
 
 1. Pulsa **Revisar coincidencias** si dos entregas tienen fichas con el mismo nombre. Elige **Mantenerlas separadas** si son homónimos o **Vincular con la primera ficha** si son la misma. Vincular conserva los datos locales.

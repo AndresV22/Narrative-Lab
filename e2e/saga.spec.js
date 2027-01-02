@@ -701,3 +701,22 @@ test('ejemplo v9 completo, recarga, exportación compatible y segunda saga indep
   await expect(p.locator('.sg-saga')).toContainText('Aprendiz en Puerto Gris');
   await expect(p.locator('.sg-saga')).not.toContainText('guardiana del código');
 });
+
+test('Eliminar un arco y su idea deja intactas las entregas', async ({page:p})=>{
+  await setup(p);
+  await nav(p,'plan');
+  await click(p,'future');
+  await fill(p,'workingTitle','La bahía');
+  await submit(p);
+  await click(p,'arc');
+  await fill(p,'title','Un arco temporal');
+  await fill(p,'beat3','El regreso');
+  await submit(p);
+  await click(p,'arc:0');
+  await click(p,'dropArc');
+  await submit(p);
+  await click(p,'goal:3');
+  await click(p,'dropIdea');
+  await submit(p);
+  await expect(p.locator('[data-sg^="goal:"]')).toHaveCount(3);
+});
