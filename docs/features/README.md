@@ -40,6 +40,12 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Pueblos y creencias](pueblos/README.md)
 - [Política y economía](politica/README.md)
 - [Monedas y medidas](medidas/README.md)
+- [Idiomas y diccionario](idiomas/README.md)
+- [Especies y criaturas](bestiario/README.md)
+- [Magia y tecnología](sistemas/README.md)
+- [Geografía](geografia/README.md)
+- [Mapas](mapas/README.md)
+- [Historia y eras](eras/README.md)
 
 ## Plan y estructura
 

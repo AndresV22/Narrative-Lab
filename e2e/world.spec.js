@@ -216,6 +216,12 @@ test('Índice del manual, enlaces privados y alcance de lector', async ({ page: 
     'Pueblos y creencias',
     'Política y economía',
     'Monedas y medidas',
+    'Idiomas y diccionario',
+    'Especies y criaturas',
+    'Magia y tecnología',
+    'Geografía',
+    'Mapas',
+    'Historia y eras',
   ]) {
     await q.fill(name);
     await manual.getByRole('button', { name, exact: true }).press('Enter');
@@ -310,6 +316,7 @@ test('Fichas en cuatro temas y JSON privados y compatibles desde la serie', asyn
       if (k === 'world') await shot(p, theme);
     }
   }
+  for (const k of ['lexicon', 'bestiary', 'systems', 'geography', 'atlas', 'eras']) await nav(p, k);
   await nav(p, 'backup');
   const download = async (a) => {
     await click(p, a);

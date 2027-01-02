@@ -42,6 +42,12 @@ Si es tu primera vez, empieza por **Tu primer libro**. Si ya tienes una copia de
 - [Pueblos y creencias](#pueblos-y-creencias)
 - [Política y economía](#política-y-economía)
 - [Monedas y medidas](#monedas-y-medidas)
+- [Idiomas y diccionario](#idiomas-y-diccionario)
+- [Especies y criaturas](#especies-y-criaturas)
+- [Magia y tecnología](#magia-y-tecnología)
+- [Geografía](#geografía)
+- [Mapas](#mapas)
+- [Historia y eras](#historia-y-eras)
 
 **Plan y estructura**
 
@@ -246,6 +252,8 @@ Abre **Estadísticas** en la serie. **Avance** compara las palabras de prólogo,
 
 En **Buscar en la serie**, escribe una frase, filtra por libro y elige **Manuscritos**, **Fichas** o **Notas**. Prueba «brujula» para encontrar «brújula». Pulsa un resultado para leer el contexto. Puedes abrir directamente capítulos y escenas editables. Con un límite de lectura solo intervienen textos aprobados.
 
+En vista de autor, la búsqueda incluye las palabras de los diccionarios y los alias de la enciclopedia. Si limitas las revelaciones, el buscador de la barra superior abre la búsqueda de la serie con el mismo límite.
+
 ### Exportar la serie
 
 Abre **Exportar** dentro de la serie. Elige **Libro individual** o **Volumen conjunto** para reunir el manuscrito en orden de publicación. La **Biblia de la serie** recoge fichas y material de referencia. La **Cronología** presenta sucesos. El **Informe de continuidad** incluye motivos privados y solo aparece en vista de autor.
@@ -377,6 +385,8 @@ Abre un libro o una serie y entra en **Construcción de mundos → Enciclopedia*
 
 Las fichas del libro y del catálogo conservan sus datos originales. Desde la enciclopedia puedes añadirles alias, etiquetas y campos personalizados. Para cambiar el nombre de un personaje usa su ficha de personaje.
 
+En vista de autor se pueden buscar alias y palabras del diccionario desde la búsqueda general y la de la serie. En las fichas especializadas, pulsa **Abrir en** para ver los detalles y editar sus campos.
+
 ### Plantillas de la enciclopedia
 
 En **Construcción de mundos → Plantillas**, elige un tipo existente o pulsa **Nueva plantilla**. Por ejemplo, crea Reliquia para registrar los objetos sagrados de tu historia.
@@ -408,6 +418,8 @@ En una serie, abre **Construcción de mundos → Compartir fichas**. Por ejemplo
 3. Pulsa **Aplicar cambios**. Cada libro recibe su propia copia. Los vínculos generales de la serie permanecen en ella.
 4. Para desvincular, desmarca la entrega y confirma la revisión. Separar un libro también conserva sus copias. Antes de eliminar una serie, descarga su respaldo y revisa las fichas exclusivas que se perderán.
 
+Al compartir un mapa, revisa el tamaño de la imagen y las fichas que se añadirán a cada entrega. Si falta un lugar del catálogo, vincúlalo a la entrega desde **Catálogo común** y vuelve a intentarlo. Las rutas que ya hayas personalizado en el libro se conservan.
+
 Las menciones de entregas vinculadas aparecen en la ficha común. El límite de lectura mantiene privadas las fichas de mundo. Guarda los respaldos completos solo para uso de autor.
 
 ### Organizaciones y facciones
@@ -421,6 +433,8 @@ En **Sociedades → Organizaciones**, pulsa **Nueva organización o facción** y
 En una serie, los personajes disponibles proceden del catálogo común. Si falta alguien, revisa su participación en las entregas.
 
 ### Alianzas y rivalidades
+
+El mapa de pactos permite consultar los acuerdos y conflictos de cada organización.
 
 En **Sociedades → Alianzas y rivalidades**, pulsa **Nuevo pacto**. Elige **Alianza** o **Rivalidad**, selecciona dos grupos distintos, explica el motivo y pulsa **Guardar vínculo**. Por ejemplo, la Liga de la Sal disputa a la Orden del Faro los peajes del puerto.
 
@@ -451,6 +465,56 @@ En **Sociedades → Monedas y medidas**, elige **Monedas**, **Longitud** o **Mas
 3. En **Convertir una cantidad** escribe 3 y convierte coronas a cobres. El resultado será 36 cb. Usa **Intercambiar** para invertir el sentido.
 
 Los factores deben ser enteros positivos. Solo se pueden convertir unidades con la misma base. El resultado se redondea hasta seis decimales y la consulta deja intactos los importes del manuscrito.
+
+### Idiomas y diccionario
+
+Abre **Saberes y naturaleza → Idiomas y diccionario** en el libro o la serie. Pulsa **Nuevo idioma**, escribe Talés y describe su escritura. Puedes añadir la gramática y vincular a sus hablantes desde el lápiz de edición.
+
+1. Con Talés seleccionado, pulsa **Nueva palabra**. Escribe Ael, indica cómo suena, elige la categoría y escribe el significado.
+2. Añade variantes separadas por comas, un ejemplo y su traducción. Vincula palabras relacionadas si ya existen.
+3. Busca por palabra, variante o significado y filtra por categoría. «alun» encuentra «Alún». Cambia de idioma para ver sus propias acepciones.
+
+En vista de autor también puedes buscar términos y alias desde la búsqueda general y la de la serie. Abre el resultado de la enciclopedia para ir a la herramienta correspondiente. Con límite de lector, la búsqueda de la barra superior usa los textos aprobados para esa serie y oculta las fichas privadas de mundo.
+
+### Especies y criaturas
+
+En **Saberes y naturaleza → Especies y criaturas**, crea una **Nueva especie**. Para una garza de bruma anota las señas que comparten todas las garzas. Puedes añadir sus hábitats después de definirlos en **Geografía**.
+
+Pulsa **Nueva criatura**, elige la especie y escribe Alba. Anota sus señas particulares, como una pluma rota, elige la última ubicación y vincula a Clara si ya tiene ficha. Abre Alba desde **Ejemplares conocidos** para distinguir sus rasgos de los de la especie. Si hay un marcador, **Ver en el mapa** abre su ubicación.
+
+### Magia y tecnología
+
+En **Saberes y naturaleza → Magia y tecnología**, pulsa **Nuevo sistema**. Elige el tipo y define la primera regla con la acción, el coste, el recurso, el límite de usos, el periodo, las condiciones y la consecuencia de excederlo.
+
+Por ejemplo, encender una baliza cuesta dos cristales y se permite tres veces por noche. Prueba tres usos y verás seis cristales. Con cuatro verás ocho y el aviso de la consecuencia. Introduce un número entero positivo. La simulación deja intactos el inventario y el manuscrito.
+
+Usa **Añadir regla** para otra acción y **Editar regla** para corregir la seleccionada. Cada sistema conserva sus propias reglas.
+
+### Geografía
+
+En **Territorio e historia → Geografía**, pulsa **Añadir territorio** para crear una isla. Elige **Nivel superior** si será la raíz. Para situar un puerto dentro de la isla, selecciónala y pulsa **Añadir dentro**. Si el puerto ya existe, usa **Vincular lugar** y revisa la obra de origen antes de elegirlo.
+
+**Cambiar ubicación** mueve la rama completa y conserva las conexiones con los mapas y la historia. La lista excluye el propio territorio y sus descendientes. Abre un lugar para consultar su ruta, sus criaturas y los sucesos asociados. En un lugar vinculado, **Retirar del árbol** conserva la ficha original. Si tiene ubicaciones dentro, elige adónde moverlas. Primero tendrás que reasignar las referencias que lo necesiten.
+
+### Mapas
+
+En **Territorio e historia → Mapas**, elige **Subir mapa**, indica el territorio y selecciona una imagen local PNG, JPEG o WebP estática de hasta 5 MiB y 24 megapíxeles. Si no hay territorios, empieza en **Geografía**.
+
+1. Pulsa **Añadir marcador** y elige un lugar. Deja ambas coordenadas vacías y señala la posición en la imagen, o escribe dos porcentajes. Por ejemplo, 33 desde la izquierda y 55 desde arriba. Esc cancela la colocación.
+2. Selecciona el punto o su fila en **Lugares** para ver los acontecimientos y abrir la ubicación. El zoom del mapa mantiene las posiciones.
+3. Puedes mover o retirar un marcador sin borrar el lugar ni su historia. Antes de reemplazar una imagen desde el lápiz, revisa los puntos en la vista previa.
+
+Las imágenes aumentan el tamaño del respaldo completo. Las copias compatibles para versiones anteriores omiten los mapas.
+
+### Historia y eras
+
+En **Territorio e historia → Historia y eras**, pulsa **Nueva era** e indica la fecha inicial, por ejemplo 01/01/1910. Deja el final vacío si la era continúa.
+
+- Usa **Vincular suceso** para reutilizar un acontecimiento de la línea de tiempo. **Editar vínculo** cambia la era o el lugar y permite retirar la asociación sin borrar el suceso original.
+- Usa **Nuevo hito** para un hecho independiente, como la fundación del puerto. Indica su precisión y, si las conoces, las horas. Si una fecha exacta cae fuera de la era, corrige la fecha o elige **Sin era**.
+- Selecciona **Todas las eras** y filtra por lugar para reconstruir su historia. Los calendarios ficticios sin equivalencia se distinguen de las fechas civiles. El orden narrativo se conserva.
+
+Las fichas de mundo son privadas. Antes de eliminar una, revisa qué vínculos se retirarán. Si otra ficha la necesita, cambia primero esa referencia. Descarga un respaldo completo antes de hacer cambios importantes.
 
 ## Plan y estructura
 
@@ -1105,7 +1169,7 @@ Primero exporta tu biblioteca actual, incluso si vas a fusionar. Vuelve a **Bibl
 
 Por ejemplo, si tu biblioteca contiene A y B y el respaldo contiene otra versión de B y un libro C, conservar ambas copias deja A, B, B importado y C. Fusionar por identificador deja A, B importado y C. Reemplazar deja solo B importado y C.
 
-Los libros antiguos se abren como independientes. Sin datos de mundos se mantiene el esquema 7 para libros compatibles con 1.8.0, el 8 para series y campos adicionales o el 9 para planificación y universos. Si hay datos de enciclopedia, incluso en una instantánea, el respaldo completo utiliza el esquema 10. Una aplicación anterior puede rechazarlo. En **Respaldos JSON** de la serie puedes descargar una copia compatible de libro en esquema 7 o de serie en esquema 8. Estas copias omiten la enciclopedia y los enlaces de las menciones, también en el historial. El texto escrito se conserva. La copia de serie sin planificación también omite el plan y sus datos asociados. Guarda primero el respaldo completo. Para conservar los universos, exporta toda la biblioteca. Si hay coincidencias de identificador con una serie, usa nuevos identificadores para conservar ambas versiones. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
+Los libros antiguos se abren como independientes. Sin datos de mundos se mantiene el esquema 7 para libros compatibles con 1.8.0, el 8 para series y campos adicionales o el 9 para planificación y universos. Las fichas de mundo iniciales usan el esquema 10. El respaldo usa el 11 si incluye idiomas, criaturas, sistemas de magia o tecnología, geografía, mapas o historia, incluso en una instantánea. Visitar estas pantallas mantiene el esquema anterior. Una aplicación anterior puede rechazarlo. En **Respaldos JSON** de la serie puedes descargar una copia compatible de libro en esquema 7 o de serie en esquema 8. Estas copias omiten la enciclopedia y los enlaces de las menciones, también en el historial. El texto escrito se conserva. La copia de serie sin planificación también omite el plan y sus datos asociados. Guarda primero el respaldo completo. Para conservar los universos, exporta toda la biblioteca. Si hay coincidencias de identificador con una serie, usa nuevos identificadores para conservar ambas versiones. El archivo debe ser un JSON válido de la aplicación con una lista de libros, hasta 500 por archivo. Si el esquema es más nuevo, actualiza la aplicación. Si el archivo está dañado, prueba una copia anterior. Un DOCX, PDF, EPUB o CSV no es un respaldo importable.
 
 ### Recuperación local y borrado
 

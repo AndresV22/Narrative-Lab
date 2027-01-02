@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#alianzas-y-rivalidades) · [Todas las funciones](../README.md)
 
+El mapa de pactos permite consultar los acuerdos y conflictos de cada organización.
+
 En **Sociedades → Alianzas y rivalidades**, pulsa **Nuevo pacto**. Elige **Alianza** o **Rivalidad**, selecciona dos grupos distintos, explica el motivo y pulsa **Guardar vínculo**. Por ejemplo, la Liga de la Sal disputa a la Orden del Faro los peajes del puerto.
 
 Las líneas continuas indican alianzas y las discontinuas, rivalidades. Pulsa una relación en **Acuerdos y conflictos** para resaltar sus extremos y leer el detalle. Pulsa un grupo para abrir su ficha. Los filtros permiten estudiar cada tipo por separado.

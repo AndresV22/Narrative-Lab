@@ -7,7 +7,10 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 - Enciclopedia de libro y serie con búsqueda, plantillas versionadas, vínculos y revisión de las copias por entrega.
 - Menciones opcionales con @ en escenas y capítulos. Esc conserva el texto y la barra del editor permite desactivar las sugerencias.
 - Organizaciones y facciones, mapa de pactos, pueblos, religiones, gobiernos, comercio y conversión de monedas, longitud y masa.
-- Respaldo completo de mundos en esquema 10, lectura de formatos anteriores y copias compatibles desde la serie.
+- Idiomas y diccionarios, especies y ejemplares, reglas de magia y tecnología con simulación de costes y límites.
+- Geografía jerárquica, mapas con imágenes locales y marcadores, eras e hitos vinculados a lugares y sucesos.
+- Búsqueda de términos y alias en vista de autor. Con límite de lector, el buscador superior respeta el contenido aprobado de la serie.
+- Respaldo de mundos en esquema 10 u 11 según el contenido, lectura de formatos anteriores y copias compatibles desde la serie.
 
 ## [1.9.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.9.0) — 2027-01-01
 

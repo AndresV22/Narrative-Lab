@@ -9,6 +9,8 @@ En una serie, abre **Construcción de mundos → Compartir fichas**. Por ejemplo
 3. Pulsa **Aplicar cambios**. Cada libro recibe su propia copia. Los vínculos generales de la serie permanecen en ella.
 4. Para desvincular, desmarca la entrega y confirma la revisión. Separar un libro también conserva sus copias. Antes de eliminar una serie, descarga su respaldo y revisa las fichas exclusivas que se perderán.
 
+Al compartir un mapa, revisa el tamaño de la imagen y las fichas que se añadirán a cada entrega. Si falta un lugar del catálogo, vincúlalo a la entrega desde **Catálogo común** y vuelve a intentarlo. Las rutas que ya hayas personalizado en el libro se conservan.
+
 Las menciones de entregas vinculadas aparecen en la ficha común. El límite de lectura mantiene privadas las fichas de mundo. Guarda los respaldos completos solo para uso de autor.
 
 ## Implementación

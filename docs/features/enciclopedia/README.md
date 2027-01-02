@@ -11,6 +11,8 @@ Abre un libro o una serie y entra en **Construcción de mundos → Enciclopedia*
 
 Las fichas del libro y del catálogo conservan sus datos originales. Desde la enciclopedia puedes añadirles alias, etiquetas y campos personalizados. Para cambiar el nombre de un personaje usa su ficha de personaje.
 
+En vista de autor se pueden buscar alias y palabras del diccionario desde la búsqueda general y la de la serie. En las fichas especializadas, pulsa **Abrir en** para ver los detalles y editar sus campos.
+
 ## Implementación
 
 - [ui/world/explorer.js](../../../src/ui/world/explorer.js)
