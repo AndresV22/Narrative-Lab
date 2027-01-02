@@ -7,9 +7,138 @@
       "category": "Ficción general",
       "wordGoal": 80000,
       "chapters": [
-        { "title": "Acto I — Presentación", "chapterGoal": "Presentar mundo y conflicto.", "scenes": [{ "title": "Apertura" }, { "title": "Incidente incitante" }] },
-        { "title": "Acto II — Confrontación", "chapterGoal": "Escalar tensión y obstáculos.", "scenes": [{ "title": "Segundo acto" }, { "title": "Punto medio" }] },
-        { "title": "Acto III — Resolución", "chapterGoal": "Clímax y desenlace.", "scenes": [{ "title": "Crisis" }, { "title": "Clímax" }, { "title": "Resolución" }] }
+        {
+          "title": "El mundo inicial",
+          "chapterGoal": "Presentar mundo y conflicto.",
+          "scenes": [
+            {
+              "title": "Apertura"
+            },
+            {
+              "title": "Incidente incitante"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Una promesa",
+          "chapterGoal": "Desarrollar «Una promesa» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una promesa"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "El detonante",
+          "chapterGoal": "Desarrollar «El detonante» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El detonante"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "El primer obstáculo",
+          "chapterGoal": "Desarrollar «El primer obstáculo» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El primer obstáculo"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "La confrontación",
+          "chapterGoal": "Escalar tensión y obstáculos.",
+          "scenes": [
+            {
+              "title": "Segundo acto"
+            },
+            {
+              "title": "Punto medio"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Aliados y rivales",
+          "chapterGoal": "Desarrollar «Aliados y rivales» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Aliados y rivales"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El giro central",
+          "chapterGoal": "Desarrollar «El giro central» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El giro central"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "La pérdida",
+          "chapterGoal": "Desarrollar «La pérdida» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La pérdida"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Una decisión difícil",
+          "chapterGoal": "Desarrollar «Una decisión difícil» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una decisión difícil"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "El último intento",
+          "chapterGoal": "Desarrollar «El último intento» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El último intento"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "El regreso",
+          "chapterGoal": "Desarrollar «El regreso» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El regreso"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "La resolución",
+          "chapterGoal": "Clímax y desenlace.",
+          "scenes": [
+            {
+              "title": "Crisis"
+            },
+            {
+              "title": "Clímax"
+            },
+            {
+              "title": "Resolución"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -19,9 +148,66 @@
       "category": "Cuento",
       "wordGoal": 5000,
       "chapters": [
-        { "title": "Inicio", "chapterGoal": "Situación y tono.", "scenes": [{ "title": "Escena única o breve" }] },
-        { "title": "Desarrollo", "chapterGoal": "Giro o tensión.", "scenes": [{ "title": "Conflicto" }] },
-        { "title": "Final", "chapterGoal": "Desenlace satisfactorio.", "scenes": [{ "title": "Cierre" }] }
+        {
+          "title": "Inicio",
+          "chapterGoal": "Situación y tono.",
+          "scenes": [
+            {
+              "title": "Escena única o breve"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "La señal",
+          "chapterGoal": "Desarrollar «La señal» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La señal"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Desarrollo",
+          "chapterGoal": "Giro o tensión.",
+          "scenes": [
+            {
+              "title": "Conflicto"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El dilema",
+          "chapterGoal": "Desarrollar «El dilema» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El dilema"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El precio",
+          "chapterGoal": "Desarrollar «El precio» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El precio"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Final",
+          "chapterGoal": "Desenlace satisfactorio.",
+          "scenes": [
+            {
+              "title": "Cierre"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -31,9 +217,99 @@
       "category": "Guión",
       "wordGoal": 12000,
       "chapters": [
-        { "title": "Secuencia 1", "chapterGoal": "Establecer escena y personajes en pantalla.", "scenes": [{ "title": "INT/EXT — Lugar — DÍA" }, { "title": "Diálogo y acción" }] },
-        { "title": "Secuencia 2", "chapterGoal": "Avance del conflicto.", "scenes": [{ "title": "Nueva localización" }] },
-        { "title": "Secuencia 3", "chapterGoal": "Clímax y cierre.", "scenes": [{ "title": "Escena final" }] }
+        {
+          "title": "Secuencia 1",
+          "chapterGoal": "Establecer escena y personajes en pantalla.",
+          "scenes": [
+            {
+              "title": "INT/EXT — Lugar — DÍA"
+            },
+            {
+              "title": "Diálogo y acción"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Imagen de apertura",
+          "chapterGoal": "Desarrollar «Imagen de apertura» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Imagen de apertura"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Incidente desencadenante",
+          "chapterGoal": "Desarrollar «Incidente desencadenante» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Incidente desencadenante"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Secuencia 2",
+          "chapterGoal": "Avance del conflicto.",
+          "scenes": [
+            {
+              "title": "Nueva localización"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Punto de giro",
+          "chapterGoal": "Desarrollar «Punto de giro» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Punto de giro"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "La caída",
+          "chapterGoal": "Desarrollar «La caída» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La caída"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El clímax",
+          "chapterGoal": "Desarrollar «El clímax» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El clímax"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Imagen final",
+          "chapterGoal": "Desarrollar «Imagen final» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Imagen final"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Secuencia 3",
+          "chapterGoal": "Clímax y cierre.",
+          "scenes": [
+            {
+              "title": "Escena final"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -44,15 +320,129 @@
       "synopsisHint": "Resume la premisa (qué regla del mundo se rompe o se pone a prueba) y el coste moral o social del conflicto.",
       "wordGoal": 90000,
       "chapters": [
-        { "title": "Reglas del mundo", "chapterGoal": "Mostrar la normalidad y las leyes (sociales, físicas o tecnológicas) de tu universo.", "scenes": [{ "title": "Estado estable" }, { "title": "Primera grieta" }] },
-        { "title": "Incitación", "chapterGoal": "El descubrimiento, mensaje o evento que inicia la historia.", "scenes": [{ "title": "Revelación o amenaza" }] },
-        { "title": "Reacción y apuestas", "chapterGoal": "Qué se juega el protagonista y quién se opone.", "scenes": [{ "title": "Decisión de actuar" }] },
-        { "title": "Inmersión", "chapterGoal": "Explorar el nuevo terreno (lugar, conspiración, IA, colonia…).", "scenes": [{ "title": "Información y peligro" }] },
-        { "title": "Punto medio", "chapterGoal": "Giro que cambia el objetivo o la comprensión del problema.", "scenes": [{ "title": "Verdad parcial o traición" }] },
-        { "title": "Crisis y consecuencias", "chapterGoal": "Las reglas del mundo se tensan; fallos con coste real.", "scenes": [{ "title": "Consecuencias irreversibles" }] },
-        { "title": "Revelación", "chapterGoal": "La pieza que faltaba: causa, villano o paradoja central.", "scenes": [{ "title": "Choque de ideas" }] },
-        { "title": "Clímax", "chapterGoal": "Prueba final de la premisa científica o moral.", "scenes": [{ "title": "Confrontación decisiva" }] },
-        { "title": "Nuevo equilibrio", "chapterGoal": "Qué mundo queda después; tono de cierre (esperanzador, ambiguo, duro).", "scenes": [{ "title": "Epílogo breve" }] }
+        {
+          "title": "Reglas del mundo",
+          "chapterGoal": "Mostrar la normalidad y las leyes (sociales, físicas o tecnológicas) de tu universo.",
+          "scenes": [
+            {
+              "title": "Estado estable"
+            },
+            {
+              "title": "Primera grieta"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Una anomalía",
+          "chapterGoal": "Desarrollar «Una anomalía» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una anomalía"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Incitación",
+          "chapterGoal": "El descubrimiento, mensaje o evento que inicia la historia.",
+          "scenes": [
+            {
+              "title": "Revelación o amenaza"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Reacción y apuestas",
+          "chapterGoal": "Qué se juega el protagonista y quién se opone.",
+          "scenes": [
+            {
+              "title": "Decisión de actuar"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Inmersión",
+          "chapterGoal": "Explorar el nuevo terreno (lugar, conspiración, IA, colonia…).",
+          "scenes": [
+            {
+              "title": "Información y peligro"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El coste del avance",
+          "chapterGoal": "Desarrollar «El coste del avance» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El coste del avance"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Punto medio",
+          "chapterGoal": "Giro que cambia el objetivo o la comprensión del problema.",
+          "scenes": [
+            {
+              "title": "Verdad parcial o traición"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Crisis y consecuencias",
+          "chapterGoal": "Las reglas del mundo se tensan; fallos con coste real.",
+          "scenes": [
+            {
+              "title": "Consecuencias irreversibles"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Revelación",
+          "chapterGoal": "La pieza que faltaba: causa, villano o paradoja central.",
+          "scenes": [
+            {
+              "title": "Choque de ideas"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "El legado",
+          "chapterGoal": "Desarrollar «El legado» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El legado"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Clímax",
+          "chapterGoal": "Prueba final de la premisa científica o moral.",
+          "scenes": [
+            {
+              "title": "Confrontación decisiva"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Nuevo equilibrio",
+          "chapterGoal": "Qué mundo queda después; tono de cierre (esperanzador, ambiguo, duro).",
+          "scenes": [
+            {
+              "title": "Epílogo breve"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -63,15 +453,129 @@
       "synopsisHint": "Define la magia o ley fantástica (límites y precio), el deseo del protagonista y la amenaza que lo empuja a actuar.",
       "wordGoal": 100000,
       "chapters": [
-        { "title": "El mundo y la norma", "chapterGoal": "Vida cotidiana y reglas del reino, tribu o orden mágico.", "scenes": [{ "title": "Rutina y deseo" }] },
-        { "title": "La perturbación", "chapterGoal": "Llamado, profecía, pérdida o invasión que rompe el equilibrio.", "scenes": [{ "title": "Incidente fantástico" }] },
-        { "title": "Cruce del umbral", "chapterGoal": "Salir del hogar; primeras reglas del camino.", "scenes": [{ "title": "Partida" }] },
-        { "title": "Pruebas y aliados", "chapterGoal": "Enemigos menores, pactos, criaturas, lugares peligrosos.", "scenes": [{ "title": "Prueba 1" }, { "title": "Prueba 2" }] },
-        { "title": "El corazón oscuro", "chapterGoal": "Acercamiento al poder enemigo o a la fuente del mal.", "scenes": [{ "title": "Tentación o miedo" }] },
-        { "title": "Todo se pierde", "chapterGoal": "Derrota aparente; precio mágico o personal.", "scenes": [{ "title": "Noche oscura" }] },
-        { "title": "Renacimiento", "chapterGoal": "Nueva fuerza, objeto, verdad o aliado inesperado.", "scenes": [{ "title": "Elección final" }] },
-        { "title": "Batalla y coste", "chapterGoal": "Confrontación; qué se sacrifica para ganar o sobrevivir.", "scenes": [{ "title": "Clímax" }] },
-        { "title": "Nuevo rey / nuevo orden", "chapterGoal": "Cómo queda el mundo; heridas y esperanza.", "scenes": [{ "title": "Cierre" }] }
+        {
+          "title": "El mundo y la norma",
+          "chapterGoal": "Vida cotidiana y reglas del reino, tribu o orden mágico.",
+          "scenes": [
+            {
+              "title": "Rutina y deseo"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "La profecía",
+          "chapterGoal": "Desarrollar «La profecía» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La profecía"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "La perturbación",
+          "chapterGoal": "Llamado, profecía, pérdida o invasión que rompe el equilibrio.",
+          "scenes": [
+            {
+              "title": "Incidente fantástico"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Cruce del umbral",
+          "chapterGoal": "Salir del hogar; primeras reglas del camino.",
+          "scenes": [
+            {
+              "title": "Partida"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Pruebas y aliados",
+          "chapterGoal": "Enemigos menores, pactos, criaturas, lugares peligrosos.",
+          "scenes": [
+            {
+              "title": "Prueba 1"
+            },
+            {
+              "title": "Prueba 2"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El precio del poder",
+          "chapterGoal": "Desarrollar «El precio del poder» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El precio del poder"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El corazón oscuro",
+          "chapterGoal": "Acercamiento al poder enemigo o a la fuente del mal.",
+          "scenes": [
+            {
+              "title": "Tentación o miedo"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Todo se pierde",
+          "chapterGoal": "Derrota aparente; precio mágico o personal.",
+          "scenes": [
+            {
+              "title": "Noche oscura"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Renacimiento",
+          "chapterGoal": "Nueva fuerza, objeto, verdad o aliado inesperado.",
+          "scenes": [
+            {
+              "title": "Elección final"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "La huella del viaje",
+          "chapterGoal": "Desarrollar «La huella del viaje» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La huella del viaje"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Batalla y coste",
+          "chapterGoal": "Confrontación; qué se sacrifica para ganar o sobrevivir.",
+          "scenes": [
+            {
+              "title": "Clímax"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Nuevo rey / nuevo orden",
+          "chapterGoal": "Cómo queda el mundo; heridas y esperanza.",
+          "scenes": [
+            {
+              "title": "Cierre"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -82,18 +586,159 @@
       "synopsisHint": "Quién es el héroe en su mundo ordinario, qué le falta, qué fuerza lo llama y qué debe traer al final (elixir literal o figurado).",
       "wordGoal": 85000,
       "chapters": [
-        { "title": "Mundo ordinario", "chapterGoal": "Mostrar carencia, deseo o injusticia cotidiana.", "scenes": [{ "title": "Vida habitual" }] },
-        { "title": "Llamada a la aventura", "chapterGoal": "El problema o oportunidad que exige salir de lo conocido.", "scenes": [{ "title": "Incitación" }] },
-        { "title": "Rechazo y compromiso", "chapterGoal": "Miedo, excusas; luego aceptación o empujón hacia la acción.", "scenes": [{ "title": "Umbral emocional" }] },
-        { "title": "Encuentro con el mentor", "chapterGoal": "Herramienta, advertencia o mapa (persona, recuerdo o descubrimiento).", "scenes": [{ "title": "Enseñanza" }] },
-        { "title": "Cruce del primer umbral", "chapterGoal": "Entrar de verdad en el mundo especial; punto sin retorno.", "scenes": [{ "title": "Paso al otro lado" }] },
-        { "title": "Pruebas, aliados y enemigos", "chapterGoal": "Aprender reglas del nuevo mundo; vínculos y rivales.", "scenes": [{ "title": "Prueba" }, { "title": "Aliado o enemigo" }] },
-        { "title": "Aproximación a la cueva profunda", "chapterGoal": "Plan, infiltración o preparación ante el peligro máximo.", "scenes": [{ "title": "Antes del abismo" }] },
-        { "title": "Prueba suprema (ordeal)", "chapterGoal": "Muerte simbólica o literal; todo en juego.", "scenes": [{ "title": "Crisis central" }] },
-        { "title": "Recompensa", "chapterGoal": "Objeto, verdad o poder obtenido; victoria costosa.", "scenes": [{ "title": "Se apodera del premio" }] },
-        { "title": "Camino de regreso", "chapterGoal": "Huida, persecución o urgencia de volver al mundo ordinario.", "scenes": [{ "title": "Carrera hacia casa" }] },
-        { "title": "Resurrección", "chapterGoal": "Última prueba que demuestra el cambio interior.", "scenes": [{ "title": "Clímax final" }] },
-        { "title": "Regreso con el elixir", "chapterGoal": "Qué aporta al mundo ordinario; cierre del arco.", "scenes": [{ "title": "Nueva normalidad" }] }
+        {
+          "title": "Mundo ordinario",
+          "chapterGoal": "Mostrar carencia, deseo o injusticia cotidiana.",
+          "scenes": [
+            {
+              "title": "Vida habitual"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Una advertencia",
+          "chapterGoal": "Desarrollar «Una advertencia» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una advertencia"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Llamada a la aventura",
+          "chapterGoal": "El problema o oportunidad que exige salir de lo conocido.",
+          "scenes": [
+            {
+              "title": "Incitación"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Rechazo y compromiso",
+          "chapterGoal": "Miedo, excusas; luego aceptación o empujón hacia la acción.",
+          "scenes": [
+            {
+              "title": "Umbral emocional"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Encuentro con el mentor",
+          "chapterGoal": "Herramienta, advertencia o mapa (persona, recuerdo o descubrimiento).",
+          "scenes": [
+            {
+              "title": "Enseñanza"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Cruce del primer umbral",
+          "chapterGoal": "Entrar de verdad en el mundo especial; punto sin retorno.",
+          "scenes": [
+            {
+              "title": "Paso al otro lado"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El sacrificio",
+          "chapterGoal": "Desarrollar «El sacrificio» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El sacrificio"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Pruebas, aliados y enemigos",
+          "chapterGoal": "Aprender reglas del nuevo mundo; vínculos y rivales.",
+          "scenes": [
+            {
+              "title": "Prueba"
+            },
+            {
+              "title": "Aliado o enemigo"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Aproximación a la cueva profunda",
+          "chapterGoal": "Plan, infiltración o preparación ante el peligro máximo.",
+          "scenes": [
+            {
+              "title": "Antes del abismo"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Prueba suprema (ordeal)",
+          "chapterGoal": "Muerte simbólica o literal; todo en juego.",
+          "scenes": [
+            {
+              "title": "Crisis central"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Recompensa",
+          "chapterGoal": "Objeto, verdad o poder obtenido; victoria costosa.",
+          "scenes": [
+            {
+              "title": "Se apodera del premio"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "El legado del héroe",
+          "chapterGoal": "Desarrollar «El legado del héroe» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El legado del héroe"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Camino de regreso",
+          "chapterGoal": "Huida, persecución o urgencia de volver al mundo ordinario.",
+          "scenes": [
+            {
+              "title": "Carrera hacia casa"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Resurrección",
+          "chapterGoal": "Última prueba que demuestra el cambio interior.",
+          "scenes": [
+            {
+              "title": "Clímax final"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Regreso con el elixir",
+          "chapterGoal": "Qué aporta al mundo ordinario; cierre del arco.",
+          "scenes": [
+            {
+              "title": "Nueva normalidad"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -104,13 +749,106 @@
       "synopsisHint": "Qué secreto o amenaza arranca la historia; qué pierde el protagonista si falla; el tiempo o el enemigo que aprieta.",
       "wordGoal": 80000,
       "chapters": [
-        { "title": "Gancho", "chapterGoal": "Crime, amenaza o descubrimiento que engancha.", "scenes": [{ "title": "Impacto inicial" }] },
-        { "title": "Complicación", "chapterGoal": "Pistas falsas, riesgo personal, autoridades o traidores.", "scenes": [{ "title": "Primera escalada" }] },
-        { "title": "Punto de no retorno", "chapterGoal": "El protagonista no puede volver atrás sin pagar un precio.", "scenes": [{ "title": "Compromiso total" }] },
-        { "title": "Revelaciones", "chapterGoal": "Capas de verdad; el enemigo se acerca o se define.", "scenes": [{ "title": "Giro" }] },
-        { "title": "Todo en juego", "chapterGoal": "Amenaza máxima a seres queridos o al objetivo.", "scenes": [{ "title": "Crisis" }] },
-        { "title": "Confrontación final", "chapterGoal": "Verdad completa y enfrentamiento.", "scenes": [{ "title": "Clímax" }] },
-        { "title": "Resolución", "chapterGoal": "Consecuencias legales, morales o psicológicas.", "scenes": [{ "title": "Cierre tenso o amargo" }] }
+        {
+          "title": "Gancho",
+          "chapterGoal": "Crime, amenaza o descubrimiento que engancha.",
+          "scenes": [
+            {
+              "title": "Impacto inicial"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "La cuenta atrás",
+          "chapterGoal": "Desarrollar «La cuenta atrás» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La cuenta atrás"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Complicación",
+          "chapterGoal": "Pistas falsas, riesgo personal, autoridades o traidores.",
+          "scenes": [
+            {
+              "title": "Primera escalada"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Punto de no retorno",
+          "chapterGoal": "El protagonista no puede volver atrás sin pagar un precio.",
+          "scenes": [
+            {
+              "title": "Compromiso total"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Una falsa victoria",
+          "chapterGoal": "Desarrollar «Una falsa victoria» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una falsa victoria"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Revelaciones",
+          "chapterGoal": "Capas de verdad; el enemigo se acerca o se define.",
+          "scenes": [
+            {
+              "title": "Giro"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Todo en juego",
+          "chapterGoal": "Amenaza máxima a seres queridos o al objetivo.",
+          "scenes": [
+            {
+              "title": "Crisis"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Confrontación final",
+          "chapterGoal": "Verdad completa y enfrentamiento.",
+          "scenes": [
+            {
+              "title": "Clímax"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Última amenaza",
+          "chapterGoal": "Desarrollar «Última amenaza» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Última amenaza"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Resolución",
+          "chapterGoal": "Consecuencias legales, morales o psicológicas.",
+          "scenes": [
+            {
+              "title": "Cierre tenso o amargo"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -121,13 +859,106 @@
       "synopsisHint": "Qué impide la unión (miedo, deber, mentira, distancia); qué aprenden los dos para merecer el final feliz o el cierre honesto.",
       "wordGoal": 70000,
       "chapters": [
-        { "title": "Encuentro", "chapterGoal": "Química, contexto y primera fricción.", "scenes": [{ "title": "Meet cute o choque" }] },
-        { "title": "Acercamiento", "chapterGoal": "Deseo creciente; reglas del obstáculo.", "scenes": [{ "title": "Citas o complicidad" }] },
-        { "title": "Punto medio — juntos y frágiles", "chapterGoal": "Falsa victoria o intimidad que no resuelve el conflicto central.", "scenes": [{ "title": "Momento dulce" }] },
-        { "title": "Crisis y separación", "chapterGoal": "Mentira revelada, deber, miedo a vulnerabilidad.", "scenes": [{ "title": "Ruptura" }] },
-        { "title": "Oscuridad / reflexión", "chapterGoal": "Qué debe cambiar cada uno para volver.", "scenes": [{ "title": "Soledad" }] },
-        { "title": "Gran gesto o verdad", "chapterGoal": "Prueba de amor maduro (no solo disculpa).", "scenes": [{ "title": "Reconciliación" }] },
-        { "title": "Compromiso", "chapterGoal": "Final feliz o HEA/HFN según tu tono.", "scenes": [{ "title": "Cierre" }] }
+        {
+          "title": "Encuentro",
+          "chapterGoal": "Química, contexto y primera fricción.",
+          "scenes": [
+            {
+              "title": "Meet cute o choque"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Primeras diferencias",
+          "chapterGoal": "Desarrollar «Primeras diferencias» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Primeras diferencias"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Acercamiento",
+          "chapterGoal": "Deseo creciente; reglas del obstáculo.",
+          "scenes": [
+            {
+              "title": "Citas o complicidad"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Punto medio — juntos y frágiles",
+          "chapterGoal": "Falsa victoria o intimidad que no resuelve el conflicto central.",
+          "scenes": [
+            {
+              "title": "Momento dulce"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "La distancia",
+          "chapterGoal": "Desarrollar «La distancia» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La distancia"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Crisis y separación",
+          "chapterGoal": "Mentira revelada, deber, miedo a vulnerabilidad.",
+          "scenes": [
+            {
+              "title": "Ruptura"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Oscuridad / reflexión",
+          "chapterGoal": "Qué debe cambiar cada uno para volver.",
+          "scenes": [
+            {
+              "title": "Soledad"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Gran gesto o verdad",
+          "chapterGoal": "Prueba de amor maduro (no solo disculpa).",
+          "scenes": [
+            {
+              "title": "Reconciliación"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Una nueva promesa",
+          "chapterGoal": "Desarrollar «Una nueva promesa» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una nueva promesa"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Compromiso",
+          "chapterGoal": "Final feliz o HEA/HFN según tu tono.",
+          "scenes": [
+            {
+              "title": "Cierre"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -138,13 +969,106 @@
       "synopsisHint": "El crimen o enigma; la lista cerrada o el campo de sospechosos; la pista que el lector podía ver venir al releer.",
       "wordGoal": 75000,
       "chapters": [
-        { "title": "El crimen o el enigma", "chapterGoal": "Presentar la escena del misterio y el detective (profesional o accidental).", "scenes": [{ "title": "Escena inicial" }] },
-        { "title": "Investigación — pistas A", "chapterGoal": "Primeras entrevistas y teorías.", "scenes": [{ "title": "Pistas" }] },
-        { "title": "Complicación", "chapterGoal": "Pista falsa o segundo incidente.", "scenes": [{ "title": "Giro investigativo" }] },
-        { "title": "Medio — revelación parcial", "chapterGoal": "Creer saber quién es; preparar el fallo.", "scenes": [{ "title": "Falsa conclusión" }] },
-        { "title": "Peligro", "chapterGoal": "El investigador se convierte en objetivo.", "scenes": [{ "title": "Amenaza" }] },
-        { "title": "Solución", "chapterGoal": "Exposición del método y del culpable; motivo creíble.", "scenes": [{ "title": "Confrontación final" }] },
-        { "title": "Desenlace", "chapterGoal": "Justicia, ironía o coste moral.", "scenes": [{ "title": "Cierre" }] }
+        {
+          "title": "El crimen o el enigma",
+          "chapterGoal": "Presentar la escena del misterio y el detective (profesional o accidental).",
+          "scenes": [
+            {
+              "title": "Escena inicial"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "El primer sospechoso",
+          "chapterGoal": "Desarrollar «El primer sospechoso» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El primer sospechoso"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Investigación — pistas A",
+          "chapterGoal": "Primeras entrevistas y teorías.",
+          "scenes": [
+            {
+              "title": "Pistas"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Complicación",
+          "chapterGoal": "Pista falsa o segundo incidente.",
+          "scenes": [
+            {
+              "title": "Giro investigativo"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Una coartada falsa",
+          "chapterGoal": "Desarrollar «Una coartada falsa» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una coartada falsa"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Medio — revelación parcial",
+          "chapterGoal": "Creer saber quién es; preparar el fallo.",
+          "scenes": [
+            {
+              "title": "Falsa conclusión"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Peligro",
+          "chapterGoal": "El investigador se convierte en objetivo.",
+          "scenes": [
+            {
+              "title": "Amenaza"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Solución",
+          "chapterGoal": "Exposición del método y del culpable; motivo creíble.",
+          "scenes": [
+            {
+              "title": "Confrontación final"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Las últimas piezas",
+          "chapterGoal": "Desarrollar «Las últimas piezas» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Las últimas piezas"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Desenlace",
+          "chapterGoal": "Justicia, ironía o coste moral.",
+          "scenes": [
+            {
+              "title": "Cierre"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -155,12 +1079,96 @@
       "synopsisHint": "Año/lugar, qué norma social o política oprime al protagonista y qué elección histórica personal enfrenta.",
       "wordGoal": 95000,
       "chapters": [
-        { "title": "La época y el lugar", "chapterGoal": "Sensorialidad, jerarquías, lenguaje y deseos reprimidos.", "scenes": [{ "title": "Vida bajo las reglas" }] },
-        { "title": "La grieta", "chapterGoal": "Guerra, rumor, ley nueva o deseo prohibido.", "scenes": [{ "title": "Incitación histórica" }] },
-        { "title": "Alianzas", "chapterGoal": "Familia, facción, amor o deber.", "scenes": [{ "title": "Lealtades" }] },
-        { "title": "El precio del honor", "chapterGoal": "Decisiones con consecuencias públicas.", "scenes": [{ "title": "Compromiso social" }] },
-        { "title": "Crisis", "chapterGoal": "Batalla, juicio, huida o traición propia del periodo.", "scenes": [{ "title": "Colapso" }] },
-        { "title": "Consecuencias", "chapterGoal": "Nuevo estatus; memoria de lo vivido.", "scenes": [{ "title": "Epílogo histórico" }] }
+        {
+          "title": "La época y el lugar",
+          "chapterGoal": "Sensorialidad, jerarquías, lenguaje y deseos reprimidos.",
+          "scenes": [
+            {
+              "title": "Vida bajo las reglas"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Dos bandos",
+          "chapterGoal": "Desarrollar «Dos bandos» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Dos bandos"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "La grieta",
+          "chapterGoal": "Guerra, rumor, ley nueva o deseo prohibido.",
+          "scenes": [
+            {
+              "title": "Incitación histórica"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Alianzas",
+          "chapterGoal": "Familia, facción, amor o deber.",
+          "scenes": [
+            {
+              "title": "Lealtades"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El punto de ruptura",
+          "chapterGoal": "Desarrollar «El punto de ruptura» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El punto de ruptura"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "El precio del honor",
+          "chapterGoal": "Decisiones con consecuencias públicas.",
+          "scenes": [
+            {
+              "title": "Compromiso social"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Crisis",
+          "chapterGoal": "Batalla, juicio, huida o traición propia del periodo.",
+          "scenes": [
+            {
+              "title": "Colapso"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "La memoria",
+          "chapterGoal": "Desarrollar «La memoria» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "La memoria"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Consecuencias",
+          "chapterGoal": "Nuevo estatus; memoria de lo vivido.",
+          "scenes": [
+            {
+              "title": "Epílogo histórico"
+            }
+          ],
+          "act": 2
+        }
       ]
     },
     {
@@ -170,11 +1178,86 @@
       "category": "No ficción",
       "wordGoal": 60000,
       "chapters": [
-        { "title": "Origen y voz", "chapterGoal": "Por qué cuentas esto ahora; tono y pacto con el lector.", "scenes": [{ "title": "Manifiesto breve" }] },
-        { "title": "Eje central", "chapterGoal": "El tema o período que sostiene el libro.", "scenes": [{ "title": "Núcleo 1" }] },
-        { "title": "Contradicciones", "chapterGoal": "Dudas, errores, versiones distintas.", "scenes": [{ "title": "Núcleo 2" }] },
-        { "title": "Contexto amplio", "chapterGoal": "Historia, cultura o ideas que enmarcan tu experiencia.", "scenes": [{ "title": "Panorama" }] },
-        { "title": "Cierre abierto", "chapterGoal": "Qué cambió en ti; qué queda en el aire.", "scenes": [{ "title": "Despedida" }] }
+        {
+          "title": "Origen y voz",
+          "chapterGoal": "Por qué cuentas esto ahora; tono y pacto con el lector.",
+          "scenes": [
+            {
+              "title": "Manifiesto breve"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "El recuerdo",
+          "chapterGoal": "Desarrollar «El recuerdo» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El recuerdo"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Eje central",
+          "chapterGoal": "El tema o período que sostiene el libro.",
+          "scenes": [
+            {
+              "title": "Núcleo 1"
+            }
+          ],
+          "act": 0
+        },
+        {
+          "title": "Contradicciones",
+          "chapterGoal": "Dudas, errores, versiones distintas.",
+          "scenes": [
+            {
+              "title": "Núcleo 2"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Una perspectiva distinta",
+          "chapterGoal": "Desarrollar «Una perspectiva distinta» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "Una perspectiva distinta"
+            }
+          ],
+          "act": 1
+        },
+        {
+          "title": "Contexto amplio",
+          "chapterGoal": "Historia, cultura o ideas que enmarcan tu experiencia.",
+          "scenes": [
+            {
+              "title": "Panorama"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "El eco del pasado",
+          "chapterGoal": "Desarrollar «El eco del pasado» y mostrar qué cambia para el protagonista.",
+          "scenes": [
+            {
+              "title": "El eco del pasado"
+            }
+          ],
+          "act": 2
+        },
+        {
+          "title": "Cierre abierto",
+          "chapterGoal": "Qué cambió en ti; qué queda en el aire.",
+          "scenes": [
+            {
+              "title": "Despedida"
+            }
+          ],
+          "act": 2
+        }
       ]
     }
   ]

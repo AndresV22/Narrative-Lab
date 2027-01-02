@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#línea-de-tiempo-de-la-serie) · [Todas las funciones](../README.md)
 
+Usa la papelera de un suceso propio de la serie para eliminarlo. Los sucesos de las entregas se editan o eliminan en el libro de origen.
+
 Entra en **Línea de tiempo** desde una serie. Aquí se reúnen los sucesos de sus libros. Con **Añadir suceso** puedes registrar algo que aún no pertenece a una entrega. Por ejemplo, la señal del faro y su recepción en otra isla pueden ocurrir el 12/10/1986 a las 21:00.
 
 - Elige fecha exacta, aproximada o sin fecha. Usa **Personajes y lugares** para enlazar fichas. En sucesos de libros pulsa el icono de enlace. Verás los nombres asociados bajo el título del suceso. Edita la fecha original en la entrega.

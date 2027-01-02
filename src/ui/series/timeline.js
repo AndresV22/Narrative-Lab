@@ -1,3 +1,4 @@
+import { confirmCatalog } from './catalog.js';
 import { uuid } from '../../core/utils.js';
 import { storyDay } from '../../narrative/story-time.js';
 import { display } from '../../domain/catalog.js';
@@ -138,7 +139,7 @@ export function timeView(ctx) {
         return `<div class="day"><strong>${esc(dateText(ev))}</strong><small>${esc([ev.precision === 'approximate' ? 'Aprox.' : '', ev.startTime, r.group.startsWith('fiction:') ? r.calendar.name + ' · Sin equivalencia' : ''].filter(Boolean).join(' · '))}</small></div><div class="event"><div class="panel between"><div class="grow"><div class="eyebrow">${esc(origins(entry))}</div><h3 class="my-1">${esc(ev.title || 'Sin título')}</h3><small>${esc([ev.narrativeDate, ...r.related.map(display)].filter(Boolean).join(' · '))}</small></div>
  ${parallel ? btn('Simultáneos', 'sim:' + i, 'clock', 'link') : ''}
  ${canMove ? icon('chevron-up', 'earlier:' + i, 'Adelantar', !i) + icon('chevron-down', 'later:' + i, 'Retrasar', i === rows.length - 1) : ''}
- ${icon(entry.rows.length ? 'link' : 'pen', 'event:' + i, entry.rows.length ? 'Vincular fichas' : 'Editar suceso')}</div></div>`;
+ ${icon(entry.rows.length ? 'link' : 'pen', 'event:' + i, entry.rows.length ? 'Vincular fichas' : 'Editar suceso')}${entry.rows.length ? '' : icon('trash', 'dropEvent:' + i, 'Eliminar suceso')}</div></div>`;
       })
       .join(
         ''
@@ -156,6 +157,7 @@ export function timeView(ctx) {
     return (a, x) => {
       const i = Number(x),
         r = rows[i];
+      if (a === 'dropEvent') return confirmCatalog(ctx, r.entry, 'timeline');
       if (a === 'cal') calendarDialog(ctx);
       if (a === 'event') eventDialog(ctx, r?.entry);
       if (a === 'mode') ctx.go('timeline', { ...state, mode: x, offset: 0 });

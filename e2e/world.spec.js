@@ -394,3 +394,44 @@ test('Relaciones de la enciclopedia muestran tipo, entrega y extremos navegables
   await root.locator('section .entity').filter({ hasText: 'Clara Vidal' }).click();
   await expect(root.locator('.hero h2')).toContainText('Clara Vidal');
 });
+
+test('Plantillas con imagen, campos y organizaciones con sede de tipo lugar', async ({
+  page: p,
+}) => {
+  await setup(p);
+  await nav(p, 'templates');
+  await click(p, 'newTpl');
+  await input(p, 'name').fill('Barco temporal');
+  await input(p, 'picture').setInputFiles('docs/archipielago.webp');
+  await submit(p);
+  await expect(p.locator('.entity.lit img')).toBeVisible();
+  await click(p, 'editTpl');
+  await input(p, 'name').fill('Fragata');
+  await submit(p);
+  await click(p, 'field');
+  await input(p, 'label').fill('Calado');
+  await submit(p);
+  await click(p, 'removeField:0');
+  await submit(p);
+  await expect(p.locator('.nl-world')).not.toContainText('Calado');
+  await click(p, 'removeTpl');
+  await submit(p);
+  await expect(p.locator('.nl-world')).not.toContainText('Fragata');
+  await nav(p, 'groups');
+  await click(p, 'new');
+  await input(p, 'title').fill('Guardia de prueba');
+  await input(p,'value0').fill('Siempre listos');
+  const options = await input(p, 'value3').locator('option').allTextContents();
+  expect(options.length).toBeGreaterThan(1);
+  expect(options.slice(1).every((x) => x.includes('Lugar'))).toBeTruthy();
+  await input(p, 'value3').selectOption({ index: 1 });
+  await submit(p);
+  await click(p, 'removeEntry');
+  await p.keyboard.press('Escape');
+  await click(p, 'removeEntry');
+  await submit(p);
+  await p.reload();
+  await click(p, 'series:0');
+  await nav(p, 'world');
+  await expect(p.locator('.nl-world')).not.toContainText('Guardia de prueba');
+});

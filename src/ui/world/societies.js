@@ -1,4 +1,4 @@
-import { btn, select, esc, ic } from '../series/shared.js';
+import { dialog, btn, select, esc, ic } from '../series/shared.js';
 import { seal } from './art.js';
 import {
   dimensions,
@@ -70,7 +70,7 @@ function mapView({ rows, w, get, tabs }, state) {
  <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">${links.map(line).join('')}</svg>
  ${nodes.map((x, i) => `<button class="node ${lit(x) ? 'lit' : ''}" data-sg="open:${x.i}" style="left:${point(i).x}%;top:${point(i).y}%">${seal(x.kind)}<span>${esc(x.title)}</span></button>`).join('')}</div></section>
  <section class="box"><h2>Acuerdos y conflictos</h2>${links.map((l) => `<button class="pact ${l === chosen ? 'lit' : ''}" aria-pressed="${l === chosen}" data-sg="pact:${w.links.indexOf(l)}"><strong class="kicker ${l.type === 'rival' ? 'rival' : ''}">${ic(l.type === 'rival' ? 'bolt' : 'handshake')} ${relations[l.type]}</strong>${esc(get(l.from).title + ' y ' + get(l.to).title)}${l === chosen ? ' <span>' + esc(l.label) + '</span>' : ''}</button>`).join('') || '<p>Crea dos grupos y elige Nuevo pacto para conectarlos.</p>'}
- ${chosen ? btn('Editar pacto', 'change:' + w.links.indexOf(chosen), 'pen', 'text') + '<small>Selecciona una relación para resaltarla en el mapa.</small>' : ''}</section></div>`)
+ ${chosen ? btn('Editar pacto', 'change:' + w.links.indexOf(chosen), 'pen', 'text') + btn('Eliminar pacto', 'dropPact:' + w.links.indexOf(chosen), 'trash', 'text') + '<small>Selecciona una relación para resaltarla en el mapa.</small>' : ''}</section></div>`)
   );
 }
 function societies({ w, entity, get, edges }, items, x) {
@@ -217,12 +217,15 @@ export function societyView(ctx, page, state, draw) {
         const link = a === 'change' ? w.links[id] : null;
         return relationForm(connect, x, a === 'connect' ? id : link.type, link);
       }
-      if (a === 'new' || a === 'create')
-        return entryForm(
-          { ...ctx, dimension },
-          null,
-          templates(w).find((t) => t.kind === (id || type))
-        );
+      if (a === 'new' || a === 'create') {
+        const t = templates(w).find((t) => t.kind === (id || type));
+        if (!t)
+          return dialog(
+            'Plantilla retirada',
+            '<p>Abre Plantillas para restaurar esta categoría.</p>'
+          );
+        return entryForm({ ...ctx, dimension }, null, t);
+      }
       if (a === 'filter') state.filter = id === 'all' ? null : id;
       else if (a === 'dimension') state.dimension = id;
       else if (a === 'focus') state.focus = Number(id);

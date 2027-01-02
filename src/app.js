@@ -1,3 +1,4 @@
+import { populateTemplate } from './domain/book-template.js';
 import { bindMentions } from './editor/mentions.js';
 import { membership,protectedBook } from './domain/series.js';
 import { formatHighlightSource } from './editor/highlight-source.js';
@@ -24,8 +25,6 @@ import {
   clearAllAppLocalPreferences,
 } from './infrastructure/prefs.js';
 import {
-  createChapter,
-  createScene,
   createEmptyBook,
   createHighlight,
   createEditorComment,
@@ -1282,18 +1281,7 @@ export class App {
       ...(typeof tpl.category === 'string' && tpl.category.trim() ? { category: tpl.category.trim() } : {}),
       ...(typeof tpl.synopsisHint === 'string' && tpl.synopsisHint.trim() ? { synopsis: tpl.synopsisHint.trim() } : {}),
     });
-    (tpl.chapters || []).forEach((/** @type {any} */ tc, i) => {
-      const scenes = (tc.scenes || []).map((/** @type {any} */ s, j) =>
-        createScene({ title: s.title || 'Escena', order: j })
-      );
-      const ch = createChapter({
-        title: tc.title || `Capítulo ${i + 1}`,
-        order: i,
-        chapterGoal: tc.chapterGoal || '',
-        scenes,
-      });
-      book.chapters.push(ch);
-    });
+    populateTemplate(book, tpl);
     this.workspace.books.push(book);
     this.state.bookId = book.id;
     this.state.afterNewBookMeta = true;

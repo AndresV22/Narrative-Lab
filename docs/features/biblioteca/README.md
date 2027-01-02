@@ -4,7 +4,7 @@
 
 En **Mis libros**, alterna entre portadas y lista. Ordena por actividad reciente, título, creación o progreso. Pulsa la **estrella** de la portada para añadir o quitar un favorito. Elige **Favoritos** en la barra lateral para verlos juntos.
 
-- En **Series**, pulsa **+** para iniciar una serie o elige su nombre para abrirla. En **Libros** puedes seguir abriendo cada entrega por separado.
+- En **Series**, pulsa **+** para iniciar una serie o elige su nombre para abrirla. En **Libros** puedes abrir cada entrega por separado. Si aún no has añadido una imagen, verás una portada con el título en la barra lateral.
 - En **Colecciones**, pulsa **+**, escribe un nombre como «Misterio», marca los libros y pulsa **Crear colección**.
 - En la portada, pulsa **•••** para guardar el libro en varias colecciones o crear otra.
 - Junto a una colección, pulsa **•••** para cambiar sus libros. Desmarca los que quieras retirar o pulsa **Ninguno** para vaciarla y confirma con **Guardar cambios**. Los libros siguen en la biblioteca.
