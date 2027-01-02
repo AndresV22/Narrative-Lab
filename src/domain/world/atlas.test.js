@@ -6,6 +6,9 @@ import {
   buildExportPayload,
   mergeWorkspacesKeepBoth,
 } from '../import-export-workspace.js';
+import { equivalence, overlaps } from '../series-time.js';
+import { duplicate, moveScenes, mergeNext, restructure } from '../structure.js';
+import { convert } from './model.js';
 import { createSnapshot } from '../models.js';
 import { bookBackup, seriesBackup } from '../series.js';
 import { prepareShare } from './share.js';
@@ -52,6 +55,9 @@ it('comparte dependencias, conserva el libro protegido y detecta atlas en instan
   expect(books[0]).toEqual(before);
   expect(read(bookBackup(b)).books[0]).toEqual(b);
   expect(b.world.geography.length).toBeGreaterThan(2);
+  for (const pin of b.world.entries.find((e) => e.kind === 'atlasMap').details.pins) {
+    expect(b.world.geography.map((g) => g.place)).toContainEqual(pin.place);
+  }
   expect(b.world.history).toHaveLength(1);
   const snap = createSnapshot('Mapa', b);
   b.snapshots = [snap];
@@ -86,4 +92,69 @@ it('separa costes y periodos y evita inferir una hora', () => {
   expect(usage(rules[1], 7)).toEqual({ cost: 21, allowed: false });
   for (const n of [0, -1, NaN, 1.5]) expect(usage(rules[0], n)).toBeNull();
   expect(atlasPosition({ dateLabel: '01/01/1986' }, {}).from).toBeNull();
+});
+
+it('separa los calendarios y solo reconoce simultaneidad con hora y equivalencia', () => {
+  const cal = { id: 'bruma', name: 'Islas', months: [{ name: 'Bruma', days: 12 }] };
+  const owner = { calendars: [cal], equivalences: [] };
+  const event = {
+    calendarId: cal.id,
+    dateLabel: '3 Bruma 12',
+    startTime: '21:00',
+    precision: 'exact',
+  };
+  const civil = atlasPosition({ dateLabel: '12/10/1986', startTime: '21:00' }, owner);
+  expect(atlasPosition(event, owner).group).not.toBe(civil.group);
+  owner.equivalences.push(equivalence(cal, event.dateLabel, '12/10/1986'));
+  expect(overlaps(atlasPosition(event, owner), civil)).toBe(true);
+  for (const patch of [{ startTime: '' }, { precision: 'approximate' }, { precision: 'unknown' }])
+    expect(overlaps(atlasPosition({ ...event, ...patch }, owner), civil)).toBe(false);
+});
+it('mantiene el texto completo y los destinos entre cada movimiento y al fusionar', () => {
+  const b = read().books[1];
+  const original = b.chapters[0].scenes[1].content;
+  const id = restructure(b, 'Duplicar', (d) => duplicate(d, 'muelle'));
+  for (const before of ['luz', undefined]) {
+    restructure(b, 'Mover', (d) => moveScenes(d, [id], 'cap', before));
+    const saved = read(bookBackup(b)).books[0];
+    expect(saved.world.mentions).toHaveLength(6);
+    for (const sceneId of [id, 'muelle']) {
+      expect(saved.chapters[0].scenes.find((s) => s.id === sceneId).content).toEqual(original);
+      expect(
+        saved.world.mentions.filter((m) => m.source.id === sceneId && m.state === 'active')
+      ).toHaveLength(3);
+    }
+  }
+  restructure(b, 'Fusionar', (d) => mergeNext(d, 'muelle'));
+  const saved = read(bookBackup(b)).books[0];
+  expect(
+    saved.world.mentions.filter((m) => m.source.id === 'muelle' && m.state === 'active')
+  ).toHaveLength(6);
+  expect(saved.chapters[0].scenes[1].content).toBe(original + original);
+});
+it('preserva capítulos y formato de cada instantánea en las dos copias compatibles', () => {
+  const w = read(),
+    s = w.series[0],
+    b = w.books[1];
+  const native = structuredClone(b.characters),
+    chapters = structuredClone(b.chapters);
+  prepareShare(s, w.books, 'cent', [b.id]).apply();
+  const [a, c] = b.world.entries.filter((e) => e.measure).map((e) => e.measure);
+  expect(convert('3', a, c)).toBe('36');
+  prepareShare(s, w.books, 'carta', [b.id]).apply();
+  expect(b.characters).toEqual(native);
+  expect(b.chapters).toEqual(chapters);
+  for (const book of w.books.slice(0, 3)) book.snapshots.push(createSnapshot('Antes', book));
+  for (const backup of [bookBackup(b, true), seriesBackup(w, s, true)]) {
+    const recovered = read(buildExportPayload(read(backup)));
+    for (const book of recovered.books) {
+      const original = w.books.find((x) => x.id === book.id);
+      expect(book.world).toBeUndefined();
+      expect(book.chapters).toEqual(original.chapters);
+      expect(book.snapshots.map((x) => x.payload.chapters)).toEqual(
+        original.snapshots.map((x) => x.payload.chapters)
+      );
+      for (const snap of book.snapshots) expect(snap.payload.world).toBeUndefined();
+    }
+  }
 });

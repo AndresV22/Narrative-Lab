@@ -40,6 +40,19 @@ export function prepareShare(series, books, entryId, selected, replace = []) {
         );
       return ref(link.local.id, link.local.kind);
     };
+    // Los marcadores también pueden apuntar a lugares del catálogo común.
+    function withGeography(r) {
+      const place = local(r);
+      const geo = world.geography?.find((g) => key(g.place) === key(r));
+      if (geo) {
+        w.geography ??= [];
+        if (!w.geography.some((g) => key(g.place) === key(place))) {
+          const parent = geo.parent ? withGeography(geo.parent) : null;
+          w.geography.push({ id: uuid(), place, parent });
+        }
+      }
+      return place;
+    }
     function copy(id) {
       if (copies.has(id)) return copies.get(id);
       const e = entries.get(id);
@@ -65,7 +78,7 @@ export function prepareShare(series, books, entryId, selected, replace = []) {
       for (const f of t.fields)
         if (f.type === 'ref' && c.values[f.id]) c.values[f.id] = local(c.values[f.id]);
       if (c.details) {
-        mapRefs(c.details, local);
+        mapRefs(c.details, withGeography);
         if (c.kind === 'atlasMap')
           names.push(
             'Mapa de ' + Math.ceil((c.details.imageDataUrl.length * 0.75) / 1024) + ' KiB'
@@ -81,23 +94,11 @@ export function prepareShare(series, books, entryId, selected, replace = []) {
           delete c.details.calendarId;
         }
         const geo = world.geography?.find((g) => g.place.kind === 'entry' && g.place.id === id);
-        if (geo) {
-          w.geography ??= [];
-          const insert = (r) => {
-            if (!r) return null;
-            const place = local(r);
-            if (!w.geography.some((g) => key(g.place) === key(place))) {
-              const parent = world.geography.find((g) => key(g.place) === key(r))?.parent;
-              w.geography.push({ id: uuid(), place, parent: insert(parent) });
-            }
-            return place;
-          };
-          insert(geo.place);
-        }
+        if (geo) withGeography(geo.place);
         const h = world.history?.find((h) => h.event.kind === 'entry' && h.event.id === id);
         if (h) {
           w.history ??= [];
-          const row = mapRefs(structuredClone(h), local);
+          const row = mapRefs(structuredClone(h), withGeography);
           const previous = w.history.find((x) => key(x.event) === key(row.event));
           if (previous) Object.assign(previous, { ...row, id: previous.id });
           else w.history.push({ ...row, id: uuid() });
