@@ -1,0 +1,39 @@
+::highlight(rn-mention) {
+  text-decoration: underline dotted;
+  text-decoration-color: currentColor;
+  background: color-mix(in srgb, rgb(var(--nl-accent)) 12%, transparent);
+}
+.nl-world.rn-mentions {
+  position: fixed;
+  z-index: 1000;
+  overflow: auto;
+  overscroll-behavior: contain;
+  width: min(360px, 95vw);
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--control);
+  border-radius: 14px;
+  box-shadow: 0 10px 34px #0002;
+}
+.rn-mentions button.entity {
+  padding: 8px;
+  border-radius: 9px;
+}
+.rn-mentions button[aria-selected='true'] {
+  background: var(--raised);
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.rn-mentions[hidden] {
+  display: none;
+}
+dialog.rn-mention-preview {
+  margin: auto 2vw auto auto;
+  width: min(420px, 96vw);
+}
+dialog.rn-mention-preview::backdrop {
+  background: #0002;
+}
+dialog.rn-mention-preview .nl-world {
+  padding: 0;
+}

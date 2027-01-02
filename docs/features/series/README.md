@@ -9,7 +9,7 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 - Selecciona **Publicación**, **Cronología** o **Lectura recomendada** y usa las flechas. Una precuela puede ser la tercera publicación y la primera en la cronología. Cada orden se guarda por separado.
 - Pulsa **Proteger** para conservar la entrega en modo de solo lectura. Pulsa **Protegida** para volver a editarla. Para regresar desde el libro, usa **Volver a la serie**.
 - En **Sinopsis y notas**, escribe el resumen, las reglas generales y las notas que pertenecen a la serie.
-- En **Respaldos JSON**, revisa la exportación de la serie completa o elige **Libro autónomo**. La copia autónoma incluye las fichas del libro y convierte los campos nuevos en una nota compatible con 1.8.0. Para recuperar los vínculos necesitas la serie completa. Si hay entregas protegidas, **Reemplazar todo** queda desactivado. Usa **Fusionar (nuevos ids si hay conflicto)** para mantener ambas copias.
+- En **Respaldos JSON**, revisa la exportación de la serie completa o elige **Libro autónomo**. Si el libro incluye enciclopedia, su respaldo autónomo usa el esquema 10 u 11. Guarda primero esa versión. Para abrir el texto en 1.8.0, elige **Copia compatible sin enciclopedia (esquema 7)**. Conserva la prosa y omite las fichas de mundo y los enlaces de menciones. Para recuperar los vínculos necesitas la serie completa. Si hay entregas protegidas, **Reemplazar todo** queda desactivado. Usa **Fusionar (nuevos ids si hay conflicto)** para mantener ambas copias.
 
 **Antes de separar o eliminar**, descarga la serie. En **Entregas → ••• → Separar de la serie**, el libro vuelve a ser independiente y editable, con sus fichas e historial. En **Configuración → Eliminar serie**, se conservan todos los libros y se pierden los vínculos, los órdenes y el material exclusivo de la serie.
 
@@ -21,4 +21,4 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 - [ui/ui-shell.js](../../../src/ui/ui-shell.js)
 - [styles/series.css](../../../src/styles/series.css)
 
-Consulta [Planificación y continuidad](../saga/README.md) para los respaldos privados en esquema 9 y las copias sin planificación.
+Consulta [Planificación y continuidad](../saga/README.md) para los respaldos privados de la saga y las copias sin planificación.

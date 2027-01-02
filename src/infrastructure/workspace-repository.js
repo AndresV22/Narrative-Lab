@@ -1,3 +1,4 @@
+import {reconcileWorlds} from '../domain/world/share.js'
 import { syncCatalog } from '../domain/series.js';
 import { uuid } from '../core/utils.js';
 import { createEmptyWorkspace, migrateWorkspace } from '../domain/models.js';
@@ -50,6 +51,7 @@ export function createWorkspaceRepository(indexedDB) {
       const g = st.get(DOC_ID);
       g.onerror = () => reject(g.error);
       g.onsuccess = () => {
+        try {
         const row = g.result;
         revision = row?.revision ?? row?.updatedAt;
         if (!row || !row.data) {
@@ -57,6 +59,7 @@ export function createWorkspaceRepository(indexedDB) {
           return;
         }
         resolve(migrateWorkspace(row.data));
+        }catch(err){reject(err)}
       };
     });
   }
@@ -66,6 +69,7 @@ export function createWorkspaceRepository(indexedDB) {
    * @returns {Promise<void>}
    */
   async function saveWorkspace(workspace) {
+    reconcileWorlds(workspace)
     for(const s of workspace.series||[])syncCatalog(s,workspace.books);
     const db = await openDatabase();
     return new Promise((resolve, reject) => {

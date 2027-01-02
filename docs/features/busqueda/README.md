@@ -4,7 +4,15 @@
 
 La búsqueda abre con un ejemplo. Escribe una palabra, por ejemplo «Mara». Las coincidencias se ordenan por libro y el texto coincidente se resalta en el fragmento.
 
-Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva. Cada resultado muestra unas palabras alrededor de la coincidencia. Púlsalo para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
+Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva. Cada resultado muestra unas palabras alrededor de la coincidencia. Pulsa el resultado para abrirlo en su libro o serie. Cuando la vista lo permite verás la coincidencia señalada.
+
+- Pulsa **Enter** en el buscador para abrir el primer resultado. Si no hay coincidencias puedes seguir escribiendo.
+- Usa **↓** para pasar del campo al primer resultado y **↑** o **↓** para recorrer la lista. Pulsa **Enter** para abrir la opción enfocada. Desde el primer resultado, **↑** vuelve al campo.
+- Pulsa **Esc** para cerrar la búsqueda y volver al control que la abrió.
+
+Por ejemplo, busca «Sel». Si es el primer resultado, **Enter** abre su ficha en la Enciclopedia. Pulsa **Enter** de nuevo en **Abrir en Idiomas y diccionario** para ver la palabra en su idioma.
+
+En vista de autor también puedes encontrar fichas de la enciclopedia, alias y palabras del diccionario. Con límite de lector, las fichas privadas del mundo quedan ocultas.
 
 La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas, tramas, lugares, capítulos y escenas. Para recorrer el manuscrito como lector usa **Buscar** en Modo lectura. Para encontrar un comando usa las acciones rápidas.
 

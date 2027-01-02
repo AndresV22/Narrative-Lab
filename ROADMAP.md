@@ -16,6 +16,7 @@ El objetivo es acompañar al escritor desde el primer borrador hasta la publicac
 | 8 · Preparación para publicar | Publicada en [1.7.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.7.0) | Preparar perfiles, maquetar el interior, revisar la portada y el índice, exportar PDF, EPUB o Word y consultar el historial por libro. |
 | [9 · Rediseño visual y experiencia de usuario](#fase-9) | Publicada en [1.8.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.8.0) | Organizar la biblioteca, personalizar el espacio de trabajo y alternar entre documentos con pestañas y vista dividida. |
 | [10 · Series, sagas y universos compartidos](#fase-10) | Publicada en [1.9.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.9.0) | Organizar entregas, compartir fichas y cronologías, planificar la saga y revisar su continuidad y sus revelaciones. |
+| [11 · Construcción de mundos](#fase-11) | Publicada en [1.10.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.10.0) | Crear una enciclopedia interconectada del mundo narrativo. |
 
 Las fases 1 y 2 se entregaron a lo largo de las versiones 1.1.0 a 1.1.2.
 
@@ -71,26 +72,27 @@ Las versiones 1.7.1 y 1.7.2 incorporaron correcciones de estabilidad, rendimient
 - **Exportación.** Generar volúmenes individuales o conjuntos, la biblia de la serie, la cronología y los informes de continuidad.
 - **Universos.** Vincular varias series, historias derivadas y libros independientes que comparten un mundo.
 
+<a id="fase-11"></a>
+### Fase 11 · Construcción de mundos
+
+[Pruebas de las cuatro etapas](docs/pruebas-fase-11-etapas-1-2.md) · [Modelo de las etapas 3 y 4](docs/modelo-fase-11-etapas-3-4.md) · [Ejemplo v10](docs/ejemplo-mundos-v10.json) · [Atlas v11](docs/ejemplo-atlas-v11.json)
+
+- **Etapa 1.** Enciclopedia enlazada, menciones opcionales con `@`, plantillas personalizables y fichas compartidas entre entregas.
+- **Etapa 2.** Organizaciones, facciones, jerarquías, alianzas, rivalidades, culturas, civilizaciones, religiones, política, economía, monedas y unidades.
+- **Etapa 3.** Idiomas y diccionarios ficticios, especies, criaturas y sistemas de magia o tecnología con costes y límites.
+- **Etapa 4.** Geografía jerárquica, mapas propios con ubicaciones enlazadas, acontecimientos históricos y eras.
+
 ## Próximas fases
 
 Las versiones son objetivos de planificación. Cada fase se revisará antes de desarrollar sus funcionalidades.
 
 | Fase | Versión prevista | Resultado para el escritor |
 | --- | --- | --- |
-| [11 · Construcción de mundos](#fase-11) | 1.10.0 | Crear una enciclopedia interconectada del mundo narrativo. |
 | [12 · Personajes y arcos narrativos](#fase-12) | 1.11.0 | Seguir la evolución de cada personaje y sus relaciones. |
 | [13 · Análisis narrativo avanzado](#fase-13) | 1.12.0 | Revisar ritmo, tensión, estructura y equilibrio del relato. |
 | [14 · Sincronización y respaldos en la nube](#fase-14) | 1.13.0 | Trabajar en varios dispositivos con sincronización opcional. |
 | [15 · Lectores beta y colaboración editorial](#fase-15) | 1.14.0 | Compartir borradores y decidir qué sugerencias incorporar. |
 | [16 · Escritorio y móvil](#fase-16) | 2.0.0 | Escribir y consultar el proyecto desde distintos dispositivos. |
-
-<a id="fase-11"></a>
-### Fase 11 · Construcción de mundos
-
-- Enciclopedia enlazada, menciones con `@` y plantillas de fichas personalizables para libros y series.
-- Organizaciones, facciones, jerarquías, alianzas, rivalidades, culturas, civilizaciones, religiones, política y economía.
-- Idiomas y diccionarios ficticios, monedas, unidades, especies, criaturas y sistemas de magia o tecnología con costes y límites.
-- Geografía jerárquica, mapas propios con ubicaciones enlazadas, acontecimientos históricos y eras.
 
 <a id="fase-12"></a>
 ### Fase 12 · Personajes y arcos narrativos
