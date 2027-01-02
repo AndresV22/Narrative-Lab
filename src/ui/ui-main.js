@@ -1,3 +1,4 @@
+import {worldPages} from './world/pages.js';
 import {renderWorld} from './world/explorer.js';
 import {currentSeries} from './series/shared.js';
 import {renderSeries} from './series/space.js';
@@ -398,7 +399,7 @@ function renderView(app) {
     bindBookSettings(main, app);
     return;
   }
-  if (v === 'world') return renderWorld(app,book);
+  if (v !== 'share' && Object.hasOwn(worldPages,v)) return renderWorld(app,book,v);
   if (v === 'synopsis') {
     main.innerHTML = wrapEditorSection('Sinopsis', 'synopsis');
     app.attachEditor(main.querySelector('[data-ed]'), 'synopsis', null);

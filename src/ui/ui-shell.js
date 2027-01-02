@@ -1,3 +1,4 @@
+import {worldPages} from './world/pages.js';
 import {seriesNav} from './series/space.js';
 import {currentSeries,enter} from './series/shared.js';
 import {librarySidebar,bindLibrarySeries} from './series/library.js';
@@ -404,7 +405,6 @@ export function renderSidebar(app) {
       ${nav('acts', 'Actos', 'fa-layer-group')}
       ${nav('epilogue', 'Epílogo', 'fa-book-bookmark')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Universo</p>
-      ${nav('world', 'Enciclopedia', 'fa-book-atlas')}
       ${nav('synopsis', 'Sinopsis', 'fa-file-lines')}
       ${nav('historicalContext', 'Contexto', 'fa-landmark')}
       ${nav('worldRules', 'Reglas', 'fa-gavel')}
@@ -415,6 +415,8 @@ export function renderSidebar(app) {
       ${nav('timeline', 'Línea de tiempo', 'fa-clock')}
       ${nav('graph', 'Mapa / grafo', 'fa-diagram-project')}
       ${nav('relations', 'Relaciones', 'fa-link')}
+      <p class="sidebar-section-title">Construcción de mundos</p>
+      ${Object.entries(worldPages).filter(([k])=>k!=='share').map(([k,[t,i]])=>(k==='groups'?'<p class="sidebar-section-title">Sociedades</p>':'')+nav(k,t,'fa-'+i)).join('')}
       <p class="sidebar-section-title">Planificación</p>
       ${nav('writingPlan', 'Planificación', 'fa-calendar-days')}
       <button type="button" data-nav="kanban" title="Kanban" aria-label="Kanban" class="nav-item w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm ${

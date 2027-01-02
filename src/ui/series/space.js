@@ -38,13 +38,14 @@ import { openSeriesManual } from '../manual.js';
 import { catalogIndex, candidates } from '../../domain/catalog.js';
 import { catalogView, catalogActions, catalogSummary } from './catalog.js';
 import { timeView, timeSummary } from './timeline.js';
+import { worldPages } from '../world/pages.js';
 import { renderWorld } from '../world/explorer.js';
 import { sagaPages, renderSaga } from './saga.js';
 const pages = {
   home: ['Inicio de la serie', 'house'],
   books: ['Entregas', 'book-open'],
   notes: ['Sinopsis y notas', 'feather-pointed'],
-  world: ['Enciclopedia', 'book-open'],
+  ...worldPages,
   catalog: ['Catálogo común', 'book-atlas'],
   evolution: ['Evolución', 'route'],
   map: ['Mapa conjunto', 'diagram-project'],
@@ -62,7 +63,7 @@ ${collapsed ? '' : `<div class="rn-series"><div class="flex p-2">${cover(s, 0, '
 ${Object.entries(pages)
   .map(
     ([k, [t, i]]) =>
-      `${!collapsed && ['world', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
+      `${!collapsed && ['world','groups','catalog', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k === 'world' ? 'Construcción de mundos' : k === 'groups' ? 'Sociedades' : k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
   )
   .join('')}</div>
 <div class="shrink-0 p-2 border-t border-nl-border">
@@ -154,7 +155,7 @@ export function renderSeries(app, s) {
     matches: candidates(s, index.list),
   };
   if (state.cut || sagaPages[page]) return renderSaga({ ...ctx, app }, main);
-  if (page === 'world') return renderWorld(app, s);
+  if (Object.hasOwn(worldPages,page)) return renderWorld(app, s, page);
   const time = page === 'timeline' ? timeView(ctx) : null;
   let content = time?.content || '';
   if (page === 'home') {

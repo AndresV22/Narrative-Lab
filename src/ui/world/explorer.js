@@ -23,7 +23,9 @@ import { protectedBook } from '../../domain/series.js';
 import { seal, sky } from './art.js';
 import { entryForm, newTemplate, fieldForm, relationForm, shareForm } from './forms.js';
 
-const pages = { index: 'Enciclopedia', templates: 'Plantillas', share: 'Compartir fichas' };
+import { worldPages } from './pages.js';
+import { societyView } from './societies.js';
+import { enter } from '../series/shared.js';
 const art = () => sky(['grafito', 'brasas'].includes(document.documentElement.dataset.theme));
 const linkText = (l) => [relations[l.type], l.role, l.label].filter(Boolean).join(' · ');
 const tabs = (items, value, action) =>
@@ -84,12 +86,12 @@ function details({ e, get, edges, marks, w, series, tab }) {
         : `<div class="split">${basic}${view}</div>`)
   );
 }
-export function renderWorld(app, owner) {
+export function renderWorld(app, owner, page) {
+  const state = {};
   const main = app.els.main,
     series = !!owner.members,
     books = app.workspace.books;
-  let page = 'index',
-    selected = app.state.worldTarget,
+  let selected = app.state.worldTarget,
     tab = 'info',
     templateId,
     query = '',
@@ -135,37 +137,41 @@ export function renderWorld(app, owner) {
       draw();
     };
     const ctx = { app, owner, rows, w, save };
-    const sections = { ...pages };
-    if (!series) delete sections.share;
+    const title = worldPages[page][0];
+    const society = !e && societyView({ ...ctx, entity, get, edges, tabs }, page, state, draw);
     const heading = e
-      ? btn('Volver a ' + sections[page], 'back', 'arrow-left', 'text')
-      : `<h1>${sections[page]}</h1>`;
-    const actions = e
-      ? (series && e.r.kind === 'entry' ? btn('Compartir', 'share', 'share-nodes') : '') +
-        btn('Editar ficha', 'edit', 'pen', 'primary')
-      : page === 'templates'
-        ? btn('Nueva plantilla', 'newTpl', 'plus', 'primary')
-        : btn('Nueva ficha', 'new', 'plus', 'primary');
+      ? btn('Volver a ' + title, 'back', 'arrow-left', 'text')
+      : `<h1>${title}</h1>`;
+    const actions =
+      society?.buttons ||
+      (e
+        ? (series && e.r.kind === 'entry' ? btn('Compartir', 'share', 'share-nodes') : '') +
+          btn('Editar ficha', 'edit', 'pen', 'primary')
+        : page === 'templates'
+          ? btn('Nueva plantilla', 'newTpl', 'plus', 'primary')
+          : btn('Nueva ficha', 'new', 'plus', 'primary'));
     const options = Object.fromEntries(rows.map((x) => [x.kind, labels[x.kind]]));
     const tags = Object.fromEntries(rows.flatMap((x) => x.tags).map((x) => [x, x]));
     const intro = `<div class="hero">${art()}<div><div class="kicker">${series ? 'Mundo compartido' : 'Mundo del libro'}</div><h2>${esc(owner.name)}</h2><p>${rows.length} fichas · ${all.length} vínculos${series ? ' · ' + owner.members.length + ' entregas' : ''}</p></div></div>`;
     const filters = `<div class="filters"><input type="search" placeholder="Buscar ficha o alias…" aria-label="Buscar fichas" value="${esc(query)}">${select('kind', { '': 'Todas las categorías', ...options }, kind, 'Categoría')}${select('tag', { '': 'Todas las etiquetas', ...tags }, tag, 'Etiqueta')}<div class="seg">${tabs({ grid: 'Tarjetas', list: 'Lista' }, compact ? 'list' : 'grid', 'format')}</div></div><div data-results></div>`;
-    const content = e
-      ? details({ e, get, edges: active, marks, w, series, tab })
-      : page === 'templates'
-        ? design(ts, t, rows)
-        : page === 'share'
-          ? `<div class="box"><h2>Copias por entrega</h2><p>Elige qué libros reciben cada ficha. Revisa los cambios antes de aplicarlos.</p>${
-              rows
-                .filter((x) => x.r.kind === 'entry')
-                .map(
-                  (x) =>
-                    `<div class="row"><div class="grow">${entity(x, w.bindings.filter((b) => b.entryId === x.id).length + ' entregas vinculadas')}</div>${btn('Compartir', 'share:' + x.i, 'share-nodes')}</div>`
-                )
-                .join('') || '<p>Crea tu primera ficha para compartirla.</p>'
-            }</div>`
-          : intro + filters;
-    main.innerHTML = `<div class="nl-world"><div class="nav">${tabs(sections, page, 'page')}</div><div class="spread top">${heading}<div class="row">${actions}</div></div>${content}</div>`;
+    const content =
+      society?.html ||
+      (e
+        ? details({ e, get, edges: active, marks, w, series, tab })
+        : page === 'templates'
+          ? design(ts, t, rows)
+          : page === 'share'
+            ? `<div class="box"><h2>Copias por entrega</h2><p>Elige qué libros reciben cada ficha. Revisa los cambios antes de aplicarlos.</p>${
+                rows
+                  .filter((x) => x.r.kind === 'entry')
+                  .map(
+                    (x) =>
+                      `<div class="row"><div class="grow">${entity(x, w.bindings.filter((b) => b.entryId === x.id).length + ' entregas vinculadas')}</div>${btn('Compartir', 'share:' + x.i, 'share-nodes')}</div>`
+                  )
+                  .join('') || '<p>Crea tu primera ficha para compartirla.</p>'
+              }</div>`
+            : intro + filters);
+    main.innerHTML = `<div class="nl-world"><div class="crumb row">${ic(series ? 'layer-group' : 'book')} ${esc(owner.name)} ${ic('chevron-right')} ${esc(title)}</div><div class="spread top">${heading}<div class="row">${actions}</div></div>${content}</div>`;
     const root = main.firstElementChild;
     function results() {
       const found = rows.filter(
@@ -187,11 +193,16 @@ export function renderWorld(app, owner) {
       const edge = active[x]?.l,
         occ = marks[x];
       switch (a) {
-        case 'page':
-          page = x;
-          selected = null;
-          reset();
-          break;
+        case 'navigate':
+          return series ? enter(app, owner, x) : app.setView(x);
+        case 'focus':
+        case 'filter':
+        case 'dimension':
+        case 'pact':
+        case 'connect':
+        case 'change':
+        case 'create':
+          return society.action(a, x);
         case 'back':
           selected = null;
           break;
@@ -209,7 +220,7 @@ export function renderWorld(app, owner) {
           reset();
           break;
         case 'new':
-          return entryForm(ctx);
+          return society ? society.action(a) : entryForm(ctx);
         case 'edit':
           return entryForm(ctx, e);
         case 'tpl':
@@ -261,9 +272,10 @@ export function renderWorld(app, owner) {
           app.state.sceneId = mark.source.kind === 'scene' ? item.id : null;
           app.setView(app.state.sceneId ? 'scene' : 'chapterText');
           const host = app.editor?.host;
-          if (host && mark.state === 'active') requestAnimationFrame(() => {
-            if (host.isConnected) jump(host, mark.start);
-          });
+          if (host && mark.state === 'active')
+            requestAnimationFrame(() => {
+              if (host.isConnected) jump(host, mark.start);
+            });
           return;
         }
       }
@@ -271,6 +283,7 @@ export function renderWorld(app, owner) {
       draw(a + ':' + x);
     }
     bind(root, action);
+    if (society) society.mount(root);
     if (root.querySelector('[data-results]')) {
       root.querySelector('input').oninput = (ev) => {
         query = ev.target.value;

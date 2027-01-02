@@ -767,3 +767,43 @@
     }
   }
 }
+@scope (.nl-world) {
+  .split.even {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split.network {
+    grid-template-columns: minmax(0, 1.65fr) minmax(310px, 1fr);
+  }
+  .central .seal .ic {
+    font-size: 25px;
+  }
+  .tree .central {
+    margin-block: 0;
+  }
+  .entity.lit {
+    border-radius: 9px;
+    padding: 12px;
+    background: var(--soft);
+  }
+  .node span:last-child {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .converter select {
+    width: 100%;
+  }
+  .converter label {
+    min-width: 0;
+  }
+  .pact .rival {
+    color: var(--danger);
+  }
+  @container (max-width:825px) {
+    .split.even,
+    .split.network {
+      grid-template-columns: 1fr;
+    }
+  }
+}

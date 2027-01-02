@@ -72,13 +72,13 @@ function read(t, v, rows) {
   }
   return Object.fromEntries(values);
 }
-function factors(t, e, rows) {
+function factors(t, e, rows, dimension) {
   if (!['currency', 'unit'].includes(t.kind)) return '';
   const m = e?.measure;
   const bases = rows.filter(
     (x) => x.kind === t.kind && x.measure.baseId === x.id && x.id !== e?.id
   );
-  return `<p>Una unidad equivale a una fracción de la base. Por ejemplo, un cobre vale 1/12 de una corona. Para crear una base usa 1/1.</p>${t.kind === 'unit' ? pick('dimension', 'Magnitud', { length: dimensions.length, mass: dimensions.mass }, m?.dimension) : ''}
+  return `<p>Una unidad equivale a una fracción de la base. Por ejemplo, un cobre vale 1/12 de una corona. Para crear una base usa 1/1.</p>${t.kind === 'unit' ? pick('dimension', 'Magnitud', { length: dimensions.length, mass: dimensions.mass }, m?.dimension || dimension) : ''}
  ${pick('base', 'Base', { '': 'Crear base propia', ...Object.fromEntries(bases.map((x) => ['b' + x.i, x.title + ' · ' + dimensions[x.measure.dimension]])) }, 'b' + bases.find((x) => x.id === m?.baseId)?.i)}
  <div class="row">${field('n', 'Numerador', m?.n ?? 1, true)}${field('d', 'Denominador', m?.d ?? 1, true)}</div>`;
 }
@@ -97,7 +97,7 @@ function measure(v, id, rows) {
     d: d / a,
   };
 }
-export function entryForm({ w, rows, save }, e, initial) {
+export function entryForm({ w, rows, save, dimension }, e, initial) {
   const native = e && e.r.kind !== 'entry',
     old = e && version(w, e);
   const ts = templates(w).filter((t) => !native || t.kind === 'custom');
@@ -131,7 +131,21 @@ export function entryForm({ w, rows, save }, e, initial) {
   if (e && old) for (const o of sel.options) o.disabled = ts[o.value.slice(1)].id !== old.id;
   sel.onchange = () => {
     const t = ts[sel.value.slice(1)];
-    d.querySelector('[data-values]').innerHTML = t ? fields(t, e, rows) + factors(t, e, rows) : '';
+    d.querySelector('[data-values]').innerHTML = t
+      ? fields(t, e, rows) + factors(t, e, rows, dimension)
+      : '';
+    const dim = d.querySelector('[name=dimension]'),
+      base = d.querySelector('[name=base]');
+    if (dim) {
+      dim.onchange = () => {
+        for (const option of base.options) {
+          option.hidden = option.disabled =
+            !!option.value && rows[option.value.slice(1)].measure.dimension !== dim.value;
+          if (option.disabled && option.selected) base.value = '';
+        }
+      };
+      dim.onchange();
+    }
   };
   sel.onchange();
 }
@@ -209,7 +223,7 @@ export function relationForm({ w, rows, save }, e, initial = 'related', link) {
         type: v.type,
       };
       if (v.type === 'member') l.role = v.role;
-      if (link) w.links[w.links.indexOf(link)] = l;
+      if (link) w.links[w.links.findIndex((x) => x.id === link.id)] = l;
       else w.links.push(l);
       save(e?.r);
     }
@@ -234,7 +248,13 @@ export function relationForm({ w, rows, save }, e, initial = 'related', link) {
                     only('place', 'organization', 'faction', 'civilization', 'culture', 'economy'),
                   ]
                 : [valid, valid];
-    const a = link ? from.find((x) => key(x.r) === key(link.from)) : from.includes(e) ? e : from[0];
+    const a = link
+      ? from.find((x) => key(x.r) === key(link.from))
+      : type === 'partOf' && e
+        ? from.find((x) => x !== e)
+        : from.includes(e)
+          ? e
+          : from[0];
     const b = link
       ? to.find((x) => key(x.r) === key(link.to))
       : to.includes(e) && e !== a
