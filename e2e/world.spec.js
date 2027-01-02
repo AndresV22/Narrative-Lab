@@ -341,3 +341,56 @@ test('Fichas en cuatro temas y JSON privados y compatibles desde la serie', asyn
   expect(book.books[0].world).toBeUndefined();
   expect(book.books[0].chapters).toEqual(original.books[1].chapters);
 });
+
+test('Relaciones de la enciclopedia muestran tipo, entrega y extremos navegables', async ({
+  page: p,
+}) => {
+  const ws = JSON.parse(await readFile('docs/ejemplo-mundos-v10.json', 'utf8'));
+  const b = ws.books[0];
+  const r = b.relationships[0];
+  r.type = 'character_event';
+  r.to = { kind: 'event', id: b.events[0].id };
+  r.description = 'Clara transmite la primera señal.';
+  const s = ws.series[0];
+  s.members[0].protected = false;
+  const link = s.links.find((l) => l.local.bookId === b.id && l.local.kind === 'relationship');
+  s.catalog.find((e) => e.id === link.entryId).common = {
+    type: r.type,
+    description: r.description,
+  };
+  await p.addInitScript(() => localStorage.setItem('nl_theme', 'grafito'));
+  await p.goto('/');
+  const chooser = p.waitForEvent('filechooser');
+  await p.click('[data-act=import-ws]');
+  await (
+    await chooser
+  ).setFiles({
+    name: 'relaciones.json',
+    mimeType: 'application/json',
+    buffer: Buffer.from(JSON.stringify(ws)),
+  });
+  await p.click('[data-imp=merge]');
+  await click(p, 'series:0');
+  await p.click('[data-nav=series-world]');
+  const root = p.locator('.nl-world');
+  await p.getByLabel('Buscar fichas').fill('primera señal');
+  const card = root.locator('.card').filter({ hasText: 'Clara Vidal → El puerto' });
+  await expect(card).toContainText('Personaje → Evento');
+  await expect(card).toContainText(b.name);
+  await click(p, 'format:list');
+  await root.locator('.entity').filter({ hasText: 'Clara Vidal → El puerto' }).click();
+  await expect(root).not.toContainText('character_event');
+  await expect(root.locator('dl')).toContainText('El puerto');
+  await expect(root.locator('section .entity')).toHaveCount(2);
+  await root.screenshot({ path: 'test-results/relacion-serie.png' });
+  await click(p, 'tab:links');
+  await root.locator('.entity').filter({ hasText: 'El puerto' }).click();
+  await expect(root.locator('.hero h2')).toHaveText('El puerto');
+  await p.reload();
+  await p.click('[data-lib-open=islas-0]');
+  await p.click('[data-nav=world]');
+  await card.click();
+  await expect(root.locator('.hero')).toContainText(r.description);
+  await root.locator('section .entity').filter({ hasText: 'Clara Vidal' }).click();
+  await expect(root.locator('.hero h2')).toContainText('Clara Vidal');
+});

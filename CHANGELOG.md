@@ -2,6 +2,10 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.10.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.10.1) — 2027-01-02
+
+- La enciclopedia identifica las relaciones por tipo y nombres de origen y destino, muestra su procedencia en series y permite abrir las fichas disponibles. Los respaldos JSON conservan su formato.
+
 ## [1.10.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.10.0) — 2027-01-02
 
 - Enciclopedia de libro y serie con búsqueda, plantillas versionadas, vínculos y revisión de las copias por entrega.
