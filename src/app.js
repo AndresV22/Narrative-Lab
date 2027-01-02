@@ -1,3 +1,4 @@
+import { bindMentions } from './editor/mentions.js';
 import { membership,protectedBook } from './domain/series.js';
 import { formatHighlightSource } from './editor/highlight-source.js';
 import { createWritingTracker } from './application/writing-tracker.js';
@@ -209,6 +210,8 @@ export class App {
   }
 
   disposeEditor() {
+    this.mentions?.dispose();
+    this.mentions=null;
     this.cleanupTools?.();
     this.cleanupTools=null;
     this.sceneCheckpointed=false;
@@ -243,8 +246,12 @@ export class App {
       onProgressRefresh: () => {
         if (this.els && this.getCurrentBook()) this.refreshRightPanel();
       },
-      onEdit: (before, after, origin) =>
-        this.writingTracker.edit(kind, id, chapterId, before, after, origin),
+      onEdit: (before, after, origin) => {
+        const writing = this.writingTracker.edit(kind, id, chapterId, before, after, origin);
+        const mentions = this.mentions?.edit(before, after);
+        if (!mentions) return writing;
+        return direction => { writing?.(direction); mentions(direction); };
+      },
       onChange: (html) => {
         this.applyEditorHtml(kind, id, chapterId, html);
       },
@@ -254,6 +261,9 @@ export class App {
       },
     });
     this.editor.mount(initial);
+    if (kind === 'chapter' || kind === 'scene') {
+      this.mentions = bindMentions(this, el, book, {kind, id, chapterId});
+    }
     this.cleanupTools = bindManuscriptTools(this,book,kind,id,chapterId);
     if (kind === 'scene') rememberWritingPosition(book.id, chapterId, id);
     if (kind === 'chapter') rememberWritingPosition(book.id, id);

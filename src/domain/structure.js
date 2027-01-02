@@ -1,3 +1,4 @@
+import { clean, transferMentions } from './world/mentions.js';
 import { deepClone, sortByOrder, uuid, stripHtml } from '../core/utils.js';
 import { createChapter, createScene, createSnapshot } from './models.js';
 import { planFields } from './planning.js';
@@ -30,6 +31,9 @@ export function restructure(book, label, change) {
   for (const ch of draft.chapters) {
     reindex(ch.scenes);
     for (const scene of ch.scenes) parents.set(scene.id, ch.id);
+  }
+  for (const m of draft.world?.mentions || []) {
+    if (m.source.kind === 'scene' && parents.has(m.source.id)) m.source.chapterId = parents.get(m.source.id);
   }
   for (const row of annotations(draft)) {
     if (row.sourceKind === 'scene' && parents.has(row.sourceId))
@@ -88,6 +92,7 @@ function transferMarks(book, from, to, mode) {
   doc.innerHTML = to.content;
   const left = document.createElement('template');
   left.innerHTML = from.content;
+  transferMentions(book, from, to, mode, clean(left.content.textContent), clean(doc.content.textContent));
   for (const [collection, attr] of [
     ['highlights', 'data-nl-highlight-id'],
     ['editorComments', 'data-nl-comment-id'],

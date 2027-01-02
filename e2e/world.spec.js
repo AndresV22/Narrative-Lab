@@ -62,3 +62,68 @@ test('Enciclopedia, fichas, plantillas y copias por entrega', async ({ page: p }
   await click(p, 'page:share');
   await expect(p.locator('.nl-world')).toContainText('La golondrina');
 });
+for (const paged of [false, true])
+  test(
+    'Menciones sin interferir con la escritura · ' + (paged ? 'página' : 'continuo'),
+    async ({ page: p }) => {
+      await setup(p);
+      await click(p, 'open:0');
+      await click(p, 'tab:marks');
+      await click(p, 'jump:0');
+      const host = p.locator('[data-ed-scene]');
+      await expect(host).toContainText('Clara Vidal');
+      if (paged) await p.click('[data-page-mode-toggle]');
+      await host.locator('strong').first().click();
+      await expect(dialog(p)).toContainText('Consulta rápida');
+      await p.keyboard.press('Escape');
+      await host.focus();
+      const kb = p.keyboard,
+        menu = p.locator('#rn-mention-options');
+      await kb.press('ControlOrMeta+End');
+      await kb.press('End');
+      await kb.press('Enter');
+      await kb.type('eva@Cla');
+      await expect(menu).toBeHidden();
+      await kb.type(' @');
+      await expect(menu).toBeHidden();
+      await kb.type('Cla');
+      await expect(menu).toContainText('Clara Vidal');
+      await kb.press('Escape');
+      await kb.type('ra');
+      await expect(menu).toBeHidden();
+      await kb.type(' @Cla');
+      await kb.press('Enter');
+      await expect(host).toContainText('eva@Cla @Clara @Cla');
+      await kb.type('Volvio @Ord');
+      await expect(menu).toBeVisible();
+      await kb.press('ArrowDown');
+      if (!paged) await shot(p, 'mencion');
+      await kb.press('Enter');
+      await expect(host).toContainText('Volvio Orden del Faro');
+      await kb.press('ControlOrMeta+z');
+      await expect(host).toContainText('Volvio @Ord');
+      await kb.press('ControlOrMeta+Shift+z');
+      await expect(host).toContainText('Volvio Orden del Faro');
+      await kb.press('Enter');
+      await kb.type('Testigo');
+      for (let i = 0; i < 7; i++) await kb.press('Shift+ArrowLeft');
+      await kb.press('ControlOrMeta+c');
+      await kb.press('ArrowRight');
+      await kb.press('Enter');
+      await kb.press('ControlOrMeta+v');
+      await expect
+        .poll(() => host.evaluate((el) => el.textContent.split('Testigo').length))
+        .toBe(3);
+      for (let i = 0; i < 5; i++) {
+        await kb.press('Enter');
+        await kb.type('Al volver al puerto encontro el mapa que creia perdido. '.repeat(4));
+      }
+      await p.click('[data-nav=world]');
+      await click(p, 'open:0');
+      await expect(sg(p, 'tab:marks')).toHaveText('Menciones · 2');
+      await click(p, 'tab:marks');
+      await expect(p.locator('.nl-world')).toContainText('Volvio');
+      await click(p, 'jump:1');
+      await expect(host).toContainText('Al volver al puerto');
+    }
+  );

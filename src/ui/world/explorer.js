@@ -1,4 +1,5 @@
 import '../../styles/world.css';
+import { jump } from '../../editor/positions.js';
 import { esc, btn, ic, bind, dialog, select } from '../series/shared.js';
 import {
   draft,
@@ -259,6 +260,10 @@ export function renderWorld(app, owner) {
           app.state.chapterId = ch.id;
           app.state.sceneId = mark.source.kind === 'scene' ? item.id : null;
           app.setView(app.state.sceneId ? 'scene' : 'chapterText');
+          const host = app.editor?.host;
+          if (host && mark.state === 'active') requestAnimationFrame(() => {
+            if (host.isConnected) jump(host, mark.start);
+          });
           return;
         }
       }

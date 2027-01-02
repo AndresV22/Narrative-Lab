@@ -103,6 +103,7 @@ export function reconcileWorlds(ws) {
     }
     for (const e of [...w.entries, ...w.extensions])
       for (const v of Object.values(e.values || {})) if (v?.kind) remember(v);
+    const texts = new Map();
     for (const m of w.mentions) {
       if (!index.has(key(m.target)) || index.get(key(m.target)) === 'detached')
         m.state = 'detached';
@@ -112,8 +113,23 @@ export function reconcileWorlds(ws) {
           : c.scenes.some((e) => e.id === m.source.id)
       );
       if (ch && m.source.kind === 'scene') m.source.chapterId = ch.id;
-      if (!ch && !b.sceneBank?.some((x) => x.scene.id === m.source.id) && m.state === 'active')
-        m.state = 'review';
+      const item =
+        m.source.kind === 'chapter'
+          ? ch
+          : ch?.scenes.find((x) => x.id === m.source.id) ||
+            b.sceneBank?.find((x) => x.scene.id === m.source.id)?.scene;
+      if (m.state === 'active') {
+        if (!item) {
+          m.state = 'review';
+          continue;
+        }
+        if (!texts.has(item)) {
+          const content = document.createElement('template');
+          content.innerHTML = item.content || '';
+          texts.set(item, content.content.textContent.replaceAll('\u200b', ''));
+        }
+        if (texts.get(item).slice(m.start, m.end) !== m.text) m.state = 'review';
+      }
     }
     if (w.extensions.length) b.world.extensions = w.extensions;
   }
