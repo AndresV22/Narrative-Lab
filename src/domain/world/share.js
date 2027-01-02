@@ -1,0 +1,128 @@
+import { uuid } from '../../core/utils.js';
+import { blank, draft, ref, version, validateWorld, key, targets } from './model.js';
+
+// La revisión se prepara sin tocar el catálogo ni las entregas originales.
+export function prepareShare(series, books, entryId, selected) {
+  const world = draft(series),
+    entries = new Map(world.entries.map((e) => [e.id, e]));
+  const updates = new Map(),
+    report = [];
+  for (const m of series.members) {
+    const book = books.find((b) => b.id === m.bookId);
+    if (!book || m.protected) continue;
+    const bound = world.bindings.filter((b) => b.bookId === book.id);
+    const current = bound.find((b) => b.entryId === entryId);
+    if (!selected.includes(book.id)) {
+      if (current) {
+        world.bindings.splice(world.bindings.indexOf(current), 1);
+        report.push({ book, text: 'Desvincular y conservar la copia local.' });
+      }
+      continue;
+    }
+    const w = draft(book),
+      copies = new Map(),
+      names = [];
+    const local = (r) => {
+      if (r.kind === 'entry') return ref(copy(r.id));
+      const link = series.links.find((l) => l.entryId === r.id && l.local.bookId === book.id);
+      if (!link)
+        throw Error(
+          'En ' +
+            book.name +
+            ' falta la ficha «' +
+            (series.catalog.find((e) => e.id === r.id)?.common.name || 'del catálogo') +
+            '». Vincúlala en Catálogo común antes de compartir.'
+        );
+      return ref(link.local.id, link.local.kind);
+    };
+    function copy(id) {
+      if (copies.has(id)) return copies.get(id);
+      const e = entries.get(id);
+      let binding = bound.find((b) => b.entryId === id);
+      if (binding && id !== entryId) return binding.localId;
+      if (!binding) {
+        binding = { id: uuid(), entryId: id, localId: uuid(), bookId: book.id };
+        world.bindings.push(binding);
+      }
+      copies.set(id, binding.localId);
+      const c = structuredClone(e);
+      c.id = binding.localId;
+      const old = w.entries.find((row) => row.id === c.id);
+      names.push((old ? 'Sustituir la versión local de ' : 'Añadir ') + e.title);
+      c.revision = old ? old.revision + 1 : 1;
+      binding.acceptedRevision = e.revision;
+      const t = version(world, e),
+        existing = version(w, e);
+      if (existing && JSON.stringify(existing) !== JSON.stringify(t)) {
+        c.templateId = uuid();
+        w.templates.push({ ...structuredClone(t), id: c.templateId });
+      } else if (!existing) w.templates.push(structuredClone(t));
+      for (const f of t.fields)
+        if (f.type === 'ref' && c.values[f.id]) c.values[f.id] = local(c.values[f.id]);
+      if (c.measure) c.measure.baseId = copy(c.measure.baseId);
+      if (old) w.entries.splice(w.entries.indexOf(old), 1, c);
+      else w.entries.push(c);
+      return c.id;
+    }
+    copy(entryId);
+    validateWorld({ ...book, world: w });
+    updates.set(book.id, w);
+    report.push({ book, text: names.join(' · ') });
+  }
+  const projected = books.map((b) => (updates.has(b.id) ? { ...b, world: updates.get(b.id) } : b));
+  validateWorld({ ...series, world }, projected);
+  return {
+    report,
+    apply() {
+      if (series.members.some((m) => m.protected && updates.has(m.bookId)))
+        throw Error('La entrega ahora está protegida.');
+      for (const b of books) if (updates.has(b.id)) b.world = updates.get(b.id);
+      series.world = world;
+    },
+  };
+}
+
+// Si cambia una ficha nativa, conservar el texto y el identificador histórico.
+export function reconcileWorlds(ws) {
+  for (const b of ws.books) {
+    if (!b.world) continue;
+    const w = { ...blank(false), ...b.world },
+      index = targets(b, w);
+    const remember = (r) => {
+      if (!index.has(key(r))) {
+        const e = w.extensions.find((e) => key(e.target) === key(r));
+        if (e) e.detached = true;
+        else w.extensions.push({ target: r, tags: [], aliases: [], detached: true });
+        index.set(key(r), 'detached');
+      }
+    };
+    for (const e of w.extensions) remember(e.target);
+    for (const l of w.links) {
+      remember(l.from);
+      remember(l.to);
+    }
+    for (const e of [...w.entries, ...w.extensions])
+      for (const v of Object.values(e.values || {})) if (v?.kind) remember(v);
+    for (const m of w.mentions) {
+      if (!index.has(key(m.target)) || index.get(key(m.target)) === 'detached')
+        m.state = 'detached';
+      const ch = b.chapters.find((c) =>
+        m.source.kind === 'chapter'
+          ? c.id === m.source.id
+          : c.scenes.some((e) => e.id === m.source.id)
+      );
+      if (ch && m.source.kind === 'scene') m.source.chapterId = ch.id;
+      if (!ch && !b.sceneBank?.some((x) => x.scene.id === m.source.id) && m.state === 'active')
+        m.state = 'review';
+    }
+    if (w.extensions.length) b.world.extensions = w.extensions;
+  }
+  for (const s of ws.series || [])
+    if (s.world?.bindings) {
+      s.world.bindings = s.world.bindings.filter((link) =>
+        ws.books
+          .find((b) => b.id === link.bookId)
+          ?.world?.entries?.some((e) => e.id === link.localId)
+      );
+    }
+}

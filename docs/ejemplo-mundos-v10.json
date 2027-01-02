@@ -1,0 +1,2790 @@
+{
+  "schemaVersion": 10,
+  "universes": [
+    {
+      "id": "bruma",
+      "name": "Archipiélago de Bruma",
+      "description": "Historias de la costa y sus fareros.",
+      "works": [
+        {
+          "kind": "series",
+          "id": "islas"
+        },
+        {
+          "kind": "series",
+          "id": "sal"
+        },
+        {
+          "kind": "book",
+          "id": "islas-4"
+        }
+      ],
+      "connections": [
+        {
+          "id": "c1",
+          "kind": "spinOffOf",
+          "from": "series:sal",
+          "to": "series:islas",
+          "note": "Los fareros"
+        },
+        {
+          "id": "c2",
+          "kind": "sharedWorld",
+          "from": "book:islas-4",
+          "to": "series:islas",
+          "note": "La costa"
+        }
+      ],
+      "identities": [
+        {
+          "id": "identidad",
+          "label": "Clara Vidal",
+          "kind": "character",
+          "refs": [
+            {
+              "work": "series:islas",
+              "entryId": "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            },
+            {
+              "work": "book:islas-4",
+              "entryId": "clara"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "islas",
+      "name": "Las islas del eco",
+      "author": "Eva Isla",
+      "category": "",
+      "description": "",
+      "synopsis": "",
+      "coverImageDataUrl": "",
+      "status": "En curso",
+      "rules": [],
+      "notes": [],
+      "settings": {},
+      "members": [
+        {
+          "bookId": "islas-0",
+          "kind": "novel",
+          "protected": true
+        },
+        {
+          "bookId": "islas-1",
+          "kind": "novel",
+          "protected": false
+        },
+        {
+          "bookId": "islas-2",
+          "kind": "prequel",
+          "protected": false
+        }
+      ],
+      "orders": {
+        "publication": [
+          "islas-0",
+          "islas-1",
+          "islas-2"
+        ],
+        "chronological": [
+          "islas-2",
+          "islas-0",
+          "islas-1"
+        ],
+        "recommended": [
+          "islas-0",
+          "islas-1",
+          "islas-2"
+        ]
+      },
+      "catalog": [
+        {
+          "id": "4ce13628-adf4-4240-b72c-fa85d3c2b771",
+          "kind": "character",
+          "common": {
+            "name": "Clara",
+            "paternalSurname": "Vidal",
+            "maternalSurname": "",
+            "birthDate": "1962-03-08",
+            "birthPlace": ""
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-0",
+            "kind": "character",
+            "id": "clara",
+            "label": "La señal del faro"
+          },
+          "sources": [
+            {
+              "id": "d233aca9-d482-4be6-8fe9-43b0381665d1",
+              "kind": "character",
+              "common": {
+                "name": "Clara",
+                "paternalSurname": "Vidal",
+                "maternalSurname": "",
+                "birthDate": "1962-03-08",
+                "birthPlace": ""
+              },
+              "revision": 1,
+              "origin": {
+                "bookId": "islas-1",
+                "kind": "character",
+                "id": "clara",
+                "label": "Cartas a la deriva"
+              }
+            },
+            {
+              "id": "120157e3-dcb5-4998-978d-b221d2941d96",
+              "kind": "character",
+              "common": {
+                "name": "Clara",
+                "paternalSurname": "Vidal",
+                "maternalSurname": "",
+                "birthDate": "1962-03-08",
+                "birthPlace": ""
+              },
+              "revision": 1,
+              "origin": {
+                "bookId": "islas-2",
+                "kind": "character",
+                "id": "clara",
+                "label": "Antes de la niebla"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ef303199-e50a-4597-8217-4aa4b890529e",
+          "kind": "place",
+          "common": {
+            "name": "Puerto Gris",
+            "description": "",
+            "placeKind": "otro"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-0",
+            "kind": "place",
+            "id": "puerto",
+            "label": "La señal del faro"
+          }
+        },
+        {
+          "id": "4c68b444-7f78-4289-8332-f2a81fd6a526",
+          "kind": "relationship",
+          "common": {
+            "type": "character_scene",
+            "description": "Presente"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-0",
+            "kind": "relationship",
+            "id": "rel",
+            "label": "La señal del faro"
+          }
+        },
+        {
+          "id": "ef9c3332-6510-4690-8cd8-1066f3ceffa7",
+          "kind": "event",
+          "common": {
+            "title": "El puerto",
+            "content": "Clara vio una luz en el puerto.",
+            "dateLabel": "12/10/1986",
+            "narrativeDate": "",
+            "startTime": "21:00",
+            "endDate": "",
+            "endTime": "",
+            "precision": ""
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-0",
+            "kind": "event",
+            "id": "evento",
+            "label": "La señal del faro"
+          }
+        },
+        {
+          "id": "661bad99-4d50-4f79-b089-463744854503",
+          "kind": "place",
+          "common": {
+            "name": "Puerto Gris",
+            "description": "",
+            "placeKind": "otro"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-1",
+            "kind": "place",
+            "id": "puerto",
+            "label": "Cartas a la deriva"
+          }
+        },
+        {
+          "id": "a681289b-03ad-430e-91c0-06245dad6214",
+          "kind": "relationship",
+          "common": {
+            "type": "character_scene",
+            "description": "Presente"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-1",
+            "kind": "relationship",
+            "id": "rel",
+            "label": "Cartas a la deriva"
+          }
+        },
+        {
+          "id": "1a25ae8f-f2dc-46bb-9250-b5d6c80d331e",
+          "kind": "event",
+          "common": {
+            "title": "La carta cerrada",
+            "content": "La carta escondía la clave del faro.",
+            "dateLabel": "13/10/1986",
+            "narrativeDate": "",
+            "startTime": "21:00",
+            "endDate": "",
+            "endTime": "",
+            "precision": ""
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-1",
+            "kind": "event",
+            "id": "evento",
+            "label": "Cartas a la deriva"
+          }
+        },
+        {
+          "id": "919d1b92-6abe-49d3-8210-52608a89a5c1",
+          "kind": "place",
+          "common": {
+            "name": "Puerto Gris",
+            "description": "",
+            "placeKind": "otro"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-2",
+            "kind": "place",
+            "id": "puerto",
+            "label": "Antes de la niebla"
+          }
+        },
+        {
+          "id": "38f2c621-9466-47be-8c00-925dbe94cdfc",
+          "kind": "relationship",
+          "common": {
+            "type": "character_scene",
+            "description": "Presente"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-2",
+            "kind": "relationship",
+            "id": "rel",
+            "label": "Antes de la niebla"
+          }
+        },
+        {
+          "id": "ccaea65e-c968-41bc-b2ed-bda1225cac78",
+          "kind": "event",
+          "common": {
+            "title": "El juramento",
+            "content": "Tomás había prometido no regresar.",
+            "dateLabel": "03/08/1978",
+            "narrativeDate": "",
+            "startTime": "21:00",
+            "endDate": "",
+            "endTime": "",
+            "precision": ""
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-2",
+            "kind": "event",
+            "id": "evento",
+            "label": "Antes de la niebla"
+          }
+        }
+      ],
+      "links": [
+        {
+          "entryId": "4ce13628-adf4-4240-b72c-fa85d3c2b771",
+          "local": {
+            "bookId": "islas-0",
+            "kind": "character",
+            "id": "clara"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "ef303199-e50a-4597-8217-4aa4b890529e",
+          "local": {
+            "bookId": "islas-0",
+            "kind": "place",
+            "id": "puerto"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "4c68b444-7f78-4289-8332-f2a81fd6a526",
+          "local": {
+            "bookId": "islas-0",
+            "kind": "relationship",
+            "id": "rel"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "ef9c3332-6510-4690-8cd8-1066f3ceffa7",
+          "local": {
+            "bookId": "islas-0",
+            "kind": "event",
+            "id": "evento"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "4ce13628-adf4-4240-b72c-fa85d3c2b771",
+          "local": {
+            "bookId": "islas-1",
+            "kind": "character",
+            "id": "clara"
+          },
+          "acceptedRevision": 0,
+          "localFields": []
+        },
+        {
+          "entryId": "661bad99-4d50-4f79-b089-463744854503",
+          "local": {
+            "bookId": "islas-1",
+            "kind": "place",
+            "id": "puerto"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "a681289b-03ad-430e-91c0-06245dad6214",
+          "local": {
+            "bookId": "islas-1",
+            "kind": "relationship",
+            "id": "rel"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "1a25ae8f-f2dc-46bb-9250-b5d6c80d331e",
+          "local": {
+            "bookId": "islas-1",
+            "kind": "event",
+            "id": "evento"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "4ce13628-adf4-4240-b72c-fa85d3c2b771",
+          "local": {
+            "bookId": "islas-2",
+            "kind": "character",
+            "id": "clara"
+          },
+          "acceptedRevision": 0,
+          "localFields": []
+        },
+        {
+          "entryId": "919d1b92-6abe-49d3-8210-52608a89a5c1",
+          "local": {
+            "bookId": "islas-2",
+            "kind": "place",
+            "id": "puerto"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "38f2c621-9466-47be-8c00-925dbe94cdfc",
+          "local": {
+            "bookId": "islas-2",
+            "kind": "relationship",
+            "id": "rel"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "ccaea65e-c968-41bc-b2ed-bda1225cac78",
+          "local": {
+            "bookId": "islas-2",
+            "kind": "event",
+            "id": "evento"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        }
+      ],
+      "excludedRefs": [],
+      "calendars": [],
+      "equivalences": [],
+      "narrativeOrder": [],
+      "createdAt": "2027-01-01T19:50:59.021Z",
+      "distinct": [],
+      "saga": {
+        "premise": "Cada invierno una señal atraviesa las islas. Clara debe descubrir quién responde desde la otra orilla.",
+        "slots": [
+          {
+            "id": "p0",
+            "bookId": "islas-0",
+            "objective": "Encontrar el origen de las luces."
+          },
+          {
+            "id": "p1",
+            "bookId": "islas-1",
+            "objective": "Seguir las cartas hasta la isla que falta en el mapa."
+          },
+          {
+            "id": "p2",
+            "bookId": "islas-2",
+            "objective": "Reconstruir el último viaje de Tomás."
+          },
+          {
+            "bookId": null,
+            "workingTitle": "El último puerto",
+            "id": "p3",
+            "objective": "Decidir el destino del faro."
+          }
+        ],
+        "arcs": [
+          {
+            "id": "arc0",
+            "title": "El secreto del faro",
+            "summary": "",
+            "entryIds": [
+              "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            ],
+            "beats": [
+              {
+                "id": "h0",
+                "slotId": "p0",
+                "text": "La primera señal"
+              },
+              {
+                "id": "h1",
+                "slotId": "p1",
+                "text": "Una carta sin firma"
+              },
+              {
+                "id": "h2",
+                "slotId": "p2",
+                "text": "El último viaje"
+              },
+              {
+                "id": "h3",
+                "slotId": "p3",
+                "text": "La decisión de Clara"
+              }
+            ]
+          },
+          {
+            "id": "arc1",
+            "title": "La confianza de Clara",
+            "summary": "",
+            "entryIds": [
+              "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            ],
+            "beats": [
+              {
+                "id": "h0",
+                "slotId": "p0",
+                "text": "Duda"
+              },
+              {
+                "id": "h1",
+                "slotId": "p1",
+                "text": "Alianza"
+              },
+              {
+                "id": "h2",
+                "slotId": "p2",
+                "text": "El recuerdo"
+              },
+              {
+                "id": "h3",
+                "slotId": "p3",
+                "text": "Confianza"
+              }
+            ]
+          }
+        ],
+        "reveals": [
+          {
+            "id": "clave",
+            "title": "La clave de los fareros",
+            "detail": "La tinta de las cartas contiene el código.",
+            "at": {
+              "slotId": "p1",
+              "source": {
+                "kind": "scene",
+                "id": "luz",
+                "chapterId": "cap",
+                "bookId": "islas-1",
+                "label": "La carta cerrada"
+              }
+            },
+            "arcId": "arc0",
+            "threadId": "t0"
+          }
+        ],
+        "threads": [
+          {
+            "id": "t0",
+            "kind": "clue",
+            "title": "La brújula sin aguja",
+            "origin": {
+              "slotId": "p0",
+              "source": {
+                "kind": "scene",
+                "id": "luz",
+                "chapterId": "cap",
+                "bookId": "islas-0",
+                "label": "El puerto"
+              }
+            },
+            "intended": {
+              "slotId": "p3"
+            },
+            "setup": "Clara vio una luz en el puerto.",
+            "payoff": "El secreto sale a la luz en el muelle.",
+            "status": "open",
+            "entryIds": [
+              "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            ]
+          },
+          {
+            "id": "t1",
+            "kind": "secret",
+            "title": "El último viaje de Tomás",
+            "origin": {
+              "slotId": "p1",
+              "source": {
+                "kind": "scene",
+                "id": "luz",
+                "chapterId": "cap",
+                "bookId": "islas-1",
+                "label": "La carta cerrada"
+              }
+            },
+            "intended": {
+              "slotId": "p3"
+            },
+            "setup": "La carta escondía la clave del faro.",
+            "payoff": "El secreto sale a la luz en el muelle.",
+            "status": "active",
+            "entryIds": [
+              "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            ]
+          },
+          {
+            "id": "t2",
+            "kind": "promise",
+            "title": "La promesa de Ivo",
+            "origin": {
+              "slotId": "p2",
+              "source": {
+                "kind": "scene",
+                "id": "luz",
+                "chapterId": "cap",
+                "bookId": "islas-2",
+                "label": "El juramento"
+              }
+            },
+            "intended": {
+              "slotId": "p3"
+            },
+            "setup": "Tomás había prometido no regresar.",
+            "payoff": "El secreto sale a la luz en el muelle.",
+            "status": "open",
+            "entryIds": [
+              "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            ]
+          }
+        ],
+        "facts": [
+          {
+            "id": "f0",
+            "predicate": "use",
+            "subjectEntryId": "4ce13628-adf4-4240-b72c-fa85d3c2b771",
+            "at": {
+              "slotId": "p0",
+              "source": {
+                "kind": "scene",
+                "id": "luz",
+                "chapterId": "cap",
+                "bookId": "islas-0",
+                "label": "El puerto"
+              }
+            },
+            "value": "clave",
+            "note": "Clara vio una luz en el puerto."
+          },
+          {
+            "id": "f1",
+            "predicate": "learn",
+            "subjectEntryId": "4ce13628-adf4-4240-b72c-fa85d3c2b771",
+            "at": {
+              "slotId": "p1",
+              "source": {
+                "kind": "scene",
+                "id": "luz",
+                "chapterId": "cap",
+                "bookId": "islas-1",
+                "label": "La carta cerrada"
+              }
+            },
+            "value": "clave",
+            "note": "La carta escondía la clave del faro."
+          },
+          {
+            "id": "f2",
+            "predicate": "age",
+            "subjectEntryId": "4ce13628-adf4-4240-b72c-fa85d3c2b771",
+            "at": {
+              "slotId": "p2",
+              "source": {
+                "kind": "scene",
+                "id": "luz",
+                "chapterId": "cap",
+                "bookId": "islas-2",
+                "label": "El juramento"
+              }
+            },
+            "value": "29",
+            "note": "Tomás había prometido no regresar."
+          }
+        ],
+        "exceptions": [],
+        "readerEntries": [
+          {
+            "id": "v0",
+            "field": "Resumen",
+            "target": {
+              "kind": "premise"
+            },
+            "title": "La luz",
+            "text": "Algo se mueve en la costa.",
+            "date": "",
+            "visibleFromBookId": "islas-0",
+            "sourceRevision": "133--893038623",
+            "through": [
+              "islas-0"
+            ]
+          },
+          {
+            "id": "v1",
+            "field": "Resumen",
+            "target": {
+              "kind": "entry",
+              "id": "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            },
+            "title": "Clara Vidal",
+            "text": "Aprendiz en Puerto Gris.",
+            "date": "",
+            "visibleFromBookId": "islas-0",
+            "sourceRevision": "104--1240887477",
+            "through": [
+              "islas-0"
+            ]
+          },
+          {
+            "id": "v2",
+            "field": "Resumen",
+            "target": {
+              "kind": "entry",
+              "id": "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            },
+            "title": "Clara Vidal",
+            "text": "Cartógrafa y guardiana del código.",
+            "date": "",
+            "visibleFromBookId": "islas-1",
+            "sourceRevision": "104--1240887477",
+            "through": [
+              "islas-0",
+              "islas-1"
+            ]
+          },
+          {
+            "id": "v3",
+            "field": "Resumen",
+            "target": {
+              "kind": "thread",
+              "id": "t0"
+            },
+            "title": "La brújula",
+            "text": "Clara descubre una brújula sin aguja.",
+            "date": "",
+            "visibleFromBookId": "islas-0",
+            "sourceRevision": "104--256411597",
+            "through": [
+              "islas-0"
+            ]
+          },
+          {
+            "id": "v4",
+            "field": "Resumen",
+            "target": {
+              "kind": "scene",
+              "id": "luz",
+              "chapterId": "cap",
+              "bookId": "islas-0"
+            },
+            "title": "El puerto",
+            "text": "Clara vio una luz en el puerto.",
+            "date": "",
+            "visibleFromBookId": "islas-0",
+            "sourceRevision": "109--1823701293",
+            "through": [
+              "islas-0"
+            ]
+          },
+          {
+            "id": "v5",
+            "field": "Resumen",
+            "target": {
+              "kind": "slot",
+              "id": "p0"
+            },
+            "title": "La señal del faro",
+            "text": "Encontrar el origen de las luces.",
+            "date": "",
+            "visibleFromBookId": "islas-0",
+            "sourceRevision": "35-874852274",
+            "through": [
+              "islas-0"
+            ]
+          },
+          {
+            "id": "v6",
+            "field": "Resumen",
+            "target": {
+              "kind": "entry",
+              "id": "ef9c3332-6510-4690-8cd8-1066f3ceffa7"
+            },
+            "title": "El puerto",
+            "text": "Clara vio una luz en el puerto.",
+            "date": "12/10/1986",
+            "visibleFromBookId": "islas-0",
+            "sourceRevision": "170-1112626553",
+            "through": [
+              "islas-0"
+            ]
+          },
+          {
+            "id": "v7",
+            "field": "Resumen",
+            "target": {
+              "kind": "scene",
+              "id": "luz",
+              "chapterId": "cap",
+              "bookId": "islas-1"
+            },
+            "title": "La carta cerrada",
+            "text": "La carta escondía la clave del faro.",
+            "date": "",
+            "visibleFromBookId": "islas-1",
+            "sourceRevision": "121--1798587571",
+            "through": [
+              "islas-0",
+              "islas-1"
+            ]
+          },
+          {
+            "id": "v8",
+            "field": "Resumen",
+            "target": {
+              "kind": "slot",
+              "id": "p1"
+            },
+            "title": "Cartas a la deriva",
+            "text": "Seguir las cartas hasta la isla que falta en el mapa.",
+            "date": "",
+            "visibleFromBookId": "islas-1",
+            "sourceRevision": "55-437746690",
+            "through": [
+              "islas-0",
+              "islas-1"
+            ]
+          },
+          {
+            "id": "v9",
+            "field": "Resumen",
+            "target": {
+              "kind": "entry",
+              "id": "1a25ae8f-f2dc-46bb-9250-b5d6c80d331e"
+            },
+            "title": "La carta cerrada",
+            "text": "La carta escondía la clave del faro.",
+            "date": "13/10/1986",
+            "visibleFromBookId": "islas-1",
+            "sourceRevision": "182-776831244",
+            "through": [
+              "islas-0",
+              "islas-1"
+            ]
+          },
+          {
+            "id": "v10",
+            "field": "Resumen",
+            "target": {
+              "kind": "scene",
+              "id": "luz",
+              "chapterId": "cap",
+              "bookId": "islas-2"
+            },
+            "title": "El juramento",
+            "text": "Tomás había prometido no regresar.",
+            "date": "",
+            "visibleFromBookId": "islas-2",
+            "sourceRevision": "115--420066204",
+            "through": [
+              "islas-0",
+              "islas-1",
+              "islas-2"
+            ]
+          },
+          {
+            "id": "v11",
+            "field": "Resumen",
+            "target": {
+              "kind": "slot",
+              "id": "p2"
+            },
+            "title": "Antes de la niebla",
+            "text": "Reconstruir el último viaje de Tomás.",
+            "date": "",
+            "visibleFromBookId": "islas-2",
+            "sourceRevision": "39-1249861396",
+            "through": [
+              "islas-0",
+              "islas-1",
+              "islas-2"
+            ]
+          },
+          {
+            "id": "v12",
+            "field": "Resumen",
+            "target": {
+              "kind": "entry",
+              "id": "ccaea65e-c968-41bc-b2ed-bda1225cac78"
+            },
+            "title": "El juramento",
+            "text": "Tomás había prometido no regresar.",
+            "date": "03/08/1978",
+            "visibleFromBookId": "islas-2",
+            "sourceRevision": "176-633063798",
+            "through": [
+              "islas-0",
+              "islas-1",
+              "islas-2"
+            ]
+          }
+        ],
+        "title": "El misterio del estrecho"
+      },
+      "world": {
+        "templates": [
+          {
+            "id": "tpl-organization",
+            "revision": 1,
+            "name": "Organización",
+            "kind": "organization",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Lema",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Fundación",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Misión",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "site",
+                "type": "ref",
+                "label": "Sede",
+                "required": false
+              },
+              {
+                "id": "access",
+                "label": "Acceso",
+                "type": "choice",
+                "required": false,
+                "options": [
+                  {
+                    "id": "byVote",
+                    "label": "Por votación"
+                  },
+                  {
+                    "id": "byInvite",
+                    "label": "Por invitación"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "tpl-faction",
+            "revision": 1,
+            "name": "Facción",
+            "kind": "faction",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Principio",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Recurso",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Interés",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-civilization",
+            "revision": 1,
+            "name": "Civilización",
+            "kind": "civilization",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Territorio",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Historia",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Legado",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-culture",
+            "revision": 1,
+            "name": "Cultura",
+            "kind": "culture",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Lengua",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Celebración",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Costumbre",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-religion",
+            "revision": 1,
+            "name": "Religión",
+            "kind": "religion",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Símbolo",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Rito",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Santuario",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-government",
+            "revision": 1,
+            "name": "Gobierno",
+            "kind": "government",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Sistema",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Mandato",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Decisiones",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-economy",
+            "revision": 1,
+            "name": "Economía",
+            "kind": "economy",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Exporta",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Importa",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Tributo",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-currency",
+            "revision": 1,
+            "name": "Moneda",
+            "kind": "currency",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Símbolo",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Emisor",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-unit",
+            "revision": 1,
+            "name": "Unidad",
+            "kind": "unit",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Símbolo",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Uso",
+                "type": "text",
+                "required": false
+              }
+            ]
+          },
+          {
+            "id": "tpl-custom",
+            "revision": 1,
+            "name": "Reliquia",
+            "kind": "custom",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Procedencia",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "mass",
+                "type": "number",
+                "label": "Peso en gramos",
+                "required": false
+              },
+              {
+                "id": "unique",
+                "type": "boolean",
+                "label": "Pieza única",
+                "required": false
+              }
+            ]
+          }
+        ],
+        "entries": [
+          {
+            "id": "order",
+            "kind": "organization",
+            "title": "Orden del Faro",
+            "summary": "Custodia las rutas nocturnas y el secreto de las luces.",
+            "tags": [
+              "Fareros",
+              "Costa"
+            ],
+            "templateId": "tpl-organization",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Una luz, un regreso",
+              "f1": "Año 42 de la Bruma",
+              "f2": "Mantener encendidos los siete faros.",
+              "site": {
+                "kind": "catalog",
+                "id": "661bad99-4d50-4f79-b089-463744854503"
+              },
+              "access": "byInvite"
+            }
+          },
+          {
+            "id": "league",
+            "kind": "faction",
+            "title": "Liga de la Sal",
+            "summary": "Controla los muelles del sur y exige un peaje por cada nave.",
+            "tags": [
+              "Comercio",
+              "Costa"
+            ],
+            "templateId": "tpl-faction",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "El puerto es de quien lo sostiene.",
+              "f1": "Salinas del sur",
+              "f2": "Cobrar por el paso del estrecho."
+            }
+          },
+          {
+            "id": "folk",
+            "kind": "culture",
+            "title": "Hijos de la Marea",
+            "summary": "Cada familia conserva una canción para guiar a sus barcos.",
+            "tags": [
+              "Tradición",
+              "Costa"
+            ],
+            "templateId": "tpl-culture",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Habla de los remos",
+              "f1": "Noche de los faroles",
+              "f2": "Un nudo por cada regreso."
+            }
+          },
+          {
+            "id": "faith",
+            "kind": "religion",
+            "title": "Culto de las Dos Lunas",
+            "summary": "Las mareas marcan el calendario de sus vigilias.",
+            "tags": [
+              "Tradición",
+              "Lunas"
+            ],
+            "templateId": "tpl-religion",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Dos lunas enlazadas",
+              "f1": "Vigilia del reflujo",
+              "f2": "Islote de Nácar"
+            }
+          },
+          {
+            "id": "council",
+            "kind": "government",
+            "title": "Consejo de las Islas",
+            "summary": "Siete delegados deciden la apertura de los puertos.",
+            "tags": [
+              "Política",
+              "Costa"
+            ],
+            "templateId": "tpl-government",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Consejo insular",
+              "f1": "Tres inviernos",
+              "f2": "Cinco votos de siete"
+            }
+          },
+          {
+            "id": "isles",
+            "kind": "civilization",
+            "title": "Siete Islas",
+            "summary": "La antigua confederación que levantó la red de faros.",
+            "tags": [
+              "Historia",
+              "Costa"
+            ],
+            "templateId": "tpl-civilization",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Siete islas del estrecho",
+              "f1": "Nació tras la gran niebla.",
+              "f2": "Cartas de navegación"
+            }
+          },
+          {
+            "id": "guild",
+            "kind": "organization",
+            "title": "Gremio de Cartógrafos",
+            "summary": "Traza las rutas que la Orden ilumina.",
+            "tags": [
+              "Cartografía"
+            ],
+            "templateId": "tpl-organization",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Dibujar lo invisible",
+              "f1": "Año 56 de la Bruma",
+              "f2": "Conservar las cartas originales."
+            }
+          },
+          {
+            "id": "watch",
+            "kind": "faction",
+            "title": "Guardia del Norte",
+            "summary": "Vigila el canal y responde a la Orden.",
+            "tags": [
+              "Fareros"
+            ],
+            "templateId": "tpl-faction",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Primero la costa",
+              "f1": "Dos goletas",
+              "f2": "Evitar los naufragios."
+            }
+          },
+          {
+            "id": "market",
+            "kind": "economy",
+            "title": "Mercado del Estrecho",
+            "summary": "Las salinas abastecen al norte a cambio de madera.",
+            "tags": [
+              "Comercio"
+            ],
+            "templateId": "tpl-economy",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Sal y aceite",
+              "f1": "Madera y lino",
+              "f2": "Un cobre por cada saco"
+            }
+          },
+          {
+            "id": "key",
+            "kind": "custom",
+            "title": "Llave de nácar",
+            "summary": "Abre el archivo sumergido del faro.",
+            "tags": [
+              "Fareros"
+            ],
+            "templateId": "tpl-custom",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Islote de Nácar",
+              "mass": 48,
+              "unique": true
+            }
+          },
+          {
+            "id": "coin",
+            "kind": "currency",
+            "title": "Corona de sal",
+            "summary": "Consejo de las Islas",
+            "tags": [
+              "Comercio"
+            ],
+            "templateId": "tpl-currency",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Cs",
+              "f1": "Consejo de las Islas"
+            },
+            "measure": {
+              "dimension": "money",
+              "baseId": "coin",
+              "n": 1,
+              "d": 1
+            }
+          },
+          {
+            "id": "cent",
+            "kind": "currency",
+            "title": "Cobre",
+            "summary": "Consejo de las Islas",
+            "tags": [
+              "Comercio"
+            ],
+            "templateId": "tpl-currency",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "cb",
+              "f1": "Consejo de las Islas"
+            },
+            "measure": {
+              "dimension": "money",
+              "baseId": "coin",
+              "n": 1,
+              "d": 12
+            }
+          },
+          {
+            "id": "leagueUnit",
+            "kind": "unit",
+            "title": "Legua de mar",
+            "summary": "Distancias entre puertos",
+            "tags": [
+              "Comercio"
+            ],
+            "templateId": "tpl-unit",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "lm",
+              "f1": "Distancias entre puertos"
+            },
+            "measure": {
+              "dimension": "length",
+              "baseId": "leagueUnit",
+              "n": 1,
+              "d": 1
+            }
+          },
+          {
+            "id": "cable",
+            "kind": "unit",
+            "title": "Cable",
+            "summary": "Canales y muelles",
+            "tags": [
+              "Comercio"
+            ],
+            "templateId": "tpl-unit",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "ca",
+              "f1": "Canales y muelles"
+            },
+            "measure": {
+              "dimension": "length",
+              "baseId": "leagueUnit",
+              "n": 1,
+              "d": 30
+            }
+          },
+          {
+            "id": "sack",
+            "kind": "unit",
+            "title": "Saco",
+            "summary": "Transporte de sal",
+            "tags": [
+              "Comercio"
+            ],
+            "templateId": "tpl-unit",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "sc",
+              "f1": "Transporte de sal"
+            },
+            "measure": {
+              "dimension": "mass",
+              "baseId": "sack",
+              "n": 1,
+              "d": 1
+            }
+          },
+          {
+            "id": "pound",
+            "kind": "unit",
+            "title": "Libra de sal",
+            "summary": "Venta al detalle",
+            "tags": [
+              "Comercio"
+            ],
+            "templateId": "tpl-unit",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "lb",
+              "f1": "Venta al detalle"
+            },
+            "measure": {
+              "dimension": "mass",
+              "baseId": "sack",
+              "n": 1,
+              "d": 40
+            }
+          }
+        ],
+        "extensions": [
+          {
+            "target": {
+              "kind": "catalog",
+              "id": "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            },
+            "tags": [
+              "Cartografía"
+            ],
+            "aliases": [
+              "La navegante"
+            ]
+          },
+          {
+            "target": {
+              "kind": "catalog",
+              "id": "661bad99-4d50-4f79-b089-463744854503"
+            },
+            "tags": [
+              "Costa"
+            ],
+            "aliases": [
+              "El puerto viejo"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "id": "l0",
+            "type": "member",
+            "from": {
+              "kind": "catalog",
+              "id": "4ce13628-adf4-4240-b72c-fa85d3c2b771"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "order"
+            },
+            "label": "Desde el otoño de 1986",
+            "role": "Cartógrafa"
+          },
+          {
+            "id": "l1",
+            "type": "partOf",
+            "from": {
+              "kind": "entry",
+              "id": "watch"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "order"
+            },
+            "label": "Responde ante la asamblea"
+          },
+          {
+            "id": "l2",
+            "type": "ally",
+            "from": {
+              "kind": "entry",
+              "id": "order"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "guild"
+            },
+            "label": "Comparten las cartas del paso norte."
+          },
+          {
+            "id": "l3",
+            "type": "rival",
+            "from": {
+              "kind": "entry",
+              "id": "order"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "league"
+            },
+            "label": "Disputan el control de los peajes."
+          },
+          {
+            "id": "l4",
+            "type": "ally",
+            "from": {
+              "kind": "entry",
+              "id": "league"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "watch"
+            },
+            "label": "Abastecimiento de sal durante el invierno."
+          },
+          {
+            "id": "l5",
+            "type": "related",
+            "from": {
+              "kind": "entry",
+              "id": "order"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "key"
+            },
+            "label": "Guarda la llave"
+          },
+          {
+            "id": "l6",
+            "type": "related",
+            "from": {
+              "kind": "entry",
+              "id": "isles"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "folk"
+            },
+            "label": "Pueblo costero"
+          },
+          {
+            "id": "l7",
+            "type": "related",
+            "from": {
+              "kind": "entry",
+              "id": "folk"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "faith"
+            },
+            "label": "Comparte sus ritos"
+          },
+          {
+            "id": "l8",
+            "type": "governs",
+            "from": {
+              "kind": "entry",
+              "id": "council"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "isles"
+            },
+            "label": "Administra los puertos"
+          },
+          {
+            "id": "l9",
+            "type": "related",
+            "from": {
+              "kind": "entry",
+              "id": "council"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "market"
+            },
+            "label": "Fija el tributo"
+          },
+          {
+            "id": "l10",
+            "type": "trades",
+            "from": {
+              "kind": "entry",
+              "id": "market"
+            },
+            "to": {
+              "kind": "catalog",
+              "id": "661bad99-4d50-4f79-b089-463744854503"
+            },
+            "label": "Intercambia sal por madera"
+          },
+          {
+            "id": "l11",
+            "type": "uses",
+            "from": {
+              "kind": "entry",
+              "id": "market"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "coin"
+            },
+            "label": "Moneda de pago"
+          },
+          {
+            "id": "l12",
+            "type": "uses",
+            "from": {
+              "kind": "entry",
+              "id": "market"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "sack"
+            },
+            "label": "Medida de carga"
+          },
+          {
+            "id": "l13",
+            "type": "related",
+            "from": {
+              "kind": "entry",
+              "id": "market"
+            },
+            "to": {
+              "kind": "entry",
+              "id": "league"
+            },
+            "label": "Abastece los muelles"
+          }
+        ],
+        "bindings": [
+          {
+            "id": "share-1",
+            "bookId": "islas-1",
+            "localId": "local-order",
+            "entryId": "order",
+            "acceptedRevision": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sal",
+      "name": "Crónicas de sal",
+      "author": "Eva Isla",
+      "category": "",
+      "description": "",
+      "synopsis": "",
+      "coverImageDataUrl": "",
+      "status": "En curso",
+      "rules": [],
+      "notes": [],
+      "settings": {},
+      "members": [
+        {
+          "bookId": "islas-3",
+          "kind": "novel",
+          "protected": false
+        }
+      ],
+      "orders": {
+        "publication": [
+          "islas-3"
+        ],
+        "chronological": [
+          "islas-3"
+        ],
+        "recommended": [
+          "islas-3"
+        ]
+      },
+      "catalog": [
+        {
+          "id": "4d36b988-afcd-4eb3-957e-afc5b0256df4",
+          "kind": "character",
+          "common": {
+            "name": "Clara",
+            "paternalSurname": "Vidal",
+            "maternalSurname": "",
+            "birthDate": "1962-03-08",
+            "birthPlace": ""
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-3",
+            "kind": "character",
+            "id": "clara",
+            "label": "Los vigías de sal"
+          }
+        },
+        {
+          "id": "aa3ecaa8-036d-4344-8885-f5930acaf77d",
+          "kind": "place",
+          "common": {
+            "name": "Puerto Gris",
+            "description": "",
+            "placeKind": "otro"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-3",
+            "kind": "place",
+            "id": "puerto",
+            "label": "Los vigías de sal"
+          }
+        },
+        {
+          "id": "d63ef9af-3e10-4fa0-ba19-0acd269e44c4",
+          "kind": "relationship",
+          "common": {
+            "type": "character_scene",
+            "description": "Presente"
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-3",
+            "kind": "relationship",
+            "id": "rel",
+            "label": "Los vigías de sal"
+          }
+        },
+        {
+          "id": "9ce70c2f-9162-4a89-9775-9147e2d855cb",
+          "kind": "event",
+          "common": {
+            "title": "Los vigías",
+            "content": "Los vigías esperaban la tormenta.",
+            "dateLabel": "04/08/1978",
+            "narrativeDate": "",
+            "startTime": "21:00",
+            "endDate": "",
+            "endTime": "",
+            "precision": ""
+          },
+          "revision": 1,
+          "origin": {
+            "bookId": "islas-3",
+            "kind": "event",
+            "id": "evento",
+            "label": "Los vigías de sal"
+          }
+        }
+      ],
+      "links": [
+        {
+          "entryId": "4d36b988-afcd-4eb3-957e-afc5b0256df4",
+          "local": {
+            "bookId": "islas-3",
+            "kind": "character",
+            "id": "clara"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "aa3ecaa8-036d-4344-8885-f5930acaf77d",
+          "local": {
+            "bookId": "islas-3",
+            "kind": "place",
+            "id": "puerto"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "d63ef9af-3e10-4fa0-ba19-0acd269e44c4",
+          "local": {
+            "bookId": "islas-3",
+            "kind": "relationship",
+            "id": "rel"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        },
+        {
+          "entryId": "9ce70c2f-9162-4a89-9775-9147e2d855cb",
+          "local": {
+            "bookId": "islas-3",
+            "kind": "event",
+            "id": "evento"
+          },
+          "acceptedRevision": 1,
+          "localFields": []
+        }
+      ],
+      "excludedRefs": [],
+      "calendars": [],
+      "equivalences": [],
+      "narrativeOrder": [],
+      "createdAt": "2027-01-01T19:50:59.021Z"
+    }
+  ],
+  "authorProfile": {
+    "name": "",
+    "birthDate": "",
+    "bio": "",
+    "imageDataUrl": ""
+  },
+  "books": [
+    {
+      "id": "islas-0",
+      "name": "La señal del faro",
+      "author": "Eva Isla",
+      "createdAt": "2027-01-01T12:00:00.000Z",
+      "date": "2027-01-01",
+      "category": "",
+      "narratorType": "Tercera persona",
+      "status": "Publicado",
+      "synopsis": "",
+      "historicalContext": "",
+      "worldRules": "",
+      "rules": [],
+      "coverImageDataUrl": "",
+      "prologue": "",
+      "epilogue": "",
+      "extras": "",
+      "extraBlocks": [],
+      "acts": [],
+      "wordGoal": 100,
+      "chapters": [
+        {
+          "id": "cap",
+          "title": "Capítulo uno",
+          "order": 0,
+          "chapterGoal": "",
+          "content": "",
+          "scenes": [
+            {
+              "id": "luz",
+              "title": "El puerto",
+              "order": 0,
+              "content": "<p><strong>Clara vio una luz en el puerto.</strong></p><p>La brújula giró hacia el norte.</p>",
+              "povId": "clara",
+              "placeId": "puerto",
+              "storyDate": "12/10/1986",
+              "storyTime": "21:00"
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "clara",
+          "name": "Clara",
+          "paternalSurname": "Vidal",
+          "maternalSurname": "",
+          "nicknames": "",
+          "likes": "",
+          "dislikes": "",
+          "birthPlace": "",
+          "birthDate": "1962-03-08",
+          "deathDate": "",
+          "role": "secundario",
+          "age": "",
+          "description": "",
+          "personality": "",
+          "goals": "",
+          "conflicts": "",
+          "narrativeArc": "",
+          "imageDataUrl": "",
+          "occupation": "Cartógrafa"
+        }
+      ],
+      "events": [
+        {
+          "id": "evento",
+          "title": "El puerto",
+          "dateLabel": "12/10/1986",
+          "narrativeDate": "",
+          "startTime": "21:00",
+          "endDate": "",
+          "endTime": "",
+          "sortKey": 0,
+          "content": "Clara vio una luz en el puerto."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel",
+          "type": "character_scene",
+          "from": {
+            "kind": "character",
+            "id": "clara"
+          },
+          "to": {
+            "kind": "scene",
+            "id": "luz"
+          },
+          "description": "Presente",
+          "disabled": false,
+          "meta": {
+            "role": ""
+          }
+        }
+      ],
+      "highlights": [],
+      "readingBookmarks": [],
+      "editorComments": [],
+      "snapshots": [],
+      "notes": [
+        {
+          "id": "diario",
+          "title": "Borrador privado",
+          "content": "<p>CLAVE PRIVADA · tinta roja</p>"
+        }
+      ],
+      "kanbanBoards": [],
+      "plots": [],
+      "places": [
+        {
+          "id": "puerto",
+          "name": "Puerto Gris",
+          "description": "",
+          "placeKind": "otro"
+        }
+      ],
+      "writingPlan": {
+        "daily": 0,
+        "weekly": 0,
+        "monthly": 0,
+        "includePaste": false,
+        "auto": true,
+        "streaks": false,
+        "milestones": [],
+        "journal": [],
+        "mode": "pace",
+        "deadline": "",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "breaks": [],
+        "weeks": [],
+        "sessions": [
+          {
+            "id": "turno",
+            "date": "2026-01-01",
+            "type": "Escritura",
+            "chapter": "",
+            "source": "manual",
+            "started": 0,
+            "ms": 600000,
+            "typed": 0,
+            "deleted": 0,
+            "pasted": 0
+          }
+        ],
+        "history": []
+      }
+    },
+    {
+      "id": "islas-1",
+      "name": "Cartas a la deriva",
+      "author": "Eva Isla",
+      "createdAt": "2027-01-01T12:00:00.000Z",
+      "date": "2027-01-01",
+      "category": "",
+      "narratorType": "Tercera persona",
+      "status": "En revisión",
+      "synopsis": "",
+      "historicalContext": "",
+      "worldRules": "",
+      "rules": [],
+      "coverImageDataUrl": "",
+      "prologue": "",
+      "epilogue": "",
+      "extras": "",
+      "extraBlocks": [],
+      "acts": [],
+      "wordGoal": 150,
+      "chapters": [
+        {
+          "id": "cap",
+          "title": "Capítulo uno",
+          "order": 0,
+          "chapterGoal": "",
+          "content": "",
+          "scenes": [
+            {
+              "id": "luz",
+              "title": "La carta cerrada",
+              "order": 0,
+              "content": "<p><strong>La carta escondía la clave del faro.</strong></p><p>La brújula giró hacia el norte.</p>",
+              "povId": "clara",
+              "placeId": "puerto",
+              "storyDate": "13/10/1986",
+              "storyTime": "21:00"
+            },
+            {
+              "id": "muelle",
+              "title": "La última guardia",
+              "order": 1,
+              "content": "<p>El último barco partió al amanecer. <strong>Clara Vidal</strong> guardó la carta y cruzó el muelle de Puerto Gris. Frente a la torre, dos hombres de la Orden del Faro discutían en voz baja.</p>"
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "clara",
+          "name": "Clara",
+          "paternalSurname": "Vidal",
+          "maternalSurname": "",
+          "nicknames": "",
+          "likes": "",
+          "dislikes": "",
+          "birthPlace": "",
+          "birthDate": "1962-03-08",
+          "deathDate": "",
+          "role": "secundario",
+          "age": "",
+          "description": "",
+          "personality": "",
+          "goals": "",
+          "conflicts": "",
+          "narrativeArc": "",
+          "imageDataUrl": "",
+          "occupation": "Cartógrafa"
+        }
+      ],
+      "events": [
+        {
+          "id": "evento",
+          "title": "La carta cerrada",
+          "dateLabel": "13/10/1986",
+          "narrativeDate": "",
+          "startTime": "21:00",
+          "endDate": "",
+          "endTime": "",
+          "sortKey": 0,
+          "content": "La carta escondía la clave del faro."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel",
+          "type": "character_scene",
+          "from": {
+            "kind": "character",
+            "id": "clara"
+          },
+          "to": {
+            "kind": "scene",
+            "id": "luz"
+          },
+          "description": "Presente",
+          "disabled": false,
+          "meta": {
+            "role": ""
+          }
+        }
+      ],
+      "highlights": [],
+      "readingBookmarks": [],
+      "editorComments": [],
+      "snapshots": [],
+      "notes": [
+        {
+          "id": "diario",
+          "title": "Borrador privado",
+          "content": "<p>CLAVE PRIVADA · tinta roja</p>"
+        }
+      ],
+      "kanbanBoards": [],
+      "plots": [],
+      "places": [
+        {
+          "id": "puerto",
+          "name": "Puerto Gris",
+          "description": "",
+          "placeKind": "otro"
+        }
+      ],
+      "writingPlan": {
+        "daily": 0,
+        "weekly": 0,
+        "monthly": 0,
+        "includePaste": false,
+        "auto": true,
+        "streaks": false,
+        "milestones": [],
+        "journal": [],
+        "mode": "pace",
+        "deadline": "",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "breaks": [],
+        "weeks": [],
+        "sessions": [
+          {
+            "id": "turno",
+            "date": "2026-01-01",
+            "type": "Escritura",
+            "chapter": "",
+            "source": "manual",
+            "started": 0,
+            "ms": 1200000,
+            "typed": 0,
+            "deleted": 0,
+            "pasted": 0
+          }
+        ],
+        "history": []
+      },
+      "world": {
+        "templates": [
+          {
+            "id": "tpl-organization",
+            "revision": 1,
+            "name": "Organización",
+            "kind": "organization",
+            "fields": [
+              {
+                "id": "f0",
+                "label": "Lema",
+                "type": "text",
+                "required": true
+              },
+              {
+                "id": "f1",
+                "label": "Fundación",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "f2",
+                "label": "Misión",
+                "type": "text",
+                "required": false
+              },
+              {
+                "id": "site",
+                "type": "ref",
+                "label": "Sede",
+                "required": false
+              },
+              {
+                "id": "access",
+                "label": "Acceso",
+                "type": "choice",
+                "required": false,
+                "options": [
+                  {
+                    "id": "byVote",
+                    "label": "Por votación"
+                  },
+                  {
+                    "id": "byInvite",
+                    "label": "Por invitación"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "entries": [
+          {
+            "id": "local-order",
+            "kind": "organization",
+            "title": "Orden del Faro",
+            "summary": "Custodia las rutas nocturnas y el secreto de las luces.",
+            "tags": [
+              "Fareros",
+              "Costa"
+            ],
+            "templateId": "tpl-organization",
+            "templateRevision": 1,
+            "revision": 1,
+            "values": {
+              "f0": "Una luz, un regreso",
+              "f1": "Año 42 de la Bruma",
+              "f2": "Mantener encendidos los siete faros.",
+              "site": {
+                "kind": "place",
+                "id": "puerto"
+              },
+              "access": "byInvite"
+            }
+          }
+        ],
+        "extensions": [],
+        "links": [],
+        "mentions": [
+          {
+            "id": "m36",
+            "source": {
+              "kind": "scene",
+              "chapterId": "cap",
+              "id": "muelle"
+            },
+            "target": {
+              "kind": "character",
+              "id": "clara"
+            },
+            "start": 36,
+            "end": 47,
+            "text": "Clara Vidal",
+            "before": "ió al amanecer. ",
+            "after": " guardó la carta",
+            "state": "active"
+          },
+          {
+            "id": "m85",
+            "source": {
+              "kind": "scene",
+              "chapterId": "cap",
+              "id": "muelle"
+            },
+            "target": {
+              "kind": "place",
+              "id": "puerto"
+            },
+            "start": 85,
+            "end": 96,
+            "text": "Puerto Gris",
+            "before": "zó el muelle de ",
+            "after": ". Frente a la to",
+            "state": "active"
+          },
+          {
+            "id": "m135",
+            "source": {
+              "kind": "scene",
+              "chapterId": "cap",
+              "id": "muelle"
+            },
+            "target": {
+              "kind": "entry",
+              "id": "local-order"
+            },
+            "start": 135,
+            "end": 149,
+            "text": "Orden del Faro",
+            "before": "s hombres de la ",
+            "after": " discutían en vo",
+            "state": "active"
+          }
+        ]
+      }
+    },
+    {
+      "id": "islas-2",
+      "name": "Antes de la niebla",
+      "author": "Eva Isla",
+      "createdAt": "2027-01-01T12:00:00.000Z",
+      "date": "2027-01-01",
+      "category": "",
+      "narratorType": "Tercera persona",
+      "status": "Borrador",
+      "synopsis": "",
+      "historicalContext": "",
+      "worldRules": "",
+      "rules": [],
+      "coverImageDataUrl": "",
+      "prologue": "",
+      "epilogue": "",
+      "extras": "",
+      "extraBlocks": [],
+      "acts": [],
+      "wordGoal": 250,
+      "chapters": [
+        {
+          "id": "cap",
+          "title": "Capítulo uno",
+          "order": 0,
+          "chapterGoal": "",
+          "content": "",
+          "scenes": [
+            {
+              "id": "luz",
+              "title": "El juramento",
+              "order": 0,
+              "content": "<p><strong>Tomás había prometido no regresar.</strong></p><p>La brújula giró hacia el norte.</p>",
+              "povId": "clara",
+              "placeId": "puerto",
+              "storyDate": "03/08/1978",
+              "storyTime": "21:00"
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "clara",
+          "name": "Clara",
+          "paternalSurname": "Vidal",
+          "maternalSurname": "",
+          "nicknames": "",
+          "likes": "",
+          "dislikes": "",
+          "birthPlace": "",
+          "birthDate": "1962-03-08",
+          "deathDate": "",
+          "role": "secundario",
+          "age": "",
+          "description": "",
+          "personality": "",
+          "goals": "",
+          "conflicts": "",
+          "narrativeArc": "",
+          "imageDataUrl": "",
+          "occupation": "Cartógrafa"
+        }
+      ],
+      "events": [
+        {
+          "id": "evento",
+          "title": "El juramento",
+          "dateLabel": "03/08/1978",
+          "narrativeDate": "",
+          "startTime": "21:00",
+          "endDate": "",
+          "endTime": "",
+          "sortKey": 0,
+          "content": "Tomás había prometido no regresar."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel",
+          "type": "character_scene",
+          "from": {
+            "kind": "character",
+            "id": "clara"
+          },
+          "to": {
+            "kind": "scene",
+            "id": "luz"
+          },
+          "description": "Presente",
+          "disabled": false,
+          "meta": {
+            "role": ""
+          }
+        }
+      ],
+      "highlights": [],
+      "readingBookmarks": [],
+      "editorComments": [],
+      "snapshots": [],
+      "notes": [
+        {
+          "id": "diario",
+          "title": "Borrador privado",
+          "content": "<p>CLAVE PRIVADA · tinta roja</p>"
+        }
+      ],
+      "kanbanBoards": [],
+      "plots": [],
+      "places": [
+        {
+          "id": "puerto",
+          "name": "Puerto Gris",
+          "description": "",
+          "placeKind": "otro"
+        }
+      ],
+      "writingPlan": {
+        "daily": 0,
+        "weekly": 0,
+        "monthly": 0,
+        "includePaste": false,
+        "auto": true,
+        "streaks": false,
+        "milestones": [],
+        "journal": [],
+        "mode": "pace",
+        "deadline": "",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "breaks": [],
+        "weeks": [],
+        "sessions": [
+          {
+            "id": "turno",
+            "date": "2026-01-01",
+            "type": "Escritura",
+            "chapter": "",
+            "source": "manual",
+            "started": 0,
+            "ms": 1800000,
+            "typed": 0,
+            "deleted": 0,
+            "pasted": 0
+          }
+        ],
+        "history": []
+      }
+    },
+    {
+      "id": "islas-3",
+      "name": "Los vigías de sal",
+      "author": "Eva Isla",
+      "createdAt": "2027-01-01T12:00:00.000Z",
+      "date": "2027-01-01",
+      "category": "",
+      "narratorType": "Tercera persona",
+      "status": "Borrador",
+      "synopsis": "",
+      "historicalContext": "",
+      "worldRules": "",
+      "rules": [],
+      "coverImageDataUrl": "",
+      "prologue": "",
+      "epilogue": "",
+      "extras": "",
+      "extraBlocks": [],
+      "acts": [],
+      "wordGoal": 90,
+      "chapters": [
+        {
+          "id": "cap",
+          "title": "Capítulo uno",
+          "order": 0,
+          "chapterGoal": "",
+          "content": "",
+          "scenes": [
+            {
+              "id": "luz",
+              "title": "Los vigías",
+              "order": 0,
+              "content": "<p><strong>Los vigías esperaban la tormenta.</strong></p><p>La brújula giró hacia el norte.</p>",
+              "povId": "clara",
+              "placeId": "puerto",
+              "storyDate": "04/08/1978",
+              "storyTime": "21:00"
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "clara",
+          "name": "Clara",
+          "paternalSurname": "Vidal",
+          "maternalSurname": "",
+          "nicknames": "",
+          "likes": "",
+          "dislikes": "",
+          "birthPlace": "",
+          "birthDate": "1962-03-08",
+          "deathDate": "",
+          "role": "secundario",
+          "age": "",
+          "description": "",
+          "personality": "",
+          "goals": "",
+          "conflicts": "",
+          "narrativeArc": "",
+          "imageDataUrl": "",
+          "occupation": "Cartógrafa"
+        }
+      ],
+      "events": [
+        {
+          "id": "evento",
+          "title": "Los vigías",
+          "dateLabel": "04/08/1978",
+          "narrativeDate": "",
+          "startTime": "21:00",
+          "endDate": "",
+          "endTime": "",
+          "sortKey": 0,
+          "content": "Los vigías esperaban la tormenta."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel",
+          "type": "character_scene",
+          "from": {
+            "kind": "character",
+            "id": "clara"
+          },
+          "to": {
+            "kind": "scene",
+            "id": "luz"
+          },
+          "description": "Presente",
+          "disabled": false,
+          "meta": {
+            "role": ""
+          }
+        }
+      ],
+      "highlights": [],
+      "readingBookmarks": [],
+      "editorComments": [],
+      "snapshots": [],
+      "notes": [
+        {
+          "id": "diario",
+          "title": "Borrador privado",
+          "content": "<p>CLAVE PRIVADA · tinta roja</p>"
+        }
+      ],
+      "kanbanBoards": [],
+      "plots": [],
+      "places": [
+        {
+          "id": "puerto",
+          "name": "Puerto Gris",
+          "description": "",
+          "placeKind": "otro"
+        }
+      ],
+      "writingPlan": {
+        "daily": 0,
+        "weekly": 0,
+        "monthly": 0,
+        "includePaste": false,
+        "auto": true,
+        "streaks": false,
+        "milestones": [],
+        "journal": [],
+        "mode": "pace",
+        "deadline": "",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "breaks": [],
+        "weeks": [],
+        "sessions": [
+          {
+            "id": "turno",
+            "date": "2026-01-01",
+            "type": "Escritura",
+            "chapter": "",
+            "source": "manual",
+            "started": 0,
+            "ms": 2400000,
+            "typed": 0,
+            "deleted": 0,
+            "pasted": 0
+          }
+        ],
+        "history": []
+      }
+    },
+    {
+      "id": "islas-4",
+      "name": "Un verano en Bruma",
+      "author": "Eva Isla",
+      "createdAt": "2027-01-01T12:00:00.000Z",
+      "date": "2027-01-01",
+      "category": "",
+      "narratorType": "Tercera persona",
+      "status": "Borrador",
+      "synopsis": "",
+      "historicalContext": "",
+      "worldRules": "",
+      "rules": [],
+      "coverImageDataUrl": "",
+      "prologue": "",
+      "epilogue": "",
+      "extras": "",
+      "extraBlocks": [],
+      "acts": [],
+      "wordGoal": 90,
+      "chapters": [
+        {
+          "id": "cap",
+          "title": "Capítulo uno",
+          "order": 0,
+          "chapterGoal": "",
+          "content": "",
+          "scenes": [
+            {
+              "id": "luz",
+              "title": "La llegada",
+              "order": 0,
+              "content": "<p><strong>En verano, Bruma olía a menta.</strong></p><p>La brújula giró hacia el norte.</p>",
+              "povId": "clara",
+              "placeId": "puerto",
+              "storyDate": "01/01/1991",
+              "storyTime": "21:00"
+            }
+          ]
+        }
+      ],
+      "characters": [
+        {
+          "id": "clara",
+          "name": "Clara",
+          "paternalSurname": "Vidal",
+          "maternalSurname": "",
+          "nicknames": "",
+          "likes": "",
+          "dislikes": "",
+          "birthPlace": "",
+          "birthDate": "1962-03-08",
+          "deathDate": "",
+          "role": "secundario",
+          "age": "",
+          "description": "",
+          "personality": "",
+          "goals": "",
+          "conflicts": "",
+          "narrativeArc": "",
+          "imageDataUrl": "",
+          "occupation": "Cartógrafa"
+        }
+      ],
+      "events": [
+        {
+          "id": "evento",
+          "title": "La llegada",
+          "dateLabel": "01/01/1991",
+          "narrativeDate": "",
+          "startTime": "21:00",
+          "endDate": "",
+          "endTime": "",
+          "sortKey": 0,
+          "content": "En verano, Bruma olía a menta."
+        }
+      ],
+      "relationships": [
+        {
+          "id": "rel",
+          "type": "character_scene",
+          "from": {
+            "kind": "character",
+            "id": "clara"
+          },
+          "to": {
+            "kind": "scene",
+            "id": "luz"
+          },
+          "description": "Presente",
+          "disabled": false,
+          "meta": {
+            "role": ""
+          }
+        }
+      ],
+      "highlights": [],
+      "readingBookmarks": [],
+      "editorComments": [],
+      "snapshots": [],
+      "notes": [
+        {
+          "id": "diario",
+          "title": "Borrador privado",
+          "content": "<p>CLAVE PRIVADA · tinta roja</p>"
+        }
+      ],
+      "kanbanBoards": [],
+      "plots": [],
+      "places": [
+        {
+          "id": "puerto",
+          "name": "Puerto Gris",
+          "description": "",
+          "placeKind": "otro"
+        }
+      ],
+      "writingPlan": {
+        "daily": 0,
+        "weekly": 0,
+        "monthly": 0,
+        "includePaste": false,
+        "auto": true,
+        "streaks": false,
+        "milestones": [],
+        "journal": [],
+        "mode": "pace",
+        "deadline": "",
+        "days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "breaks": [],
+        "weeks": [],
+        "sessions": [
+          {
+            "id": "turno",
+            "date": "2026-01-01",
+            "type": "Escritura",
+            "chapter": "",
+            "source": "manual",
+            "started": 0,
+            "ms": 3000000,
+            "typed": 0,
+            "deleted": 0,
+            "pasted": 0
+          }
+        ],
+        "history": []
+      }
+    }
+  ],
+  "appName": "Rinconcito narrativo",
+  "exportFormatVersion": 1,
+  "exportedAt": "2027-01-01T23:55:29.471Z"
+}

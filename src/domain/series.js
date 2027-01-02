@@ -1,3 +1,4 @@
+import {hasWorld,validateWorld,populated} from './world/model.js'
 import { validatePlan, detachSources } from './saga.js';
 import { deepClone, uuid } from '../core/utils.js';
 import { safePicture } from './story-records.js';
@@ -187,6 +188,7 @@ export function validateSeries(list, books) {
         s.equivalences.every((eq) => calendarIds.has(eq.calendarId) && Number.isFinite(eq.offset)),
       'Calendario inválido'
     );
+    validateWorld(s,books);
     validatePlan(s, books);
     for (const row of [...s.rules, ...s.notes])
       check(typeof row.title === 'string' && typeof row.content === 'string');
@@ -247,6 +249,7 @@ export function addMember(ws, s, book, kind = 'novel') {
   syncCatalog(s, ws.books);
 }
 export function separate(s, id, books = []) {
+  if(s.world?.bindings)s.world.bindings=s.world.bindings.filter(b=>b.bookId!==id)
   detachSources(s, books, id);
   s.members = s.members.filter((m) => m.bookId !== id);
   for (const k of Object.keys(orders)) s.orders[k] = s.orders[k].filter((x) => x !== id);
@@ -260,6 +263,7 @@ export function move(s, order, index, delta) {
     [a[index], a[next]] = [a[next], a[index]];
 }
 export function schemaFor(books, series, universes) {
+  if(books.some(hasWorld)||series?.some(s=>populated(s.world)))return 10;
   if (universes?.length || series?.some((s) => s.saga)) return 9;
   return series?.length ||
     books.some(
@@ -271,12 +275,12 @@ export function schemaFor(books, series, universes) {
     ? 8
     : 7;
 }
-export function seriesBackup(ws, s) {
+export function seriesBackup(ws, s, legacy=false) {
   const members = new Set(s.members.map((m) => m.bookId));
   return {
-    schemaVersion: s.saga ? 9 : 8,
-    books: ws.books.filter((b) => members.has(b.id)),
-    series: [s],
+    schemaVersion: legacy?8:schemaFor(ws.books.filter(b=>members.has(b.id)),[s]),
+    books: ws.books.filter((b) => members.has(b.id)).map(b=>legacy?withoutWorld(b):b),
+    series: [legacy?withoutWorld({...s,saga:undefined}):s],
   };
 }
 const extraNames = {
@@ -329,8 +333,14 @@ function compatibleNotes(copy) {
         .replaceAll('\n', '<br>'),
     });
 }
-export function bookBackup(book) {
-  const copy = deepClone(book);
+export function withoutWorld(owner){
+ const copy=deepClone(owner)
+ function strip(v){delete v.world;for(const s of v.snapshots||[])strip(s.payload)}
+ strip(copy);return copy
+}
+export function bookBackup(book,legacy=false) {
+  if(!legacy&&hasWorld(book))return {schemaVersion:10,books:[deepClone(book)]}
+  const copy = withoutWorld(book);
   compatibleNotes(copy);
   return { schemaVersion: 7, books: [copy] };
 }

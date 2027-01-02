@@ -2,6 +2,7 @@
  * Importar / exportar workspace JSON completo — Narrative Lab
  */
 
+import {reconcileWorlds} from './world/share.js'
 import { snapshotUniverses, validateUniverses, remapPlan, remapUniverse } from './saga.js';
 import { validateWorkspace, createEmptyAuthorProfile } from './models.js';
 import { membership, schemaFor, syncCatalog, validateSeries } from './series.js';
@@ -18,6 +19,10 @@ export const EXPORT_FORMAT_VERSION = 1;
  * @param {import('../core/types.js').Workspace} workspace
  */
 export function buildExportPayload(workspace) {
+ if(workspace.books.some(b=>b.world)||workspace.series?.some(s=>s.world)){
+ workspace=deepClone(workspace)
+ reconcileWorlds(workspace)
+ }
   return {
     schemaVersion: schemaFor(workspace.books, workspace.series, workspace.universes),
     ...(workspace.universes?.length ? { universes: snapshotUniverses(workspace) } : {}),
@@ -150,6 +155,7 @@ export function mergeWorkspacesKeepBoth(base, incoming) {
     if (series.some((other) => other.id === s.id)) s.id = uuid();
     const replace = (id) => ids.get(id) ?? id;
     seriesIds.set(before, s.id);
+    for(const binding of s.world?.bindings||[])binding.bookId=replace(binding.bookId)
     remapPlan(s.saga, replace);
     const history = [...s.catalog];
     for (const entry of history) {
