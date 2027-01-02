@@ -128,3 +128,38 @@ function seal(k, cls = '') {
 }
 
 export { seal, sky };
+
+export function heron(one) {
+  const birds = many(
+    8,
+    (i) =>
+      `<path d="M${80 + i * 46} ${95 + Math.sin(i * 0.85) * 30}q9 -4 14 4 q6 -10 16 -10 -11 3 -16 15 -7 -8 -14 -9" fill="#234343" opacity=".78"/>`
+  );
+  return `<svg class="art" viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Una garza de penacho dorado entre los juncos de la isla"><defs><linearGradient id="mist" x2=".3" y2="1"><stop stop-color="#276365"/><stop offset=".8" stop-color="#edd699"/><stop offset="1" stop-color="#ffdfa5"/></linearGradient><linearGradient id="wing" x1=".2" x2=".5" y2="1"><stop stop-color="#fff9e4"/><stop offset="1" stop-color="#75a3a3"/></linearGradient></defs>
+<rect width="820" height="330" fill="url(#mist)"/><circle cx="559" cy="133" r="105" fill="#ffe6a8"/><circle cx="559" cy="133" r="116" fill="none" stroke="#ffe6a8" stroke-dasharray="2 6"/>
+${many(3, (j) => `<path d="M0 280 ${many(165, (i) => 'L' + i * 5 + ' ' + (157 + 26 * j + 19 * Math.cos(i * 0.123 + j) + 12 * Math.sin(i * 0.08) + 4 * Math.cos(i * 0.76)))} V290H0Z" fill="${['#618581', '#436963', '#234b4b'][j]}"/>`)}
+${many(72, (i) => {
+  const x = (i * 149) % 830,
+    h = 12 + Math.cos(i * 17) * 9 + (x < 150 || x > 735 ? 60 : 18);
+  return `<path d="M${x} 232 l-8 0 7 -22 -4 2 5 -11 -4 2 6 -${h} 6 ${h} -4 -2 5 11 -4 -2 7 22Z" fill="#214948"/>`;
+})}
+<path fill="#58938c" d="M0 231H820V330H0Z"/>${many(160, (i) => `<path stroke="${i % 4 ? '#a6c3a0' : '#fbe4a6'}" opacity=".64" d="M${(i * i * 39) % 823} ${235 + ((i * 31) % 96)}h${(i % 43) + 5}"/>`)}
+${one ? '' : birds}
+<g transform="translate(36 -4)">
+<path fill="none" stroke="#262f2b" stroke-width="4" d="M397 216l10 47 -43 48M439 218l-5 83"/>
+<path d="M235 226Q321 131 423 158Q496 191 504 158C511 123 434 89 492 58Q527 41 547 65L558 73 530 81C448 70 582 150 523 201Q486 244 406 231L354 213Z" fill="#f9f1d4"/>
+<path d="M492 58Q455 83 493 115Q532 143 510 182Q500 211 435 218Q493 211 506 170C523 125 423 93 492 58" fill="#a2bfb0"/>
+<path d="M233 227Q365 101 478 187Q449 243 301 217L246 236 279 214Z" fill="url(#wing)"/>
+${many(13, (i) => `<path d="M${424 + i * 4} ${167 + i * 2}Q${360 + i * 5} ${159 + i * 6} ${253 + i * 12} ${216 + i * 1.45}Q${358 + i * 4} ${166 + i * 6} ${424 + i * 4} ${167 + i * 2}" fill="#507b7b" opacity=".76"/>`)}
+<path d="M537 68L652 87 531 78Z" fill="#bc7028"/><path d="M537 72L652 87 532 76Z" fill="#393a31"/><path d="M536 67Q513 53 468 82L455 76Q500 52 536 67Z" fill="#253d40"/><path d="M530 60Q506 33 423 63Q491 43 504 61Q472 58 416 99Q478 65 501 66Z" fill="#db9c40"/><circle cx="519" cy="66" r="6" fill="#f4bb48"/><circle cx="520" cy="65" r="3" fill="#1c3032"/>
+${one ? '<path d="M442 226L439 243" stroke="#bc7028" stroke-width="8"/>' : ''}</g>
+${many(100, (i) => {
+  const x = i % 2 ? (i * 17) % 285 : 824 - ((i * 149) % 166),
+    h = 37 + ((i * 319) % 130);
+  return `<g transform="translate(${x} 337) rotate(${((i * 33) % 48) - 24})" fill="${i % 3 ? '#183c3d' : '#255451'}"><path d="M0 0Q-8 -55 2 -${h}Q-1 -60 7 -42Q13 -83 37 -86Q13 -66 8 -12V1Z"/>${i % 4 ? '' : `<ellipse cy="-${h}" cx="2" rx="3" ry="13"/>`}</g>`;
+})}
+</svg>`;
+}
+export function glyph(s) {
+  return `<svg class="script" viewBox="0 0 108 56" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="54" cy="28" r="27" stroke-width=".6" stroke-dasharray="2 3"/><path d="M2 28H106 M15 40L29 12 43 40 M29 12V45 M54 7L43 28 54 49 65 28Z M54 14V43 M79 10V44L96 33 M70 19L79 28 88 19" transform="${s ? 'translate(108) scale(-1 1)' : ''}"/></svg>`;
+}

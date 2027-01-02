@@ -13,6 +13,7 @@ import {
   ref,
   group,
 } from '../../domain/world/model.js';
+import { specialized } from '../../domain/world/atlas.js';
 import { directory } from '../../domain/world/directory.js';
 import { prepareShare } from '../../domain/world/share.js';
 
@@ -102,7 +103,9 @@ function measure(v, id, rows) {
 export function entryForm({ w, rows, save, dimension }, e, initial) {
   const native = e && e.r.kind !== 'entry',
     old = e && version(w, e);
-  const ts = templates(w).filter((t) => !native || t.kind === 'custom');
+  const ts = templates(w).filter(
+    (t) => (!native || t.kind === 'custom') && (!specialized(t.kind) || t.id === old?.id)
+  );
   if (old && !ts.some((t) => t.id === old.id && t.revision === old.revision)) ts.unshift(old);
   const chosen = old || (!native && (initial || ts[0]));
   const names = Object.fromEntries(ts.map((t, i) => ['t' + i, t.name + ' · v' + t.revision]));

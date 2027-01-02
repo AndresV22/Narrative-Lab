@@ -1,0 +1,846 @@
+@scope (.nl-atlas) {
+  dialog {
+    margin: auto;
+    padding: 0;
+    width: min(545px, 94vw);
+    max-height: 88vh;
+    overflow: auto;
+    color: var(--ink);
+    background: var(--surface);
+    border: var(--stroke);
+    border-radius: 16px;
+  }
+  dialog::backdrop {
+    background: #0418138c;
+  }
+  form {
+    display: grid;
+    padding: 22px;
+    gap: 14px;
+  }
+  #warning {
+    color: var(--danger);
+  }
+  .search {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+  .search .ic {
+    position: absolute;
+    left: 15px;
+    color: var(--muted);
+  }
+  .search input {
+    width: 100%;
+    padding-left: 40px;
+  }
+  .actions {
+    justify-content: end;
+  }
+  [hidden] {
+    display: none !important;
+  }
+  .top {
+    margin: 0 0 19px;
+  }
+  .crumb {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .ic {
+    vertical-align: -0.13em;
+  }
+  b {
+    font-weight: 600;
+  }
+  .primary {
+    background: var(--action);
+  }
+  .primary,
+  .tag {
+    white-space: normal;
+  }
+  .lead {
+    font-size: 13px;
+    margin-top: 7px;
+  }
+  .tabs {
+    gap: 17px;
+    margin-bottom: 18px;
+  }
+  .tabs button {
+    padding: 8px 5px 11px;
+  }
+  .inset {
+    background: var(--soft);
+    padding: 16px;
+    border-radius: 10px;
+  }
+  .inset p {
+    color: var(--ink);
+    margin-top: 6px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .grid.reverse {
+    grid-template-columns: minmax(254px, 0.8fr) minmax(0, 1.65fr);
+  }
+  .grid.atlas {
+    grid-template-columns: minmax(0, 2.4fr) minmax(264px, 1fr);
+    align-items: stretch;
+    gap: 14px;
+  }
+  .grid > * {
+    min-width: 0;
+  }
+  .pad {
+    padding: 20px;
+  }
+  .full {
+    width: 100%;
+  }
+  .gap {
+    margin-top: 16px;
+  }
+  .icon {
+    width: 36px;
+    padding: 7px;
+  }
+  .noPad {
+    padding: 0;
+    overflow: hidden;
+  }
+  .caption {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .caption .ic {
+    color: var(--accent);
+  }
+  .link {
+    border-color: transparent;
+    color: var(--accent);
+    background: transparent;
+    text-align: left;
+    font-size: 13px;
+    padding: 4px;
+    min-height: 30px;
+    justify-content: start;
+  }
+  .story {
+    font:
+      400 21px/1.4 'Crimson Pro',
+      serif;
+    color: var(--ink);
+  }
+  .big {
+    font-size: 36px;
+  }
+  .bigword {
+    font-size: 44px;
+  }
+  .textblock {
+    margin-top: 19px;
+  }
+  .textblock p {
+    margin-top: 5px;
+    color: var(--ink);
+  }
+  .band {
+    background: var(--surface);
+    border: var(--stroke);
+    border-radius: 14px;
+    padding: 16px 21px;
+    margin-bottom: 18px;
+  }
+  .line {
+    min-height: 1px;
+    border-bottom: var(--stroke);
+    margin: 14px 0;
+  }
+  .strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .strip .search {
+    flex: 1;
+    min-width: 170px;
+  }
+  .strip .search input {
+    border-color: var(--control);
+    background: var(--surface);
+    border-radius: 9px;
+    padding-block: 10px;
+  }
+  .strip select {
+    min-height: 41px;
+  }
+  .script {
+    color: var(--accent);
+    width: 95px;
+    height: 55px;
+  }
+  .lex {
+    width: 100%;
+    padding: 13px 18px;
+    display: grid;
+    grid-template-columns: minmax(82px, 0.8fr) minmax(100px, 1.65fr) minmax(86px, auto) 15px;
+    gap: 12px;
+    align-items: center;
+    text-align: left;
+    border: none;
+    border-radius: 0;
+    justify-content: stretch;
+    font-weight: 400;
+    overflow-wrap: anywhere;
+  }
+  .lex + .lex {
+    border-top: var(--stroke);
+  }
+  .lex > strong {
+    font: 600 21px Crimson;
+  }
+  .lex.active,
+  .item.active {
+    box-shadow: inset 4px 0 0 var(--accent);
+    background: color-mix(in srgb, var(--raised) 72%, var(--surface));
+  }
+  .lex small {
+    font-size: 12px;
+  }
+  .lex .ic,
+  .item .ic {
+    color: var(--accent);
+  }
+  .lex.hd {
+    background: var(--soft);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--muted);
+    padding-block: 12px;
+  }
+  .example {
+    border-left: 3px solid var(--accent);
+    padding: 5px 16px;
+    margin: 20px 0;
+  }
+  .example .story {
+    font-size: 26px;
+  }
+  .emptytext {
+    padding: 25px;
+    text-align: center;
+  }
+  .art {
+    background: #123732;
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .plate {
+    position: relative;
+    background: #14383b;
+  }
+  .plate .art {
+    max-height: 340px;
+    object-fit: cover;
+  }
+  .plate small {
+    position: absolute;
+    bottom: 10px;
+    left: 16px;
+    color: #fff3ce;
+    letter-spacing: 2px;
+    font: 600 11px Inter;
+  }
+  .artTitle {
+    font-size: 33px;
+  }
+  .detailGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px 26px;
+  }
+  .badge {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--raised);
+    color: var(--accent);
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .item {
+    width: 100%;
+    justify-content: flex-start;
+    padding: 13px 12px;
+    border: 0;
+    border-radius: 9px;
+    text-align: left;
+    overflow-wrap: anywhere;
+    gap: 10px;
+  }
+  .item small {
+    font-weight: 400;
+    margin-top: 3px;
+  }
+  .item:hover {
+    background: var(--raised);
+  }
+  .item .ic {
+    flex-shrink: 0;
+  }
+  .item .badge {
+    width: 34px;
+    height: 34px;
+    font-size: 15px;
+    background: var(--soft);
+  }
+  .smallbox {
+    padding: 13px;
+  }
+  .stat {
+    font: 600 32px 'Crimson Pro';
+    color: var(--accent);
+  }
+  .result {
+    background: var(--raised);
+    padding: 17px;
+    margin-top: 16px;
+    border-radius: 11px;
+  }
+  .result.warn {
+    background: color-mix(in srgb, #b38722 18%, var(--surface));
+    border: 1px solid #b38722;
+  }
+  .result p {
+    color: var(--ink);
+    font-size: 13px;
+    margin-top: 9px;
+  }
+  .meter {
+    display: flex;
+    gap: 5px;
+    margin: 13px 0;
+  }
+  .meter i {
+    flex: 1;
+    height: 6px;
+    border-radius: 12px;
+    background: var(--border);
+  }
+  .meter .on {
+    background: var(--accent);
+  }
+  .illustrated {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+  }
+  .illustrated svg.rim {
+    width: 88px;
+  }
+  .mapbox {
+    display: flex;
+    flex-direction: column;
+  }
+  .maphead {
+    padding: 12px 15px;
+    border-bottom: var(--stroke);
+    gap: 8px;
+  }
+  .maphead select {
+    max-width: 100%;
+    flex: 1;
+    font-weight: 500;
+    background-color: var(--surface);
+    border: none;
+    padding-left: 4px;
+  }
+  .maphead .row {
+    gap: 5px;
+  }
+  .maphead .icon {
+    padding: 6px;
+    width: 32px;
+    min-height: 32px;
+  }
+  .chart {
+    overflow: auto;
+    max-height: 660px;
+    position: relative;
+    background: var(--soft);
+    overscroll-behavior: contain;
+  }
+  .mapframe {
+    position: relative;
+    isolation: isolate;
+    min-width: 100%;
+  }
+  .mapframe img {
+    display: block;
+    width: 100%;
+    user-select: none;
+  }
+  .mapframe.put {
+    cursor: crosshair;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -100%);
+    padding: 0;
+    border: 0;
+    background: none;
+    display: grid;
+    place-items: center;
+    color: #ffffe7;
+    z-index: 2;
+    min-height: 0;
+    min-width: 30px;
+    overflow: visible;
+  }
+  .pin:hover {
+    background: none;
+    z-index: 5;
+  }
+  .pin:hover span,
+  .pin.active span {
+    background: #b24d27;
+  }
+  .pin span {
+    display: grid;
+    place-items: center;
+    font: 600 13px Inter;
+    border: 2px solid #fffadf;
+    border-radius: 50% 50% 50% 0;
+    background: #153e40;
+    box-shadow: 0 2px 6px #04191355;
+    transform: rotate(-45deg);
+    width: 30px;
+    height: 30px;
+    margin-bottom: 5px;
+  }
+  .pin i {
+    font-style: normal;
+    transform: rotate(45deg);
+  }
+  .pin b {
+    position: absolute;
+    top: 100%;
+    background: #fff6d9;
+    color: #263f3c;
+    font: 600 17px/1.2 'Crimson Pro';
+    padding: 3px 8px;
+    white-space: nowrap;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px #25474544;
+  }
+  .pin.active b {
+    background: #173f3c;
+    color: #fff7dd;
+  }
+  .pin.active {
+    z-index: 4;
+  }
+  .mapfoot {
+    padding: 12px 16px;
+  }
+  .pinlist {
+    padding: 13px 12px;
+  }
+  .pinlist h2 {
+    padding: 4px 8px 10px;
+  }
+  .pinlist .item {
+    padding: 9px;
+  }
+  .pinlist .item.active .badge {
+    background: #a64924;
+    color: white;
+  }
+  .pinlist .badge {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+  .tree .item {
+    padding: 10px;
+  }
+  .tree .item.ind1 {
+    width: calc(100% - 16px);
+    margin-left: 16px;
+  }
+  .tree .item.ind2 {
+    width: calc(100% - 32px);
+    margin-left: 32px;
+  }
+  .tree .item.ind3 {
+    width: calc(100% - 48px);
+    margin-left: 48px;
+  }
+  .landscape {
+    position: relative;
+    overflow: hidden;
+    min-height: 168px;
+  }
+  .landscape .bay {
+    object-fit: cover;
+  }
+  .mapDetail h3 {
+    font-size: 24px;
+  }
+  .mapDetail p {
+    font-size: 13px;
+  }
+  .mapDetail {
+    padding: 0 6px 5px;
+  }
+  .eras {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 0 0 20px;
+  }
+  .eras button {
+    display: block;
+    text-align: left;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    padding: 14px 18px;
+  }
+  .eras button b {
+    display: block;
+    font: 600 22px 'Crimson Pro';
+    margin-top: 3px;
+    overflow-wrap: anywhere;
+  }
+  .eras .chosen {
+    background: var(--action);
+    color: white;
+    border-color: transparent;
+  }
+  .eras .chosen small {
+    color: white;
+  }
+  .eras .ic {
+    position: absolute;
+    right: 14px;
+    top: 13px;
+    opacity: 0.7;
+  }
+  .eraTitle {
+    padding-bottom: 16px;
+    border-bottom: var(--stroke);
+  }
+  .timeline {
+    margin-top: 10px;
+  }
+  .event {
+    display: grid;
+    width: 100%;
+    border: none;
+    align-items: center;
+    text-align: left;
+    padding: 13px 11px;
+    grid-template-columns: minmax(82px, 0.5fr) 20px minmax(0, 1.6fr) 12px;
+    gap: 12px;
+  }
+  .event b {
+    font-size: 14px;
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .event small {
+    margin-top: 5px;
+  }
+  .dot {
+    height: 12px;
+    width: 12px;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    position: relative;
+  }
+  .event:not(:last-child) .dot:after {
+    content: '';
+    position: absolute;
+    top: 11px;
+    left: 3px;
+    background: var(--border);
+    width: 2px;
+    height: 54px;
+  }
+  .event.chosen .dot {
+    background: var(--accent);
+  }
+  .date {
+    font: 600 21px Crimson;
+  }
+  .smallmsg {
+    font-size: 12px;
+  }
+  .prose {
+    padding: 22px;
+  }
+  .prose > p {
+    margin: 12px 0;
+  }
+  .prose h3 {
+    margin: 15px 0 5px;
+  }
+  .formgrid {
+    gap: 12px;
+  }
+  textarea {
+    resize: vertical;
+  }
+  dialog .actions {
+    gap: 9px;
+  }
+  dialog button {
+    overflow-wrap: anywhere;
+  }
+  .file {
+    padding: 18px;
+    border: 1px dashed var(--control);
+    border-radius: 10px;
+    background: var(--soft);
+  }
+  .file input {
+    font-size: 12px;
+  }
+  .guideList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .guideList button {
+    justify-content: start;
+  }
+  .guideList .ic {
+    color: var(--accent);
+  }
+  @container (max-width:990px) {
+    body {
+      --side: 214px;
+    }
+    aside button {
+      font-size: 12px;
+    }
+    .grid.atlas {
+      grid-template-columns: minmax(0, 1fr) 253px;
+    }
+    .maphead {
+      flex-wrap: wrap;
+    }
+    .grid {
+      gap: 13px;
+    }
+    .box:not(.noPad) {
+      padding: 15px;
+    }
+    .lex {
+      padding: 12px 11px;
+      grid-template-columns: 1fr 1.6fr 14px;
+    }
+    .lex small {
+      display: none;
+    }
+    .pin b {
+      font-size: 14px;
+    }
+    .grid.reverse {
+      grid-template-columns: 240px minmax(0, 1fr);
+    }
+    .pin span {
+      width: 25px;
+      height: 25px;
+    }
+    .maphead .row {
+      gap: 3px;
+    }
+    .maphead select {
+      min-width: 166px;
+    }
+    .pinlist .item {
+      gap: 7px;
+    }
+    .eras button b {
+      font-size: 19px;
+    }
+    .badge {
+      width: 33px;
+      height: 33px;
+    }
+    .stat {
+      font-size: 28px;
+    }
+  }
+  @container (max-width:850px) {
+    main {
+      padding: 20px 21px;
+    }
+    .grid.atlas {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .pinlist > section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .pinlist .mapDetail {
+      margin-top: 10px;
+    }
+    .grid {
+      grid-template-columns: minmax(0, 1.28fr) minmax(254px, 1fr);
+    }
+    .detailGrid {
+      grid-template-columns: 1fr;
+    }
+    .headerTitle {
+      font-size: 29px;
+    }
+    .top h1 {
+      font-size: 33px;
+    }
+    .stack {
+      gap: 12px;
+    }
+    .event {
+      grid-template-columns: 68px 16px minmax(0, 1fr) 12px;
+      gap: 7px;
+    }
+    .event .date {
+      font-size: 18px;
+    }
+    .event b {
+      font-size: 13px;
+    }
+  }
+  @container (max-width:740px) {
+    header .brand {
+      font-size: 0;
+      gap: 0;
+    }
+    .grid.reverse {
+      grid-template-columns: 218px minmax(0, 1fr);
+    }
+    header .theme {
+      display: flex;
+    }
+    .brand svg {
+      width: 32px;
+    }
+    .grid .noPad {
+      padding: 0;
+    }
+    .guideList {
+      grid-template-columns: 1fr;
+    }
+  }
+  @container (max-width:590px) {
+    .grid,
+    .grid.reverse,
+    .eras,
+    .pinlist > section {
+      grid-template-columns: 1fr;
+    }
+    .brand,
+    .avatar {
+      display: none;
+    }
+    .maphead {
+      gap: 5px;
+    }
+    .pin b {
+      font-size: 12px;
+    }
+    .strip .search {
+      width: 100%;
+      flex: auto;
+    }
+    .lead {
+      display: none;
+    }
+    .grid .mapbox {
+      padding: 0;
+    }
+    h1 {
+      font-size: 30px;
+    }
+  }
+  .pin.below {
+    transform: translate(-50%, 0);
+  }
+  .pin.below span {
+    transform: rotate(135deg);
+    margin: 5px 0 0;
+  }
+  .pin.below i {
+    transform: rotate(-135deg);
+  }
+  .pin b {
+    max-width: 175px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .pin:focus-visible {
+    outline: 3px solid #fffcde;
+    box-shadow: 0 0 0 6px #153e40;
+  }
+  .maphead select {
+    padding-right: 36px;
+  }
+  .grid.reverse .split .box {
+    padding: 16px;
+  }
+  button.active {
+    font-weight: 600;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  @media (max-width: 1220px) {
+    .grid.reverse .split {
+      grid-template-columns: 1fr;
+    }
+    .top .grow {
+      min-width: 200px;
+    }
+    .maphead select {
+      min-width: 190px;
+    }
+    .top .row {
+      gap: 5px;
+    }
+  }
+
+  .eras .chosen small {
+    color: inherit;
+  }
+  .pin:hover,
+  .pin:focus {
+    background: transparent;
+  }
+  .pin {
+    min-height: 0;
+  }
+  .plate .art {
+    position: static;
+  }
+  .formgrid label {
+    min-width: 0;
+  }
+}

@@ -23,7 +23,8 @@ import { protectedBook } from '../../domain/series.js';
 import { seal, sky } from './art.js';
 import { entryForm, newTemplate, fieldForm, relationForm, shareForm } from './forms.js';
 
-import { worldPages } from './pages.js';
+import { renderAtlas } from './atlas.js';
+import { atlasPages, pageByKind, worldPages } from './pages.js';
 import { societyView } from './societies.js';
 import { enter } from '../series/shared.js';
 const art = () => sky(['grafito', 'brasas'].includes(document.documentElement.dataset.theme));
@@ -87,6 +88,7 @@ function details({ e, get, edges, marks, w, series, tab }) {
   );
 }
 export function renderWorld(app, owner, page) {
+  if (Object.hasOwn(atlasPages, page)) return renderAtlas(app, owner, page);
   const state = {};
   const main = app.els.main,
     series = !!owner.members,
@@ -101,7 +103,7 @@ export function renderWorld(app, owner, page) {
   delete app.state.worldTarget;
   function draw(focus) {
     const w = draft(owner),
-      ts = templates(w),
+      ts = templates(w).filter((x) => !pageByKind[x.kind]),
       t = ts.find((x) => x.id === templateId) || ts[0],
       rows = directory(owner, w);
     const index = new Map(rows.map((x) => [key(x.r), x]));
@@ -146,6 +148,9 @@ export function renderWorld(app, owner, page) {
       society?.buttons ||
       (e
         ? (series && e.r.kind === 'entry' ? btn('Compartir', 'share', 'share-nodes') : '') +
+          (pageByKind[e.kind]
+            ? btn('Abrir en ' + atlasPages[pageByKind[e.kind]][0], 'special', 'book-open')
+            : '') +
           btn('Editar ficha', 'edit', 'pen', 'primary')
         : page === 'templates'
           ? btn('Nueva plantilla', 'newTpl', 'plus', 'primary')
@@ -193,6 +198,11 @@ export function renderWorld(app, owner, page) {
       const edge = active[x]?.l,
         occ = marks[x];
       switch (a) {
+        case 'special': {
+          app.state.atlasSelection = { entry: e.id };
+          const target = pageByKind[e.kind];
+          return series ? enter(app, owner, target) : app.setView(target);
+        }
         case 'navigate':
           return series ? enter(app, owner, x) : app.setView(x);
         case 'focus':

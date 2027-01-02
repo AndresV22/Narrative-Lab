@@ -1,5 +1,5 @@
 import { position } from '../series-time.js';
-import { storyDay } from '../../narrative/story-time.js';
+import { interval, storyDay } from '../../narrative/story-time.js';
 
 export const atlasKinds = {
   language: 'Idioma',
@@ -93,6 +93,13 @@ function checkDates(d, owner) {
     );
   if (d.precision === 'unknown') return;
   const calendar = owner.calendars?.find((c) => c.id === d.calendarId) || owner.storyCalendar;
+  if (d.precision) {
+    const slot = interval({ ...d, storyDate: d.dateLabel, storyTime: d.startTime }, calendar);
+    requireValue(
+      !slot.inverted && (!d.startTime || slot.from !== null) && (!d.endTime || slot.until !== null),
+      'Comprueba las horas de inicio y fin.'
+    );
+  }
   const a = storyDay(d.dateLabel, calendar),
     b = d.endDate ? storyDay(d.endDate, calendar) : a;
   requireValue(
@@ -107,7 +114,9 @@ export function checkRange(era, event, owner) {
   if (a.group !== b.group || !Number.isFinite(b.day)) return;
   const end = era.endDate ? atlasPosition({ ...era, dateLabel: era.endDate }, owner).day : Infinity;
   requireValue(
-    b.day >= a.day && b.day <= end,
+    b.day >= a.day &&
+      b.day <= end &&
+      (!event.endDate || atlasPosition({ ...event, dateLabel: event.endDate }, owner).day <= end),
     'La fecha está fuera de la era elegida. Cambia de era o revisa la fecha.'
   );
 }

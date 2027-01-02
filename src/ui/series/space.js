@@ -63,7 +63,7 @@ ${collapsed ? '' : `<div class="rn-series"><div class="flex p-2">${cover(s, 0, '
 ${Object.entries(pages)
   .map(
     ([k, [t, i]]) =>
-      `${!collapsed && ['world','groups','catalog', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k === 'world' ? 'Construcción de mundos' : k === 'groups' ? 'Sociedades' : k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
+      `${!collapsed && ['world','groups','lexicon','geography','catalog', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k==='lexicon'?'Saberes y naturaleza':k==='geography'?'Territorio e historia':k === 'world' ? 'Construcción de mundos' : k === 'groups' ? 'Sociedades' : k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
   )
   .join('')}</div>
 <div class="shrink-0 p-2 border-t border-nl-border">
