@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 const sg = (p, a) => p.locator('[data-sg="' + a + '"]').first();
 const click = (p, a) => sg(p, a).click();
@@ -82,8 +83,8 @@ for (const paged of [false, true])
       await host.focus();
       const kb = p.keyboard,
         menu = p.locator('#rn-mention-options');
-      await kb.press('ControlOrMeta+End');
-      await kb.press('End');
+      await kb.press('ControlOrMeta+a');
+      await kb.press('ArrowRight');
       await kb.press('Enter');
       await kb.type('eva@Cla');
       await expect(menu).toBeHidden();
@@ -199,4 +200,137 @@ test('Monedas, longitud y masa solo entre bases compatibles', async ({ page: p }
   await click(p, 'back');
   await p.locator('[name=from]').selectOption({ label: 'Piedra' });
   await expect(out).toContainText('misma base');
+});
+test('Índice del manual, enlaces privados y alcance de lector', async ({ page: p }) => {
+  await setup(p);
+  await p.click('[data-nav=userManual]');
+  const manual = p.getByRole('dialog', { name: 'Manual de usuario' });
+  const q = manual.getByRole('searchbox');
+  for (const name of [
+    'Enciclopedia y vínculos',
+    'Plantillas de la enciclopedia',
+    'Menciones en el manuscrito',
+    'Compartir fichas entre entregas',
+    'Organizaciones y facciones',
+    'Alianzas y rivalidades',
+    'Pueblos y creencias',
+    'Política y economía',
+    'Monedas y medidas',
+  ]) {
+    await q.fill(name);
+    await manual.getByRole('button', { name, exact: true }).press('Enter');
+    await expect(manual.locator('article h1')).toHaveText(name);
+    await manual.getByText('← Volver al índice').click();
+    await expect(q).toHaveValue(name);
+  }
+  await p.keyboard.press('Escape');
+  await nav(p, 'spoilers');
+  await click(p, 'cut:0');
+  for (const k of [
+    'world',
+    'templates',
+    'share',
+    'groups',
+    'pacts',
+    'politics',
+    'peoples',
+    'measures',
+  ]) {
+    await nav(p, k);
+    await expect(p.locator('.sg-saga')).toContainText('Solo en vista de autor');
+    await expect(p.locator('body')).not.toContainText('Orden del Faro');
+  }
+});
+test('Desde cero, crear y editar en un libro autónomo y recuperar tras recarga', async ({
+  page: p,
+}) => {
+  await p.goto('/');
+  await p.click('[data-create-book]');
+  await p.click('[data-save-meta]');
+  await p.click('[data-nav=world]');
+  await click(p, 'new');
+  await input(p, 'title').fill('La casa azul');
+  await submit(p);
+  await expect(p.locator('.hero')).toContainText('La casa azul');
+  await click(p, 'edit');
+  await input(p, 'tags').fill('Barrio, Ciudad');
+  await submit(p);
+  await expect(p.locator('[data-save-status]')).toHaveAttribute('data-state', 'saved');
+  await p.reload();
+  await p.locator('[data-volume]').first().click();
+  await p.click('[data-nav=world]');
+  await p.locator('[name=tag]').selectOption('Barrio');
+  await expect(p.locator('.nl-world .card')).toHaveCount(1);
+});
+test('Mundo en escritorio y tableta grande, nodos separados al cambiar de tamaño', async ({
+  page: p,
+}) => {
+  await setup(p);
+  await nav(p, 'pacts');
+  for (const [width, height] of [
+    [1440, 960],
+    [1152, 768],
+    [960, 640],
+    [1032, 1376],
+    [1376, 1032],
+  ]) {
+    await p.setViewportSize({ width, height });
+    const root = p.locator('.nl-world');
+    await expect(root.locator('.node')).toHaveCount(4);
+    expect(
+      await root.evaluate((n) => {
+        const nodes = [...n.querySelectorAll('.node')].map((x) => x.getBoundingClientRect());
+        return (
+          n.scrollWidth <= n.clientWidth + 1 &&
+          nodes.every((a, i) =>
+            nodes
+              .slice(i + 1)
+              .every(
+                (b) =>
+                  a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom
+              )
+          )
+        );
+      })
+    ).toBe(true);
+  }
+});
+test('Fichas en cuatro temas y JSON privados y compatibles desde la serie', async ({ page: p }) => {
+  await setup(p);
+  for (const [i, theme] of ['grafito', 'lino', 'brasas', 'salvia'].entries()) {
+    await p.setViewportSize(i % 2 ? { width: 1032, height: 1376 } : { width: 1376, height: 1032 });
+    await p.getByRole('button', { name: 'Cambiar tema' }).click();
+    await p.click('#theme-picker [data-theme-id=' + theme + ']');
+    for (const k of ['world', 'groups', 'pacts', 'peoples', 'politics', 'measures']) {
+      await p.locator('[data-nav=series-' + k + ']').press('Enter');
+      await expect(p.locator('.nl-world h1')).toBeVisible();
+      expect(
+        await p.locator('[data-main]').evaluate((el) => el.scrollWidth - el.clientWidth)
+      ).toBeLessThan(2);
+      if (k === 'world') await shot(p, theme);
+    }
+  }
+  await nav(p, 'backup');
+  const download = async (a) => {
+    await click(p, a);
+    const file = p.waitForEvent('download');
+    await submit(p);
+    return JSON.parse(await readFile(await (await file).path(), 'utf8'));
+  };
+  const original = JSON.parse(await readFile('docs/ejemplo-mundos-v10.json', 'utf8'));
+  const series = await download('export');
+  expect(series.schemaVersion).toBe(10);
+  expect(series.series[0].world).toEqual(original.series[0].world);
+  const reduced = await download('legacy');
+  expect(reduced.schemaVersion).toBe(8);
+  expect(reduced.series[0].world).toBeUndefined();
+  await p.click('[name=scope][value="1"]');
+  await p.selectOption('[name=exportBook]', '1');
+  const local = await download('export');
+  expect(local.schemaVersion).toBe(10);
+  expect(local.books[0].world).toEqual(original.books[1].world);
+  const book = await download('oldbook');
+  expect(book.schemaVersion).toBe(7);
+  expect(book.books[0].world).toBeUndefined();
+  expect(book.books[0].chapters).toEqual(original.books[1].chapters);
 });

@@ -87,9 +87,11 @@ Las versiones son objetivos de planificación. Cada fase se revisará antes de d
 <a id="fase-11"></a>
 ### Fase 11 · Construcción de mundos
 
-- Enciclopedia enlazada, menciones con `@` y plantillas de fichas personalizables para libros y series.
-- Organizaciones, facciones, jerarquías, alianzas, rivalidades, culturas, civilizaciones, religiones, política y economía.
-- Idiomas y diccionarios ficticios, monedas, unidades, especies, criaturas y sistemas de magia o tecnología con costes y límites.
+[Etapas 1 y 2 en pruebas](docs/pruebas-fase-11-etapas-1-2.md) · [Ejemplo de respaldo](docs/ejemplo-mundos-v10.json)
+
+- **Etapa 1.** Enciclopedia enlazada, menciones opcionales con `@`, plantillas personalizables y fichas compartidas entre entregas.
+- **Etapa 2.** Organizaciones, facciones, jerarquías, alianzas, rivalidades, culturas, civilizaciones, religiones, política, economía, monedas y unidades.
+- Idiomas y diccionarios ficticios, especies, criaturas y sistemas de magia o tecnología con costes y límites.
 - Geografía jerárquica, mapas propios con ubicaciones enlazadas, acontecimientos históricos y eras.
 
 <a id="fase-12"></a>

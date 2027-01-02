@@ -6,9 +6,13 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
+**Construcción de mundos en desarrollo.** Abre la [enciclopedia](docs/features/enciclopedia/README.md) de un libro o una serie para crear [plantillas](docs/features/plantillas-mundo/README.md), [compartir fichas](docs/features/compartir-fichas/README.md) y [mencionar personajes mientras escribes](docs/features/menciones/README.md). En **Sociedades** puedes explorar [jerarquías](docs/features/organizaciones/README.md), [pactos](docs/features/pactos/README.md), [pueblos](docs/features/pueblos/README.md), [gobiernos y economías](docs/features/politica/README.md) y [convertir monedas o medidas](docs/features/medidas/README.md).
+
+[Plan de pruebas de la fase 11](docs/pruebas-fase-11-etapas-1-2.md) · [Biblioteca ficticia v10](docs/ejemplo-mundos-v10.json)
+
 **1.9.0** incorpora [series y entregas](docs/features/series/README.md), [catálogo común](docs/features/catalogo/README.md) y [cronología maestra](docs/features/cronologia-serie/README.md). Desde **Series** en la biblioteca puedes [planificar la saga](docs/features/saga/README.md), [revisar la continuidad](docs/features/continuidad-saga/README.md), [limitar las revelaciones](docs/features/spoilers/README.md), [consultar estadísticas y buscar](docs/features/estadisticas-saga/README.md), [exportar documentos](docs/features/exportar-saga/README.md) y [vincular universos](docs/features/universos/README.md).
 
-Los respaldos de series sin planificación usan el esquema 8. Para incluir la planificación o los universos se usa el esquema 9. Los libros autónomos se pueden exportar en esquema 7. Consulta [compatibilidad e importación](docs/features/importacion/README.md).
+Se mantienen los respaldos anteriores. El esquema 10 se utiliza cuando hay datos de mundos, incluso en las instantáneas. En los demás casos se conserva la selección de esquema 7, 8 o 9 según el contenido. Las copias compatibles de la serie y el libro omiten los datos de mundo. Conserva siempre el respaldo íntegro. Consulta [compatibilidad e importación](docs/features/importacion/README.md).
 
 **1.8.0** incorpora [fondos locales](docs/features/fondos/README.md), [colecciones](docs/features/biblioteca/README.md), [inicio del libro](docs/features/inicio-libro/README.md) y navegación con secciones plegables. Abre **Primeros pasos** para conocer las herramientas. El fondo de escritura permanece fijo al desplazarte por el texto. Dentro del libro usa **+ Abrir** para alternar entre pestañas, **Vista dividida** para consultar otra ficha y **Paneles** para distribuir el espacio. Las capturas del recorrido ilustran la interfaz anterior.
 
