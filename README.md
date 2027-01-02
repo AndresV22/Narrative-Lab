@@ -6,7 +6,7 @@ Planifica una historia, escribe por escenas o capítulos y revisa el manuscrito 
 
 ## Ayuda
 
-**Construcción de mundos en desarrollo.** Abre la [enciclopedia](docs/features/enciclopedia/README.md) de un libro o una serie para crear [plantillas](docs/features/plantillas-mundo/README.md), [compartir fichas](docs/features/compartir-fichas/README.md) y [mencionar personajes mientras escribes](docs/features/menciones/README.md). En **Sociedades** puedes explorar [jerarquías](docs/features/organizaciones/README.md), [pactos](docs/features/pactos/README.md), [pueblos](docs/features/pueblos/README.md), [gobiernos y economías](docs/features/politica/README.md) y [convertir monedas o medidas](docs/features/medidas/README.md).
+**1.10.0 · Construcción de mundos.** Abre la [enciclopedia](docs/features/enciclopedia/README.md) de un libro o una serie para crear [plantillas](docs/features/plantillas-mundo/README.md), [compartir fichas](docs/features/compartir-fichas/README.md) y [mencionar personajes mientras escribes](docs/features/menciones/README.md). En **Sociedades** puedes explorar [jerarquías](docs/features/organizaciones/README.md), [pactos](docs/features/pactos/README.md), [pueblos](docs/features/pueblos/README.md), [gobiernos y economías](docs/features/politica/README.md) y [convertir monedas o medidas](docs/features/medidas/README.md).
 
 En **Saberes y naturaleza** puedes crear [diccionarios](docs/features/idiomas/README.md), registrar [especies y criaturas](docs/features/bestiario/README.md) y simular [reglas de magia o tecnología](docs/features/sistemas/README.md). **Territorio e historia** conecta la [geografía](docs/features/geografia/README.md) con [mapas propios](docs/features/mapas/README.md) e [historia y eras](docs/features/eras/README.md).
 

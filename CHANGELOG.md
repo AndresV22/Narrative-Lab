@@ -2,7 +2,7 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
-## Sin publicar
+## [1.10.0](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.10.0) — 2027-01-02
 
 - Enciclopedia de libro y serie con búsqueda, plantillas versionadas, vínculos y revisión de las copias por entrega.
 - Menciones opcionales con @ en escenas y capítulos. Esc conserva el texto y la barra del editor permite desactivar las sugerencias.

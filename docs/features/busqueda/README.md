@@ -12,6 +12,8 @@ Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblio
 
 Por ejemplo, busca «Sel». Si es el primer resultado, **Enter** abre su ficha en la Enciclopedia. Pulsa **Enter** de nuevo en **Abrir en Idiomas y diccionario** para ver la palabra en su idioma.
 
+En vista de autor también puedes encontrar fichas de la enciclopedia, alias y palabras del diccionario. Con límite de lector, las fichas privadas del mundo quedan ocultas.
+
 La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas, tramas, lugares, capítulos y escenas. Para recorrer el manuscrito como lector usa **Buscar** en Modo lectura. Para encontrar un comando usa las acciones rápidas.
 
 **Cambiar una expresión dentro del libro abierto**
