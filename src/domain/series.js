@@ -1,3 +1,4 @@
+import {hasAtlas} from './world/atlas.js'
 import {hasWorld,validateWorld,populated} from './world/model.js'
 import { validatePlan, detachSources } from './saga.js';
 import { deepClone, uuid } from '../core/utils.js';
@@ -263,6 +264,7 @@ export function move(s, order, index, delta) {
     [a[index], a[next]] = [a[next], a[index]];
 }
 export function schemaFor(books, series, universes) {
+  if(books.some(hasAtlas)||series?.some(hasAtlas))return 11;
   if(books.some(hasWorld)||series?.some(s=>populated(s.world)))return 10;
   if (universes?.length || series?.some((s) => s.saga)) return 9;
   return series?.length ||
@@ -339,7 +341,7 @@ export function withoutWorld(owner){
  strip(copy);return copy
 }
 export function bookBackup(book,legacy=false) {
-  if(!legacy&&hasWorld(book))return {schemaVersion:10,books:[deepClone(book)]}
+  if(!legacy&&hasWorld(book))return {schemaVersion:schemaFor([book]),books:[deepClone(book)]}
   const copy = withoutWorld(book);
   compatibleNotes(copy);
   return { schemaVersion: 7, books: [copy] };

@@ -1,3 +1,4 @@
+import { mapRefs, walkAtlas } from './atlas.js';
 import { uuid } from '../../core/utils.js';
 import { blank, draft, ref, version, validateWorld, key, targets, worldText } from './model.js';
 
@@ -63,6 +64,45 @@ export function prepareShare(series, books, entryId, selected, replace = []) {
       } else if (!existing) w.templates.push(structuredClone(t));
       for (const f of t.fields)
         if (f.type === 'ref' && c.values[f.id]) c.values[f.id] = local(c.values[f.id]);
+      if (c.details) {
+        mapRefs(c.details, local);
+        if (c.kind === 'atlasMap')
+          names.push(
+            'Mapa de ' + Math.ceil((c.details.imageDataUrl.length * 0.75) / 1024) + ' KiB'
+          );
+        if (c.details.calendarId) {
+          const cal = series.calendars.find((v) => v.id === c.details.calendarId);
+          if (
+            !cal ||
+            cal.name !== book.storyCalendar?.name ||
+            JSON.stringify(cal.months) !== JSON.stringify(book.storyCalendar.months)
+          )
+            throw Error('La entrega necesita el mismo calendario para compartir esta ficha.');
+          delete c.details.calendarId;
+        }
+        const geo = world.geography?.find((g) => g.place.kind === 'entry' && g.place.id === id);
+        if (geo) {
+          w.geography ??= [];
+          const insert = (r) => {
+            if (!r) return null;
+            const place = local(r);
+            if (!w.geography.some((g) => key(g.place) === key(place))) {
+              const parent = world.geography.find((g) => key(g.place) === key(r))?.parent;
+              w.geography.push({ id: uuid(), place, parent: insert(parent) });
+            }
+            return place;
+          };
+          insert(geo.place);
+        }
+        const h = world.history?.find((h) => h.event.kind === 'entry' && h.event.id === id);
+        if (h) {
+          w.history ??= [];
+          const row = mapRefs(structuredClone(h), local);
+          const previous = w.history.find((x) => key(x.event) === key(row.event));
+          if (previous) Object.assign(previous, { ...row, id: previous.id });
+          else w.history.push({ ...row, id: uuid() });
+        }
+      }
       if (c.measure) c.measure.baseId = copy(c.measure.baseId);
       if (old) w.entries.splice(w.entries.indexOf(old), 1, c);
       else w.entries.push(c);
@@ -100,6 +140,10 @@ export function reconcileWorlds(ws) {
         index.set(key(r), 'detached');
       }
     };
+    walkAtlas(w, (r) => {
+      if (r.kind !== 'entry') remember(r);
+      return r;
+    });
     for (const e of w.extensions) remember(e.target);
     for (const l of w.links) {
       remember(l.from);
@@ -157,6 +201,10 @@ export function remapCatalog(series, from, to) {
     remap(row.target);
     Object.values(row.values || {}).forEach(remap);
   }
+  walkAtlas(w, (r) => {
+    remap(r);
+    return r;
+  });
   const merged = w.extensions.filter((x) => x.target.kind === 'catalog' && x.target.id === to);
   if (merged.length > 1) {
     const [a, b] = merged;

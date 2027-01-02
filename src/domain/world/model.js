@@ -1,5 +1,7 @@
 import { uuid } from '../../core/utils.js';
+import {atlasKinds,validateAtlas} from './atlas.js'
 export const kinds = {
+ ...atlasKinds,
   organization: 'Organización',
   faction: 'Facción',
   civilization: 'Civilización',
@@ -203,7 +205,7 @@ export function validateWorld(owner, books = []) {
     owner.world &&
       typeof owner.world === 'object' &&
       !Array.isArray(owner.world) &&
-      Object.keys(w).every((k) => Object.hasOwn(blank(!!owner.members), k)),
+      Object.keys(w).every((k) => Object.hasOwn(blank(!!owner.members), k)||['geography','history'].includes(k)),
     'Bloque de mundo inválido.'
   );
   for (const [k, rows] of Object.entries(w))
@@ -293,6 +295,7 @@ export function validateWorld(owner, books = []) {
       );
     }
   }
+  validateAtlas(w,owner,resolve);
   validateLinks(w, resolve);
   const taken = new Set();
   for (const b of w.bindings || []) {

@@ -98,7 +98,7 @@ ${
       )
     : ''
 }
-<small>${(scope ? books.some(hasWorld) : books.some(hasWorld)||populated(s.world)) ? 'Los respaldos con enciclopedia usan el esquema 10. Revisa el formato al descargar.' : scope ? 'Esquema 7 · Compatible con Rinconcito 1.8.0.' : s.saga ? 'Esquema 9 · Incluye el plan privado.' : 'Esquema 8 · Requiere una versión con series.'}</small>${btn('Revisar exportación', 'export', 'download', 'main')}</div>
+<small>${(scope ? books.some(hasWorld) : books.some(hasWorld)||populated(s.world)) ? 'Los respaldos con enciclopedia usan el esquema 10 u 11, según el contenido. Revisa el formato al descargar.' : scope ? 'Esquema 7 · Compatible con Rinconcito 1.8.0.' : s.saga ? 'Esquema 9 · Incluye el plan privado.' : 'Esquema 8 · Requiere una versión con series.'}</small>${btn('Revisar exportación', 'export', 'download', 'main')}</div>
 <div class="panel stack"><h2>${ic('file-arrow-up')} Importar</h2><p>Los respaldos anteriores se abren como libros independientes. Para incorporarlos, vuelve a Entregas y pulsa Añadir entrega.</p>
 <div class="detail"><h3>Antes de importar</h3><p>Revisa los identificadores coincidentes. Elige nuevos identificadores para conservar ambas versiones.</p></div>
 ${btn('Importar respaldo JSON', 'import', 'file-arrow-up')}</div></div>`
@@ -106,14 +106,14 @@ ${btn('Importar respaldo JSON', 'import', 'file-arrow-up')}</div></div>`
 }
 function exportCopy(ws, s, b, legacy = false) {
   const data=b?bookBackup(b,legacy):seriesBackup(ws,s,legacy)
-  const modern=data.schemaVersion===10
+  const modern=data.schemaVersion>=10
   const records=b?[b]:[s,...ws.books.filter(book=>s.members.some(m=>m.bookId===book.id))]
   const blocks=records.flatMap(x=>[x,...(x.snapshots||[]).map(v=>v.payload)]).map(x=>x.world).filter(Boolean)
   const count=k=>blocks.reduce((n,w)=>n+(w[k]?.length||0),0)
   const omitted=legacy&&blocks.length?`<p>Se omiten ${count('entries')} fichas, ${count('extensions')} ampliaciones, ${count('templates')} versiones de plantilla, ${count('links')} vínculos y ${count('mentions')} menciones, incluidas las instantáneas. Se conserva el texto. Guarda antes el respaldo completo.</p>`:''
   dialog(
     'Revisar exportación',
-    `<h3>${esc((b || s).name)}</h3><p>${modern?'Esquema 10 · Incluye datos privados de construcción de mundos.' : b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : (s.saga && !legacy ? 'Esquema 9 · Incluye secretos y material privado. ' : legacy ? 'Copia en esquema 8. Se excluyen el plan, cabos, continuidad y versiones de lectura. ' : 'Esquema 8 · ') + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye universos ni libros ajenos a la serie.'}</p>${omitted}`,
+    `<h3>${esc((b || s).name)}</h3><p>${modern?'Esquema '+data.schemaVersion+' · Incluye datos privados de construcción de mundos.' : b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : (s.saga && !legacy ? 'Esquema 9 · Incluye secretos y material privado. ' : legacy ? 'Copia en esquema 8. Se excluyen el plan, cabos, continuidad y versiones de lectura. ' : 'Esquema 8 · ') + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye universos ni libros ajenos a la serie.'}</p>${omitted}`,
     'Descargar JSON',
     () =>
       downloadWorkspaceJson(

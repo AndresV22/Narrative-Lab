@@ -42,7 +42,7 @@ export function matches(e, q, full = false) {
     normalizeSearch(
       [
         e.title,
-        ...(e.aliases || []),
+        ...(e.aliases || []), ...(e.kind==="term"?e.details.variants:[]),
         ...(full
           ? [
               e.summary,
