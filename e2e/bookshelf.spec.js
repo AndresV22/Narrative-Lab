@@ -13,6 +13,10 @@ test('colecciones locales, favoritos, inicio y última escena por libro', async 
     await p.keyboard.type(title);
     await p.click('[data-back]');
   }
+  const mini = p.locator('[data-open-book] .nl-cover-type');
+  await expect(mini).toHaveCount(2);
+  await expect(mini.last()).toBeVisible();
+  await expect(mini.last()).toContainText('Ecos de Marte');
   await p.screenshot({ path: info.outputPath('library.png') });
   await p.getByRole('button', { name: 'Organizar Compatibilidad 1.7.1 — ficticio' }).click();
   await p.keyboard.press('Escape');

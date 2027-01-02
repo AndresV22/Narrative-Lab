@@ -284,13 +284,10 @@ export function renderSidebar(app) {
           : '<li class="px-3 py-4 text-sm text-nl-muted">Aún no hay libros.</li>'
         : ws.books
             .map((b) => {
-              const cover = b.coverImageDataUrl
-                ? `<span class="w-10 h-14 shrink-0 rounded border border-nl-border overflow-hidden bg-nl-raised"><img src="${escapeHtml(b.coverImageDataUrl)}" alt="" class="w-full h-full object-cover"/></span>`
-                : '<i class="fa-solid fa-book text-nl-muted" aria-hidden="true"></i>';
               return `
             <li>
-              <button type="button" data-open-book="${escapeHtml(b.id)}" title="${escapeHtml(b.name)}" class="w-full text-left px-3 py-2 rounded-lg hover:bg-nl-raised text-sm text-slate-200 flex items-center gap-2 min-w-0">
-                ${cover}
+              <button type="button" data-open-book="${escapeHtml(b.id)}" aria-label="${escapeHtml(b.name)}" title="${escapeHtml(b.name)}" class="w-full text-left px-3 py-2 rounded-lg hover:bg-nl-raised text-sm text-slate-200 flex items-center gap-2 min-w-0">
+                <span aria-hidden="true" class="nl-mini-cover shrink-0">${cover(b)}</span>
                 <span class="sidebar-nav-label truncate">${escapeHtml(b.name)}</span>
               </button>
             </li>`;
