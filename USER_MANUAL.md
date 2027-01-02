@@ -391,6 +391,8 @@ Abre un libro o una serie y entra en **Construcción de mundos → Enciclopedia*
 3. Abre la ficha y pulsa **Añadir vínculo**. Elige una relación y los dos extremos. Por ejemplo, vincula la Orden con la Llave de nácar y explica quién la custodia.
 4. En **Vínculos** puedes editar o quitar una relación sin borrar las fichas. Un vínculo que procede de un campo como **Sede** se cambia en **Editar ficha** de la ficha de origen.
 
+**Cómo leer una relación.** Filtra por **Relación** y busca un nombre. Por ejemplo, «Clara Vidal → El puerto» conecta un personaje con un evento. Abre la tarjeta para ver el tipo, el origen, el destino y la descripción si existe. En una serie también verás la entrega. En **Fichas vinculadas** pulsa un extremo para abrir su ficha. Las escenas, capítulos y tramas se identifican por nombre aunque no tengan ficha en la enciclopedia. Los enlaces automáticos se cambian desde **Relaciones** en el libro de origen.
+
 Las fichas del libro y del catálogo conservan sus datos originales. Desde la enciclopedia puedes añadirles alias, etiquetas y campos personalizados. Para cambiar el nombre de un personaje usa su ficha de personaje.
 
 En vista de autor se pueden buscar alias y palabras del diccionario desde la búsqueda general y la de la serie. Al abrir una ficha especializada desde la búsqueda, el foco queda en **Abrir en**. Pulsa **Enter** para consultar los detalles y editar sus campos.

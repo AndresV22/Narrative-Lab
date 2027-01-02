@@ -7,7 +7,7 @@ import { bindTour } from './guided-tour.js';
 import { documentTabs } from './document-tabs.js';
 import {groupNavigation} from './navigation.js';
 import {cover,libraryLinks} from './views/bookshelf.js';
-import { indexLabels, relTypeLabel } from './bindings/relationship-list.js';
+import { indexLabels, relTypeLabel } from '../domain/relationship-labels.js';
 import { characterLinkCanonicalPhrase } from '../narrative/relations.js';
 import { progress as writingProgress } from '../domain/writing-plan.js';
 import { continuousReading } from './manuscript-tools.js';

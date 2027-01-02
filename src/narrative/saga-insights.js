@@ -84,7 +84,7 @@ export function recordsForSearch({ reader, books, s }) {
       for (const item of b[key] || []) add(b, 'card', label(kind, item), recordText(item));
   }
   for (const owner of [s, ...books])
-    for (const card of worldSearchRows(owner)) {
+    for (const card of worldSearchRows(owner, books)) {
       rows.push({ ...card, book: owner === s ? null : owner, kind: 'card' });
     }
   for (const n of [...s.notes, ...s.rules]) add(null, 'note', n.title, n.content);
