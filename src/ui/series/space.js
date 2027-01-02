@@ -10,6 +10,7 @@ import {
   bookBackup,
   protectedBook,
 } from '../../domain/series.js';
+import {hasWorld,populated} from '../../domain/world/model.js'
 import { downloadWorkspaceJson } from '../../domain/import-export-workspace.js';
 import { lastWritingPosition } from '../../infrastructure/prefs.js';
 import { draw, fragments } from '../reading-content.js';
@@ -37,11 +38,14 @@ import { openSeriesManual } from '../manual.js';
 import { catalogIndex, candidates } from '../../domain/catalog.js';
 import { catalogView, catalogActions, catalogSummary } from './catalog.js';
 import { timeView, timeSummary } from './timeline.js';
+import { worldPages } from '../world/pages.js';
+import { renderWorld } from '../world/explorer.js';
 import { sagaPages, renderSaga } from './saga.js';
 const pages = {
   home: ['Inicio de la serie', 'house'],
   books: ['Entregas', 'book-open'],
   notes: ['Sinopsis y notas', 'feather-pointed'],
+  ...worldPages,
   catalog: ['Catálogo común', 'book-atlas'],
   evolution: ['Evolución', 'route'],
   map: ['Mapa conjunto', 'diagram-project'],
@@ -59,7 +63,7 @@ ${collapsed ? '' : `<div class="rn-series"><div class="flex p-2">${cover(s, 0, '
 ${Object.entries(pages)
   .map(
     ([k, [t, i]]) =>
-      `${!collapsed && ['catalog', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
+      `${!collapsed && ['world','groups','lexicon','geography','catalog', 'backup', 'plan'].includes(k) ? `<h4 class="px-3 mt-6 mb-2 text-xs uppercase tracking-widest font-semibold text-nl-muted">${k==='lexicon'?'Saberes y naturaleza':k==='geography'?'Territorio e historia':k === 'world' ? 'Construcción de mundos' : k === 'groups' ? 'Sociedades' : k === 'plan' ? 'Planificación' : k === 'backup' ? 'Administrar' : 'Mundo compartido'}</h4>` : ''}${nav('series-' + k, t, 'fa-' + i)}`
   )
   .join('')}</div>
 <div class="shrink-0 p-2 border-t border-nl-border">
@@ -94,20 +98,26 @@ ${
       )
     : ''
 }
-<small>${scope ? 'Esquema 7 · Compatible con Rinconcito 1.8.0.' : s.saga ? 'Esquema 9 · Incluye el plan privado.' : 'Esquema 8 · Requiere una versión con series.'}</small>${btn('Revisar exportación', 'export', 'download', 'main')}</div>
+<small>${(scope ? books.some(hasWorld) : books.some(hasWorld)||populated(s.world)) ? 'Los respaldos con enciclopedia usan el esquema 10 u 11, según el contenido. Revisa el formato al descargar.' : scope ? 'Esquema 7 · Compatible con Rinconcito 1.8.0.' : s.saga ? 'Esquema 9 · Incluye el plan privado.' : 'Esquema 8 · Requiere una versión con series.'}</small>${btn('Revisar exportación', 'export', 'download', 'main')}</div>
 <div class="panel stack"><h2>${ic('file-arrow-up')} Importar</h2><p>Los respaldos anteriores se abren como libros independientes. Para incorporarlos, vuelve a Entregas y pulsa Añadir entrega.</p>
 <div class="detail"><h3>Antes de importar</h3><p>Revisa los identificadores coincidentes. Elige nuevos identificadores para conservar ambas versiones.</p></div>
 ${btn('Importar respaldo JSON', 'import', 'file-arrow-up')}</div></div>`
   );
 }
 function exportCopy(ws, s, b, legacy = false) {
+  const data=b?bookBackup(b,legacy):seriesBackup(ws,s,legacy)
+  const modern=data.schemaVersion>=10
+  const records=b?[b]:[s,...ws.books.filter(book=>s.members.some(m=>m.bookId===book.id))]
+  const blocks=records.flatMap(x=>[x,...(x.snapshots||[]).map(v=>v.payload)]).map(x=>x.world).filter(Boolean)
+  const count=k=>blocks.reduce((n,w)=>n+(w[k]?.length||0),0)
+  const omitted=legacy&&blocks.length?`<p>Se omiten ${count('entries')} fichas, ${count('extensions')} ampliaciones, ${count('templates')} versiones de plantilla, ${count('links')} vínculos y ${count('mentions')} menciones, incluidas las instantáneas. Se conserva el texto. Guarda antes el respaldo completo.</p>`:''
   dialog(
     'Revisar exportación',
-    `<h3>${esc((b || s).name)}</h3><p>${b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : (s.saga && !legacy ? 'Esquema 9 · Incluye secretos y material privado. ' : legacy ? 'Copia en esquema 8. Se excluyen el plan, cabos, continuidad y versiones de lectura. ' : 'Esquema 8 · ') + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye universos ni libros ajenos a la serie.'}</p>`,
+    `<h3>${esc((b || s).name)}</h3><p>${modern?'Esquema '+data.schemaVersion+' · Incluye datos privados de construcción de mundos.' : b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : (s.saga && !legacy ? 'Esquema 9 · Incluye secretos y material privado. ' : legacy ? 'Copia en esquema 8. Se excluyen el plan, cabos, continuidad y versiones de lectura. ' : 'Esquema 8 · ') + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye universos ni libros ajenos a la serie.'}</p>${omitted}`,
     'Descargar JSON',
     () =>
       downloadWorkspaceJson(
-        b ? bookBackup(b) : seriesBackup(ws, legacy ? { ...s, saga: undefined } : s),
+        data,
         (b || s).name + '.json'
       )
   );
@@ -149,6 +159,7 @@ export function renderSeries(app, s) {
     matches: candidates(s, index.list),
   };
   if (state.cut || sagaPages[page]) return renderSaga({ ...ctx, app }, main);
+  if (Object.hasOwn(worldPages,page)) return renderWorld(app, s, page);
   const time = page === 'timeline' ? timeView(ctx) : null;
   let content = time?.content || '';
   if (page === 'home') {
@@ -219,7 +230,8 @@ export function renderSeries(app, s) {
   if (page === 'backup')
     content =
       backup(s, books, scope) +
-      (s.saga && !scope
+      (scope&&books.some(hasWorld)?btn('Copia compatible sin enciclopedia (esquema 7)','oldbook','download','top'):'') +
+      ((s.saga||populated(s.world)||books.some(hasWorld)) && !scope
         ? btn('Copia sin planificación (esquema 8)', 'legacy', 'download', 'top')
         : '');
   if (page === 'read') {
@@ -276,6 +288,7 @@ export function renderSeries(app, s) {
     if (a === 'topic') go('notes', { topic: x });
     if (a === 'add') addVolume(app, s);
     if (a === 'edit') editSeries(app, s);
+    if (a === 'oldbook')return exportCopy(ws,s,books[root.querySelector('[name=exportBook]').value],true);
     if (a === 'legacy') exportCopy(ws, s, null, true);
     if (a === 'import') app.triggerImportWorkspace();
     if (a === 'export')
@@ -353,9 +366,10 @@ export function renderSeries(app, s) {
         }
       );
     if (a === 'delete') {
+      const exclusive=s.world?.entries?.filter(e=>!s.world.bindings?.some(b=>b.entryId===e.id))||[]
       const d = dialog(
         'Eliminar serie',
-        `<p>Se conservarán los ${books.length} libros como independientes editables. Se perderán la sinopsis de serie, las reglas generales, las notas comunes, los órdenes, el plan y sus vínculos con universos.</p>${btn('Descargar respaldo de la serie', 'download', 'download')}`,
+        `<p>Se conservarán los ${books.length} libros como independientes editables. Se perderán la sinopsis de serie, las reglas generales, las notas comunes, los órdenes, el plan y sus vínculos con universos. Las copias locales se conservan.</p>${exclusive.length?'<p>Fichas exclusivas que se perderán ('+exclusive.length+') · '+esc(exclusive.map(x=>x.title).join(', '))+'</p>':''}${btn('Descargar respaldo de la serie', 'download', 'download')}`,
         'Eliminar serie y conservar libros',
         () => {
           for (const u of ws.universes || []) unlinkWork(u, 'series:' + s.id);

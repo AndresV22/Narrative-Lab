@@ -1,3 +1,4 @@
+import { worldSearchRows } from '../domain/world/directory.js';
 import { normalizeSearch, wordCountFromHtml, escapeHtml } from '../core/utils.js';
 import { computeProgressWordStats, htmlToPlainText } from './export.js';
 import { getCharacterUsage, READING_WPM } from './stats.js';
@@ -82,6 +83,10 @@ export function recordsForSearch({ reader, books, s }) {
     for (const [kind, key] of Object.entries(kinds))
       for (const item of b[key] || []) add(b, 'card', label(kind, item), recordText(item));
   }
+  for (const owner of [s, ...books])
+    for (const card of worldSearchRows(owner)) {
+      rows.push({ ...card, book: owner === s ? null : owner, kind: 'card' });
+    }
   for (const n of [...s.notes, ...s.rules]) add(null, 'note', n.title, n.content);
   if (s.synopsis) add(null, 'note', 'Sinopsis de la serie', s.synopsis);
   for (const e of s.catalog) add(null, 'card', label(e.kind, e.common), recordText(e.common));

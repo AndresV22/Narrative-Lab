@@ -29,6 +29,24 @@ Cada ficha reúne el uso de la herramienta y enlaces a los módulos que la imple
 - [Progreso y métricas](progreso/README.md)
 - [Búsqueda global y reemplazo](busqueda/README.md)
 
+## Construcción de mundos
+
+- [Enciclopedia y vínculos](enciclopedia/README.md)
+- [Plantillas de la enciclopedia](plantillas-mundo/README.md)
+- [Menciones en el manuscrito](menciones/README.md)
+- [Compartir fichas entre entregas](compartir-fichas/README.md)
+- [Organizaciones y facciones](organizaciones/README.md)
+- [Alianzas y rivalidades](pactos/README.md)
+- [Pueblos y creencias](pueblos/README.md)
+- [Política y economía](politica/README.md)
+- [Monedas y medidas](medidas/README.md)
+- [Idiomas y diccionario](idiomas/README.md)
+- [Especies y criaturas](bestiario/README.md)
+- [Magia y tecnología](sistemas/README.md)
+- [Geografía](geografia/README.md)
+- [Mapas](mapas/README.md)
+- [Historia y eras](eras/README.md)
+
 ## Plan y estructura
 
 - [Prólogo y epílogo](prologo/README.md)
