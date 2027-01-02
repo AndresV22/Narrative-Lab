@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#organizaciones-y-facciones) · [Todas las funciones](../README.md)
 
+En **Sede** elige un lugar. Si falta, créalo primero en Lugares. Para corregir o retirar una organización, pulsa **Abrir ficha** y después **Editar ficha** o **Eliminar ficha**.
+
 En **Sociedades → Organizaciones**, pulsa **Nueva organización o facción** y elige la plantilla. Crea, por ejemplo, la Orden del Faro y la Guardia del Norte.
 
 - Elige la Orden en el selector y pulsa **Añadir subgrupo**. Comprueba que la Guardia depende de la Orden. Un grupo solo puede tener un superior directo y la jerarquía no admite círculos.

@@ -74,7 +74,7 @@ const defaults = {
   currency: ['Símbolo', 'Emisor'],
   unit: ['Símbolo', 'Uso'],
 };
-export function templates(w) {
+export function templates(w, includeRemoved = false) {
   const current = new Map();
   for (const [kind, names] of Object.entries(defaults)) {
     const fields = names.map((label, i) => ({ label, id: 'f' + i, type: 'text', required: false }));
@@ -98,7 +98,7 @@ export function templates(w) {
     const id = t.kind === 'custom' ? 'custom:' + t.id : t.kind;
     if ((current.get(id)?.revision || 0) <= t.revision) current.set(id, t);
   }
-  return [...current.values()];
+  return [...current.values()].filter(t=>includeRemoved || !t.retired);
 }
 export const version = (w, e) =>
   w.templates.find((t) => t.id === e.templateId && t.revision === e.templateRevision);
@@ -227,6 +227,7 @@ export function validateWorld(owner, books = []) {
         Number.isSafeInteger(t.revision) &&
         t.revision > 0
     );
+    if(t.picture!==undefined)check(typeof t.picture==='string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(t.picture),'Imagen de plantilla inválida.');
     unique(t.fields);
     for (const f of t.fields) {
       check(text(f.label) && Object.hasOwn(fieldTypes, f.type) && typeof f.required === 'boolean');

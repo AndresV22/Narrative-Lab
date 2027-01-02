@@ -113,3 +113,14 @@ test('eliminar una colección conserva el libro, sus favoritos y otras coleccion
   await p.click('[data-library-filter="c:Faro"]');
   await expect(p.locator('[data-star]')).toHaveAttribute('aria-pressed', 'true');
 });
+
+test('Crear desde plantilla prepara los actos y el tablero de escritura', async ({ page: p }) => {
+  await p.goto('/');
+  await p.click('[data-act=template]');
+  await p.locator('[data-tpl]').first().click();
+  await p.click('[data-save-meta]');
+  await p.click('[data-nav=acts]');
+  await expect(p.getByText(/Acto III · Resolución/).first()).toBeVisible();
+  await p.click('[data-nav=kanban]');
+  await expect(p.locator('body')).toContainText('Escritura');
+});

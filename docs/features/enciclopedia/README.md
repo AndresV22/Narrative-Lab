@@ -2,6 +2,8 @@
 
 [Manual de usuario](../../../USER_MANUAL.md#enciclopedia-y-vínculos) · [Todas las funciones](../README.md)
 
+Para borrar una ficha creada aquí, ábrela y pulsa **Eliminar ficha**. Confirma solo si quieres retirar también sus vínculos. Las menciones conservan el texto. Si la ficha está compartida o se usa como campo de otra, desvincúlala primero. Las fichas propias del libro y las especializadas se administran en su sección de origen.
+
 Abre un libro o una serie y entra en **Construcción de mundos → Enciclopedia**. En un libro verás sus fichas locales. En una serie verás las fichas de mundo de la serie y su catálogo común. Son datos de autor.
 
 1. Pulsa **Nueva ficha**, escribe un nombre como Orden del Faro y elige una **Plantilla**. Completa los campos con asterisco y pulsa **Guardar ficha**.
