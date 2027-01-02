@@ -72,7 +72,14 @@ function details({ e, get, edges, marks, w, series, tab }) {
     )
     .join('');
   const view = `<section class="box"><h2>Fichas vinculadas</h2>${related || '<p>Conecta esta ficha con una persona, un lugar u otro elemento de tu mundo.</p>'}${btn('Añadir vínculo', 'link', 'plus', 'dashed')}</section>`;
-  const basic = `<div class="box"><h2>Información</h2><dl>${info}
+  const endpoints = (e.items || []).map(item => `
+    ${item.book ? '<div><dt>Entrega</dt><dd>' + esc(item.book) + '</dd></div>' : ''}
+    <div><dt>Tipo</dt><dd>${esc(item.type)}</dd></div>
+    <div><dt>Origen</dt><dd>${esc(item.from)}</dd></div>
+    <div><dt>Destino</dt><dd>${esc(item.to)}</dd></div>
+    ${item.description ? '<div><dt>Descripción</dt><dd>' + esc(item.description) + '</dd></div>' : ''}
+    ${item.disabled ? '<div><dt>Grafo</dt><dd>Oculta</dd></div>' : ''}`).join('');
+  const basic = `<div class="box"><h2>Información</h2><dl>${endpoints}${info}
  ${e.measure ? `<div><dt>Equivalencia</dt><dd>${e.measure.n}/${e.measure.d} · ${esc(get(ref(e.measure.baseId)).title)} · ${dimensions[e.measure.dimension]}</dd></div>` : ''}
  ${e.aliases?.length ? '<div><dt>Otros nombres</dt><dd>' + esc(e.aliases.join(', ')) + '</dd></div>' : ''}
  <div><dt>Etiquetas</dt><dd>${esc(e.tags.join(' · ') || 'Sin etiquetas')}</dd></div></dl>
@@ -105,7 +112,7 @@ export function renderWorld(app, owner, page) {
     const w = draft(owner),
       ts = templates(w).filter((x) => !pageByKind[x.kind]),
       t = ts.find((x) => x.id === templateId) || ts[0],
-      rows = directory(owner, w);
+      rows = directory(owner, w, books);
     const index = new Map(rows.map((x) => [key(x.r), x]));
     const get = (r) => index.get(key(r)),
       e = selected && get(selected);
@@ -116,7 +123,7 @@ export function renderWorld(app, owner, page) {
         b = get(l.to);
       if (a && b) {
         edges.get(a).push({ l, other: b });
-        edges.get(b).push({ l, other: a });
+        edges.get(b).push({ l: l.type === 'endpoint' ? { ...l, label: 'Relación' } : l, other: a });
       }
     }
     const marks = occurrences(owner, w, books).filter((x) => get(x.target) === e);
@@ -187,7 +194,7 @@ export function renderWorld(app, owner, page) {
       area.innerHTML =
         `<h2>${query || tag || kind ? 'Resultados' : 'Todas las fichas'} · ${found.length}</h2>` +
         (found.length
-          ? `<div class="${compact ? 'rows box' : 'cards'}">${found.map((x) => (compact ? entity(x) : `<button class="card" data-sg="open:${x.i}"><span class="cardtop">${seal(x.kind)}<span><span class="kicker">${esc(x.category)}</span><strong>${esc(x.title)}</strong></span></span><span class="desc">${esc(x.summary || x.aliases?.join(' · ') || 'Sin descripción')}</span><span class="spread foot"><span>${ic('link')} ${edges.get(x).length} vínculos</span><span>${esc(x.tags.slice(0, 2).join(' · '))}</span></span></button>`)).join('')}</div>`
+          ? `<div class="${compact ? 'rows box' : 'cards'}">${found.map((x) => (compact ? entity(x, x.items ? [x.category, x.summary].filter(Boolean).join(' · ') : '') : `<button class="card" data-sg="open:${x.i}"><span class="cardtop">${seal(x.kind)}<span><span class="kicker">${esc(x.category)}</span><strong>${esc(x.title)}</strong></span></span><span class="desc">${esc(x.summary || x.aliases?.join(' · ') || 'Sin descripción')}</span><span class="spread foot"><span>${ic('link')} ${edges.get(x).length} vínculos</span><span>${esc(x.tags.slice(0, 2).join(' · '))}</span></span></button>`)).join('')}</div>`
           : `<div class="box empty"><h2>${rows.length ? 'No hay coincidencias' : 'Empieza a construir tu mundo'}</h2><p>${rows.length ? 'Cambia la búsqueda o los filtros.' : 'Crea una ficha, por ejemplo la Orden del Faro, y vincúlala con tus personajes.'}</p>${rows.length ? btn('Limpiar filtros', 'clear') : btn('Crear primera ficha', 'new', 'plus')}</div>`);
       bind(area, action);
     }

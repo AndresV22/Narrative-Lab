@@ -118,6 +118,7 @@ const marks = {
   civilization: 'landmark',
   economy: 'sack-dollar',
   custom: 'key',
+  relationship: 'link',
   character: 'feather-pointed',
   place: 'anchor',
   currency: 'coins',

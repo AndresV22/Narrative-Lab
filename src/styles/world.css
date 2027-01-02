@@ -261,6 +261,7 @@
     letter-spacing: 0.16em;
   }
   .hero > div {
+    overflow-wrap: anywhere;
     max-width: 56%;
   }
   .hero.tall {

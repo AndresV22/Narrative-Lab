@@ -73,7 +73,7 @@ export function renderSearchModal(app) {
     const query = normalizeSearch(q.trim());
     for (const owner of [...app.workspace.books, ...(app.workspace.series || [])]) {
       if (!owner.members && protectedBook(app.workspace, owner.id)) continue;
-      for (const row of worldSearchRows(owner)) {
+      for (const row of worldSearchRows(owner, app.workspace.books)) {
         if (!normalizeSearch(row.title + ' ' + row.text).includes(query)) continue;
         hits.push({
           kind: 'encyclopedia', id: String(worldHits.length), bookId: owner.id,
