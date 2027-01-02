@@ -1,3 +1,4 @@
+import { readPreference, savePreference } from '../ui/appearance.js';
 import { esc, btn, dialog, ic } from '../ui/series/shared.js';
 import { seal } from '../ui/world/art.js';
 import { draft, key, version } from '../domain/world/model.js';
@@ -93,6 +94,8 @@ export function bindMentions(app, host, book, source) {
   });
   observer.observe(host, { childList: true, subtree: true, characterData: true });
   paint();
+  const preference = 'nl_mention_suggestions';
+  let enabled = readPreference(preference, true);
   function preview(e) {
     close();
     if (!e) return;
@@ -131,9 +134,14 @@ export function bindMentions(app, host, book, source) {
     const d = dialog(
       'Menciones en este texto',
       '<p>Escribe @Cla para buscar a Clara. Usa las flechas y Enter o pulsa una sugerencia. Esc conserva lo escrito. Una @ sola y los correos se escriben normalmente.</p>' +
+        `<label class="row"><input type="checkbox" name="suggest" ${enabled ? 'checked' : ''}> Mostrar sugerencias al escribir @ en este navegador</label>` +
         active.map((e, i) => btn(e.title, i, 'at')).join('') +
         btn('Ir a Enciclopedia', 'world', 'book-open')
     );
+    d.querySelector('[name=suggest]').onchange = (event) => {
+      enabled = event.target.checked;
+      savePreference(preference, enabled);
+    };
     for (const b of d.querySelectorAll('[data-sg]'))
       b.onclick = () => {
         d.close();
@@ -163,6 +171,7 @@ export function bindMentions(app, host, book, source) {
   }
   function suggest(event) {
     close();
+    if (!enabled) return;
     if (
       event.isComposing ||
       !['insertText', 'insertCompositionText', 'deleteContentBackward'].includes(event.inputType)

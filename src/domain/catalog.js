@@ -1,3 +1,4 @@
+import { remapCatalog } from './world/share.js';
 import {linkEntries} from './saga.js';
 import { normalizeSearch, uuid } from '../core/utils.js';
 import {
@@ -92,6 +93,7 @@ export function resolveMatch(s, a, b, same,universes) {
   const moved = s.links.filter((l) => l.entryId === b.id);
   if (moved.some((l) => existing.has(l.local.bookId)))
     throw new Error('Ya hay una participación en la misma entrega.');
+  if (s.world) s.world = remapCatalog(s, b.id, a.id);
   for (const l of moved) {
     l.entryId = a.id;
     l.acceptedRevision = 0;
@@ -105,14 +107,6 @@ export function resolveMatch(s, a, b, same,universes) {
   for (const e of s.catalog)
     for (const k of ['characterRefs', 'placeRefs']) if (e[k]) e[k] = replace(e[k]);
   for (const ref of s.excludedRefs) if (ref.entryId === b.id) ref.entryId = a.id;
-  if(s.world){
-    const remap=r=>{if(r?.kind==='catalog'&&r.id===b.id)r.id=a.id}
-    for(const l of s.world.links||[]){remap(l.from);remap(l.to)}
-    for(const row of [...(s.world.entries||[]),...(s.world.extensions||[])]){
-      remap(row.target)
-      Object.values(row.values||{}).forEach(remap)
-    }
-  }
   linkEntries(s,b.id,a.id,universes);
   s.narrativeOrder = replace(s.narrativeOrder);
   s.distinct = (s.distinct || []).map(replace).filter((ids) => ids.length === 2);

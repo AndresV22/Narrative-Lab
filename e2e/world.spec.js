@@ -40,6 +40,9 @@ test('Enciclopedia, fichas, plantillas y copias por entrega', async ({ page: p }
   await expect(dialog(p).locator('[name=book0]')).toBeDisabled();
   await submit(p);
   await expect(dialog(p)).toContainText('Sustituir');
+  await expect(input(p, 'replace0')).not.toBeChecked();
+  await dialog(p).locator('summary').click();
+  await expect(dialog(p)).toContainText('En el libro');
   await p.keyboard.press('Escape');
   await p.click('[data-nav=series-templates]');
   await click(p, 'newTpl');
@@ -125,6 +128,13 @@ for (const paged of [false, true])
       await expect(p.locator('.nl-world')).toContainText('Volvio');
       await click(p, 'jump:1');
       await expect(host).toContainText('Al volver al puerto');
+      await p.getByRole('button', { name: 'Menciones', exact: true }).click();
+      await input(p, 'suggest').uncheck();
+      await kb.press('Escape');
+      await host.focus();
+      await kb.type(' @Cla');
+      await expect(menu).toBeHidden();
+      await expect(host).toContainText('@Cla');
     }
   );
 const nav = (p, id) => p.click('[data-nav="series-' + id + '"]');

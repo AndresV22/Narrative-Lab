@@ -107,9 +107,13 @@ ${btn('Importar respaldo JSON', 'import', 'file-arrow-up')}</div></div>`
 function exportCopy(ws, s, b, legacy = false) {
   const data=b?bookBackup(b,legacy):seriesBackup(ws,s,legacy)
   const modern=data.schemaVersion===10
+  const records=b?[b]:[s,...ws.books.filter(book=>s.members.some(m=>m.bookId===book.id))]
+  const blocks=records.flatMap(x=>[x,...(x.snapshots||[]).map(v=>v.payload)]).map(x=>x.world).filter(Boolean)
+  const count=k=>blocks.reduce((n,w)=>n+(w[k]?.length||0),0)
+  const omitted=legacy&&blocks.length?`<p>Se omiten ${count('entries')} fichas, ${count('extensions')} ampliaciones, ${count('templates')} versiones de plantilla, ${count('links')} vínculos y ${count('mentions')} menciones, incluidas las instantáneas. Se conserva el texto. Guarda antes el respaldo completo.</p>`:''
   dialog(
     'Revisar exportación',
-    `<h3>${esc((b || s).name)}</h3><p>${modern?'Esquema 10 · Incluye datos privados de construcción de mundos.' : b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : (s.saga && !legacy ? 'Esquema 9 · Incluye secretos y material privado. ' : legacy ? 'Copia en esquema 8. Se excluyen el plan, cabos, continuidad y versiones de lectura. ' : 'Esquema 8 · ') + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye universos ni libros ajenos a la serie.'}</p>${legacy?'<p>La copia compatible excluye la enciclopedia, las plantillas y los vínculos de @ también del historial. Se conserva el texto. Guarda antes el respaldo completo.</p>':''}`,
+    `<h3>${esc((b || s).name)}</h3><p>${modern?'Esquema 10 · Incluye datos privados de construcción de mundos.' : b ? 'Se guardará este libro con su historial y sus fichas en esquema 7. Los campos adicionales pasarán a una nota de texto. Se omitirán los vínculos de serie y otros libros.' : (s.saga && !legacy ? 'Esquema 9 · Incluye secretos y material privado. ' : legacy ? 'Copia en esquema 8. Se excluyen el plan, cabos, continuidad y versiones de lectura. ' : 'Esquema 8 · ') + s.members.length + ' entregas con su historial, catálogo, notas y línea de tiempo. No incluye universos ni libros ajenos a la serie.'}</p>${omitted}`,
     'Descargar JSON',
     () =>
       downloadWorkspaceJson(
@@ -362,9 +366,10 @@ export function renderSeries(app, s) {
         }
       );
     if (a === 'delete') {
+      const exclusive=s.world?.entries?.filter(e=>!s.world.bindings?.some(b=>b.entryId===e.id))||[]
       const d = dialog(
         'Eliminar serie',
-        `<p>Se conservarán los ${books.length} libros como independientes editables. Se perderán la sinopsis de serie, las reglas generales, las notas comunes, los órdenes, el plan y sus vínculos con universos. Se perderán las fichas exclusivas de la serie. Las copias locales se conservan.</p>${btn('Descargar respaldo de la serie', 'download', 'download')}`,
+        `<p>Se conservarán los ${books.length} libros como independientes editables. Se perderán la sinopsis de serie, las reglas generales, las notas comunes, los órdenes, el plan y sus vínculos con universos. Las copias locales se conservan.</p>${exclusive.length?'<p>Fichas exclusivas que se perderán ('+exclusive.length+') · '+esc(exclusive.map(x=>x.title).join(', '))+'</p>':''}${btn('Descargar respaldo de la serie', 'download', 'download')}`,
         'Eliminar serie y conservar libros',
         () => {
           for (const u of ws.universes || []) unlinkWork(u, 'series:' + s.id);

@@ -236,8 +236,9 @@ export function societyView(ctx, page, state, draw) {
       if (select)
         select.onchange = () => {
           state.focus = Number(select.value);
+          const parent = root.parentElement;
           draw();
-          root.parentElement?.querySelector('[name=focus]')?.focus();
+          parent?.querySelector('[name=focus]')?.focus();
         };
     },
   };

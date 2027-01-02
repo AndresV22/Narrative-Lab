@@ -8,7 +8,8 @@ import {
 } from '../import-export-workspace.js';
 import { seriesBackup, bookBackup, separate } from '../series.js';
 import { createSnapshot } from '../models.js';
-import { prepareShare } from './share.js';
+import { archive, restore } from '../recovery.js';
+import { prepareShare, remapCatalog } from './share.js';
 import { ref, convert } from './model.js';
 function read(raw = fixture) {
   const r = parseAndValidate(JSON.parse(JSON.stringify(raw)));
@@ -108,4 +109,56 @@ it.each([
   const data = structuredClone(fixture);
   mutate(data);
   expect(parseAndValidate(data).ok).toBe(false);
+});
+it('preserva por defecto la variante de cada entrega y exige selección explícita para sobrescribirla', () => {
+  const {
+    books,
+    series: [s],
+  } = read();
+  const b = books[1],
+    binding = s.world.bindings[0],
+    ids = [b.id];
+  b.world.entries[0].title = 'La torre local';
+  prepareShare(s, books, binding.entryId, ids).apply();
+  expect(b.world.entries[0].title).toBe('La torre local');
+  prepareShare(s, books, binding.entryId, ids, ids).apply();
+  expect(b.world.entries[0].title).toBe('Orden del Faro');
+  expect(b.world.entries).toHaveLength(1);
+  expect(b.world.mentions[2].target.id).toBe(binding.localId);
+});
+it.each([undefined, 1, 2, 3, 4, 5, 6, 7])(
+  'dos ciclos de lectura y escritura con respaldo anterior %s',
+  (schemaVersion) => {
+    const raw = bookBackup(read().books[1], true);
+    const first = read({ ...raw, schemaVersion });
+    const second = read(buildExportPayload(first));
+    expect(second.books[0].chapters).toEqual(raw.books[0].chapters);
+    expect(read(buildExportPayload(second))).toEqual(first);
+    expect(second.books[0].world).toBeUndefined();
+  }
+);
+it('la papelera recupera las tres marcas originales con la escena', () => {
+  const ws = read(),
+    b = ws.books[1],
+    ch = b.chapters[0],
+    old = structuredClone(b.world.mentions);
+  archive(ws, b, ch, ch.scenes[1]);
+  expect(b.world.mentions).toHaveLength(0);
+  restore(ws, ws.trash[0]);
+  expect(b.world.mentions).toEqual(old);
+  expect(read(buildExportPayload(ws)).books[1].world).toEqual(b.world);
+});
+it('la fusión de catálogo evita vínculos inválidos y conserva los alias', () => {
+  const s = read().series[0],
+    places = s.catalog.filter((e) => e.kind === 'place');
+  const [a, b] = places.map((x) => ref(x.id, 'catalog'));
+  s.world.extensions.push({ target: b, tags: ['Puerto'], aliases: ['La isla'] });
+  s.world.links.push({ id: 'local', from: a, to: b, type: 'related', label: 'Frontera' });
+  expect(() => remapCatalog(s, b.id, a.id)).toThrow(/conflicto/);
+  s.world.links.pop();
+  const w = remapCatalog(s, b.id, a.id);
+  expect(w.extensions.find((e) => e.target.id === a.id)).toMatchObject({
+    tags: ['Costa', 'Puerto'],
+    aliases: ['El puerto viejo', 'La isla'],
+  });
 });

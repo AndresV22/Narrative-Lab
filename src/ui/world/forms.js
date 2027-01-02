@@ -1,6 +1,7 @@
 import { uuid } from '../../core/utils.js';
 import { field, dialog, esc, select } from '../series/shared.js';
 import {
+  draft,
   templates,
   version,
   revise,
@@ -12,6 +13,7 @@ import {
   ref,
   group,
 } from '../../domain/world/model.js';
+import { directory } from '../../domain/world/directory.js';
 import { prepareShare } from '../../domain/world/share.js';
 
 const list = (s) => [
@@ -270,7 +272,45 @@ export function relationForm({ w, rows, save }, e, initial = 'related', link) {
   };
   sel.onchange();
 }
-export function shareForm({ app, owner, w, save }, e) {
+function compareFields(book, binding, e, w, rows) {
+  const local = draft(book),
+    x = local.entries.find((x) => x.id === binding.localId);
+  function describe(world, item, list) {
+    const parts = [
+      ['Nombre', item.title],
+      ['Descripción', item.summary],
+      ['Etiquetas', item.tags.join(', ')],
+    ];
+    for (const f of version(world, item).fields) {
+      const v = item.values[f.id];
+      if (v == null) continue;
+      parts.push([
+        f.label,
+        f.type === 'ref'
+          ? list.find((x) => key(x.r) === key(v))?.title
+          : f.type === 'choice'
+            ? f.options.find((o) => o.id === v)?.label
+            : f.type === 'boolean'
+              ? v
+                ? 'Sí'
+                : 'No'
+              : v,
+      ]);
+    }
+    if (item.measure) {
+      const m = item.measure;
+      parts.push([
+        'Equivalencia',
+        m.n + '/' + m.d + ' · ' + world.entries.find((y) => y.id === m.baseId)?.title,
+      ]);
+    }
+    return parts
+      .map(([name, value]) => `<p><strong>${esc(name)}</strong> · ${esc(value || '—')}</p>`)
+      .join('');
+  }
+  return `<details><summary>Comparar las dos versiones</summary><div class="panel"><h3>En el libro</h3>${describe(local, x, directory(book, local))}</div><div class="panel"><h3>En la serie</h3>${describe(w, e, rows)}</div></details>`;
+}
+export function shareForm({ app, owner, w, save, rows }, e) {
   const books = app.workspace.books;
   const options = owner.members.map((m, i) => {
     const b = books.find((b) => b.id === m.bookId);
@@ -292,7 +332,7 @@ export function shareForm({ app, owner, w, save }, e) {
   dialog(
     'Compartir · ' + e.title,
     options.join('') +
-      '<p>Las entregas marcadas recibirán la ficha y sus campos. Desmarcar conserva la copia local. Los vínculos de la serie se quedan aquí.</p>',
+      '<p>Las entregas nuevas recibirán la ficha y sus campos. Para actualizar una copia existente, confirma la sustitución al revisar. Desmarcar desvincula y conserva la copia local. Los vínculos de la serie se quedan aquí.</p>',
     'Revisar cambios',
     (v) => {
       const selected = owner.members.filter((m, i) => v['book' + i]).map((m) => m.bookId);
@@ -301,11 +341,17 @@ export function shareForm({ app, owner, w, save }, e) {
       dialog(
         'Revisar cambios',
         plan.report
-          .map((x) => `<p><strong>${esc(x.book.name)}</strong> · ${esc(x.text)}</p>`)
+          .map(
+            (x, i) =>
+              `<p><strong>${esc(x.book.name)}</strong> · ${esc(x.text)}</p>${x.current ? compareFields(x.book, x.current, e, w, rows) + check('replace' + i, 'Sustituir la ficha local de ' + x.book.name + ' por la versión de la serie') : ''}`
+          )
           .join(''),
         'Aplicar cambios',
-        () => {
-          plan.apply();
+        (choices) => {
+          const replace = plan.report
+            .filter((x, i) => x.current && choices['replace' + i])
+            .map((x) => x.book.id);
+          prepareShare(owner, books, e.id, selected, replace).apply();
           save(e.r, null, owner.world);
         }
       );

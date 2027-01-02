@@ -2,7 +2,7 @@ import { uuid } from '../../core/utils.js';
 import { blank, draft, ref, version, validateWorld, key, targets } from './model.js';
 
 // La revisión se prepara sin tocar el catálogo ni las entregas originales.
-export function prepareShare(series, books, entryId, selected) {
+export function prepareShare(series, books, entryId, selected, replace = []) {
   const world = draft(series),
     entries = new Map(world.entries.map((e) => [e.id, e]));
   const updates = new Map(),
@@ -17,6 +17,10 @@ export function prepareShare(series, books, entryId, selected) {
         world.bindings.splice(world.bindings.indexOf(current), 1);
         report.push({ book, text: 'Desvincular y conservar la copia local.' });
       }
+      continue;
+    }
+    if (current && !replace.includes(book.id)) {
+      report.push({ book, text: 'Conservar la versión local.', current });
       continue;
     }
     const w = draft(book),
@@ -141,4 +145,44 @@ export function reconcileWorlds(ws) {
           ?.world?.entries?.some((e) => e.id === link.localId)
       );
     }
+}
+
+// Resolver la fusión antes de modificar las identidades del catálogo.
+export function remapCatalog(series, from, to) {
+  const w = draft(series);
+  const remap = (r) => {
+    if (r?.kind === 'catalog' && r.id === from) r.id = to;
+  };
+  for (const l of w.links) {
+    remap(l.from);
+    remap(l.to);
+  }
+  for (const row of [...w.entries, ...w.extensions]) {
+    remap(row.target);
+    Object.values(row.values || {}).forEach(remap);
+  }
+  const merged = w.extensions.filter((x) => x.target.kind === 'catalog' && x.target.id === to);
+  if (merged.length > 1) {
+    const [a, b] = merged;
+    if (a.templateId && b.templateId)
+      throw Error(
+        'Ambas fichas tienen campos personalizados. Mantén las dos fichas para conservar sus datos.'
+      );
+    const target = a.templateId ? a : b;
+    for (const prop of ['tags', 'aliases'])
+      target[prop] = [...new Set(merged.flatMap((e) => e[prop] || []))];
+    w.extensions = w.extensions.filter((x) => !merged.includes(x) || x === target);
+  }
+  try {
+    validateWorld({
+      ...series,
+      world: { ...w, bindings: [] },
+      catalog: series.catalog.filter((e) => e.id !== from),
+    });
+  } catch {
+    throw Error(
+      'Esta unión dejaría vínculos en conflicto. Revisa las dos fichas en Enciclopedia antes de vincularlas.'
+    );
+  }
+  return w;
 }
