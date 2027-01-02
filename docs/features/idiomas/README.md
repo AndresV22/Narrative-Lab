@@ -8,7 +8,7 @@ Abre **Saberes y naturaleza → Idiomas y diccionario** en el libro o la serie. 
 2. Añade variantes separadas por comas, un ejemplo y su traducción. Vincula palabras relacionadas si ya existen.
 3. Busca por palabra, variante o significado y filtra por categoría. «alun» encuentra «Alún». Cambia de idioma para ver sus propias acepciones.
 
-En vista de autor también puedes buscar términos y alias desde la búsqueda general y la de la serie. Abre el resultado de la enciclopedia para ir a la herramienta correspondiente. Con límite de lector, la búsqueda de la barra superior usa los textos aprobados para esa serie y oculta las fichas privadas de mundo.
+En vista de autor también puedes buscar términos y alias desde la búsqueda general y la de la serie. En la búsqueda general, pulsa **Enter** para abrir la primera ficha y otra vez **Enter** en **Abrir en Idiomas y diccionario** para volver a la palabra. Con límite de lector, la búsqueda de la barra superior usa los textos aprobados para esa serie y oculta las fichas privadas de mundo.
 
 ## Implementación
 

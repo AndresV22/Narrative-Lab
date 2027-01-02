@@ -104,6 +104,13 @@ test('Mapa y geografía mantienen destinos, coordenadas y eventos', async ({ pag
   await setup(p);
   await nav(p, 'geography');
   await shot(p, 'lugares');
+  await act(p, 'place:faro');
+  await act(p, 'move');
+  const parent = input(p, 'parent');
+  await expect(parent.locator('option[value=faro],option[value=bosque]')).toHaveCount(0);
+  await expect(parent).not.toContainText('Puerto Gris');
+  await expect(parent.locator('option[value=bruma]')).toHaveCount(1);
+  await p.keyboard.press('Escape');
   await act(p, 'attach');
   await expect(input(p, 'existing')).toContainText('La señal del faro');
   await submit(p);
@@ -241,10 +248,21 @@ test('Creación en un libro sin atlas, cancelación, vínculos y recarga', async
   await act(p, 'nativeHistory');
   await submit(p);
   await expect(p.locator('.event')).toHaveCount(1);
+  await expect(p.locator('.nl-atlas')).toContainText('21:00');
+  await book('timeline');
+  await p.click('[data-timeline-ev="evento"]');
+  await p.fill('[data-hour]', '22:13');
+  await p.locator('[data-hour]').press('Tab');
+  await expect(p.locator('[data-save-status]')).toHaveAttribute('data-state', 'saved');
+  await book('eras');
+  await expect(p.locator('.event')).toHaveCount(1);
+  await expect(p.locator('.nl-atlas')).toContainText('22:13');
   await act(p, 'editHistory');
   await input(p, 'remove').check();
   await submit(p);
   await expect(p.locator('.event')).toHaveCount(0);
+  await book('timeline');
+  await expect(p.locator('[data-timeline-ev=evento]')).toContainText('22:13');
   await book('systems');
   await act(p, 'newSystem');
   for (const [key, v] of Object.entries({
@@ -323,6 +341,72 @@ test('Alias y términos privados solo aparecen con acceso de autor', async ({ pa
     await q.fill(t);
     await expect(p.locator('[data-row]')).toHaveCount(0);
   }
+});
+
+test('La búsqueda superior abre Sel con Enter y con flecha abajo y Enter', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'lexicon');
+  await act(p, 'newLang');
+  await input(p, 'title').fill('Nérido');
+  await input(p, 'script').fill('Estelas');
+  await submit(p);
+  await act(p, 'newWord');
+  await input(p, 'title').fill('Sel');
+  await input(p, 'summary').fill('camino de sal');
+  await input(p, 'pronunciation').fill('/sel/');
+  await submit(p);
+  await reload(p);
+  const open = p.locator('[data-action=search]').first();
+  const q = p.locator('[data-q]');
+  const hits = p.locator('[data-hit]');
+  for (const down of [false, true]) {
+    await nav(p, 'geography');
+    await open.press('Enter');
+    await q.fill('Sel');
+    await expect(hits.first()).toContainText('Enciclopedia · Sel');
+    if (down) {
+      await q.press('ArrowDown');
+      await expect(hits.first()).toBeFocused();
+      await shot(p, 'busqueda-teclado');
+    }
+    await p.keyboard.press('Enter');
+    await expect(q).toHaveCount(0);
+    await expect(sg(p, 'special')).toBeFocused();
+    await p.keyboard.press('Enter');
+    await expect(p.locator('#definition')).toContainText('camino de sal');
+    await expect(p.locator('.nl-atlas .tabs .chosen')).toContainText('Nérido');
+  }
+});
+
+test('Flechas, consulta nueva sin espera, cero resultados y Escape en búsqueda global', async ({
+  page: p,
+}) => {
+  await setup(p);
+  const open = p.locator('[data-action=search]').first();
+  await open.press('Enter');
+  const q = p.locator('[data-q]'),
+    hits = p.locator('[data-hit]');
+  await q.fill('Puerto');
+  await expect(hits.nth(1)).toBeVisible();
+  await q.press('ArrowDown');
+  await p.keyboard.press('ArrowDown');
+  await expect(hits.nth(1)).toBeFocused();
+  await p.keyboard.press('ArrowUp');
+  await expect(hits.first()).toBeFocused();
+  await p.keyboard.press('ArrowUp');
+  await expect(q).toBeFocused();
+  await q.fill('zzznada999');
+  await q.press('Enter');
+  await expect(q).toBeFocused();
+  await expect(hits).toHaveCount(0);
+  await q.press('Escape');
+  await expect(open).toBeFocused();
+  await open.press('Enter');
+  await q.fill('Alún');
+  await q.press('Enter');
+  await expect(sg(p, 'special')).toBeFocused();
+  await p.keyboard.press('Enter');
+  await expect(p.locator('#definition')).toContainText('Alún');
 });
 
 test('Zoom nativo de Chrome en perfiles temporales', async ({ baseURL }, info) => {

@@ -362,7 +362,13 @@ Durante la edición, revisa las palabras, los párrafos, la proporción de diál
 
 La búsqueda abre con un ejemplo. Escribe una palabra, por ejemplo «Mara». Las coincidencias se ordenan por libro y el texto coincidente se resalta en el fragmento.
 
-Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva. Cada resultado muestra unas palabras alrededor de la coincidencia. Púlsalo para abrirlo en su libro. Cuando la vista lo permite verás la coincidencia señalada.
+Usa la **Búsqueda global** de la cabecera para localizar contenido en la biblioteca. Escribe una frase distintiva. Cada resultado muestra unas palabras alrededor de la coincidencia. Pulsa el resultado para abrirlo en su libro o serie. Cuando la vista lo permite verás la coincidencia señalada.
+
+- Pulsa **Enter** en el buscador para abrir el primer resultado. Si no hay coincidencias puedes seguir escribiendo.
+- Usa **↓** para pasar del campo al primer resultado y **↑** o **↓** para recorrer la lista. Pulsa **Enter** para abrir la opción enfocada. Desde el primer resultado, **↑** vuelve al campo.
+- Pulsa **Esc** para cerrar la búsqueda y volver al control que la abrió.
+
+Por ejemplo, busca «Sel». Si es el primer resultado, **Enter** abre su ficha en la Enciclopedia. Pulsa **Enter** de nuevo en **Abrir en Idiomas y diccionario** para ver la palabra en su idioma.
 
 La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas, tramas, lugares, capítulos y escenas. Para recorrer el manuscrito como lector usa **Buscar** en Modo lectura. Para encontrar un comando usa las acciones rápidas.
 
@@ -385,7 +391,7 @@ Abre un libro o una serie y entra en **Construcción de mundos → Enciclopedia*
 
 Las fichas del libro y del catálogo conservan sus datos originales. Desde la enciclopedia puedes añadirles alias, etiquetas y campos personalizados. Para cambiar el nombre de un personaje usa su ficha de personaje.
 
-En vista de autor se pueden buscar alias y palabras del diccionario desde la búsqueda general y la de la serie. En las fichas especializadas, pulsa **Abrir en** para ver los detalles y editar sus campos.
+En vista de autor se pueden buscar alias y palabras del diccionario desde la búsqueda general y la de la serie. Al abrir una ficha especializada desde la búsqueda, el foco queda en **Abrir en**. Pulsa **Enter** para consultar los detalles y editar sus campos.
 
 ### Plantillas de la enciclopedia
 
@@ -474,7 +480,7 @@ Abre **Saberes y naturaleza → Idiomas y diccionario** en el libro o la serie. 
 2. Añade variantes separadas por comas, un ejemplo y su traducción. Vincula palabras relacionadas si ya existen.
 3. Busca por palabra, variante o significado y filtra por categoría. «alun» encuentra «Alún». Cambia de idioma para ver sus propias acepciones.
 
-En vista de autor también puedes buscar términos y alias desde la búsqueda general y la de la serie. Abre el resultado de la enciclopedia para ir a la herramienta correspondiente. Con límite de lector, la búsqueda de la barra superior usa los textos aprobados para esa serie y oculta las fichas privadas de mundo.
+En vista de autor también puedes buscar términos y alias desde la búsqueda general y la de la serie. En la búsqueda general, pulsa **Enter** para abrir la primera ficha y otra vez **Enter** en **Abrir en Idiomas y diccionario** para volver a la palabra. Con límite de lector, la búsqueda de la barra superior usa los textos aprobados para esa serie y oculta las fichas privadas de mundo.
 
 ### Especies y criaturas
 

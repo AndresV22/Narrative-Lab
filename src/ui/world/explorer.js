@@ -314,5 +314,5 @@ export function renderWorld(app, owner, page) {
         root.querySelector('[data-sg="' + focus + '"]') || root.querySelector('[data-sg=back]')
       )?.focus({ preventScroll: true });
   }
-  draw();
+  draw(selected ? 'special' : undefined);
 }

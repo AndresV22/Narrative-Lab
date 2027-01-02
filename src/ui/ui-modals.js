@@ -40,7 +40,8 @@ export function renderSearchModal(app) {
     <div class="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-sm" data-close-modal>
       <div class="w-full max-w-lg rounded-xl border border-nl-border bg-nl-surface shadow-xl p-4" data-stop role="dialog" aria-modal="true" aria-labelledby="nl-search-title">
         <h2 id="nl-search-title" class="sr-only">Búsqueda global</h2>
-        <input name="nl-q" aria-label="Buscar en el libro" type="search" data-q class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm mb-3" placeholder="Buscar en sinopsis, prólogo, capítulos, escenas, notas, eventos, extras…" autofocus />
+        <input name="nl-q" aria-label="Buscar en la biblioteca" aria-describedby="nl-search-keys" type="search" data-q class="w-full bg-nl-raised border border-nl-border rounded-lg px-3 py-2 text-sm mb-3" placeholder="Buscar en sinopsis, prólogo, capítulos, escenas, notas, eventos, extras…" autofocus />
+        <p id="nl-search-keys" class="text-xs text-nl-muted mb-2">↑ ↓ para recorrer resultados · Enter para abrir · Esc para cerrar</p>
         <ul data-results class="max-h-64 overflow-y-auto nl-scroll text-sm space-y-2"></ul>
       </div>
     </div>
@@ -51,6 +52,7 @@ export function renderSearchModal(app) {
   const results = /** @type {HTMLElement|null} */ (host.querySelector('[data-results]'));
 
   const delayedSearch = debounce(run, 80);
+  let pending = false;
   function close() {
     delayedSearch.cancel();
     removeDismiss();
@@ -59,6 +61,7 @@ export function renderSearchModal(app) {
   const removeDismiss = attachModalDismiss(/** @type {HTMLElement} */ (overlay), close);
 
   function run() {
+    pending = false;
     const q = inp?.value || '';
     if (!results) return;
     if (!q.trim()) {
@@ -88,8 +91,8 @@ export function renderSearchModal(app) {
     }
     results.innerHTML = hits.map((h) => `
       <li>
-        <button type="button" class="w-full text-left p-2 rounded hover:bg-nl-raised" data-hit="${escapeHtml(h.bookId)}" data-kind="${h.kind}" data-id="${escapeHtml(h.id)}" data-ch="${escapeHtml(h.chapterId || '')}">
-          <div class="text-indigo-300 text-xs">${escapeHtml(h.bookName)} · ${escapeHtml(h.label)}</div>
+        <button type="button" class="w-full text-left p-2 rounded hover:bg-nl-raised focus-visible:bg-nl-raised focus-visible:-outline-offset-2" data-hit="${escapeHtml(h.bookId)}" data-kind="${h.kind}" data-id="${escapeHtml(h.id)}" data-ch="${escapeHtml(h.chapterId || '')}">
+          <div class="text-nl-accent text-xs font-semibold">${escapeHtml(h.bookName)} · ${escapeHtml(h.label)}</div>
           <div class="text-nl-muted text-sm">${marked(h.excerpt)}</div>
         </button>
       </li>
@@ -128,8 +131,7 @@ export function renderSearchModal(app) {
         const kindStr = kind || '';
         app.state.pendingSearchHighlight =
           kindStr && highlightKinds.has(kindStr) && searchQ ? { query: searchQ } : null;
-        removeDismiss();
-        host.innerHTML = '';
+        close();
         app.state.bookId = bookId;
         if (kind === 'synopsis') app.setView('synopsis');
         else if (kind === 'prologue') app.setView('prologue');
@@ -162,7 +164,26 @@ export function renderSearchModal(app) {
     });
   }
 
+  panel?.addEventListener('keydown', (e) => {
+    if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const fromInput = e.target === inp;
+    const openFirst = fromInput && e.key === 'Enter';
+    if (!openFirst && e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (fromInput && e.key === 'ArrowUp') return;
+    e.preventDefault();
+    // Una pulsación rápida debe usar la consulta actual, incluso durante la espera.
+    if (pending) {
+      delayedSearch.cancel();
+      run();
+    }
+    const hits = [...results.querySelectorAll('button[data-hit]')];
+    if (openFirst) return hits[0]?.click();
+    const index = hits.indexOf(e.target);
+    if (e.key === 'ArrowDown') hits[index + 1]?.focus();
+    else (hits[index - 1] || inp)?.focus();
+  });
   inp?.addEventListener('input', () => {
+    pending = true;
     results?.replaceChildren();
     delayedSearch();
   });

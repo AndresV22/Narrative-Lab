@@ -9,6 +9,7 @@ Cambios destacados de Rinconcito narrativo (Narrative Lab).
 - Organizaciones y facciones, mapa de pactos, pueblos, religiones, gobiernos, comercio y conversión de monedas, longitud y masa.
 - Idiomas y diccionarios, especies y ejemplares, reglas de magia y tecnología con simulación de costes y límites.
 - Geografía jerárquica, mapas con imágenes locales y marcadores, eras e hitos vinculados a lugares y sucesos.
+- La búsqueda global abre el primer resultado con Enter y permite recorrer la lista con las flechas.
 - Búsqueda de términos y alias en vista de autor. Con límite de lector, el buscador superior respeta el contenido aprobado de la serie.
 - Respaldo de mundos en esquema 10 u 11 según el contenido, lectura de formatos anteriores y copias compatibles desde la serie.
 
