@@ -532,7 +532,7 @@ ${
         'mode'
       ) +
       `<section class="band spread"><div class="row grow">${seal(d.mode === 'magic' ? 'faith' : 'guild')}<div class="grow"><b class="kicker">${esc(d.source)}</b><h2>${title(e)}</h2><p class="lead">${textOf(e)}</p></div></div>${modify(e)}${sel('system', 'Sistema', list(of('system').filter((x) => x.details.mode === d.mode)), mode)}</section>
-<div class="grid"><div class="stack">${box(`<div class="spread"><h2>Reglas de uso</h2>${link('Editar regla', 'editRule', 'pen')}${link('Añadir regla', 'newRule', 'plus')}</div>${d.rules.map((x) => item(esc(x.name), x.cost + ' ' + unitLabel(x.resource, x.cost) + ' por uso', 'bolt', 'ability:' + x.id, x === r)).join('')}<hr>${block('Condiciones', esc(r.condition))}${block('Si se supera el límite', esc(r.consequence))}${d.users.length ? block('Quién lo usa', d.users.map((x) => link(get(x).title, 'detail:' + x.id, 'shield-halved')).join('')) : ''}`)}</div>
+<div class="grid"><div class="stack">${box(`<div class="spread"><h2>Reglas de uso</h2>${link('Editar regla', 'editRule', 'pen')}${d.rules.length>1 ? link('Eliminar regla','dropRule','trash') : '<small>El sistema necesita al menos una regla.</small>'}${link('Añadir regla', 'newRule', 'plus')}</div>${d.rules.map((x) => item(esc(x.name), x.cost + ' ' + unitLabel(x.resource, x.cost) + ' por uso', 'bolt', 'ability:' + x.id, x === r)).join('')}<hr>${block('Condiciones', esc(r.condition))}${block('Si se supera el límite', esc(r.consequence))}${d.users.length ? block('Quién lo usa', d.users.map((x) => link(get(x).title, 'detail:' + x.id, 'shield-halved')).join('')) : ''}`)}</div>
 ${box(`<h2>Probar una escena</h2><p>${esc(r.name)}</p><div class="split gap"><div><b class="kicker">Coste por uso</b><div class="story">${r.cost} ${unitLabel(r.resource, r.cost)}</div></div><div><b class="kicker">Límite</b><div class="story">${r.limit} ${esc(r.period)}</div></div></div><label class="gap">Número de usos<input id="uses" type="number" min="1" max="9999" step="1" value="${uses}"></label><div id="cost" aria-live="polite"></div>${info('Es una simulación. El manuscrito se conserva intacto.')}`)}</div>`
     );
   }
@@ -1231,6 +1231,14 @@ ${box(`<div class="spread"><h2>Lugares</h2>${tag(String(pins.length))}</div><sec
         return edit(id);
       case 'remove':
         return remove(id);
+      case 'dropRule':
+        return modal('Eliminar regla','<p>Se quitará esta regla del sistema. Se conservarán las demás.</p>','Eliminar',()=>{
+          const sys=byId(mode);
+          if(sys.details.rules.length<2)throw Error('El sistema necesita una regla.');
+          sys.details.rules=sys.details.rules.filter(r=>r.id!==ability);
+          ability=sys.details.rules[0].id;
+          sys.revision++;
+        });
       case 'editRule': {
         const r = rule();
         modal('Editar regla', ruleFields, 'Guardar cambios', (f) => createRule(f, false, rule()));

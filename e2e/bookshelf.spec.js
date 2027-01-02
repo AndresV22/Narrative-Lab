@@ -13,6 +13,10 @@ test('colecciones locales, favoritos, inicio y última escena por libro', async 
     await p.keyboard.type(title);
     await p.click('[data-back]');
   }
+  const mini = p.locator('[data-open-book] .nl-cover-type');
+  await expect(mini).toHaveCount(2);
+  await expect(mini.last()).toBeVisible();
+  await expect(mini.last()).toContainText('Ecos de Marte');
   await p.screenshot({ path: info.outputPath('library.png') });
   await p.getByRole('button', { name: 'Organizar Compatibilidad 1.7.1 — ficticio' }).click();
   await p.keyboard.press('Escape');
@@ -108,4 +112,15 @@ test('eliminar una colección conserva el libro, sus favoritos y otras coleccion
   await expect(p.locator('[data-collection=Mar],[data-collection="Vacía"]')).toHaveCount(0);
   await p.click('[data-library-filter="c:Faro"]');
   await expect(p.locator('[data-star]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('Crear desde plantilla prepara los actos y el tablero de escritura', async ({ page: p }) => {
+  await p.goto('/');
+  await p.click('[data-act=template]');
+  await p.locator('[data-tpl]').first().click();
+  await p.click('[data-save-meta]');
+  await p.click('[data-nav=acts]');
+  await expect(p.getByText(/Acto III · Resolución/).first()).toBeVisible();
+  await p.click('[data-nav=kanban]');
+  await expect(p.locator('body')).toContainText('Escritura');
 });

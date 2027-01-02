@@ -200,7 +200,7 @@ El recorrido resalta un control visible en cada paso. Pulsa **Siguiente** o **An
 
 En **Mis libros**, alterna entre portadas y lista. Ordena por actividad reciente, título, creación o progreso. Pulsa la **estrella** de la portada para añadir o quitar un favorito. Elige **Favoritos** en la barra lateral para verlos juntos.
 
-- En **Series**, pulsa **+** para iniciar una serie o elige su nombre para abrirla. En **Libros** puedes seguir abriendo cada entrega por separado.
+- En **Series**, pulsa **+** para iniciar una serie o elige su nombre para abrirla. En **Libros** puedes abrir cada entrega por separado. Si aún no has añadido una imagen, verás una portada con el título en la barra lateral.
 - En **Colecciones**, pulsa **+**, escribe un nombre como «Misterio», marca los libros y pulsa **Crear colección**.
 - En la portada, pulsa **•••** para guardar el libro en varias colecciones o crear otra.
 - Junto a una colección, pulsa **•••** para cambiar sus libros. Desmarca los que quieras retirar o pulsa **Ninguno** para vaciarla y confirma con **Guardar cambios**. Los libros siguen en la biblioteca.
@@ -216,6 +216,8 @@ En **Actividad de la biblioteca**, compara todos los libros o selecciona un subc
 Para retirar una obra, ábrela y pulsa **Eliminar libro** al pie de la barra. Confirma el título y consulta **Papelera** si quieres recuperarla.
 
 ### Planificación y continuidad de la saga
+
+Abre una idea o un arco y elige **Eliminar idea** o **Eliminar arco**. Una revelación tiene papelera. Para retirar un cabo, selecciónalo y pulsa **Eliminar cabo**. Reasigna antes cualquier hito o hecho que necesite la entrada. Los manuscritos se conservan.
 
 Abre una serie en la biblioteca y elige **Plan global**. Pulsa el lápiz para escribir la trama principal. Abre cada portada para guardar su objetivo.
 
@@ -288,6 +290,8 @@ En **Mi biblioteca**, pulsa **Iniciar serie**. Escribe el título y, si quieres,
 
 ### Catálogo y evolución
 
+En una ficha común, **Eliminar del catálogo** quita la ficha compartida y conserva las copias de cada libro. Revisa antes dependencias, protecciones y vínculos del universo.
+
 Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lugares, objetos, relaciones, reglas y sucesos. Busca una ficha por nombre y revisa su procedencia.
 
 1. Pulsa **Revisar coincidencias** si dos entregas tienen fichas con el mismo nombre. Elige **Mantenerlas separadas** si son homónimos o **Vincular con la primera ficha** si son la misma. Vincular conserva los datos locales.
@@ -297,6 +301,8 @@ Abre una serie y entra en **Catálogo común**. Cada libro aporta personajes, lu
 5. En **Mapa conjunto**, elige una ficha central. Pulsa una conexión para consultar su procedencia o un nombre de la lista inferior para cambiar el centro.
 
 ### Línea de tiempo de la serie
+
+Usa la papelera de un suceso propio de la serie para eliminarlo. Los sucesos de las entregas se editan o eliminan en el libro de origen.
 
 Entra en **Línea de tiempo** desde una serie. Aquí se reúnen los sucesos de sus libros. Con **Añadir suceso** puedes registrar algo que aún no pertenece a una entrega. Por ejemplo, la señal del faro y su recepción en otra isla pueden ocurrir el 12/10/1986 a las 21:00.
 
@@ -324,6 +330,8 @@ El perfil pertenece al conjunto de libros. Rellénalo antes de crear uno nuevo p
 ### Libros nuevos y plantillas
 
 Para empezar en blanco, pulsa **+ Nuevo libro**. Para trabajar sobre una estructura preparada, elige **Desde plantilla…** en la biblioteca. Desplázate por el listado y selecciona una propuesta. Usa **Cancelar** si aún estás comparando opciones.
+
+Cada propuesta incluye tres actos con capítulos ya asignados. Abre **Kanban → Escritura** para mover las tareas desde **Por hacer**. Son recordatorios independientes del estado del capítulo. Los libros creados antes mantienen su estructura.
 
 Hay plantillas de novela, cuento corto, guión, ciencia ficción, fantasía, camino del héroe, thriller, romance, misterio, novela histórica y memorias o ensayo narrativo.
 
@@ -384,6 +392,8 @@ La búsqueda abarca sinopsis, prólogo, contexto, reglas, extras, eventos, notas
 
 ### Enciclopedia y vínculos
 
+Para borrar una ficha creada aquí, ábrela y pulsa **Eliminar ficha**. Confirma solo si quieres retirar también sus vínculos. Las menciones conservan el texto. Si la ficha está compartida o se usa como campo de otra, desvincúlala primero. Las fichas propias del libro y las especializadas se administran en su sección de origen.
+
 Abre un libro o una serie y entra en **Construcción de mundos → Enciclopedia**. En un libro verás sus fichas locales. En una serie verás las fichas de mundo de la serie y su catálogo común. Son datos de autor.
 
 1. Pulsa **Nueva ficha**, escribe un nombre como Orden del Faro y elige una **Plantilla**. Completa los campos con asterisco y pulsa **Guardar ficha**.
@@ -403,7 +413,9 @@ En **Construcción de mundos → Plantillas**, elige un tipo existente o pulsa *
 
 - Usa **Añadir campo**. Escribe Custodio y elige **Otra ficha** para enlazar un personaje. También puedes guardar texto, números, una respuesta de sí o no o una lista de opciones separadas por comas.
 - Marca **Obligatorio** si quieres exigir una respuesta. Pulsa **Guardar campo** y después **Crear ficha con esta plantilla**.
-- Cada cambio de campos crea una versión. Las fichas existentes conservan sus valores y su versión. Para adoptar una versión más reciente, abre **Editar ficha**, elige la nueva versión y completa los campos nuevos antes de guardar.
+- En **Nueva plantilla** o **Editar plantilla**, selecciona una imagen PNG, JPEG o WebP de hasta 1 MB. Aparecerá en las fichas que usen esa plantilla. Puedes cambiarla o marcar **Quitar imagen**.
+- **Eliminar campo** retira el campo para fichas nuevas. Las anteriores conservan sus datos. En **Editar ficha** puedes **Conservar campos** o **Usar campos actuales**. Si adoptas los actuales perderás en esa ficha los valores de los campos retirados.
+- **Eliminar plantilla** retira la opción para crear fichas. Las plantillas integradas o en uso se pueden restaurar. Una plantilla propia sin fichas se elimina definitivamente.
 
 Al editar un campo se conserva el tipo y las opciones anteriores. Para registrar un dato de otro tipo, añade otro campo.
 
@@ -434,6 +446,8 @@ Las menciones de entregas vinculadas aparecen en la ficha común. El límite de 
 
 ### Organizaciones y facciones
 
+En **Sede** elige un lugar. Si falta, créalo primero en Lugares. Para corregir o retirar una organización, pulsa **Abrir ficha** y después **Editar ficha** o **Eliminar ficha**.
+
 En **Sociedades → Organizaciones**, pulsa **Nueva organización o facción** y elige la plantilla. Crea, por ejemplo, la Orden del Faro y la Guardia del Norte.
 
 - Elige la Orden en el selector y pulsa **Añadir subgrupo**. Comprueba que la Guardia depende de la Orden. Un grupo solo puede tener un superior directo y la jerarquía no admite círculos.
@@ -443,6 +457,8 @@ En **Sociedades → Organizaciones**, pulsa **Nueva organización o facción** y
 En una serie, los personajes disponibles proceden del catálogo común. Si falta alguien, revisa su participación en las entregas.
 
 ### Alianzas y rivalidades
+
+Selecciona una conexión y pulsa **Editar pacto** o **Eliminar pacto**. Al quitarla se conservan las dos fichas.
 
 El mapa de pactos permite consultar los acuerdos y conflictos de cada organización.
 
@@ -493,6 +509,8 @@ En **Saberes y naturaleza → Especies y criaturas**, crea una **Nueva especie**
 Pulsa **Nueva criatura**, elige la especie y escribe Alba. Anota sus señas particulares, como una pluma rota, elige la última ubicación y vincula a Clara si ya tiene ficha. Abre Alba desde **Ejemplares conocidos** para distinguir sus rasgos de los de la especie. Si hay un marcador, **Ver en el mapa** abre su ubicación.
 
 ### Magia y tecnología
+
+Selecciona la regla para editarla o pulsa **Eliminar regla** si hay varias. Todo sistema necesita al menos una regla. Para retirar el sistema completo abre su edición.
 
 En **Saberes y naturaleza → Magia y tecnología**, pulsa **Nuevo sistema**. Elige el tipo y define la primera regla con la acción, el coste, el recurso, el límite de usos, el periodo, las condiciones y la consecuencia de excederlo.
 

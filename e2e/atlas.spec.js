@@ -99,6 +99,10 @@ test('Idiomas, especies y límites se conservan en la serie', async ({ page: p }
   await shot(p, 'sistemas');
   await act(p, 'mode:technology');
   await expect(p.locator('.nl-atlas')).toContainText('Pedir ayuda');
+  await p.locator('.nl-atlas button').filter({hasText:'Pedir ayuda'}).first().click();
+  await act(p,'dropRule');
+  await submit(p);
+  await expect(p.locator('.nl-atlas')).not.toContainText('Pedir ayuda');
 });
 test('Mapa y geografía mantienen destinos, coordenadas y eventos', async ({ page: p }) => {
   await setup(p);

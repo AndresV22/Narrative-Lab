@@ -1,3 +1,4 @@
+import { removePlanItem } from '../../domain/series-removal.js';
 import { uuid } from '../../core/utils.js';
 import { threadKinds, statuses } from '../../domain/saga.js';
 import { art } from './coast.js';
@@ -27,6 +28,17 @@ function entries(ctx, row) {
   return `<details><summary>Fichas relacionadas</summary>${ctx.index.list.map((e, i) => `<label class="flex gap-2"><input type="checkbox" name="ref${i}" ${row?.entryIds?.includes(e.id) ? 'checked' : ''}>${esc(e.common.name || e.common.title || e.common.description || e.kind)} · ${esc(e.origin.label)}</label>`).join('') || 'Añade fichas en Catálogo común.'}</details>`;
 }
 const refs = (ctx, v) => ctx.index.list.filter((e, i) => v['ref' + i]).map((e) => e.id);
+function confirmRemoval(ctx, key, row, title) {
+  return dialog(
+    title,
+    '<p>Se eliminará esta entrada y su contenido del plan. Los libros y sus textos se conservan.</p>',
+    'Eliminar',
+    () => {
+      removePlanItem(ctx.plan, key, row);
+      ctx.commit({ tab: ctx.state.tab });
+    }
+  );
+}
 export function planView(ctx) {
   const { s, app, slots, bookOf, name, commit, plan: p, state, go, locked } = ctx;
   const tab = state.tab || 'arcs',
@@ -57,7 +69,7 @@ export function planView(ctx) {
     : p.reveals
         .map(
           (r, i) =>
-            `<div class="line">${ic('lightbulb')}<div class="grow"><small>${esc(sourceText(ctx, r.at))}</small><h3>${esc(r.title)}</h3><p>${esc(r.detail)}</p></div>${icon('pen', 'reveal:' + i, 'Editar revelación')}</div>`
+            `<div class="line">${ic('lightbulb')}<div class="grow"><small>${esc(sourceText(ctx, r.at))}</small><h3>${esc(r.title)}</h3><p>${esc(r.detail)}</p></div>${icon('pen', 'reveal:' + i, 'Editar revelación') + icon('trash', 'dropReveal:' + i, 'Eliminar revelación')}</div>`
         )
         .join('');
   const html =
@@ -69,6 +81,8 @@ export function planView(ctx) {
  <section class="panel arcs">${rows || `<p class="py-4">${arcs ? 'Traza un cambio a lo largo de las entregas. Por ejemplo, Clara pasa de desconfiar de Ivo a confiarle el mapa.' : 'Anota cuándo descubre el lector un secreto, aunque haya ocurrido años antes.'}</p>`}</section>`;
   function action(a, x) {
     if (a === 'tab') return go('plan', { tab: x });
+    if (a === 'dropReveal')
+      return confirmRemoval(ctx, 'reveals', p.reveals[x], 'Eliminar revelación');
     if (a === 'premise')
       return dialog(
         'Editar trama',
@@ -101,15 +115,19 @@ export function planView(ctx) {
                 'Esta idea no crea un libro. Guarda y abre la tarjeta para convertirla en entrega.'
               )
             : '') +
-          (slot && idea ? btn('Convertir en entrega', 'convert', 'book-open') : ''),
+          (slot && idea
+            ? btn('Convertir en entrega', 'convert', 'book-open') +
+              btn('Eliminar idea', 'dropIdea', 'trash')
+            : ''),
         'Guardar',
         (v) => {
           upsert(p.slots, slot, { ...v, bookId: slot?.bookId || null });
           commit();
         }
       );
-      bind(d, () => {
+      bind(d, (op) => {
         d.close();
+        if (op === 'dropIdea') return confirmRemoval(ctx, 'slots', slot, 'Eliminar idea');
         addVolume(app, s, null, slot);
       });
       return;
@@ -117,7 +135,7 @@ export function planView(ctx) {
     if (!slots.length) return action('future');
     if (a === 'arc') {
       const row = p.arcs[x];
-      dialog(
+      const d = dialog(
         row ? 'Editar arco' : 'Añadir arco',
         field('title', 'Nombre del arco', row?.title, true) +
           field('summary', 'Resumen', row?.summary, false, true) +
@@ -127,7 +145,8 @@ export function planView(ctx) {
             .map((v, i) =>
               field('beat' + i, name(v), row?.beats.find((b) => b.slotId === v.id)?.text)
             )
-            .join(''),
+            .join('') +
+          (row ? btn('Eliminar arco', 'dropArc', 'trash') : ''),
         'Guardar',
         (v) => {
           const beats = slots.flatMap((slot, i) => {
@@ -148,6 +167,12 @@ export function planView(ctx) {
           commit({ tab });
         }
       );
+      bind(d, (op) => {
+        if (op === 'dropArc') {
+          d.close();
+          confirmRemoval(ctx, 'arcs', row, 'Eliminar arco');
+        }
+      });
     }
     if (a === 'reveal') {
       const row = p.reveals[x],
@@ -200,10 +225,11 @@ export function threadsView(ctx) {
  <section class="panel"><div class="between">${tag(threadKinds[t.kind], symbols[t.kind])}${select('status', statuses, t.status, 'Estado del cabo')}</div><h2 class="top">${esc(t.title)}</h2>
  <div class="track top">${item('Origen', t.origin, t.setup)}${item('Resolución prevista', t.intended, t.payoff)}${t.resolution ? item('Resolución', t.resolution.at, t.resolution.text) : ''}</div>
  ${(t.history || []).map((h) => `<p>Resolución anterior · ${esc(sourceText(ctx, h.at))} · ${esc(h.text)}</p>`).join('')}
- ${btn('Editar cabo', 'editThread', 'pen')}${t.resolution ? btn('Editar resolución', 'resolve', 'pen') : ''}</section></div>`);
+ ${btn('Editar cabo', 'editThread', 'pen') + btn('Eliminar cabo', 'dropThread', 'trash')}${t.resolution ? btn('Editar resolución', 'resolve', 'pen') : ''}</section></div>`);
   const done = (row) => commit({ pick: p.threads.indexOf(row) });
   function action(a, x) {
     if (a === 'filter') return go('threads', { filter: x });
+    if (a === 'dropThread') return confirmRemoval(ctx, 'threads', t, 'Eliminar cabo');
     if (a === 'pick') return go('threads', { filter, pick: x });
     if (!slots.length)
       return dialog(

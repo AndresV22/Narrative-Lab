@@ -45,10 +45,17 @@ function fields(t, e, rows) {
       if (f.type === 'ref') {
         o = Object.fromEntries(
           rows
-            .filter((x) => !x.detached || (v && key(x.r) === key(v)))
+            .filter(
+              (x) =>
+                !x.detached && (t.kind !== 'organization' || f.id !== 'site' || x.kind === 'place')
+            )
+
             .map((x) => ['r' + x.i, x.title + ' · ' + x.category])
         );
         selected = v ? 'r' + rows.find((x) => key(x.r) === key(v))?.i : '';
+        if (v && !o[selected])
+          o[selected] =
+            'Conservar dato anterior · ' + (rows[selected.slice(1)]?.title || 'Ficha retirada');
       }
       return pick(name, label, { '': 'Sin definir', ...o }, selected ?? '');
     })
@@ -107,8 +114,20 @@ export function entryForm({ w, rows, save, dimension }, e, initial) {
     (t) => (!native || t.kind === 'custom') && (!specialized(t.kind) || t.id === old?.id)
   );
   if (old && !ts.some((t) => t.id === old.id && t.revision === old.revision)) ts.unshift(old);
+  if (!ts.length && !native)
+    return dialog('Sin plantillas', '<p>Restaura una plantilla o crea una en Plantillas.</p>');
   const chosen = old || (!native && (initial || ts[0]));
-  const names = Object.fromEntries(ts.map((t, i) => ['t' + i, t.name + ' · v' + t.revision]));
+  const names = Object.fromEntries(
+    ts.map((t, i) => [
+      't' + i,
+      t.name +
+        (old && ts.some((x) => x.id === old.id && x.revision !== old.revision) && t.id === old.id
+          ? t === old
+            ? ' · Conservar campos'
+            : ' · Usar campos actuales'
+          : ''),
+    ])
+  );
   const body = `${native ? '<p>La ficha original conserva sus datos. Añade información para la enciclopedia.</p>' + field('aliases', 'Otros nombres, separados por comas', e.aliases?.join(', ')) : field('title', 'Nombre', e?.title, true) + field('summary', 'Descripción', e?.summary, false, true)}
  ${field('tags', 'Etiquetas separadas por comas', e?.tags.join(', '))}
  ${native && !ts.length ? '<p>Crea una plantilla personalizada para añadir campos.</p>' : pick('template', 'Plantilla', native && !old ? { '': 'Sin plantilla', ...names } : names, 't' + ts.findIndex((t) => t.id === chosen?.id && t.revision === chosen?.revision))}
@@ -117,6 +136,16 @@ export function entryForm({ w, rows, save, dimension }, e, initial) {
     const t = ts[v.template?.slice(1)],
       tags = list(v.tags),
       data = t ? { templateId: t.id, templateRevision: t.revision, values: read(t, v, rows) } : {};
+    if (
+      old &&
+      t &&
+      old.revision !== t.revision &&
+      Object.keys(e.values || {}).some((id) => !t.fields.some((f) => f.id === id)) &&
+      !confirm(
+        'Los campos retirados perderán sus valores en esta ficha. ¿Usar los campos actuales?'
+      )
+    )
+      return false;
     if (native) {
       const extra = w.extensions.find((x) => key(x.target) === key(e.r)) || { target: e.r };
       if (!w.extensions.includes(extra)) w.extensions.push(extra);
@@ -154,15 +183,35 @@ export function entryForm({ w, rows, save, dimension }, e, initial) {
   };
   sel.onchange();
 }
-export function newTemplate({ w, save }) {
+export function newTemplate({ w, save }, existing) {
   dialog(
-    'Nueva plantilla',
-    field('name', 'Nombre de la plantilla', '', true) +
-      '<p>Por ejemplo, Reliquia. Después añade campos como «Custodio».</p>',
-    'Crear plantilla',
-    (v) => {
-      const t = { id: uuid(), name: v.name, kind: 'custom', revision: 1, fields: [] };
-      w.templates.push(t);
+    existing ? 'Editar plantilla' : 'Nueva plantilla',
+    field('name', 'Nombre de la plantilla', existing?.name || '', true) +
+      '<label class="field">Imagen de la plantilla<input name="picture" type="file" accept="image/png,image/jpeg,image/webp"></label><small>PNG, JPEG o WebP de hasta 1 MB. Se mostrará en sus fichas.</small>' +
+      (existing?.picture ? check('clear', 'Quitar imagen') : ''),
+    existing ? 'Guardar plantilla' : 'Crear plantilla',
+    async (v, form) => {
+      const file = form.elements.picture.files[0];
+      let picture = existing?.picture;
+      if (v.clear) picture = null;
+      else if (file) {
+        if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type) || file.size > 1048576)
+          throw Error('Elige PNG, JPEG o WebP de hasta 1 MB.');
+        const img = await createImageBitmap(file).catch(() => null);
+        if (!img) throw Error('La imagen no se puede abrir.');
+        img.close();
+        picture = await new Promise((resolve, reject) => {
+          const f = new FileReader();
+          f.onload = () => resolve(f.result);
+          f.onerror = () => reject(Error('No se pudo leer la imagen.'));
+          f.readAsDataURL(file);
+        });
+      }
+      const t = existing || { id: uuid(), kind: 'custom', revision: 1, fields: [] };
+      t.name = v.name;
+      if (picture) t.picture = picture;
+      else delete t.picture;
+      if (!w.templates.includes(t)) w.templates.push(t);
       save(null, t.id);
     }
   );
@@ -176,7 +225,7 @@ export function fieldForm({ w, save }, t, f) {
       field('choices', 'Opciones separadas por comas', f?.options?.map((o) => o.label).join(', ')) +
       '</div>' +
       check('required', 'Obligatorio', f?.required) +
-      '<p>Se guardará una nueva versión. Las fichas existentes conservarán su versión y sus valores.</p>',
+      '<p>Los cambios se aplican a nuevas fichas. Las anteriores mantienen sus datos.</p>',
     'Guardar campo',
     (v) => {
       if (t.fields.some((x) => x !== f && x.label.toLowerCase() === v.label.toLowerCase()))

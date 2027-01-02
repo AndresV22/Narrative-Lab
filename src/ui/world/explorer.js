@@ -1,3 +1,6 @@
+import { removeCard, retireTemplate, templatePicture } from '../../domain/world/maintenance.js';
+import { specialized } from '../../domain/world/atlas.js';
+import { revise } from '../../domain/world/model.js';
 import '../../styles/world.css';
 import { jump } from '../../editor/positions.js';
 import { esc, btn, ic, bind, dialog, select } from '../series/shared.js';
@@ -33,14 +36,23 @@ const tabs = (items, value, action) =>
   Object.entries(items)
     .map(([k, title]) => btn(title, action + ':' + k, '', k === value ? 'chosen' : ''))
     .join('');
+const badge = (e) =>
+  e.picture
+    ? `<img class="seal" style="border-radius:50%;object-fit:cover;aspect-ratio:1" alt="" src="${esc(e.picture)}">`
+    : seal(e.kind);
 function entity(e, desc) {
-  return `<button class="entity" data-sg="open:${e.i}">${seal(e.kind)}<span class="grow"><strong>${esc(e.title)}</strong><small>${esc(desc || e.category)}</small></span>${ic('chevron-right')}</button>`;
+  return `<button class="entity" data-sg="open:${e.i}">${badge(e)}<span class="grow"><strong>${esc(e.title)}</strong><small>${esc(desc || e.category)}</small></span>${ic('chevron-right')}</button>`;
 }
-function design(ts, t, rows) {
-  return `<div class="split"><div class="box"><div class="kicker">Plantillas disponibles</div>${ts.map((x, i) => `<button class="entity ${x === t ? 'lit' : ''}" data-sg="tpl:${i}">${seal(x.kind)}<span class="grow"><strong>${esc(x.name)}</strong><small>${x.fields.length} campos · Versión ${x.revision}</small></span>${ic('chevron-right')}</button>`).join('')}</div>
- <div class="box fields"><div class="kicker">Versión ${t.revision} · ${rows.filter((e) => e.templateId === t.id).length} fichas</div><h2>${esc(t.name)}</h2>
+function design(ts, t, rows, w) {
+  const restore = templates(w, true)
+    .filter((x) => x.retired)
+    .map((x, i) => btn('Restaurar ' + x.name, 'restoreTpl:' + i, 'rotate-left', 'text'))
+    .join('');
+  if (!t) return '<div class="box"><p>Crea o restaura una plantilla.</p>' + restore + '</div>';
+  return `<div class="split"><div class="box"><div class="kicker">Plantillas disponibles</div>${restore}${ts.map((x, i) => `<button class="entity ${x === t ? 'lit' : ''}" data-sg="tpl:${i}">${badge(x)}<span class="grow"><strong>${esc(x.name)}</strong><small>${x.fields.length} campos</small></span>${ic('chevron-right')}</button>`).join('')}</div>
+ <div class="box fields"><div class="kicker">${rows.filter((e) => e.templateId === t.id).length} fichas</div><h2>${esc(t.name)}</h2><div class="row">${btn('Editar plantilla', 'editTpl', 'pen', 'text')}${btn('Eliminar plantilla', 'removeTpl', 'trash', 'text')}</div>
  <p>Define qué quieres recordar en cada ficha. Las anteriores conservan sus campos.</p>
- ${t.fields.map((f, i) => `<div class="row"><span class="grow">${esc(f.label)}<small>${fieldTypes[f.type]}${f.required ? ' · Obligatorio' : ''}${f.options ? ' · ' + esc(f.options.map((x) => x.label).join(', ')) : ''}</small></span>${btn('Editar', 'field:' + i, 'pen', 'text')}</div>`).join('')}
+ ${t.fields.map((f, i) => `<div class="row"><span class="grow">${esc(f.label)}<small>${fieldTypes[f.type]}${f.required ? ' · Obligatorio' : ''}${f.options ? ' · ' + esc(f.options.map((x) => x.label).join(', ')) : ''}</small></span>${btn('Editar', 'field:' + i, 'pen', 'text') + btn('Eliminar campo', 'removeField:' + i, 'trash', 'text')}</div>`).join('')}
  ${btn('Añadir campo', 'field', 'plus', 'dashed')}<hr>${btn('Crear ficha con esta plantilla', 'use', 'plus', 'primary')}</div></div>`;
 }
 function details({ e, get, edges, marks, w, series, tab }) {
@@ -72,20 +84,24 @@ function details({ e, get, edges, marks, w, series, tab }) {
     )
     .join('');
   const view = `<section class="box"><h2>Fichas vinculadas</h2>${related || '<p>Conecta esta ficha con una persona, un lugar u otro elemento de tu mundo.</p>'}${btn('Añadir vínculo', 'link', 'plus', 'dashed')}</section>`;
-  const endpoints = (e.items || []).map(item => `
+  const endpoints = (e.items || [])
+    .map(
+      (item) => `
     ${item.book ? '<div><dt>Entrega</dt><dd>' + esc(item.book) + '</dd></div>' : ''}
     <div><dt>Tipo</dt><dd>${esc(item.type)}</dd></div>
     <div><dt>Origen</dt><dd>${esc(item.from)}</dd></div>
     <div><dt>Destino</dt><dd>${esc(item.to)}</dd></div>
     ${item.description ? '<div><dt>Descripción</dt><dd>' + esc(item.description) + '</dd></div>' : ''}
-    ${item.disabled ? '<div><dt>Grafo</dt><dd>Oculta</dd></div>' : ''}`).join('');
+    ${item.disabled ? '<div><dt>Grafo</dt><dd>Oculta</dd></div>' : ''}`
+    )
+    .join('');
   const basic = `<div class="box"><h2>Información</h2><dl>${endpoints}${info}
  ${e.measure ? `<div><dt>Equivalencia</dt><dd>${e.measure.n}/${e.measure.d} · ${esc(get(ref(e.measure.baseId)).title)} · ${dimensions[e.measure.dimension]}</dd></div>` : ''}
  ${e.aliases?.length ? '<div><dt>Otros nombres</dt><dd>' + esc(e.aliases.join(', ')) + '</dd></div>' : ''}
  <div><dt>Etiquetas</dt><dd>${esc(e.tags.join(' · ') || 'Sin etiquetas')}</dd></div></dl>
- ${e.templateRevision ? '<small>Plantilla · Versión ' + e.templateRevision + '</small>' : '<p>Esta ficha procede de ' + (series ? 'Catálogo común' : 'tu libro') + '. Puedes añadir etiquetas y campos propios aquí.</p>'}</div>`;
+ ${e.templateRevision ? '<small>Plantilla · ' + esc(e.category) + '</small>' : '<p>Esta ficha procede de ' + (series ? 'Catálogo común' : 'tu libro') + '. Puedes añadir etiquetas y campos propios aquí.</p>'}</div>`;
   return (
-    `<div class="hero dossier">${art()}${seal(e.kind)}<div><div class="kicker">${esc(e.category)}</div><h2>${esc(e.title)}</h2><p>${esc(e.summary)}</p></div></div>
+    `<div class="hero dossier">${art()}${badge(e)}<div><div class="kicker">${esc(e.category)}</div><h2>${esc(e.title)}</h2><p>${esc(e.summary)}</p></div></div>
  <div class="tabs">${tabs({ info: 'Información', links: 'Vínculos · ' + edges.length, marks: 'Menciones · ' + marks.length }, tab, 'tab')}</div>` +
     (tab === 'links'
       ? view
@@ -113,6 +129,7 @@ export function renderWorld(app, owner, page) {
       ts = templates(w).filter((x) => !pageByKind[x.kind]),
       t = ts.find((x) => x.id === templateId) || ts[0],
       rows = directory(owner, w, books);
+    for (const row of rows) if (row.templateId) row.picture = templatePicture(w, row);
     const index = new Map(rows.map((x) => [key(x.r), x]));
     const get = (r) => index.get(key(r)),
       e = selected && get(selected);
@@ -158,20 +175,23 @@ export function renderWorld(app, owner, page) {
           (pageByKind[e.kind]
             ? btn('Abrir en ' + atlasPages[pageByKind[e.kind]][0], 'special', 'book-open')
             : '') +
-          btn('Editar ficha', 'edit', 'pen', 'primary')
+          btn('Editar ficha', 'edit', 'pen', 'primary') +
+          (e.r.kind === 'entry' && !specialized(e.kind)
+            ? btn('Eliminar ficha', 'removeEntry', 'trash', 'text')
+            : '')
         : page === 'templates'
           ? btn('Nueva plantilla', 'newTpl', 'plus', 'primary')
           : btn('Nueva ficha', 'new', 'plus', 'primary'));
     const options = Object.fromEntries(rows.map((x) => [x.kind, labels[x.kind]]));
     const tags = Object.fromEntries(rows.flatMap((x) => x.tags).map((x) => [x, x]));
     const intro = `<div class="hero">${art()}<div><div class="kicker">${series ? 'Mundo compartido' : 'Mundo del libro'}</div><h2>${esc(owner.name)}</h2><p>${rows.length} fichas · ${all.length} vínculos${series ? ' · ' + owner.members.length + ' entregas' : ''}</p></div></div>`;
-    const filters = `<div class="filters"><input type="search" placeholder="Buscar ficha o alias…" aria-label="Buscar fichas" value="${esc(query)}">${select('kind', { '': 'Todas las categorías', ...options }, kind, 'Categoría')}${select('tag', { '': 'Todas las etiquetas', ...tags }, tag, 'Etiqueta')}<div class="seg">${tabs({ grid: 'Tarjetas', list: 'Lista' }, compact ? 'list' : 'grid', 'format')}</div></div><div data-results></div>`;
+    const filters = `<div class="filters"><input type="search" name="world-search" placeholder="Buscar ficha o alias…" aria-label="Buscar fichas" value="${esc(query)}">${select('kind', { '': 'Todas las categorías', ...options }, kind, 'Categoría')}${select('tag', { '': 'Todas las etiquetas', ...tags }, tag, 'Etiqueta')}<div class="seg">${tabs({ grid: 'Tarjetas', list: 'Lista' }, compact ? 'list' : 'grid', 'format')}</div></div><div data-results></div>`;
     const content =
       society?.html ||
       (e
         ? details({ e, get, edges: active, marks, w, series, tab })
         : page === 'templates'
-          ? design(ts, t, rows)
+          ? design(ts, t, rows, w)
           : page === 'share'
             ? `<div class="box"><h2>Copias por entrega</h2><p>Elige qué libros reciben cada ficha. Revisa los cambios antes de aplicarlos.</p>${
                 rows
@@ -194,7 +214,7 @@ export function renderWorld(app, owner, page) {
       area.innerHTML =
         `<h2>${query || tag || kind ? 'Resultados' : 'Todas las fichas'} · ${found.length}</h2>` +
         (found.length
-          ? `<div class="${compact ? 'rows box' : 'cards'}">${found.map((x) => (compact ? entity(x, x.items ? [x.category, x.summary].filter(Boolean).join(' · ') : '') : `<button class="card" data-sg="open:${x.i}"><span class="cardtop">${seal(x.kind)}<span><span class="kicker">${esc(x.category)}</span><strong>${esc(x.title)}</strong></span></span><span class="desc">${esc(x.summary || x.aliases?.join(' · ') || 'Sin descripción')}</span><span class="spread foot"><span>${ic('link')} ${edges.get(x).length} vínculos</span><span>${esc(x.tags.slice(0, 2).join(' · '))}</span></span></button>`)).join('')}</div>`
+          ? `<div class="${compact ? 'rows box' : 'cards'}">${found.map((x) => (compact ? entity(x, x.items ? [x.category, x.summary].filter(Boolean).join(' · ') : '') : `<button class="card" data-sg="open:${x.i}"><span class="cardtop">${badge(x)}<span><span class="kicker">${esc(x.category)}</span><strong>${esc(x.title)}</strong></span></span><span class="desc">${esc(x.summary || x.aliases?.join(' · ') || 'Sin descripción')}</span><span class="spread foot"><span>${ic('link')} ${edges.get(x).length} vínculos</span><span>${esc(x.tags.slice(0, 2).join(' · '))}</span></span></button>`)).join('')}</div>`
           : `<div class="box empty"><h2>${rows.length ? 'No hay coincidencias' : 'Empieza a construir tu mundo'}</h2><p>${rows.length ? 'Cambia la búsqueda o los filtros.' : 'Crea una ficha, por ejemplo la Orden del Faro, y vincúlala con tus personajes.'}</p>${rows.length ? btn('Limpiar filtros', 'clear') : btn('Crear primera ficha', 'new', 'plus')}</div>`);
       bind(area, action);
     }
@@ -240,6 +260,65 @@ export function renderWorld(app, owner, page) {
           return society ? society.action(a) : entryForm(ctx);
         case 'edit':
           return entryForm(ctx, e);
+        case 'dropPact':
+          return dialog(
+            'Eliminar pacto',
+            '<p>Se eliminará solo esta relación. Se conservan las dos fichas.</p>',
+            'Eliminar',
+            () => {
+              w.links.splice(Number(x), 1);
+              save();
+            }
+          );
+        case 'removeEntry':
+          return dialog(
+            'Eliminar ficha',
+            '<p>¿Eliminar «' +
+              esc(e.title) +
+              '» y sus vínculos? Las menciones conservarán el texto.</p>',
+            'Eliminar',
+            () => {
+              removeCard(w, e.id, owner, app.workspace.series);
+              selected = null;
+              save();
+            }
+          );
+        case 'editTpl':
+          return newTemplate(ctx, t);
+        case 'removeTpl':
+          return dialog(
+            'Eliminar plantilla',
+            '<p>Se retirará «' +
+              esc(t.name) +
+              '» de las opciones para nuevas fichas. Se conservan las fichas existentes.</p>',
+            'Eliminar',
+            () => {
+              retireTemplate(w, t);
+              templateId = null;
+              save();
+            }
+          );
+        case 'restoreTpl': {
+          const item = templates(w, true).filter((x) => x.retired)[x];
+          delete item.retired;
+          return save(null, item.id);
+        }
+        case 'removeField':
+          return dialog(
+            'Eliminar campo',
+            '<p>Las fichas nuevas ya no incluirán «' +
+              esc(t.fields[x].label) +
+              '». Las existentes conservarán sus datos.</p>',
+            'Eliminar',
+            () => {
+              revise(
+                w,
+                t,
+                t.fields.filter((_, i) => i !== Number(x))
+              );
+              save(null, t.id);
+            }
+          );
         case 'tpl':
           templateId = ts[x].id;
           break;

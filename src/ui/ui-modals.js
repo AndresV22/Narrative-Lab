@@ -213,7 +213,7 @@ export function renderTemplateModal(app, templates) {
             <li>
               <button type="button" data-tpl="${escapeHtml(t.id)}" class="w-full text-left p-3 rounded-lg border border-nl-border hover:border-indigo-500/50">
                 <div class="font-medium text-white">${escapeHtml(t.name)}</div>
-                <div class="text-xs text-nl-muted">${escapeHtml(t.description)}</div>
+                <div class="text-xs text-nl-muted">${escapeHtml(t.description)}</div><div class="text-xs text-nl-muted mt-1">3 actos · ${t.chapters.length} capítulos · Kanban de escritura</div>
               </button>
             </li>
           `).join('')}
