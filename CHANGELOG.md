@@ -2,6 +2,12 @@
 
 Cambios destacados de Rinconcito narrativo (Narrative Lab).
 
+## [1.10.2](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.10.2) — 2027-01-02
+
+- Las once plantillas de libro incluyen tres actos, capítulos ordenados y un tablero de escritura. La barra lateral muestra una portada con título cuando falta la imagen.
+- Imágenes y eliminación de plantillas, campos y fichas de mundo, con protección de dependencias. Sede ofrece lugares. Se pueden retirar pactos y reglas adicionales.
+- Nuevas opciones para eliminar ideas, arcos, revelaciones, cabos, fichas comunes y sucesos de serie. Se mantienen los formatos de respaldo anteriores.
+
 ## [1.10.1](https://github.com/AndresV22/Narrative-Lab/releases/tag/1.10.1) — 2027-01-02
 
 - La enciclopedia identifica las relaciones por tipo y nombres de origen y destino, muestra su procedencia en series y permite abrir las fichas disponibles. Los respaldos JSON conservan su formato.

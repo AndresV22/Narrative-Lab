@@ -439,7 +439,7 @@ test('los formularios de fichas, relaciones y ajustes identifican sus controles 
   await page.click('[data-nav=relations]');
   await expect(missing).toHaveCount(0);
   await page.click('[data-action=app-settings]');
-  await expect(page.getByText('Versión 1.10.1')).toBeVisible();
+  await expect(page.getByText('Versión 1.10.2')).toBeVisible();
   await expect(missing).toHaveCount(0);
 });
 
