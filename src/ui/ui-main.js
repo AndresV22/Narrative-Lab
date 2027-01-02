@@ -1,3 +1,4 @@
+import {renderWorld} from './world/explorer.js';
 import {currentSeries} from './series/shared.js';
 import {renderSeries} from './series/space.js';
 import { loadManual } from './manual.js';
@@ -397,6 +398,7 @@ function renderView(app) {
     bindBookSettings(main, app);
     return;
   }
+  if (v === 'world') return renderWorld(app,book);
   if (v === 'synopsis') {
     main.innerHTML = wrapEditorSection('Sinopsis', 'synopsis');
     app.attachEditor(main.querySelector('[data-ed]'), 'synopsis', null);

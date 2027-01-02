@@ -404,6 +404,7 @@ export function renderSidebar(app) {
       ${nav('acts', 'Actos', 'fa-layer-group')}
       ${nav('epilogue', 'Epílogo', 'fa-book-bookmark')}
       <p class="sidebar-section-title px-3 pt-3 pb-1 text-[10px] uppercase tracking-wider text-nl-muted">Universo</p>
+      ${nav('world', 'Enciclopedia', 'fa-book-atlas')}
       ${nav('synopsis', 'Sinopsis', 'fa-file-lines')}
       ${nav('historicalContext', 'Contexto', 'fa-landmark')}
       ${nav('worldRules', 'Reglas', 'fa-gavel')}

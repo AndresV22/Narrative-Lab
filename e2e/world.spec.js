@@ -1,0 +1,64 @@
+import { test, expect } from '@playwright/test';
+const sg = (p, a) => p.locator('[data-sg="' + a + '"]').first();
+const click = (p, a) => sg(p, a).click();
+const dialog = (p) => p.locator('dialog[open]').last();
+const input = (p, k) => dialog(p).locator('[name="' + k + '"]');
+const submit = async (p) => {
+  await dialog(p).locator('[type=submit]').click();
+  await expect(p.locator('dialog[open] [role=alert]:visible')).toHaveCount(0);
+};
+const shot = async (p, name) => {
+  await p.evaluate(() => document.fonts.ready);
+  await p.screenshot({ path: 'test-results/world-' + name + '.png' });
+};
+async function setup(p) {
+  await p.setViewportSize({ width: 1440, height: 960 });
+  await p.addInitScript(() => localStorage.setItem('nl_theme', 'salvia'));
+  await p.goto('/');
+  const chooser = p.waitForEvent('filechooser');
+  await p.click('[data-act=import-ws]');
+  await (await chooser).setFiles('docs/ejemplo-mundos-v10.json');
+  await p.click('[data-imp=merge]');
+  await expect(p.locator('[data-volume]')).toHaveCount(5);
+  await click(p, 'series:0');
+  await p.click('[data-nav=series-world]');
+  await expect(p.locator('.nl-world')).toContainText('Orden del Faro');
+}
+test('Enciclopedia, fichas, plantillas y copias por entrega', async ({ page: p }) => {
+  await setup(p);
+  expect((await p.locator('.nl-world').boundingBox()).width).toBeGreaterThan(950);
+  await shot(p, 'enciclopedia');
+  await p.getByLabel('Buscar fichas').fill('navegante');
+  await expect(p.locator('.nl-world .card')).toHaveCount(1);
+  await p.getByLabel('Buscar fichas').clear();
+  await click(p, 'open:0');
+  await expect(p.locator('.nl-world')).toContainText('Puerto Gris');
+  await shot(p, 'ficha');
+  await click(p, 'tab:marks');
+  await expect(p.locator('.nl-world')).toContainText('La última guardia');
+  await click(p, 'share');
+  await expect(dialog(p).locator('[name=book0]')).toBeDisabled();
+  await submit(p);
+  await expect(dialog(p)).toContainText('Sustituir');
+  await p.keyboard.press('Escape');
+  await click(p, 'page:templates');
+  await click(p, 'newTpl');
+  await input(p, 'name').fill('Embarcación');
+  await submit(p);
+  await click(p, 'field');
+  await input(p, 'label').fill('Tripulantes');
+  await input(p, 'type').selectOption('number');
+  await input(p, 'required').check();
+  await submit(p);
+  await click(p, 'use');
+  await input(p, 'title').fill('La golondrina');
+  await input(p, 'value0').fill('6');
+  await submit(p);
+  await expect(p.locator('.nl-world dd').first()).toHaveText('6');
+  await click(p, 'share');
+  await input(p, 'book1').check();
+  await submit(p);
+  await submit(p);
+  await click(p, 'page:share');
+  await expect(p.locator('.nl-world')).toContainText('La golondrina');
+});
