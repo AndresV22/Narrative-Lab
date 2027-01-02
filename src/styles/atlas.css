@@ -69,6 +69,10 @@
     gap: 17px;
     margin-bottom: 18px;
   }
+  .tabs button:hover:not(.chosen) {
+    border-color: transparent;
+    background: var(--soft);
+  }
   .tabs button {
     padding: 8px 5px 11px;
   }

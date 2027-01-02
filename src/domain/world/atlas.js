@@ -68,12 +68,53 @@ export function checkImage(d) {
   requireValue(mime, error);
   const data = atob(url.slice(mime[0].length));
   requireValue(data.length > 32 && data.length <= 5 * 1024 * 1024, error);
-  const valid = {
-    png: data.startsWith('\x89PNG\r\n\x1a\n') && data.includes('IEND') && !data.includes('acTL'),
-    jpeg: data.startsWith('\xff\xd8\xff') && data.endsWith('\xff\xd9'),
-    webp: data.startsWith('RIFF') && data.slice(8, 12) === 'WEBP' && !data.includes('ANIM'),
-  };
-  requireValue(valid[mime[1]], error);
+  // Leer la cabecera evita fiarse de unas dimensiones manipuladas en el JSON.
+  const byte = (i) => data.charCodeAt(i);
+  const little = (i, n) => (n ? byte(i) + 256 * little(i + 1, n - 1) : 0);
+  const big = (i, n) => (n ? byte(i + n - 1) + 256 * big(i, n - 1) : 0);
+  const dimensions = (x, y) =>
+    requireValue((x === width && y === height) || (x === height && y === width), error);
+  if (mime[1] === 'png') {
+    requireValue(
+      data.startsWith('\x89PNG\r\n\x1a\n') &&
+        data.slice(12, 16) === 'IHDR' &&
+        data.slice(-8, -4) === 'IEND' &&
+        !data.includes('acTL'),
+      error
+    );
+    return dimensions(big(16, 4), big(20, 4));
+  }
+  if (mime[1] === 'webp') {
+    requireValue(
+      data.startsWith('RIFF') && data.slice(8, 12) === 'WEBP' && little(4, 4) + 8 === data.length,
+      error
+    );
+    const type = data.slice(12, 16);
+    if (type === 'VP8X') {
+      requireValue(
+        !(byte(20) & 2) && (data.includes('VP8 ', 30) || data.includes('VP8L', 30)),
+        error
+      );
+      return dimensions(little(24, 3) + 1, little(27, 3) + 1);
+    }
+    if (type === 'VP8L' && byte(20) === 47) {
+      const bits = little(21, 4);
+      return dimensions((bits & 16383) + 1, ((bits >>> 14) & 16383) + 1);
+    }
+    requireValue(type === 'VP8 ' && data.slice(23, 26) === '\x9d\x01\x2a', error);
+    return dimensions(little(26, 2) & 16383, little(28, 2) & 16383);
+  }
+  requireValue(data.startsWith('\xff\xd8\xff') && data.endsWith('\xff\xd9'), error);
+  for (let i = 2; i < data.length - 8 && byte(i) === 255; ) {
+    while (byte(i) === 255) i++;
+    const marker = byte(i++),
+      length = big(i, 2);
+    requireValue(length >= 2 && i + length <= data.length, error);
+    if (marker >= 192 && marker <= 207 && ![196, 200, 204].includes(marker))
+      return dimensions(big(i + 5, 2), big(i + 3, 2));
+    i += length;
+  }
+  throw Error(error);
 }
 export function atlasPosition(d, owner, calendarId = d.calendarId) {
   const calendar = owner.calendars?.find((c) => c.id === calendarId) || owner.storyCalendar;

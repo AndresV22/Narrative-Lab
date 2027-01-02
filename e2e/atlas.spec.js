@@ -1,5 +1,5 @@
-import { readFile } from 'node:fs/promises';
-import { test, expect } from '@playwright/test';
+import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { test, expect, chromium } from '@playwright/test';
 const sg = (p, a) => p.locator('[data-sg="' + a + '"]').first();
 const click = (p, a) => sg(p, a).click();
 const dialog = (p) => p.locator('dialog[open]').last();
@@ -13,7 +13,7 @@ const shot = async (p, name) => {
   await p.screenshot({ path: 'test-results/world-' + name + '.png' });
 };
 async function setup(p) {
-  await p.setViewportSize({ width: 1440, height: 960 });
+  if (p.viewportSize()) await p.setViewportSize({ width: 1440, height: 960 });
   await p.addInitScript(() => localStorage.setItem('nl_theme', 'salvia'));
   await p.goto('/');
   const chooser = p.waitForEvent('filechooser');
@@ -79,6 +79,7 @@ test('Idiomas, especies y límites se conservan en la serie', async ({ page: p }
     await p.fill('#uses', String(n));
     await expect(p.locator('#cost')).toContainText(expected);
   }
+  await expect(p.locator('.nl-atlas .tabs [aria-pressed=true]')).toHaveText('Magia');
   await shot(p, 'sistemas');
   await act(p, 'mode:technology');
   await p.fill('#uses', '7');
@@ -94,6 +95,7 @@ test('Idiomas, especies y límites se conservan en la serie', async ({ page: p }
   await nav(p, 'bestiary');
   await expect(p.locator('.nl-atlas')).toContainText('Nube');
   await nav(p, 'systems');
+  await expect(p.locator('.nl-atlas .tabs [aria-pressed=true]')).toHaveText('Magia');
   await shot(p, 'sistemas');
   await act(p, 'mode:technology');
   await expect(p.locator('.nl-atlas')).toContainText('Pedir ayuda');
@@ -106,6 +108,15 @@ test('Mapa y geografía mantienen destinos, coordenadas y eventos', async ({ pag
   await expect(input(p, 'existing')).toContainText('La señal del faro');
   await submit(p);
   await expect(p.locator('.tree .item')).toHaveCount(8);
+  await act(p, 'detachPlace');
+  await p.keyboard.press('Escape');
+  await expect(p.locator('.tree .item')).toHaveCount(8);
+  await act(p, 'detachPlace');
+  await submit(p);
+  await expect(p.locator('.tree .item')).toHaveCount(7);
+  await act(p, 'attach');
+  await expect(input(p, 'existing')).toContainText('La señal del faro');
+  await p.keyboard.press('Escape');
   await nav(p, 'atlas');
   await shot(p, 'mapa');
   await expect(p.locator('.mapDetail')).toContainText('Cartas a la deriva');
@@ -311,5 +322,129 @@ test('Alias y términos privados solo aparecen con acceso de autor', async ({ pa
   for (const t of ['Navegante', 'Aël', 'Alún']) {
     await q.fill(t);
     await expect(p.locator('[data-row]')).toHaveCount(0);
+  }
+});
+
+test('Zoom nativo de Chrome en perfiles temporales', async ({ baseURL }, info) => {
+  test.setTimeout(180000);
+  for (const zoom of [1, 1.25, 1.5]) {
+    const path = info.outputPath('zoom' + zoom);
+    await mkdir(path + '/Default', { recursive: true });
+    const level = Math.log(zoom) / Math.log(1.2);
+    await writeFile(
+      path + '/Default/Preferences',
+      JSON.stringify({
+        partition: {
+          default_zoom_level: { x: level },
+          per_host_zoom_levels: { x: { '127.0.0.1': { zoom_level: level } } },
+        },
+      })
+    );
+    const ctx = await chromium.launchPersistentContext(path, {
+      channel: 'chrome',
+      headless: true,
+      baseURL,
+      viewport: null,
+      args: ['--window-size=1440,960', '--force-device-scale-factor=1'],
+    });
+    try {
+      const p = ctx.pages()[0];
+      await setup(p);
+      const metrics = await p.evaluate(() => [devicePixelRatio, innerWidth, innerHeight]);
+      expect(metrics[1]).toBeGreaterThan(0);
+      expect(metrics[0]).toBeCloseTo(zoom, 2);
+      for (const theme of ['grafito', 'lino', 'brasas', 'salvia']) {
+        await p.getByRole('button', { name: 'Cambiar tema' }).click();
+        await p.click('#theme-picker [data-theme-id=' + theme + ']');
+        for (const [i, k] of pages.entries()) {
+          await nav(p, k);
+          await expect(p.locator('.nl-atlas h1')).toBeVisible();
+          expect(
+            await p.locator('[data-main]').evaluate((el) => el.scrollWidth - el.clientWidth),
+            k + ' ' + theme
+          ).toBeLessThan(2);
+          const action = ['newLang', 'newSpecies', 'newSystem', 'newRegion', 'upload', 'newEra'][i];
+          const target = p.locator('.nl-atlas [data-a="' + action + '"]').first();
+          await target.press('Enter');
+          await expect(dialog(p)).toBeVisible();
+          await p.keyboard.press('Tab');
+          await p.keyboard.press('Shift+Tab');
+          await p.keyboard.press('Escape');
+          await expect(target).toBeFocused();
+        }
+      }
+    } finally {
+      await ctx.close();
+    }
+  }
+});
+
+test('Edición, dependencias y retirada de una era sin perder los hechos', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'bestiary');
+  await act(p, 'edit:garza');
+  await act(p, 'remove:garza');
+  await expect(dialog(p)).toContainText('Ficha en uso');
+  await expect(dialog(p)).toContainText('Alba');
+  await p.keyboard.press('Escape');
+  await nav(p, 'eras');
+  await act(p, 'edit:luces');
+  await input(p, 'endDate').fill('01/01/1700');
+  await dialog(p).locator('[type=submit]').click();
+  await expect(dialog(p).locator('[role=alert]')).toBeVisible();
+  await input(p, 'endDate').fill('31/12/1977');
+  await dialog(p).locator('[type=submit]').click();
+  await expect(dialog(p)).toContainText('fuera de la era');
+  await input(p, 'endDate').fill('31/12/1978');
+  await input(p, 'title').fill('Era corregida');
+  await submit(p);
+  await expect(p.locator('.eraTitle')).toContainText('Era corregida');
+  await act(p, 'edit:luces');
+  await act(p, 'remove:luces');
+  await p.keyboard.press('Escape');
+  await expect(p.locator('.eraTitle')).toContainText('Era corregida');
+  await act(p, 'edit:luces');
+  await act(p, 'remove:luces');
+  await submit(p);
+  await reload(p);
+  await nav(p, 'eras');
+  await act(p, 'allEras');
+  await expect(p.locator('.event')).toHaveCount(6);
+  await expect(p.locator('.nl-atlas')).not.toContainText('Era corregida');
+});
+
+test('Mapas propios PNG y JPEG permanecen después de guardar', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'atlas');
+  for (const type of ['png', 'jpeg']) {
+    const data = await p.evaluate((t) => {
+      const el = document.createElement('canvas');
+      el.width = 200;
+      el.height = 130;
+      const ctx = el.getContext('2d');
+      ctx.fillStyle = '#437765';
+      ctx.fillRect(0, 0, 200, 130);
+      return el.toDataURL('image/' + t).split(',')[1];
+    }, type);
+    await act(p, 'upload');
+    await input(p, 'title').fill('Carta ' + type);
+    await input(p, 'img').setInputFiles({
+      name: 'mapa.' + type,
+      mimeType: 'image/' + type,
+      buffer: Buffer.from(data, 'base64'),
+    });
+    await submit(p);
+    await expect(p.locator('.chart img')).toHaveAttribute('width', '200');
+  }
+  await reload(p);
+  await nav(p, 'atlas');
+  for (const type of ['png', 'jpeg']) {
+    await p.selectOption('#mapId', { label: 'Carta ' + type });
+    expect(
+      await p.locator('.chart img').evaluate(async (img) => {
+        await img.decode();
+        return [img.naturalWidth, img.naturalHeight];
+      })
+    ).toEqual([200, 130]);
   }
 });

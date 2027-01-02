@@ -17,8 +17,8 @@ import { protectedBook } from '../../domain/series.js';
 import { atlasPages } from './pages.js';
 const pages = Object.keys(atlasPages),
   sections = Object.values(atlasPages);
-const btn = (title, a, i = '', c = '') =>
-  `<button type="button" data-a="${esc(a)}" class="${c}">${ic(i)}${esc(title)}</button>`;
+const btn = (title, a, i = '', c = '', pressed) =>
+  `<button type="button" data-a="${esc(a)}" class="${c}"${pressed === undefined ? '' : ` aria-pressed="${pressed}"`}>${ic(i)}${esc(title)}</button>`;
 const ico = (a, i, t) =>
   `<button type="button" class="icon" data-a="${esc(a)}" title="${t}" aria-label="${t}">${ic(i)}</button>`;
 const opt = (obj, val) =>
@@ -40,7 +40,7 @@ const search = (id, t, v = '') =>
 const item = (label, sub, i, a, active = false, extra = '') =>
   `<button data-a="${esc(a)}" class="item ${active ? 'active' : ''} ${extra}" aria-pressed="${active}">${badge(i)}<span class="grow">${label}<small>${sub}</small></span>${ic('chevron-right')}</button>`;
 const tabs = (entries, sel, act) =>
-  `<div class="tabs">${entries.map(([id, t, i]) => btn(t, act + ':' + id, i, sel === id ? 'chosen' : '')).join('')}</div>`;
+  `<div class="tabs">${entries.map(([id, t, i]) => btn(t, act + ':' + id, i, sel === id ? 'chosen' : '', sel === id)).join('')}</div>`;
 const many = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
 const choice = (t, k, obj, v) => `<label>${t}${sel(k, t, obj, v)}</label>`;
 const long = (t, k, v = '') =>
@@ -361,7 +361,13 @@ export function renderAtlas(app, owner, view) {
         selected = w.history.find((x) => x.id === original.id);
         if (f.remove) w.history.splice(w.history.indexOf(selected), 1);
         else {
-          if (f.era) checkRange(byId(f.era).details, dateOf(selected.event), owner);
+          const d = dateOf(selected.event);
+          if (f.era)
+            checkRange(
+              byId(f.era).details,
+              { ...d, calendarId: d.calendarId || get(selected.event).calendarId },
+              owner
+            );
           selected.era = f.era ? ref(f.era) : null;
           selected.place = placeRef(f.place) || null;
         }
@@ -554,6 +560,49 @@ ${box(`<h2>Probar una escena</h2><p>${esc(r.name)}</p><div class="split gap"><di
   const hitAt = (r) => w.history.filter((h) => h.place?.id === r.id).sort(byDate);
   const mapAt = (r) =>
     of('atlasMap').filter((e) => e.details.pins.some((p) => p.place.id === r.id));
+  function detachPlace() {
+    const dependencies = new Set();
+    for (const e of w.entries) {
+      if (!e.details) continue;
+      mapRefs(structuredClone(e.details), (r) => {
+        if (r.id === place.id) dependencies.add(e.title);
+        return r;
+      });
+    }
+    for (const h of hitAt(place)) dependencies.add(get(h.event).title || get(h.event).common.name);
+    if (dependencies.size)
+      return modal(
+        'Lugar en uso',
+        '<p>Reasigna primero este lugar en las fichas o marcadores siguientes.</p><p>' +
+          [...dependencies].map(esc).join(' · ') +
+          '</p>' +
+          btn('Volver', 'close')
+      );
+    const children = w.geography.filter((g) => g.parent?.id === place.id);
+    const alternatives = Object.fromEntries(
+      Object.entries(opts()).filter(([id]) => !chain(placeRef(id)).some((r) => r.id === place.id))
+    );
+    return modal(
+      'Retirar del árbol',
+      '<p>Se conservará la ficha original de «' +
+        nameOf(place) +
+        '».</p>' +
+        (children.length
+          ? choice(
+              'Mover sus ubicaciones a',
+              'parent',
+              { '': 'Nivel superior', ...alternatives },
+              parent(place)?.id
+            )
+          : ''),
+      'Retirar',
+      (f) => {
+        for (const node of children) node.parent = placeRef(f.parent) || null;
+        w.geography = w.geography.filter((g) => g.place.id !== place.id);
+      },
+      true
+    );
+  }
   function geography() {
     const e = get(place),
       path = chain(place),
@@ -588,7 +637,7 @@ ${box(`<h2>Probar una escena</h2><p>${esc(r.name)}</p><div class="split gap"><di
         'smallbox'
       )}</div><div class="stack">${box(
         `${e.origin ? `<div class="landscape">${sky()}</div>` : ''}<div class="pad"><div class="row caption">${path.map((r) => nameOf(r)).join(ic('chevron-right'))}</div><div class="spread gap"><h2 class="big">${nameOf(place)}</h2>${e.kind === 'region' ? modify(e) : ''}${btn('Cambiar ubicación', 'move', 'sitemap')}</div><p class="gap">${textOf(e) || 'Sin descripción.'}</p>${e.origin ? info('Ficha de «' + esc(e.origin.label) + '» · Catálogo de la serie') : ''}
-<div class="row gap">${mapAt(place).length ? btn('Ver en el mapa', 'locate:' + place.id, 'map', 'primary') : btn('Localizar en mapa', 'locate:' + place.id, 'location-dot')}${btn('Añadir dentro', 'newRegion', 'plus')}</div></div>`,
+<div class="row gap">${mapAt(place).length ? btn('Ver en el mapa', 'locate:' + place.id, 'map', 'primary') : btn('Localizar en mapa', 'locate:' + place.id, 'location-dot')}${btn('Añadir dentro', 'newRegion', 'plus')}${e.origin ? link('Retirar del árbol', 'detachPlace', 'link-slash') : ''}</div></div>`,
         'noPad'
       )}
 <div class="split">${box(`<h2>Historia del lugar</h2>${events.map((h) => item(nameOf(h.event), esc(dateOf(h.event).dateLabel || 'Sin fecha'), 'calendar-days', 'event:' + h.id)).join('') || info('Aún no hay acontecimientos vinculados.')}${link('Nuevo hito', 'newHist', 'plus')}`)}
@@ -779,6 +828,17 @@ ${box(`<div class="spread"><h2>Lugares</h2>${tag(String(pins.length))}</div><sec
         }
         const current = byId(id);
         Object.assign(current.details, changes);
+        if (current.kind === 'era') {
+          validateWorldForEra(id);
+          for (const h of w.history.filter((h) => h.era?.id === id)) {
+            const d = dateOf(h.event);
+            checkRange(
+              current.details,
+              { ...d, calendarId: d.calendarId || get(h.event).calendarId },
+              owner
+            );
+          }
+        }
         Object.assign(current, {
           title: f.title,
           summary: f.summary,
@@ -890,6 +950,21 @@ ${box(`<div class="spread"><h2>Lugares</h2>${tag(String(pins.length))}</div><sec
     if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
   }
+  dlg.addEventListener('input', (ev) => {
+    const out = $('dialog [data-matches]');
+    if (!out || ev.target.name !== 'title') return;
+    const q = norm(ev.target.value.trim());
+    const matches = q
+      ? [...catalog.filter((x) => x.kind === 'place'), ...of('region')].filter(
+          (x) => norm(x.title || x.common.name) === q
+        )
+      : [];
+    out.textContent = matches.length
+      ? 'Ya figura en ' +
+        matches.map((x) => x.origin?.label || owner.name).join(', ') +
+        '. Puedes cancelar y usar Vincular lugar si es la misma ficha.'
+      : '';
+  });
   dlg.addEventListener('change', (ev) => {
     if (ev.target.name !== 'img') return;
     const size = $('dialog [data-size]'),
@@ -1297,6 +1372,8 @@ ${box(`<div class="spread"><h2>Lugares</h2>${tag(String(pins.length))}</div><sec
         place = placeRef(id);
         if (page !== 3) return go(3);
         break;
+      case 'detachPlace':
+        return detachPlace();
       case 'attach': {
         const available = catalog.filter((e) => e.kind === 'place' && !placeRef(e.id));
         if (!available.length)
@@ -1336,7 +1413,8 @@ ${box(`<div class="spread"><h2>Lugares</h2>${tag(String(pins.length))}</div><sec
             ? '<p>' + nameOf(place) + '</p>'
             : labelField() +
               field('Tipo de territorio', 'type', 'Isla', true) +
-              long('Descripción', 'summary')) +
+              long('Descripción', 'summary') +
+              '<p data-matches></p>') +
             choice(
               'Dentro de',
               'parent',
