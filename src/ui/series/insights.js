@@ -145,6 +145,13 @@ export function searchView(ctx) {
           if (!b) return;
           const r = rows[b.dataset.row],
             editable = r.ref && !locked(r.book);
+          if (r.target && (!r.book || !locked(r.book))) {
+            app.state.worldTarget = r.target;
+            if (!r.book) return ctx.go('world');
+            app.openBook(r.book.id);
+            app.setView('world');
+            return;
+          }
           dialog(
             r.title,
             `<article class="note whitespace-pre-wrap">${highlighted(r.text, q)}</article>`,

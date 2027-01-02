@@ -42,7 +42,8 @@ export function matches(e, q, full = false) {
     normalizeSearch(
       [
         e.title,
-        ...(e.aliases || []), ...(e.kind==="term"?e.details.variants:[]),
+        ...(e.aliases || []),
+        ...(e.kind === 'term' ? e.details.variants : []),
         ...(full
           ? [
               e.summary,
@@ -91,4 +92,35 @@ export function occurrences(owner, w, books) {
     }
   }
   return result;
+}
+
+// Solo se invoca en vista de autor. Se excluyen imágenes, ids y campos técnicos.
+export function worldSearchRows(owner) {
+  if (!owner.world) return [];
+  const w = { entries: [], extensions: [], templates: [], ...owner.world };
+  return directory(owner, w)
+    .filter((e) => e.r.kind === 'entry' || e.aliases?.length)
+    .map((e) => {
+      const d = e.details || {};
+      return {
+        target: e.r,
+        title: e.title,
+        text: [
+          e.category,
+          e.summary,
+          ...e.tags,
+          ...(e.aliases || []),
+          ...(d.variants || []),
+          d.example,
+          d.translation,
+          d.pronunciation,
+          d.grammar,
+          d.traits,
+          d.behavior,
+          ...(d.rules || []).map((r) => r.name),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      };
+    });
 }

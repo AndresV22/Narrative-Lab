@@ -2,7 +2,10 @@
  * Modales (búsqueda, plantillas, import) — Narrative Lab
  */
 
-import { debounce, escapeHtml } from '../core/utils.js';
+import { worldSearchRows } from '../domain/world/directory.js';
+import { currentSeries, enter } from './series/shared.js';
+import { protectedBook } from '../domain/series.js';
+import { normalizeSearch, debounce, escapeHtml } from '../core/utils.js';
 import { searchWorkspace } from '../narrative/search.js';
 
 /**
@@ -25,6 +28,13 @@ function attachModalDismiss(root, close) {
 }
 
 export function renderSearchModal(app) {
+  // Al limitar revelaciones, todas las entradas a Buscar usan la misma proyección.
+  const series = currentSeries(app);
+  if (series && app.state.series.cut) {
+    enter(app, series, 'search');
+    app.els.main.querySelector('[name=query]')?.focus();
+    return;
+  }
   const host = app.els.modalHost;
   host.innerHTML = `
     <div class="fixed inset-0 z-50 flex items-start justify-center pt-24 bg-black/60 backdrop-blur-sm" data-close-modal>
@@ -56,6 +66,19 @@ export function renderSearchModal(app) {
       return;
     }
     const hits = searchWorkspace(app.workspace, q);
+    const worldHits = [];
+    const query = normalizeSearch(q.trim());
+    for (const owner of [...app.workspace.books, ...(app.workspace.series || [])]) {
+      if (!owner.members && protectedBook(app.workspace, owner.id)) continue;
+      for (const row of worldSearchRows(owner)) {
+        if (!normalizeSearch(row.title + ' ' + row.text).includes(query)) continue;
+        hits.push({
+          kind: 'encyclopedia', id: String(worldHits.length), bookId: owner.id,
+          bookName: owner.name, label: 'Enciclopedia · ' + row.title, excerpt: row.text.slice(0, 160),
+        });
+        worldHits.push({owner, target: row.target});
+      }
+    }
     hits.sort((a,b)=>a.bookName.localeCompare(b.bookName,'es'));
     function marked(value) {
       const i=value.toLowerCase().indexOf(q.trim().toLowerCase());
@@ -79,6 +102,15 @@ export function renderSearchModal(app) {
         const id = btn.getAttribute('data-id');
         const chId = btn.getAttribute('data-ch') || '';
         if (!bookId) return;
+        if (kind === 'encyclopedia') {
+          const { owner, target } = worldHits[Number(id)];
+          close();
+          app.state.worldTarget = target;
+          if (owner.members) return enter(app, owner, 'world');
+          app.openBook(owner.id);
+          app.setView('world');
+          return;
+        }
         const searchQ = (inp?.value || '').trim();
         /** @type {Set<string>} */
         const highlightKinds = new Set([

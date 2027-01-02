@@ -290,3 +290,26 @@ test('Consultar no aumenta el esquema y la carta se exporta íntegra solo en la 
   await p.selectOption('[name=exportBook]', '1');
   expect((await download('export')).schemaVersion).toBe(10);
 });
+test('Alias y términos privados solo aparecen con acceso de autor', async ({ page: p }) => {
+  await setup(p);
+  await nav(p, 'search');
+  const q = p.locator('[name=query]');
+  for (const t of ['Navegante', 'Aël']) {
+    await q.fill(t);
+    await expect(p.locator('[data-row]').first()).toBeVisible();
+  }
+  await p.locator('[data-action=search]').first().click();
+  await p.fill('[data-q]', 'Alún');
+  await p.locator('[data-kind=encyclopedia]').first().click();
+  await click(p, 'special');
+  await expect(p.locator('#definition')).toContainText('Alún');
+  await nav(p, 'spoilers');
+  await click(p, 'cut:0');
+  await p.locator('[data-action=search]').first().click();
+  await expect(q).toBeFocused();
+
+  for (const t of ['Navegante', 'Aël', 'Alún']) {
+    await q.fill(t);
+    await expect(p.locator('[data-row]')).toHaveCount(0);
+  }
+});
